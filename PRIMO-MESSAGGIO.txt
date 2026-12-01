@@ -1,0 +1,10 @@
+Leggi CLAUDE.md e docs/SPEC.md per intero. Costruiamo DonkeyTap una tappa alla volta,
+partendo da T0. Non scrivere ancora codice.
+1. Riassumi in poche righe cosa hai capito.
+2. Elenca contraddizioni, rischi e domande che bloccano T0-T2.
+3. Proponi la struttura delle cartelle, lo schema dei dati di T0-T3 e il piano di T0.
+Rispetta i principi della specifica. Le voci marcate "proposta" e quelle
+in "Decisioni aperte" vanno confermate con me prima di implementarle.
+Ogni tappa si chiude con test automatici e istruzioni per provarla dal telefono.
+Non usare chiavi di produzione e non pubblicare dati di clienti reali
+senza il mio consenso.

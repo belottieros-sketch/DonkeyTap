@@ -1,0 +1,177 @@
+# DonkeyTap — istruzioni per Claude Code
+
+Leggi questo file all'inizio di ogni sessione. La specifica completa è in `docs/SPEC.md`: è la fonte di verità. Se questo file e la specifica non coincidono, fermati e chiedi a Eros.
+
+## Il prodotto in breve
+
+DonkeyTap (logo: **DONKEY LAB** sopra, **Digital Tap** sotto) è una web app. Chi inquadra un QR "apre il telefono" di un locale, di una casa vacanza, di un Comune o di una persona: una schermata a icone scelte dal titolare, nel browser, senza installare nulla.
+
+Si parte dai ristoranti e dalle case vacanza di Tenerife Sud. Il prodotto deve però poter crescere verso altri mercati e paesi, a cominciare dalla Svizzera, senza riscrivere il codice.
+
+## Principi vincolanti
+
+Se una scelta tecnica li contraddice, fermati e chiedi.
+
+1. **Servizio, non carta.** Niente vendita di carte NFC. Il titolare deve vedere nei numeri cosa gli porta il servizio.
+2. **Nessun download obbligatorio.** Il visitatore usa tutto dal browser. L'account serve solo a chi vuole salvare i contatti.
+3. **Decide il titolare** quali icone e informazioni mostrare.
+4. **Il QR non cambia e non si spegne**, nemmeno nel piano gratuito. Si modifica la destinazione, mai il codice stampato.
+5. **Attivazione semplice:** un titolare pubblica la sua pagina dal telefono in meno di 10 minuti.
+6. **Un solo sistema** per tutti i tipi di profilo, con moduli attivabili.
+
+## Stack
+
+| Parte | Scelta |
+| --- | --- |
+| Web e API | Next.js (App Router) con TypeScript in modalità strict, versione stabile corrente |
+| Stile | Tailwind CSS; i temi dei profili passano da variabili CSS |
+| Database, accessi, file | Supabase: PostgreSQL, Auth, Storage, Row Level Security; progetto in regione UE |
+| Hosting | Vercel |
+| Test | Vitest per la logica, Playwright per i percorsi su un telefono largo 360 px |
+| Pagamenti (Fase 2, non ora) | Stripe Billing con webhook |
+
+Non aggiungere librerie pesanti senza motivarlo. Prima di introdurre una dipendenza nuova, chiedi.
+
+## Comandi
+
+Da completare in T0, appena il progetto esiste. Aggiorna questa sezione con i comandi reali.
+
+```
+npm run dev        # avvio in locale
+npm run lint       # controllo del codice
+npm run typecheck  # controllo dei tipi
+npm test           # test Vitest
+npm run e2e        # test Playwright
+```
+
+## Regole per restare scalabili
+
+- **Dati, non codice:** tipi di profilo, categorie, modelli, piani, prezzi, percentuali e plugin stanno nel database e si modificano dall'admin.
+- **Moduli attivabili:** ogni funzione a pagamento si accende per profilo tramite `entitlements`.
+- **Organizzazioni:** ogni profilo appartiene a un'organizzazione, anche se oggi ogni organizzazione ha un solo titolare.
+- **Niente valori legati a Tenerife nel codice.** Paese, fuso orario, valuta e imposte si impostano per organizzazione. Valori predefiniti: Spagna, `Atlantic/Canary`, EUR.
+- **Lingue:** `es`, `en`, `it`, `de`, `ru` fin dall'inizio.
+  - I testi dell'interfaccia stanno in file di traduzione, i contenuti dei profili sono salvati per lingua.
+  - Ogni profilo ha una lingua predefinita, usata quando manca una traduzione.
+  - Il russo usa l'alfabeto cirillico: controlla font e impaginazione.
+- **Nessuna funzione per un solo cliente** se non può servire anche agli altri della stessa categoria.
+
+## Dati delle prime tappe
+
+Prima di scrivere le migrazioni, proponi lo schema completo e aspetta la conferma. Questo è il minimo per T0–T3:
+
+| Tabella | Campi essenziali |
+| --- | --- |
+| `organizations` | nome, paese, fuso orario, valuta |
+| `organization_members` | organizzazione, utente, ruolo (`owner`, `editor`) |
+| `profiles` | organizzazione, tipo, categoria, slug unico, stato (`draft`, `published`, `suspended`), tema, lingua predefinita, verificato, fondatore |
+| `screens` | profilo, nome, pubblico (`default`, `direct_guest`), PIN cifrato facoltativo |
+| `tiles` | schermata, tipo, etichette per lingua, icona, configurazione JSON validata, ordine, visibile |
+| `qr_codes` | codice casuale permanente, schermata o pannello di destinazione, nome campagna, attivo |
+| `events` | solo statistiche: profilo, QR, tipo di azione, data; nessun dato identificativo, nessun IP |
+
+Ogni tabella con dati dei clienti ha regole RLS fin dal primo giorno.
+
+Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), contenuto interno (pannello), file, Wi-Fi, modulo. I link ammessi sono solo `https`, `tel`, `mailto` e i protocolli equivalenti per WhatsApp e mappe.
+
+## Indirizzi
+
+| Indirizzo | Uso |
+| --- | --- |
+| `donkeytap.com/q/{code}` | Indirizzo stampato nei QR: registra la scansione e apre la destinazione |
+| `donkeytap.ch/q/{code}` | Lo stesso, per i clienti svizzeri |
+| `{slug}.donkeytap.com` | Schermata pubblica del profilo |
+| `/p/{slug}` | Stessa schermata su percorso; in locale usa questo |
+| `app.donkeytap.com` | Editor, admin, area partner |
+
+- Il dominio dipende da una variabile d'ambiente, non va scritto nel codice.
+- I codici QR sono casuali, brevi e non indovinabili; non derivano dallo slug.
+- Se un profilo cambia slug, i QR continuano a funzionare.
+
+## La schermata pubblica
+
+- **Struttura, dall'alto:**
+  - intestazione: sfondo, foto o logo, nome, una riga di descrizione, stato aperto/chiuso;
+  - widget facoltativo;
+  - griglia di icone a 4 colonne, con il nome sotto ogni icona;
+  - barra fissa con al massimo 4 azioni (Chiama, WhatsApp, Salva, Condividi).
+- **Stile:** ispirato alla schermata di uno smartphone ma originale. Niente icone, font, cornici o marchi Apple. I loghi di terzi vanno usati secondo le loro linee guida.
+- **Prestazioni:**
+  - progettare prima per uno schermo largo 360 px; su computer la schermata resta centrata a larghezza telefono;
+  - utilizzabile entro 2 secondi su rete 4G;
+  - immagini ridimensionate in automatico.
+- **Accessibilità:**
+  - aree toccabili di almeno 44 px;
+  - testi alternativi e riferimento WCAG 2.2 AA;
+  - animazioni disattivate se l'utente chiede meno movimento;
+  - temi chiaro e scuro; i colori del titolare si correggono in automatico se il testo diventa illeggibile.
+- **Stati da gestire:** caricamento, profilo vuoto, sospeso, non trovato, connessione assente.
+
+## Case vacanza: regole Airbnb
+
+Ogni casa ha due schermate con QR distinti:
+
+- **Piattaforme**, quella predefinita;
+- **Ospiti diretti**, raggiungibile solo dal proprio QR e mai collegata dalla prima.
+
+Nella schermata Piattaforme è vietato:
+
+- invitare a prenotare in modo diretto;
+- chiedere dati personali, anche dal Wi-Fi;
+- chiedere di registrarsi o di installare qualcosa.
+
+Lì "Salva" scarica solo il file del contatto. I codici Wi-Fi e d'accesso non entrano mai nel file contatto e non vengono indicizzati.
+
+## Sicurezza e privacy
+
+- Le chiavi stanno solo nelle variabili d'ambiente, mai nel repository né nel browser. Nel repository c'è solo `.env.example`.
+- Limite di richieste su accesso, PIN, moduli e caricamenti; controllo di tipo e peso dei file caricati.
+- Le statistiche sono aggregate e senza cookie di profilazione.
+- Account cancellabile ed esportabile dall'interno del prodotto.
+- Conservazione: 24 mesi per le statistiche, 90 giorni per i moduli chiusi.
+- I testi legali li scrive un professionista: tu prepara solo le pagine con segnaposto evidenti.
+
+## Come lavorare
+
+1. Lavora **una tappa alla volta**, nell'ordine di `docs/SPEC.md`. All'inizio di ogni tappa proponi un piano breve e aspetta l'ok.
+2. Le voci marcate "proposta" e le "Decisioni aperte" della specifica vanno confermate prima di implementarle.
+3. Ogni tappa si chiude con:
+   - test automatici verdi, compreso il test dei permessi con due account;
+   - lint e controllo dei tipi senza errori;
+   - istruzioni per provarla dal telefono.
+4. Fai commit piccoli e con messaggi chiari. Non pubblicare in produzione e non usare chiavi di produzione senza consenso esplicito.
+5. Cita i codici dei requisiti (R1, C3, K2…) nei commit e nei test.
+6. Quando cambi struttura, comandi o una regola, aggiorna questo file.
+7. Se trovi una contraddizione o un rischio nella specifica, segnalalo invece di scegliere in silenzio.
+
+## Tappe della Fase 1
+
+| Tappa | Contenuto | Fatta quando |
+| --- | --- | --- |
+| T0 | Progetto, ambiente, database, test, pubblicazione di prova | Un indirizzo di prova è online e i test girano con un comando |
+| T1 | Schermata pubblica con dati di esempio, temi, 5 modelli (ristorante, casa, Comune, persona, azienda) | A 360 px nessuno scorrimento orizzontale, anche con testi in russo |
+| T2 | Accesso, organizzazioni, profili, editor dal telefono, permessi | Un secondo account non legge bozze né modifica dati del primo |
+| T3 | QR permanente e download (PNG, SVG, PDF stampabile) | Cambiata la destinazione, il QR già stampato apre quella nuova |
+| T4 | Menù con allergeni (R1–R4) e 5 lingue | Un locale reale carica il menù e lo consulta in due lingue |
+| T5 | Guida casa (C1–C4) e Salva contatto (vCard) | Il QR Piattaforme rispetta C3; il file contatto non contiene codici |
+| T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
+
+**Tappa attuale: T0.** Al primo avvio:
+
+- non scrivere ancora codice;
+- leggi la specifica e riassumila in poche righe;
+- elenca contraddizioni, rischi e domande che bloccano T0–T2;
+- proponi struttura delle cartelle, schema dei dati di T0–T3 e piano di T0.
+
+## Decisioni già prese
+
+- **Domini:** donkeytap.com e donkeytap.ch. Più avanti .it, .es e .uk reindirizzati al .com e mai stampati nei QR.
+- **Primi 1.000 clienti** (ristoranti e case di Tenerife Sud): livello base gratis per sempre, plugin a pagamento da 2 a 5 € al mese.
+- **Segnalatore:** 10% dei pagamenti dei primi 12 mesi, in un'unica volta.
+- **Agente:** 10% ricorrente finché il cliente paga e il contratto è attivo.
+- **Referral:** un solo livello. L'attribuzione si registra già dalla Fase 1, anche per i clienti gratuiti.
+- **Prima versione:** web app. Prima di un'app negli store si decide con i numeri della Fase 2.
+
+## Fuori perimetro
+
+Pagamenti degli ordini, consegne e rider; carte NFC; app negli store nella Fase 1; foto di Instagram dentro la pagina tramite API di Meta.
