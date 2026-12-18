@@ -11,7 +11,7 @@ export default function Home() {
           Donkey Lab
         </p>
         <h1 className="text-3xl font-bold">DonkeyTap</h1>
-        <p className="text-muted">Ambiente di prova · tappa T1</p>
+        <p className="text-muted">Ambiente di prova · tappa T2</p>
       </header>
 
       <section
@@ -42,6 +42,10 @@ export default function Home() {
         </ul>
       </section>
 
+      <Link href="/app" className="flex min-h-12 items-center justify-center rounded-2xl bg-foreground px-4 font-semibold text-background" data-testid="editor-link">
+        Entra nell&apos;editor (solo con invito)
+      </Link>
+
       <p className="text-sm text-muted">
         Questa pagina serve solo a verificare pubblicazione, database e
         schermate di esempio. Non è la pagina pubblica del prodotto.
@@ -52,8 +56,7 @@ export default function Home() {
 
 const EXAMPLES = [
   ["/p/trattoria-del-molo", "Ristorante"],
-  ["/p/casa-atlantico", "Casa vacanza · Piattaforme"],
-  ["/p/casa-atlantico/s/esempio-ospiti-diretti-atlantico", "Casa vacanza · Ospiti diretti"],
+  ["/p/casa-atlantico", "Casa vacanza"],
   ["/p/comune-di-esempio", "Comune"],
   ["/p/laura-esempio", "Persona"],
   ["/p/solar-esempio", "Azienda"],

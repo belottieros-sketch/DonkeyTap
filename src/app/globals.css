@@ -294,6 +294,11 @@ body {
   font-weight: 700;
 }
 
+.dt-logo-image {
+  object-fit: cover;
+  background: #fff;
+}
+
 .dt-on-muted {
   color: var(--dt-on-muted);
 }
@@ -743,4 +748,254 @@ html[data-dt-splash="on"] .dt-splash {
 .dt-option-soon {
   margin-top: 0.125rem;
   font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------
+ * Editor (T2): pensato per il telefono, 360 px. Aree toccabili di 44 px.
+ * ------------------------------------------------------------------------- */
+
+:root {
+  --ed-accent: #0e7490;
+  --ed-accent-ink: #ffffff;
+  --ed-soft: #e6f4f7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ed-accent: #22b8cf;
+    --ed-accent-ink: #062a30;
+    --ed-soft: #0f2a30;
+  }
+}
+
+.ed-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 1rem 1rem 3rem;
+}
+
+.ed-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--background);
+}
+
+.ed-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.ed-hint {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.ed-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+textarea.ed-input {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.ed-input:focus-visible,
+.ed-button:focus-visible,
+.ed-link:focus-visible,
+.ed-check input:focus-visible {
+  outline: 3px solid var(--ed-accent);
+  outline-offset: 2px;
+}
+
+.ed-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--ed-accent);
+  border-radius: 0.75rem;
+  background: var(--ed-accent);
+  color: var(--ed-accent-ink);
+  font-weight: 600;
+  text-align: center;
+}
+
+.ed-button[data-variant="soft"] {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.ed-button[data-variant="danger"] {
+  border-color: var(--error);
+  background: transparent;
+  color: var(--error);
+}
+
+.ed-button:disabled {
+  opacity: 0.6;
+}
+
+.ed-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+}
+
+.ed-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding-block: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.ed-check input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  accent-color: var(--ed-accent);
+}
+
+.ed-badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.ed-badge[data-status="published"] {
+  background: var(--ed-soft);
+  color: var(--ed-accent);
+}
+
+.ed-message {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.75rem;
+  background: var(--surface);
+  font-size: 0.9375rem;
+}
+
+.ed-message[data-kind="error"] {
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+  color: var(--error);
+}
+
+.ed-message[data-kind="ok"] {
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+  color: var(--ok);
+}
+
+.ed-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+}
+
+.ed-choice:has(input:checked) {
+  border-color: var(--ed-accent);
+  background: var(--ed-soft);
+}
+
+.ed-choice input {
+  accent-color: var(--ed-accent);
+}
+
+.ed-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.ed-thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  border: 2px solid transparent;
+  border-radius: 0.75rem;
+}
+
+.ed-thumb:has(input:checked) {
+  border-color: var(--ed-accent);
+  box-shadow: 0 0 0 2px var(--ed-accent);
+}
+
+.ed-thumb:has(input:focus-visible) {
+  outline: 3px solid var(--ed-accent);
+  outline-offset: 2px;
+}
+
+.ed-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ed-thumb span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.2rem 0.3rem;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+}
+
+.ed-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+  gap: 0.4rem;
+}
+
+.ed-icon-choice {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.ed-icon-choice:has(input:checked) {
+  border-color: var(--ed-accent);
+  background: var(--ed-soft);
+}
+
+.ed-icon-choice:has(input:focus-visible) {
+  outline: 3px solid var(--ed-accent);
+  outline-offset: 2px;
 }

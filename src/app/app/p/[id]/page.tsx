@@ -1,0 +1,117 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { ChevronRight, ExternalLink, Eye } from "lucide-react";
+
+import { ActionForm } from "@/components/editor/action-form";
+import { editorTranslator, requireProfile, textIn } from "@/lib/editor/context";
+
+import { deleteProfile, setStatus } from "../../actions";
+import { LoadingBlock } from "../../loading-block";
+
+export default function Page({ params }: PageProps<"/app/p/[id]">) {
+  return (
+    <Suspense fallback={<LoadingBlock />}>
+      <Hub params={params} />
+    </Suspense>
+  );
+}
+
+async function Hub({ params }: { params: PageProps<"/app/p/[id]">["params"] }) {
+  const { id } = await params;
+  const [{ profile }, { t }] = await Promise.all([requireProfile(id, `/app/p/${id}`), editorTranslator()]);
+  const status = {
+    draft: t("editor.statusDraft"),
+    published: t("editor.statusPublished"),
+    suspended: t("editor.statusSuspended"),
+  }[profile.status];
+  const hint = {
+    draft: t("editor.hub.draftHint"),
+    published: t("editor.hub.publishedHint"),
+    suspended: t("editor.hub.suspendedHint"),
+  }[profile.status];
+  const base = `/app/p/${profile.id}`;
+
+  return (
+    <div className="ed-page">
+      <Link href="/app" className="text-sm font-semibold text-muted">
+        ← {t("editor.myPages")}
+      </Link>
+      <header className="flex flex-col gap-1">
+        <h1 className="text-2xl font-bold break-words" data-testid="hub-name">
+          {textIn(profile.name, profile.defaultLanguage)}
+        </h1>
+        <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
+          <span className="ed-badge" data-status={profile.status} data-testid="hub-status">
+            {status}
+          </span>
+          <span className="break-all">/p/{profile.slug}</span>
+        </p>
+      </header>
+
+      <section className="ed-card">
+        <p className="text-sm">{hint}</p>
+        <div className="grid grid-cols-2 gap-2">
+          <Link href={`${base}/anteprima`} className="ed-button" data-variant="soft" data-testid="hub-preview">
+            <Eye aria-hidden="true" className="size-4" />
+            {t("editor.hub.preview")}
+          </Link>
+          {profile.status === "draft" ? (
+            <form action={setStatus.bind(null, profile.id, "published")}>
+              <button type="submit" className="ed-button w-full" data-testid="hub-publish">
+                {t("editor.hub.publish")}
+              </button>
+            </form>
+          ) : profile.status === "published" ? (
+            <form action={setStatus.bind(null, profile.id, "draft")}>
+              <button type="submit" className="ed-button w-full" data-variant="soft" data-testid="hub-unpublish">
+                {t("editor.hub.unpublish")}
+              </button>
+            </form>
+          ) : null}
+        </div>
+        {profile.status === "published" ? (
+          <a href={`/p/${profile.slug}`} target="_blank" rel="noopener" className="ed-link text-sm font-semibold" data-testid="hub-open">
+            {t("editor.hub.openPublic")}
+            <ExternalLink aria-hidden="true" className="size-4" />
+          </a>
+        ) : null}
+      </section>
+
+      <nav className="ed-card" aria-label={t("editor.myPages")}>
+        <ul className="divide-y divide-line">
+          {[
+            [`${base}/dati`, t("editor.hub.details"), "hub-details"],
+            [`${base}/icone`, t("editor.hub.tiles"), "hub-tiles"],
+            [`${base}/aspetto`, t("editor.hub.look"), "hub-look"],
+          ].map(([href, label, testId]) => (
+            <li key={href}>
+              <Link href={href} className="ed-link font-medium" data-testid={testId}>
+                {label}
+                <ChevronRight aria-hidden="true" className="size-4 text-muted" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {profile.role === "owner" ? (
+        <details className="ed-card">
+          <summary className="min-h-11 cursor-pointer content-center font-semibold text-error">{t("editor.hub.deletePage")}</summary>
+          <ActionForm
+            action={deleteProfile.bind(null, profile.id)}
+            submitLabel={t("editor.hub.deletePage")}
+            pendingLabel={t("editor.saving")}
+            variant="danger"
+            testId="delete-form"
+          >
+            <p className="text-sm text-muted">{t("editor.hub.deleteHint")}</p>
+            <label className="ed-check">
+              <input type="checkbox" name="confirm" />
+              {t("editor.hub.deleteConfirm")}
+            </label>
+          </ActionForm>
+        </details>
+      ) : null}
+    </div>
+  );
+}

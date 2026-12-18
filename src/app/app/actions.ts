@@ -1,0 +1,373 @@
+"use server";
+
+import { updateTag } from "next/cache";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+
+import type { ActionState } from "@/components/editor/action-form";
+import { INVITE_COOKIE } from "@/lib/editor/constants";
+import { editorTranslator, requireProfile, requireUser } from "@/lib/editor/context";
+import {
+  isTileKind,
+  isValidSlug,
+  mergeLocalized,
+  mergeTileConfig,
+  reorder,
+  tileFromForm,
+  type ServiceOption,
+} from "@/lib/editor/tiles";
+import { LOCALE_COOKIE, isLocale } from "@/lib/i18n/config";
+
+/*
+ * Azioni dell'editor (T2). Ogni azione usa il client con la sessione
+ * dell'utente: se l'account non ha il permesso, le regole RLS del database
+ * rifiutano la modifica. Dopo ogni salvataggio la pagina pubblica si
+ * aggiorna subito (updateTag sul tag del profilo).
+ */
+
+const text = (form: FormData, name: string) => String(form.get(name) ?? "").trim();
+
+function refresh(...slugs: (string | null | undefined)[]) {
+  for (const slug of slugs) if (slug) updateTag(`profile:${slug}`);
+}
+
+function failed(message: string, detail?: string): ActionState {
+  if (detail) console.error("Editor:", detail);
+  return { error: message };
+}
+
+// ---------------------------------------------------------------------------
+// Prima organizzazione (invito + contratto, C3)
+// ---------------------------------------------------------------------------
+
+export async function startOrganization(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase } = await requireUser("/app/benvenuto");
+  const name = text(form, "name");
+  if (name.length < 1 || name.length > 120) return { error: t("editor.welcome.errorName") };
+  if (form.get("contract") !== "on") return { error: t("editor.welcome.errorContract") };
+
+  const { data: version } = await supabase.rpc("current_legal_version", { p_key: "owner_contract" });
+  const { data, error } = await supabase.rpc("start_organization", {
+    p_invite: text(form, "invite"),
+    p_name: name,
+    p_contract_version: version,
+  });
+  if (error) {
+    if (/Troppi tentativi/.test(error.message)) return { error: t("editor.welcome.errorTooMany") };
+    return failed(t("auth.errorGeneric"), error.message);
+  }
+  if (!data) return { error: t("auth.errorInvite") };
+  (await cookies()).delete({ name: INVITE_COOKIE, path: "/app" });
+  redirect("/app/nuova");
+}
+
+// ---------------------------------------------------------------------------
+// Pagine (profili)
+// ---------------------------------------------------------------------------
+
+export async function createProfile(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase } = await requireUser("/app/nuova");
+  const name = text(form, "name");
+  const slug = text(form, "slug").toLowerCase();
+  const language = text(form, "language");
+  if (name.length < 1 || name.length > 80) return { error: t("editor.newPageForm.errorName") };
+  if (!isValidSlug(slug)) return { error: t("editor.newPageForm.slugInvalid") };
+  const { data: free } = await supabase.rpc("slug_available", { p_slug: slug });
+  if (free !== true) return { error: t("editor.newPageForm.slugTaken") };
+
+  const { data, error } = await supabase.rpc("create_profile", {
+    p_org: text(form, "organization"),
+    p_template: text(form, "template"),
+    p_name: name,
+    p_slug: slug,
+    p_language: isLocale(language) ? language : "es",
+  });
+  if (error || !data) {
+    if (error?.code === "23505") return { error: t("editor.newPageForm.slugTaken") };
+    return failed(t("editor.errorGeneric"), error?.message);
+  }
+  redirect(`/app/p/${data}`);
+}
+
+export async function saveDetails(profileId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}/dati`);
+  const lang = profile.defaultLanguage;
+  const name = text(form, "name");
+  const tagline = text(form, "tagline");
+  const slug = text(form, "slug").toLowerCase();
+  const showcase = text(form, "showcase");
+  if (name.length < 1 || name.length > 80) return { error: t("editor.newPageForm.errorName") };
+  if (tagline.length > 140) return { error: t("editor.details.errorTagline") };
+  if (!isValidSlug(slug)) return { error: t("editor.newPageForm.slugInvalid") };
+  if (slug !== profile.slug) {
+    const { data: free } = await supabase.rpc("slug_available", { p_slug: slug });
+    if (free !== true) return { error: t("editor.newPageForm.slugTaken") };
+  }
+
+  const { error } = await supabase
+    .from("profiles")
+    .update({
+      name: mergeLocalized(profile.name, lang, name),
+      tagline: mergeLocalized(profile.tagline, lang, tagline),
+      slug,
+      showcase_profile_id: showcase && showcase !== profile.id ? showcase : null,
+    })
+    .eq("id", profile.id);
+  if (error) {
+    if (error.code === "23505") return { error: t("editor.newPageForm.slugTaken") };
+    return failed(t("editor.errorGeneric"), error.message);
+  }
+  refresh(profile.slug, slug);
+  return { ok: t("editor.saved") };
+}
+
+/** Dopo il caricamento dal browser nello Storage: salva il percorso del logo. */
+export async function setLogo(profileId: string, path: string | null): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}/dati`);
+  if (path !== null && !new RegExp(`^${profile.id}/logo-[a-z0-9]{6,20}\\.(webp|png|jpg)$`).test(path)) {
+    return { error: t("editor.details.logoError") };
+  }
+  const { error } = await supabase.from("profiles").update({ logo_path: path }).eq("id", profile.id);
+  if (error) return failed(t("editor.details.logoError"), error.message);
+  if (profile.logoPath && profile.logoPath !== path) {
+    await supabase.storage.from("logos").remove([profile.logoPath]);
+  }
+  refresh(profile.slug);
+  return { ok: t("editor.details.logoSaved") };
+}
+
+export async function setStatus(profileId: string, status: "draft" | "published") {
+  const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}`);
+  if (profile.status === "suspended") return;
+  await supabase.from("profiles").update({ status }).eq("id", profile.id);
+  refresh(profile.slug);
+}
+
+export async function deleteProfile(profileId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}`);
+  if (form.get("confirm") !== "on") return { error: t("editor.hub.errorConfirm") };
+  const { data, error } = await supabase.from("profiles").delete().eq("id", profile.id).select("id");
+  if (error || !data?.length) return failed(t("editor.errorGeneric"), error?.message);
+  if (profile.logoPath) await supabase.storage.from("logos").remove([profile.logoPath]);
+  refresh(profile.slug);
+  redirect("/app");
+}
+
+export async function saveLook(profileId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}/aspetto`);
+  const { error } = await supabase
+    .from("profiles")
+    .update({
+      background: text(form, "background") || null,
+      theme: text(form, "theme") || profile.theme,
+      bar_save: form.get("bar_save") === "on",
+      bar_share: form.get("bar_share") === "on",
+    })
+    .eq("id", profile.id);
+  if (error) {
+    if (/barra in basso/i.test(error.message)) return { error: t("editor.tiles.errBarFull") };
+    return failed(t("editor.errorGeneric"), error.message);
+  }
+  refresh(profile.slug);
+  return { ok: t("editor.saved") };
+}
+
+// ---------------------------------------------------------------------------
+// Icone
+// ---------------------------------------------------------------------------
+
+export async function saveTile(
+  profileId: string,
+  tileId: string | null,
+  kind: string,
+  _prev: ActionState,
+  form: FormData,
+): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}/icone`);
+  if (!isTileKind(kind)) return { error: t("editor.errorGeneric") };
+
+  let services: ServiceOption[] = [];
+  if (kind === "service") {
+    const { data } = await supabase.from("link_services").select("key, name, url_template").eq("active", true);
+    services = (data ?? []).map((s) => ({ key: s.key, name: s.name, urlTemplate: s.url_template }));
+  }
+  const result = tileFromForm(kind, form, profile.defaultLanguage, services);
+  if (!result.ok) return { error: t(`editor.tiles.${result.error}` as "editor.tiles.errLabel") };
+  const draft = result.tile;
+
+  let error;
+  if (tileId) {
+    const { data: previous } = await supabase
+      .from("tiles")
+      .select("label, config")
+      .eq("id", tileId)
+      .eq("screen_id", profile.screenId)
+      .maybeSingle();
+    if (!previous) return { error: t("editor.errorGeneric") };
+    ({ error } = await supabase
+      .from("tiles")
+      .update({
+        type: draft.type,
+        service: draft.service,
+        icon: draft.icon,
+        label: mergeLocalized(previous.label, profile.defaultLanguage, draft.label),
+        config: mergeTileConfig(draft, previous.config, profile.defaultLanguage),
+        in_action_bar: draft.inActionBar,
+      })
+      .eq("id", tileId));
+  } else {
+    const { data: last } = await supabase
+      .from("tiles")
+      .select("position")
+      .eq("screen_id", profile.screenId)
+      .order("position", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    ({ error } = await supabase.from("tiles").insert({
+      screen_id: profile.screenId,
+      type: draft.type,
+      service: draft.service,
+      icon: draft.icon,
+      label: { [profile.defaultLanguage]: draft.label },
+      config: draft.config,
+      in_action_bar: draft.inActionBar,
+      position: (last?.position ?? 0) + 10,
+    }));
+  }
+  if (error) {
+    if (/barra in basso/i.test(error.message)) return { error: t("editor.tiles.errBarFull") };
+    return failed(t("editor.errorGeneric"), error.message);
+  }
+  refresh(profile.slug);
+  redirect(`/app/p/${profile.id}/icone`);
+}
+
+async function screenTiles(profileId: string) {
+  const ctx = await requireProfile(profileId, `/app/p/${profileId}/icone`);
+  const { data } = await ctx.supabase
+    .from("tiles")
+    .select("id, position, visible")
+    .eq("screen_id", ctx.profile.screenId)
+    .order("position")
+    .order("created_at");
+  return { ...ctx, tiles: data ?? [] };
+}
+
+export async function moveTile(profileId: string, tileId: string, direction: "up" | "down") {
+  const { supabase, profile, tiles } = await screenTiles(profileId);
+  const ordered = reorder(tiles, tileId, direction);
+  await Promise.all(
+    ordered.map((tile, index) =>
+      tile.position === (index + 1) * 10
+        ? null
+        : supabase.from("tiles").update({ position: (index + 1) * 10 }).eq("id", tile.id),
+    ),
+  );
+  refresh(profile.slug);
+}
+
+export async function toggleTile(profileId: string, tileId: string) {
+  const { supabase, profile, tiles } = await screenTiles(profileId);
+  const tile = tiles.find((candidate) => candidate.id === tileId);
+  if (!tile) return;
+  await supabase.from("tiles").update({ visible: !tile.visible }).eq("id", tileId);
+  refresh(profile.slug);
+}
+
+export async function deleteTile(profileId: string, tileId: string) {
+  const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}/icone`);
+  await supabase.from("tiles").delete().eq("id", tileId).eq("screen_id", profile.screenId);
+  refresh(profile.slug);
+  redirect(`/app/p/${profile.id}/icone`);
+}
+
+// ---------------------------------------------------------------------------
+// Organizzazione e collaboratori
+// ---------------------------------------------------------------------------
+
+export async function saveOrganization(orgId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase } = await requireUser("/app/organizzazione");
+  const name = text(form, "name");
+  if (name.length < 1 || name.length > 120) return { error: t("editor.welcome.errorName") };
+  const { data, error } = await supabase
+    .from("organizations")
+    .update({
+      name,
+      country: text(form, "country").toUpperCase(),
+      timezone: text(form, "timezone"),
+      currency: text(form, "currency").toUpperCase(),
+    })
+    .eq("id", orgId)
+    .select("id");
+  if (error) return failed(t("editor.org.errorOrg"), error.message);
+  if (!data?.length) return { error: t("editor.org.onlyOwner") };
+  return { ok: t("editor.saved") };
+}
+
+export type InviteState = (ActionState & { link?: string; email?: string }) | null;
+
+export async function inviteMember(orgId: string, _prev: InviteState, form: FormData): Promise<InviteState> {
+  const { t } = await editorTranslator();
+  const { supabase } = await requireUser("/app/organizzazione");
+  const email = text(form, "email").toLowerCase();
+  if (!/^[^@\s<>"]+@[^@\s<>"]+\.[a-z]{2,}$/.test(email)) return { error: t("auth.errorEmail") };
+  const { data, error } = await supabase.rpc("create_org_invitation", { p_org: orgId, p_email: email });
+  if (error || !data) return failed(t("editor.org.onlyOwner"), error?.message);
+  return { link: `/app/invito/${data}`, email };
+}
+
+export async function withdrawInvitation(orgId: string, invitationId: string) {
+  const { supabase } = await requireUser("/app/organizzazione");
+  await supabase.from("organization_invitations").delete().eq("id", invitationId).eq("organization_id", orgId);
+}
+
+export async function removeMember(orgId: string, userId: string) {
+  const { supabase } = await requireUser("/app/organizzazione");
+  await supabase.from("organization_members").delete().eq("organization_id", orgId).eq("user_id", userId);
+}
+
+export async function acceptInvitation(token: string) {
+  const { supabase } = await requireUser(`/app/invito/${token}`);
+  const { error } = await supabase.rpc("accept_org_invitation", { p_token: token });
+  if (!error) redirect("/app");
+}
+
+export async function setUiLanguage(form: FormData) {
+  const locale = text(form, "locale");
+  if (!isLocale(locale)) return;
+  const { supabase, user } = await requireUser("/app/organizzazione");
+  (await cookies()).set(LOCALE_COOKIE, locale, { path: "/", sameSite: "lax", maxAge: 60 * 60 * 24 * 365 });
+  await supabase.from("user_settings").update({ ui_language: locale }).eq("user_id", user.id);
+}
+
+// ---------------------------------------------------------------------------
+// Amministrazione: codici d'invito
+// ---------------------------------------------------------------------------
+
+export type CodeState = (ActionState & { code?: string }) | null;
+
+export async function createInviteCode(_prev: CodeState, form: FormData): Promise<CodeState> {
+  const { t } = await editorTranslator();
+  const { supabase } = await requireUser("/app/admin");
+  const uses = Number(text(form, "uses") || "1");
+  const days = text(form, "days");
+  const expires = days ? new Date(Date.now() + Number(days) * 86_400_000).toISOString() : null;
+  if (!Number.isInteger(uses) || uses < 1 || uses > 1000 || (days && !(Number(days) > 0))) {
+    return { error: t("editor.errorGeneric") };
+  }
+  const { data, error } = await supabase.rpc("create_invite_code", {
+    p_note: text(form, "note").slice(0, 200) || null,
+    p_max_uses: uses,
+    p_expires_at: expires,
+  });
+  if (error || !data) return failed(t("editor.errorGeneric"), error?.message);
+  return { code: data as string };
+}
