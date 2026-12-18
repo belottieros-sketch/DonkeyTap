@@ -11,6 +11,7 @@
 5. **Icone stile app vere:** fondo del colore del marchio con simbolo bianco, oppure fondo bianco con logo colorato.
 6. **Marchi senza logo ufficiale disponibile** (Amazon, TheFork, Babbel, Yandex Music, Ask.fm, Trovo): icona generica con il nome, finché Eros non fornisce il file (elenco in `docs/ICONE-DA-FORNIRE.md`).
 7. **Stile scelto: A · Vetro** (riquadro in alto e barra in basso trasparenti e sfocati sopra lo sfondo), dopo la pagina di confronto con tre varianti.
+8. **Icone nostre piatte** (a linea, un colore, nel colore del profilo), niente 3D. I loghi dei marchi seguono l'icona ufficiale di ogni app: colori, fondo e grandezza del simbolo per marchio; Google, Maps e Gmail a colori dai file ufficiali.
 
 ## Catalogo dei servizi
 
