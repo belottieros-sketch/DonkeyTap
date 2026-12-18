@@ -172,12 +172,20 @@ Lì "Salva" scarica solo il file del contatto. I codici Wi-Fi e d'accesso non en
 | T5 | Guida casa (C1–C4) e Salva contatto (vCard) | Il QR Piattaforme rispetta C3; il file contatto non contiene codici |
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
 
-**Tappa attuale: T0** (impianto fatto; manca la pubblicazione di prova su Vercel). Al primo avvio di T0 era richiesto di:
+**T0 chiusa il 2026-12-18.** Prossima tappa: **T1**. All'inizio di T1 proponi un piano breve e aspetta l'ok.
 
-- non scrivere ancora codice;
-- leggi la specifica e riassumila in poche righe;
-- elenca contraddizioni, rischi e domande che bloccano T0–T2;
-- proponi struttura delle cartelle, schema dei dati di T0–T3 e piano di T0.
+### Ambiente di prova (T0)
+
+| Cosa | Dove |
+| --- | --- |
+| Indirizzo pubblico | https://donkeytap.vercel.app (`/api/health` per il monitoraggio) |
+| Vercel | team DonkeyLab, progetto `donkeytap`, piano Hobby, pubblica il ramo `main`; Vercel Authentication attiva sulle anteprime |
+| Supabase | organizzazione DonkeyLab, progetto `donkeytap-prova`, Central EU (Frankfurt), piano Free |
+| Variabili su Vercel | le 4 di `.env.example`, tipo Config, per Production e Preview |
+
+- Le migrazioni sul Supabase di prova finora sono state eseguite a mano dall'SQL Editor. Prima di T2 va automatizzato `supabase db push` (proponilo a Eros) e va registrata come già applicata la migrazione di T0.
+- `NEXT_PUBLIC_SITE_URL` e `QR_BASE_URL` puntano oggi a `donkeytap-git-main-donkey-lab1.vercel.app`: in T3, prima di generare QR, vanno portate all'indirizzo pubblico definitivo.
+- Prova sull'indirizzo pubblicato: `E2E_BASE_URL=https://donkeytap.vercel.app npm run e2e`.
 
 ## Decisioni già prese
 
