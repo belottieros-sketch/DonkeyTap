@@ -55,13 +55,14 @@ Negli screenshot ci sono circa 75 servizi in 8 gruppi (più usati, contatto, soc
 
 | Cosa | Dove |
 | --- | --- |
-| Tabelle | `link_services` (26 servizi) e `backgrounds` (20 sfondi), migrazioni `…_t15_services_backgrounds.sql` e `…_t15_configuration_data.sql`; `profiles.background`, `tiles.service` |
+| Tabelle | `link_services` (74 servizi: 69 con logo, 5 con icona generica) e `backgrounds` (20 sfondi), migrazioni `…_t15_services_backgrounds.sql`, `…_t15_configuration_data.sql` e `…_t15_more_services.sql`; `profiles.background`, `tiles.service` |
 | Loghi | `public/brand/`, generati con `npm run brand:icons` da Simple Icons e dai file ufficiali |
 | Sfondi | `public/sfondi/` |
 | Schermata | `src/components/phone-screen/phone-screen.tsx`, stile in `src/app/globals.css` (sezione "Stile Vetro") |
 | Pagine 4×6 | `src/lib/screen/pages.ts`: prima pagina 16 icone (12 con l'avviso), poi fino a 24 |
 
-- **Fuori dal catalogo per ora:** Amazon (serve il permesso scritto), Babbel, Yandex Music, Ask.fm, Trovo (nessun file ufficiale).
+- **Catalogo completo degli screenshot:** 74 servizi. Amazon (serve il permesso scritto), Babbel, Yandex Music, Ask.fm e Trovo sono nel catalogo con l'icona generica (`icon` null) finché non arriva il file ufficiale. Esclusi Skype (chiuso nel 2025) e i marchi Apple.
+- **Limite:** Flickr è in un solo colore (manca il puntino rosa), come tutti i marchi presi da Simple Icons.
 - **Sfondi premium:** colonna `premium`; finché non esistono i moduli a pagamento li assegna solo l'admin.
 - **Colore scelto dal titolare per un'icona (`tiles.color`):** nello stile Vetro non si usa, perché ogni icona nostra ha il suo gradiente. Da confermare con Eros.
 - **Fondo sotto la foto:** scuro (o chiaro per le foto chiare), visibile mentre la foto si carica; tiene leggibili i testi anche senza foto.
