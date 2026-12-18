@@ -2,12 +2,19 @@
 
 2026-12-18 · elenco per Eros. Finché un file non arriva, il servizio usa l'**icona generica** (grigia, con il nome sotto).
 
-## Come mandarmele
+## Formati, in breve
 
-- **Formato:** SVG se c'è, altrimenti PNG con fondo trasparente, lato di almeno 512 px.
-- **Solo file ufficiali:** dal kit del marchio, dalla pagina stampa o dal pannello del servizio. Niente immagini prese da Google Immagini, da altre app o da screenshot.
-- **Con la fonte:** per ogni file scrivi da quale pagina l'hai scaricato. Se il marchio ti dà un permesso via email, inoltramelo: lo conserviamo in `assets/brand-originals/FONTI.md`.
-- **Dove:** allegali qui in chat. Li salvo io in `assets/brand-originals/`.
+| Cosa | Formato | Misura | Regole |
+| --- | --- | --- | --- |
+| **Loghi dei marchi** (sezioni 1 e 2) | SVG, oppure PNG con fondo trasparente | PNG di almeno 512 × 512 px | Solo file ufficiali, così come li pubblica il marchio; scrivimi la pagina da cui li hai scaricati |
+| **Icone nostre** (sezione 3) | SVG, oppure PNG con fondo trasparente | Tavola quadrata (ad esempio 512 × 512); PNG di almeno 1024 × 1024 px | Un solo colore (nero), senza il riquadro di fondo e senza scritte, con il simbolo centrato e circa il 10% di margine. Stesso spessore di linea e stesso stile per tutte. Il fondo e il colore li applico io con il tema del profilo |
+| **Foto per gli sfondi** (sezione 4) | JPG | Verticale, almeno 1290 × 2796 px (proporzione 9:19,5), fino a 15 MB | Niente persone riconoscibili, marchi o scritte. Le versioni leggere per il telefono le genero io |
+
+Nomi dei file: usa la chiave della tabella, ad esempio `thefork.svg`, `wifi.svg`, `sfondo-mare-01.jpg`.
+
+**Dove:** allegali qui in chat (anche in un unico .zip). Li salvo io in `assets/`.
+
+**Icone disegnate da te o comprate:** vanno bene se sono originali o hanno una licenza per uso commerciale (mandami il link alla licenza). Non vanno bene copie delle icone Apple, Google o di altre app.
 
 ## 1. Loghi dei servizi senza file pubblico
 
@@ -35,16 +42,55 @@ Oggi questi loghi sono in un solo colore (simbolo bianco su fondo colorato, oppu
 | Slack | Già arrivato: `slack-mark.svg` |
 | LinkedIn | Già arrivato: `linkedin-in-bug*.png` |
 
-## 3. Foto per gli sfondi gratuiti
+## 3. Icone nostre (funzioni)
+
+Oggi sono icone a linea, in un solo colore, prese dalla libreria aperta Lucide. Puoi sostituirle tutte con le tue: mandale come set completo, così restano coerenti fra loro. Quelle che non mandi restano come sono.
+
+| Chiave | Significato | Dove si vede |
+| --- | --- | --- |
+| `phone` | Chiama | Griglia e barra in basso |
+| `sms` | Messaggio (SMS) | Griglia |
+| `mail` | Email | Griglia |
+| `globe` | Sito web | Griglia |
+| `link` | Link personalizzato, e icona generica dei marchi senza logo | Griglia |
+| `contact` | Scheda contatto | Griglia |
+| `save` | Salva contatto | Barra in basso |
+| `share` | Condividi | Barra in basso |
+| `wifi` | Wi-Fi | Griglia |
+| `map-pin` | Mappa, Dove siamo | Griglia |
+| `clock` | Orari | Griglia |
+| `utensils` | Menù | Griglia (ristoranti) |
+| `calendar-check` | Prenota | Griglia |
+| `star` | Recensioni | Griglia |
+| `images` | Galleria foto | Griglia |
+| `camera` | Foto, Instagram generico | Griglia |
+| `file-text` | Documento, PDF, brochure | Griglia |
+| `shopping-bag` | Negozio, ordina | Griglia |
+| `key-round` | Check-in, codici d'accesso | Griglia (case vacanza) |
+| `log-out` | Check-out | Griglia (case vacanza) |
+| `scroll-text` | Regole della casa | Griglia (case vacanza) |
+| `washing-machine` | Lavatrice, elettrodomestici | Griglia (case vacanza) |
+| `sun` | Spiaggia, piscina | Griglia (case vacanza) |
+| `compass` | Cosa visitare | Griglia |
+| `siren` | Emergenze | Griglia |
+| `landmark` | Comune, uffici | Griglia (Comuni) |
+| `megaphone` | Avvisi | Griglia (Comuni) |
+| `briefcase` | Servizi, lavoro | Griglia (aziende, persone) |
+| `message-circle` | Chat generica | Griglia |
+
+**Se vuoi aggiungere icone nuove** che non sono in elenco, mandale con la chiave e il significato: le aggiungo al catalogo.
+
+**Non servono** le piccole icone dell'interfaccia (freccia indietro, lingua, spunta di verifica, puntini delle pagine): restano quelle della libreria.
+
+## 4. Foto per gli sfondi gratuiti
 
 Servono 8–12 foto per la raccolta di sfondi dei profili gratuiti: mare, spiaggia, vulcano, tramonto, cielo notturno, piscina, cucina, città, montagna, sfondi neutri sfumati.
 
 - **Le tue foto** vanno benissimo e sono la scelta migliore: così sono nostre al 100%.
 - In alternativa, foto da Unsplash o Pexels: mandami il link della pagina di ogni foto, così registro autore e licenza.
-- **Formato:** JPG verticale, almeno 1290 × 2796 px; niente persone riconoscibili, niente marchi e niente scritte.
 
 ## Già sistemate da me (non devi fare nulla)
 
 - Circa 65 loghi da Simple Icons (WhatsApp, Instagram, Facebook, TikTok, Google Maps, Tripadvisor, Uber Eats, Glovo, Just Eat, Deliveroo, Booking.com, Airbnb, YouTube, Spotify, PayPal…).
 - LinkedIn, Slack ed Eventbrite dai file ufficiali.
-- Le icone nostre per Menù, Prenota, Chiama, SMS, Email, Contatto, Sito, Wi-Fi, Mappa, Salva e Condividi, disegnate da noi e senza nulla di Apple.
+- Le icone della sezione 3 funzionano già con la libreria Lucide: le tue le sostituiscono, non sono obbligatorie.
