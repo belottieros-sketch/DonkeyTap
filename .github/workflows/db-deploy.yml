@@ -73,14 +73,12 @@ jobs:
           exit 1
 
       # La migrazione di T0 è stata eseguita a mano dall'SQL Editor: la si
-      # registra come già applicata. Serve una sola volta: se è già registrata il
-      # passo può segnalare un avviso senza fermare il lavoro.
+      # registra come già applicata (se è già registrata, il comando la lascia così).
       - name: Registra la migrazione T0 eseguita a mano
-        continue-on-error: true
-        run: npx supabase migration repair --remote="$DB_URL" --status applied 20261218100000
+        run: npx supabase migration repair --remote="$DB_URL" --status applied 20261218100000 --yes
 
       - name: Migrazioni in sospeso
         run: npx supabase migration list --remote="$DB_URL"
 
       - name: Applica migrazioni e dati di esempio
-        run: npx supabase db push --remote="$DB_URL" --include-seed
+        run: npx supabase db push --remote="$DB_URL" --include-seed --yes
