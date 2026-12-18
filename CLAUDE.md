@@ -82,7 +82,7 @@ Prima di scrivere le migrazioni, proponi lo schema completo e aspetta la conferm
 | `organizations` | nome, paese, fuso orario, valuta |
 | `organization_members` | organizzazione, utente, ruolo (`owner`, `editor`) |
 | `profiles` | organizzazione, tipo, categoria, slug unico, stato (`draft`, `published`, `suspended`), tema, lingua predefinita, verificato, fondatore |
-| `screens` | profilo, nome, pubblico (`default`, `direct_guest`), PIN cifrato facoltativo |
+| `screens` | profilo (una sola schermata per profilo, C2), nome, avviso, PIN cifrato facoltativo |
 | `tiles` | schermata, tipo, etichette per lingua, icona, configurazione JSON validata, ordine, visibile |
 | `qr_codes` | codice casuale permanente, schermata o pannello di destinazione, nome campagna, attivo |
 | `events` | solo statistiche: profilo, QR, tipo di azione, data; nessun dato identificativo, nessun IP |
@@ -129,7 +129,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - **Un profilo per sede** (casa, ristorante), con dati, Wi-Fi e statistiche propri, sotto la stessa organizzazione.
 - **Vetrina (G1):** profilo facoltativo del titolare con un'icona per ogni sua sede; ha il **QR generico**, uguale in tutte le sue case.
 - **QR Wi-Fi per casa:** passa sempre da DonkeyTap e apre la schermata di quella casa sul pannello Wi-Fi, con la guida a un tocco. Nessun QR "Prenota": l'ospite prenota più tardi dalla rubrica.
-- **Una sola schermata per casa (C2):** niente più Piattaforme e Ospiti diretti. Il codice di T1 ha ancora le due schermate (`screens.audience = direct_guest`) e i loro test: si tolgono dal modello e dagli esempi in T2/T5.
+- **Una sola schermata per casa (C2):** niente più Piattaforme e Ospiti diretti. Tolte in T2 (migrazione `…_t2_one_screen_per_profile.sql`): ogni profilo ha una sola schermata, lo garantisce il database.
 - **"Prenota" lo decide il proprietario (C3)**, senza blocchi né avvisi nell'editor: la responsabilità verso Airbnb e Booking è scritta una volta sola nel contratto che ogni titolare firma alla registrazione, anche gratuita, e che copre tutte le funzioni presenti e future (testo legale da professionista, segnaposto). L'etichetta è "Prenota", non "Prenota di nuovo".
 - **Salva:** senza account scarica solo il contatto nel telefono. Con l'account (web app sulla schermata Home, registrazione dal browser) salva tutto nella rubrica: anticipata in Fase 1 (U1). I dati dell'ospite non vanno mai al proprietario.
 - I codici Wi-Fi e d'accesso non entrano mai nel file contatto e non vengono indicizzati.
@@ -169,7 +169,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | T5.5 | Account utente, rubrica (U1) e web app installabile *(posizione proposta)* | Un ospite si registra dal browser, salva la vetrina e la ritrova dalla schermata Home |
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
 
-**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) chiusa il 2026-12-18** (decisioni in `docs/PIANO-GRAFICA.md`; in `main` con 10 migrazioni `…_t15_*`/`…_g1_*`, 86 test Vitest e 67 Playwright verdi, provata da Eros dal telefono insieme alla demo Borza). Poi **T2**: all'inizio proponi un piano breve e aspetta l'ok.
+**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) chiusa il 2026-12-18** (decisioni in `docs/PIANO-GRAFICA.md`; in `main` con 10 migrazioni `…_t15_*`/`…_g1_*`, 86 test Vitest e 67 Playwright verdi, provata da Eros dal telefono insieme alla demo Borza). **T2 (accesso ed editor) pronta per la prova di Eros** sul ramo `t2-editor` (piano e prova dal telefono in `docs/PIANO-T2.md`): si chiude dopo la prova e il passaggio in `main`.
 
 ### Ambiente di prova (T0)
 
@@ -184,13 +184,31 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - `NEXT_PUBLIC_SITE_URL` e `QR_BASE_URL` puntano oggi a `donkeytap-git-main-donkey-lab1.vercel.app`: in T3, prima di generare QR, vanno portate all'indirizzo pubblico definitivo.
 - Prova sull'indirizzo pubblicato: `E2E_BASE_URL=https://donkeytap.vercel.app npm run e2e`.
 
+### Accesso ed editor (T2)
+
+| Cosa | Dove |
+| --- | --- |
+| Accesso | `/accedi`: codice di 6 cifre via email (Supabase Auth OTP, modello in `supabase/templates/codice-accesso.html`). Si registra solo chi ha un codice d'invito (`invite_codes`) o il link di un collaboratore |
+| Sessione | `src/lib/supabase/server-client.ts` (cookie, solo chiave pubblica) e `src/proxy.ts` (rinnova la sessione su `/app` e `/accedi`) |
+| Prima volta | `/app/benvenuto`: codice d'invito, nome dell'organizzazione e contratto (C3) → `public.start_organization`, che registra il consenso in `consents` con la versione di `legal_documents`. Testo del contratto: segnaposto in `/contratto` |
+| Editor | `src/app/app/`: pagine (`/app`), nuova da modello (`/nuova`, `public.create_profile`), profilo (`/p/{id}`: dati e logo, icone, aspetto, anteprima, pubblica), organizzazione e collaboratori (`/organizzazione`), codici d'invito (`/admin`, solo `platform_role = admin`) |
+| Azioni | `src/app/app/actions.ts` (Server Actions con il client di sessione: i permessi li fa la RLS); dopo ogni modifica `updateTag("profile:{slug}")` |
+| Logica | `src/lib/editor/tiles.ts` (dal modulo all'icona, con gli stessi controlli del database), `src/lib/editor/context.ts` (utente, profilo, lingua dell'editor) |
+| Logo | bucket Storage `logos` (pubblico, JPG/PNG/WebP ≤ 2 MB), file in `{profilo}/logo-….webp`, ridotto a 512 px nel telefono; `profiles.logo_path` |
+| Anteprima | `/app/p/{id}/anteprima`: `public.get_preview_screen(profilo)`, anche in bozza, solo per i membri |
+| Collaboratori | ruolo `editor`: modifica le pagine, non le elimina e non gestisce le persone. L'invito è un link da copiare (`organization_invitations`, token salvato come hash, 14 giorni) finché non c'è un servizio email |
+
+- Admin della piattaforma: `update user_settings set platform_role = 'admin' where user_id = (select id from auth.users where email = '…');` dall'editor SQL di Supabase.
+- Il Supabase locale manda le email a Mailpit (http://127.0.0.1:54324); i test e2e leggono lì il codice. `db:start` ora avvia anche lo Storage.
+- Email vere: il servizio email predefinito di Supabase scrive solo agli indirizzi del team del progetto; per i titolari serve un SMTP (es. Resend) impostato nel pannello di Supabase.
+
 ### Schermata pubblica (T1)
 
 | Cosa | Dove |
 | --- | --- |
-| Rotte | `src/app/p/[slug]/` (predefinita), `…/s/[token]/` (es. Ospiti diretti), `…/i/[tile]/` (pannello) |
+| Rotte | `src/app/p/[slug]/` (schermata), `…/i/[tile]/` (pannello), `…/contatto` (file contatto) |
 | Componenti | `src/components/phone-screen/` (`screen-route.tsx` sceglie lingua e stato) |
-| Dati | solo tramite `public.get_public_screen(slug, token)`; lettura in cache per pochi minuti con tag `profile:{slug}` |
+| Dati | solo tramite `public.get_public_screen(slug)`; lettura in cache per pochi minuti con tag `profile:{slug}` |
 | Logica | `src/lib/i18n` (lingua), `src/lib/theme` (temi e contrasto), `src/lib/tiles` (link ammessi), `src/lib/hours.ts` (aperto/chiuso), `src/lib/screen/pages.ts` (pagine 4×6) |
 | Testi dell'interfaccia | `messages/{es,en,it,de,ru}.json`, stesse chiavi in tutti i file (lo controlla un test) |
 | Configurazione | tipi, categorie, temi, modelli nella migrazione `…_t1_configuration_data.sql` |

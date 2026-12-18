@@ -250,7 +250,7 @@ Un'unica applicazione web con database gestito: più semplice da costruire e man
 | `organization_members` | organizzazione, utente, ruolo |
 | `profiles` | organizzazione, tipo, categoria, slug, stato (bozza, pubblicato, sospeso), tema, lingua predefinita, verificato, fondatore |
 | `profile_members` | profilo, utente, ruolo |
-| `screens` | profilo, nome, pubblico (`default`, `direct_guest`), PIN cifrato |
+| `screens` | profilo (una sola per profilo, C2), nome, PIN cifrato |
 | `tiles` | schermata, tipo, etichette per lingua, icona, configurazione, ordine, visibile |
 | `qr_codes` | codice casuale permanente, schermata e pannello di destinazione, nome campagna, attivo |
 | `menus`, `menu_sections`, `menu_items` | testi per lingua, prezzo, allergeni, disponibilità |
@@ -280,7 +280,7 @@ Un'unica applicazione web con database gestito: più semplice da costruire e man
 | `/admin` | Verifiche, piani, codici, abusi |
 | `/api/...` | Azioni del server e webhook, sempre con controllo dei permessi |
 
-Il dominio scritto nei QR va acquistato e fissato prima della prima stampa. La schermata `direct_guest` si apre solo dal proprio QR, ha un indirizzo non indovinabile e non è collegata da quella predefinita.
+Il dominio scritto nei QR va acquistato e fissato prima della prima stampa.
 
 ## Sicurezza, privacy e qualità
 
