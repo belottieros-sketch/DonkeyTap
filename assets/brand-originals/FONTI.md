@@ -29,5 +29,7 @@ Prima dell'uso nella schermata pubblica vanno rilette le linee guida del marchio
 
 ## Amazon (arrivato il 2026-12-18, solo per l'anteprima)
 
-- `amazon-225.png` (225 × 225, fondo trasparente): fornito da Eros, fonte da indicare. Misura bassa, tipica delle miniature dei motori di ricerca: non è un file del kit ufficiale.
+- `amazon-225.png` (225 × 225, fondo trasparente): fornito da Eros, scaricato gratis da un sito pubblico (non dal kit Amazon). Misura bassa, tipica delle miniature dei motori di ricerca: non è un file del kit ufficiale.
 - **Non usarlo nel prodotto** finché non c'è il permesso scritto di Amazon e il file ufficiale (Trademark Usage Guidelines). Fino ad allora: icona generica.
+
+- Scaricare gratis un logo non dà il diritto di usare il marchio: per Amazon serve comunque il permesso scritto.

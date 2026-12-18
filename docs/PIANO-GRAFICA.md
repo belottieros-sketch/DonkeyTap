@@ -39,7 +39,7 @@ Negli screenshot ci sono circa 75 servizi in 8 gruppi (più usati, contatto, soc
 
 ## Sfondi gratuiti (2026-12-18)
 
-20 foto fornite da Eros, ritagliate (senza la cornice dei mockup di telefono), larghe al massimo 828 px e convertite in WebP in `assets/backgrounds/` (in tutto circa 900 KB). Fonte e licenza da indicare.
+20 foto fornite da Eros, ritagliate (senza la cornice dei mockup di telefono), larghe al massimo 828 px e convertite in WebP in `assets/backgrounds/` (in tutto circa 900 KB). **Fonte:** abbonamento Freepik di Eros (oggi Magnific, magnific.com). Conservare l'elenco dei download con le licenze; da verificare nella licenza l'uso come sfondo che i clienti scelgono dentro il servizio.
 
 | Gruppo | Sfondi |
 | --- | --- |
@@ -49,4 +49,4 @@ Negli screenshot ci sono circa 75 servizi in 8 gruppi (più usati, contatto, soc
 | Paesaggi | valle-tramonto, cielo-rosso, mare-di-nuvole, montagne-alba, strada-deserto, montagne-rosse, luna-rossa, luna-rossa-notte, foresta-notte, dune |
 
 - Su foto chiare i testi diventano scuri da soli (luminosità misurata sull'immagine); su tutte un velo leggero aiuta la lettura dei nomi.
-- Bassa risoluzione (meno di 500 px): cucina-cucchiaio, foresta-notte, luna-rossa. `dune` ricorda lo sfondo di macOS: da valutare se toglierla.
+- Bassa risoluzione (meno di 500 px): cucina-cucchiaio, foresta-notte, luna-rossa. `dune` ricorda lo sfondo di macOS: Eros ha deciso di tenerla.
