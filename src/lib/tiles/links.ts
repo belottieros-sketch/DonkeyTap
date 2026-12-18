@@ -51,7 +51,10 @@ const wifi = z
   );
 
 export const tileConfigSchemas = {
-  link: z.object({ url: httpsUrl }),
+  // https, oppure una schermata DonkeyTap (/p/{slug}: G1, una casa dalla vetrina).
+  link: z.object({
+    url: z.string().refine((v) => isAllowedHttpsUrl(v) || /^\/p\/[a-z0-9-]{1,40}$/.test(v), "Link non ammesso"),
+  }),
   contact: z.discriminatedUnion("kind", [
     z.object({ kind: z.literal("phone"), value: z.string().regex(PHONE) }),
     z.object({ kind: z.literal("whatsapp"), value: z.string().regex(PHONE) }),

@@ -196,8 +196,12 @@ function tileHref(tile: PublicTile, ctx: Ctx): { href: string; external: boolean
       return { href: `${ctx.basePath}/i/${tile.id}${ctx.query}`, external: false };
     case "file":
       return { href: tile.action.href, external: true };
-    case "external":
-      return { href: tile.action.href, external: !tile.action.href.startsWith("tel:") && !tile.action.href.startsWith("mailto:") };
+    case "external": {
+      const href = tile.action.href;
+      // Schermata DonkeyTap (G1): nella stessa finestra, con la lingua scelta.
+      if (href.startsWith("/p/")) return { href: `${href}${ctx.query}`, external: false };
+      return { href, external: !href.startsWith("tel:") && !href.startsWith("mailto:") };
+    }
   }
 }
 
@@ -250,7 +254,7 @@ function Tile({ tile, ctx }: { tile: PublicTile; ctx: Ctx }) {
         <a href={href} target="_blank" rel="noopener noreferrer" className="dt-tile" data-tile-type={tile.type}>
           {content}
         </a>
-      ) : tile.action.kind === "panel" || tile.action.kind === "wifi" ? (
+      ) : tile.action.kind === "panel" || tile.action.kind === "wifi" || href.startsWith("/p/") ? (
         <Link href={href} className="dt-tile" data-tile-type={tile.type}>
           {content}
         </Link>

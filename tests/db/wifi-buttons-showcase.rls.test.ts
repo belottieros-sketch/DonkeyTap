@@ -85,6 +85,13 @@ describe("RLS T1.5: Wi-Fi, pulsanti delle schede e vetrina", () => {
     expect((await panel([{ label: { es: "X" }, href: "/p/../admin" }])).error).not.toBeNull();
   });
 
+  it("G1: un'icona della vetrina può aprire la pagina di una casa (/p/{slug}), nient'altro di interno", async () => {
+    const link = (url: string) =>
+      a.client.from("tiles").insert({ screen_id: screenA, type: "link", icon: "bed", label: { es: "Casa" }, config: { url } });
+    expect((await link(`/p/${houseSlug}`)).error).toBeNull();
+    for (const url of ["/p/../x", "/admin", "/p/Casa", "//evil.com"]) expect((await link(url)).error).not.toBeNull();
+  });
+
   it("G1: la casa indica la vetrina della stessa organizzazione, che arriva ai visitatori", async () => {
     expect(
       (await a.client.from("profiles").update({ showcase_profile_id: showcaseA }).eq("id", houseA)).error,

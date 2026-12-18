@@ -120,3 +120,17 @@ describe("Wi-Fi e pulsanti delle schede", () => {
     expect(panel(undefined)?.action).toMatchObject({ kind: "panel", buttons: [] });
   });
 });
+
+// G1: dalla vetrina, l'icona di una casa apre la sua pagina DonkeyTap.
+describe("link a una schermata DonkeyTap", () => {
+  const base = { id: "00000000-0000-4000-8000-000000000001", label: { es: "Casa" }, icon: "bed", color: null, in_action_bar: false };
+  it("ammette solo /p/{slug}", () => {
+    expect(toPublicTile({ ...base, type: "link", config: { url: "/p/borza-casa-del-sol" } })?.action).toEqual({
+      kind: "external",
+      href: "/p/borza-casa-del-sol",
+    });
+    for (const url of ["/p/../admin", "/admin", "/p/Casa", "//evil.com", "/p/a/b"]) {
+      expect(toPublicTile({ ...base, type: "link", config: { url } })).toBeNull();
+    }
+  });
+});
