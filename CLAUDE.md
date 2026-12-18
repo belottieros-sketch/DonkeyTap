@@ -133,7 +133,7 @@ Ogni casa ha due schermate con QR distinti:
 
 Cosa mostrare in ogni schermata lo decide il proprietario, come per qualsiasi icona (C3, decisione di Eros del 2026-12-18):
 
-- nessun blocco e nessun avviso nell'editor: la responsabilità verso Airbnb e Booking è scritta una volta sola nelle condizioni contrattuali che il proprietario accetta (testo legale da professionista, segnaposto);
+- nessun blocco e nessun avviso nell'editor: la responsabilità verso Airbnb e Booking è scritta una volta sola nel contratto che ogni titolare firma alla registrazione, anche gratuita: accettandolo accetta l'uso di tutte le funzioni, presenti e future, senza nuove conferme se cambia attività (testo legale da professionista, segnaposto);
 - il modello della casa parte con "Prenota" solo nella schermata Ospiti diretti; il proprietario può aggiungerlo anche a Piattaforme;
 - l'etichetta è "Prenota", non "Prenota di nuovo": il proprietario può avere altre case.
 
