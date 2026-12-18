@@ -250,3 +250,9 @@ insert into public.tiles (screen_id, position, type, icon, service, label, confi
   ('00000000-0000-4000-8000-000000000201', 160, 'link', 'globe',        null,          '{"es":"Web","en":"Website","it":"Sito web","de":"Website","ru":"Сайт"}', '{"url":"https://example.com/trattoria"}'),
   ('00000000-0000-4000-8000-000000000201', 170, 'link', 'camera',       'youtube',     '{"es":"YouTube","en":"YouTube","it":"YouTube","de":"YouTube","ru":"YouTube"}', '{"url":"https://example.com/youtube"}'),
   ('00000000-0000-4000-8000-000000000201', 180, 'link', 'link',         'paypal',      '{"es":"Propina","en":"Tip","it":"Mancia","de":"Trinkgeld","ru":"Чаевые"}', '{"url":"https://example.com/paypal"}');
+
+-- Laura: servizi del portfolio (catalogo completo T1.5).
+insert into public.tiles (screen_id, position, type, icon, service, label, config) values
+  ('00000000-0000-4000-8000-000000000205', 60, 'link', 'images', 'behance',   '{"it":"Behance","es":"Behance","en":"Behance"}',   '{"url":"https://example.com/behance"}'),
+  ('00000000-0000-4000-8000-000000000205', 70, 'link', 'camera', 'vsco',      '{"it":"VSCO","es":"VSCO","en":"VSCO"}',            '{"url":"https://example.com/vsco"}'),
+  ('00000000-0000-4000-8000-000000000205', 80, 'link', 'images', 'pinterest', '{"it":"Pinterest","es":"Pinterest","en":"Pinterest"}', '{"url":"https://example.com/pinterest"}');

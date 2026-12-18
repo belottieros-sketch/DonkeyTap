@@ -74,3 +74,21 @@ describe("link e configurazione delle icone", () => {
     expect(parsePublicScreen({ status: "moved", slug: "nuovo" })).toEqual({ status: "moved", slug: "nuovo" });
   });
 });
+
+// T1.5: un marchio senza file ufficiale (icon null) resta valido e usa l'icona nostra.
+describe("servizi senza logo ufficiale", () => {
+  it("icon null è accettato", () => {
+    const tile = toPublicTile({
+      id: "00000000-0000-4000-8000-000000000001",
+      type: "link",
+      label: { es: "Amazon" },
+      icon: "shopping-bag",
+      color: null,
+      config: { url: "https://example.com/tienda" },
+      in_action_bar: false,
+      service: { key: "amazon", name: "Amazon", icon: null, icon_dark: null, background: "#ffffff", night: "glass", scale: 0.6 },
+    });
+    expect(tile?.service?.icon).toBeNull();
+    expect(tile?.icon).toBe("shopping-bag");
+  });
+});

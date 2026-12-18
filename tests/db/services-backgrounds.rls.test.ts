@@ -59,9 +59,13 @@ describe("RLS T1.5: servizi e sfondi", () => {
     const anon = anonClient();
     const services = await anon.from("link_services").select("key, icon, background").eq("active", true);
     expect(services.error).toBeNull();
-    expect(services.data!.map((s) => s.key)).toEqual(expect.arrayContaining(["whatsapp", "instagram", "google_maps"]));
-    // Amazon resta fuori finché manca il permesso scritto.
-    expect(services.data!.map((s) => s.key)).not.toContain("amazon");
+    // Catalogo degli screenshot di Eros: circa 75 servizi.
+    expect(services.data!.length).toBeGreaterThanOrEqual(70);
+    expect(services.data!.map((s) => s.key)).toEqual(
+      expect.arrayContaining(["whatsapp", "instagram", "google_maps", "signal", "revolut", "soundcloud", "github"]),
+    );
+    // Amazon: icona generica finché manca il permesso scritto, mai il logo.
+    expect(services.data!.find((s) => s.key === "amazon")?.icon).toBeNull();
 
     const backgrounds = await anon.from("backgrounds").select("key, image, premium").eq("premium", false);
     expect(backgrounds.error).toBeNull();

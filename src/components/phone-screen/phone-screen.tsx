@@ -201,7 +201,8 @@ function tileHref(tile: PublicTile, ctx: Ctx): { href: string; external: boolean
 function Glyph({ tile, small = false }: { tile: PublicTile; small?: boolean }) {
   const size = small ? "dt-glyph dt-glyph-sm" : "dt-glyph";
   const service = tile.service;
-  if (service) {
+  // Marchio senza file ufficiale (icon null): icona nostra, come le altre.
+  if (service?.icon) {
     const side = `${Math.round(service.scale * 100)}%`;
     return (
       <span

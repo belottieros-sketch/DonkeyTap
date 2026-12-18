@@ -26,7 +26,8 @@ const locale = z.string().refine(isLocale).transform((v) => v as Locale);
 const rawService = z.object({
   key: z.string(),
   name: z.string(),
-  icon: z.string().regex(/^\/brand\/[a-z0-9-]{1,60}\.(svg|png|webp)$/),
+  // Null: marchio senza file ufficiale, si mostra l'icona nostra.
+  icon: z.string().regex(/^\/brand\/[a-z0-9-]{1,60}\.(svg|png|webp)$/).nullable(),
   icon_dark: z.string().regex(/^\/brand\/[a-z0-9-]{1,60}\.(svg|png|webp)$/).nullable(),
   // Stessa regola del database (is_tile_background): il valore va in uno stile.
   background: z
@@ -103,7 +104,7 @@ export type TileAction =
 export type TileService = {
   key: string;
   name: string;
-  icon: string;
+  icon: string | null;
   iconDark: string | null;
   background: string;
   night: "keep" | "glass";

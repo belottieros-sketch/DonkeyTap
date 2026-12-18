@@ -151,8 +151,8 @@ test.describe("T1.5: stile Vetro", () => {
     const whatsapp = page.getByTestId("tile-grid").locator('[data-service="whatsapp"]');
     await expect(whatsapp.locator("img")).toHaveAttribute("src", "/brand/whatsapp.svg");
     expect(await whatsapp.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(37, 211, 102)");
-    // Amazon non è nel catalogo finché manca il permesso scritto.
-    await expect(page.locator('[data-service="amazon"]')).toHaveCount(0);
+    // Nessun logo Amazon finché manca il permesso scritto.
+    await expect(page.locator('img[src*="amazon"]')).toHaveCount(0);
     // Tutti i file dei loghi esistono.
     for (const src of await page.locator(".dt-glyph-brand img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src")))) {
       expect((await page.request.get(src!)).status(), src!).toBe(200);
