@@ -19,7 +19,9 @@
     "newWindow": "öffnet sich in einem neuen Fenster",
     "emptyTitle": "Seite in Vorbereitung",
     "emptyBody": "Hier finden Sie bald alle Inhalte.",
-    "offline": "Keine Verbindung: Einige Schaltflächen funktionieren eventuell nicht."
+    "offline": "Keine Verbindung: Einige Schaltflächen funktionieren eventuell nicht.",
+    "page": "Seite {page} von {total}",
+    "pages": "Symbolseiten"
   },
   "status": {
     "loading": "Wird geladen…",

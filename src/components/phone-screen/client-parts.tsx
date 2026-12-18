@@ -1,7 +1,7 @@
 "use client";
 
-import { Share2, WifiOff } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { WifiOff } from "lucide-react";
+import { Children, useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 
 import { LOCALE_COOKIE, LOCALE_NAMES, type Locale } from "@/lib/i18n/config";
 
@@ -42,9 +42,12 @@ export function OfflineBanner({ message }: { message: string }) {
 
 export function ShareButton({
   title,
+  icon,
   labels,
 }: {
   title: string;
+  /** Icona già disegnata dal server (stile delle icone della barra). */
+  icon: ReactNode;
   labels: { share: string; copied: string; failed: string };
 }) {
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -79,7 +82,7 @@ export function ShareButton({
   return (
     <>
       <button type="button" onClick={share} className="dt-action" data-testid="action-share">
-        <Share2 aria-hidden="true" className="size-6" />
+        {icon}
         <span className="dt-action-label">{labels.share}</span>
       </button>
       <p
@@ -143,5 +146,73 @@ export function LanguageSwitcher({
         </button>
       </noscript>
     </form>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+/* Pagine di icone da sfogliare di lato                                     */
+/* ------------------------------------------------------------------------ */
+
+/**
+ * Contenitore a scorrimento orizzontale con aggancio a ogni pagina
+ * (scroll-snap): si sfoglia col dito, con i puntini e con le frecce della
+ * tastiera. Senza JavaScript resta uno scorrimento orizzontale normale.
+ */
+export function PageScroller({
+  children,
+  labels,
+}: {
+  children: ReactNode;
+  /** pageLabels[i]: "Pagina i+1 di N", già tradotto dal server. */
+  labels: { pages: string; pageLabels: string[] };
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const total = Children.count(children);
+  const [current, setCurrent] = useState(0);
+
+  const goTo = useCallback((index: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(total - 1, index));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // In una pagina da destra a sinistra scrollLeft è negativo.
+    const dir = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+    el.scrollTo({ left: dir * clamped * el.clientWidth, behavior: reduce ? "auto" : "smooth" });
+  }, [total]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const onScroll = () => setCurrent(Math.round(Math.abs(el.scrollLeft) / Math.max(1, el.clientWidth)));
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, []);
+
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "ArrowRight") goTo(current + 1);
+    else if (event.key === "ArrowLeft") goTo(current - 1);
+    else return;
+    event.preventDefault();
+  }
+
+  return (
+    <>
+      <div ref={ref} className="dt-pages" data-testid="tile-grid" data-page={current} onKeyDown={onKeyDown}>
+        {children}
+      </div>
+      {total > 1 ? (
+        <div role="group" aria-label={labels.pages} className="dt-dots" data-testid="page-dots">
+          {Array.from({ length: total }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={labels.pageLabels[i]}
+              aria-current={i === current ? "true" : undefined}
+              onClick={() => goTo(i)}
+            />
+          ))}
+        </div>
+      ) : null}
+    </>
   );
 }

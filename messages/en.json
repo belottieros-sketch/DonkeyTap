@@ -19,7 +19,9 @@
     "newWindow": "opens in a new window",
     "emptyTitle": "Page coming soon",
     "emptyBody": "All the content will be here very soon.",
-    "offline": "You're offline: some buttons may not work."
+    "offline": "You're offline: some buttons may not work.",
+    "page": "Page {page} of {total}",
+    "pages": "Icon pages"
   },
   "status": {
     "loading": "Loading…",

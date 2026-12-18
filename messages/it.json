@@ -19,7 +19,9 @@
     "newWindow": "si apre in un'altra finestra",
     "emptyTitle": "Pagina in preparazione",
     "emptyBody": "Presto qui troverai tutti i contenuti.",
-    "offline": "Sei offline: alcuni pulsanti potrebbero non funzionare."
+    "offline": "Sei offline: alcuni pulsanti potrebbero non funzionare.",
+    "page": "Pagina {page} di {total}",
+    "pages": "Pagine di icone"
   },
   "status": {
     "loading": "Caricamento…",

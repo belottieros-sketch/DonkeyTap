@@ -22,6 +22,21 @@ const localizedText = z.record(z.string(), z.string()).transform((value) => {
 
 const locale = z.string().refine(isLocale).transform((v) => v as Locale);
 
+/** Logo di un servizio esterno (tabella link_services). */
+const rawService = z.object({
+  key: z.string(),
+  name: z.string(),
+  icon: z.string().regex(/^\/brand\/[a-z0-9-]{1,60}\.(svg|png|webp)$/),
+  icon_dark: z.string().regex(/^\/brand\/[a-z0-9-]{1,60}\.(svg|png|webp)$/).nullable(),
+  // Stessa regola del database (is_tile_background): il valore va in uno stile.
+  background: z
+    .string()
+    .regex(/^(#[0-9a-f]{6}|(linear|radial)-gradient\([a-z0-9#%., ()-]{1,250}\))$/)
+    .refine((v) => !/url|expression|var\(/i.test(v)),
+  night: z.enum(["keep", "glass"]),
+  scale: z.number().min(0.3).max(1),
+});
+
 const rawTile = z.object({
   id: z.string().uuid(),
   type: z.string(),
@@ -30,6 +45,7 @@ const rawTile = z.object({
   color: z.string().regex(/^#[0-9a-f]{6}$/).nullable(),
   config: z.unknown(),
   in_action_bar: z.boolean(),
+  service: rawService.nullable().optional(),
 });
 
 const okSchema = z.object({
@@ -47,6 +63,14 @@ const okSchema = z.object({
       accent: z.string().regex(/^#[0-9a-f]{6}$/),
       tile_shape: z.enum(["rounded", "circle", "square"]),
     }),
+    background: z
+      .object({
+        key: z.string(),
+        image: z.string().regex(/^\/sfondi\/[a-z0-9-]{1,60}\.(webp|png|svg)$/),
+        tone: z.enum(["light", "dark"]),
+      })
+      .nullable()
+      .optional(),
     default_language: locale,
     languages: z.array(z.string()).transform((l) => l.filter(isLocale)),
     opening_hours: z.record(z.string(), z.array(z.tuple([z.string(), z.string()]))).nullable(),
@@ -76,6 +100,16 @@ export type TileAction =
   | { kind: "panel"; body: LocalizedText }
   | { kind: "file"; href: string };
 
+export type TileService = {
+  key: string;
+  name: string;
+  icon: string;
+  iconDark: string | null;
+  background: string;
+  night: "keep" | "glass";
+  scale: number;
+};
+
 export type PublicTile = {
   id: string;
   type: "link" | "contact" | "panel" | "file";
@@ -83,6 +117,8 @@ export type PublicTile = {
   icon: string;
   color: string | null;
   inActionBar: boolean;
+  /** Logo del servizio, se l'icona è collegata a uno (Instagram, Google Maps…). */
+  service: TileService | null;
   contactKind: TileConfig<"contact">["kind"] | null;
   action: TileAction;
 };
@@ -94,6 +130,8 @@ export type PublicProfile = {
   tagline: LocalizedText;
   accent: string;
   tileShape: TileShape;
+  /** Sfondo della raccolta DonkeyTap; null: gradiente del colore del tema. */
+  background: { image: string; tone: "light" | "dark" } | null;
   defaultLanguage: Locale;
   languages: Locale[];
   openingHours: OpeningHours | null;
@@ -121,6 +159,17 @@ export function toPublicTile(raw: z.infer<typeof rawTile>): PublicTile | null {
     icon: raw.icon,
     color: raw.color,
     inActionBar: raw.in_action_bar,
+    service: raw.service
+      ? {
+          key: raw.service.key,
+          name: raw.service.name,
+          icon: raw.service.icon,
+          iconDark: raw.service.icon_dark,
+          background: raw.service.background,
+          night: raw.service.night,
+          scale: raw.service.scale,
+        }
+      : null,
   };
 
   switch (raw.type) {
@@ -169,6 +218,7 @@ export function parsePublicScreen(data: unknown): PublicScreen {
       tagline: profile.tagline,
       accent: profile.theme.accent,
       tileShape: profile.theme.tile_shape,
+      background: profile.background ? { image: profile.background.image, tone: profile.background.tone } : null,
       defaultLanguage: profile.default_language,
       languages: profile.languages.length ? profile.languages : [profile.default_language],
       openingHours: profile.opening_hours as OpeningHours | null,

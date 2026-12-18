@@ -37,13 +37,14 @@ export function ScreenSkeleton() {
   return (
     <ThemedFrame profile={NEUTRAL} locale="es">
       <div className="flex flex-1 flex-col gap-5 pb-28 motion-safe:animate-pulse" aria-busy="true" data-testid="screen-skeleton">
-        <div className="dt-cover opacity-30" />
-        <div className="-mt-11 flex flex-col items-center gap-3 px-4">
-          <div className="size-[88px] rounded-full bg-[var(--dt-line)]" />
-          <div className="h-6 w-48 rounded bg-[var(--dt-line)]" />
-          <div className="h-4 w-64 rounded bg-[var(--dt-line)]" />
+        <div className="mx-3 mt-14 flex items-center gap-3 rounded-3xl bg-[var(--dt-line)]/60 p-3">
+          <div className="size-16 rounded-full bg-[var(--dt-line)]" />
+          <div className="flex flex-1 flex-col gap-2">
+            <div className="h-5 w-40 rounded bg-[var(--dt-line)]" />
+            <div className="h-4 w-52 rounded bg-[var(--dt-line)]" />
+          </div>
         </div>
-        <ul className="dt-grid px-3">
+        <ul className="dt-grid px-2.5">
           {Array.from({ length: 8 }, (_, i) => (
             <li key={i} className="flex flex-col items-center gap-2 py-2">
               <div className="size-14 rounded-[28%] bg-[var(--dt-line)]" />

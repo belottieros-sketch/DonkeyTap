@@ -19,7 +19,9 @@
     "newWindow": "se abre en otra ventana",
     "emptyTitle": "Página en preparación",
     "emptyBody": "Muy pronto encontrarás aquí todos los contenidos.",
-    "offline": "Sin conexión: algunos botones pueden no funcionar."
+    "offline": "Sin conexión: algunos botones pueden no funcionar.",
+    "page": "Página {page} de {total}",
+    "pages": "Páginas de iconos"
   },
   "status": {
     "loading": "Cargando…",
