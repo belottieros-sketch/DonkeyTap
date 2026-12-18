@@ -1,0 +1,68 @@
+import { z } from "zod";
+
+/**
+ * Link ammessi (CLAUDE.md): solo https, tel, mailto e gli indirizzi https di
+ * WhatsApp e delle mappe. Stessa regola del database
+ * (public.is_valid_tile_config): qui è la prima difesa, lì l'ultima.
+ */
+
+const HTTPS_URL = /^https:\/\/[A-Za-z0-9.-]+(:\d+)?(\/[^\s<>"]*)?$/;
+const PHONE = /^\+[1-9]\d{6,14}$/;
+const EMAIL = /^[^@\s<>"]+@[^@\s<>"]+\.[A-Za-z]{2,}$/;
+const SITE_PDF = /^\/[a-z0-9][a-z0-9/._-]*\.pdf$/;
+
+export function isAllowedHttpsUrl(value: string): boolean {
+  return value.length <= 2000 && HTTPS_URL.test(value);
+}
+
+const httpsUrl = z.string().refine(isAllowedHttpsUrl, "Solo indirizzi https");
+const localized = z.record(z.string(), z.string().min(1));
+
+export const tileConfigSchemas = {
+  link: z.object({ url: httpsUrl }),
+  contact: z.discriminatedUnion("kind", [
+    z.object({ kind: z.literal("phone"), value: z.string().regex(PHONE) }),
+    z.object({ kind: z.literal("whatsapp"), value: z.string().regex(PHONE) }),
+    z.object({ kind: z.literal("email"), value: z.string().max(254).regex(EMAIL) }),
+    z.object({ kind: z.literal("map"), value: z.string().min(1).max(300), url: httpsUrl.optional() }),
+  ]),
+  panel: z.object({ body: localized }),
+  file: z.object({
+    url: z
+      .string()
+      .refine((v) => !v.includes("..") && (isAllowedHttpsUrl(v) || SITE_PDF.test(v)), "File non ammesso"),
+  }),
+} as const;
+
+export type TileType = keyof typeof tileConfigSchemas;
+export type TileConfig<T extends TileType> = z.infer<(typeof tileConfigSchemas)[T]>;
+export type ContactConfig = TileConfig<"contact">;
+
+export function isTileType(value: string): value is TileType {
+  return Object.hasOwn(tileConfigSchemas, value);
+}
+
+/** Indirizzo di un contatto: tel, WhatsApp (wa.me), mailto o mappa https. */
+export function contactHref(config: ContactConfig): string {
+  switch (config.kind) {
+    case "phone":
+      return `tel:${config.value}`;
+    case "whatsapp":
+      return `https://wa.me/${config.value.replace(/\D/g, "")}`;
+    case "email":
+      return `mailto:${config.value}`;
+    case "map":
+      return (
+        config.url ??
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(config.value)}`
+      );
+  }
+}
+
+/** Controllo finale su un indirizzo prima di metterlo nella pagina. */
+export function isAllowedHref(href: string): boolean {
+  if (href.startsWith("tel:")) return PHONE.test(href.slice(4));
+  if (href.startsWith("mailto:")) return EMAIL.test(href.slice(7));
+  if (href.startsWith("/")) return SITE_PDF.test(href) || /^\/p\/[a-z0-9-]+(\/[A-Za-z0-9_/-]*)?$/.test(href);
+  return isAllowedHttpsUrl(href);
+}

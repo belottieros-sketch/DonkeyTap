@@ -19,7 +19,7 @@ Principi vincolanti. Se una scelta tecnica li contraddice, Claude Code deve ferm
 
 ## Utenti e percorsi
 
-Un account può gestire più profili; ogni profilo ha un tipo, una o più schermate pubbliche e i relativi QR.
+Un account può gestire più profili; ogni profilo ha un tipo, una o più schermate pubbliche e i relativi QR. Chi ha più sedi (case, ristoranti) ha un profilo per sede e, se vuole, una **vetrina** che le raccoglie tutte (G1, decisione di Eros del 2026-12-18).
 
 | Ruolo | Cosa può fare | Account |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Un account può gestire più profili; ogni profilo ha un tipo, una o più scherm
 1. Scansiona il QR con la fotocamera.
 2. Si apre la schermata del profilo nel browser, nella sua lingua se disponibile.
 3. Tocca un'icona: menù, chiamata, Instagram, Wi-Fi.
-4. Se vuole, tocca **Salva**: scarica il contatto nel telefono oppure, dalla Fase 2, crea un account e lo aggiunge alla rubrica.
+4. Se vuole, tocca **Salva**. Senza account scarica solo il contatto nella rubrica del telefono. Per salvare tutto (la schermata aggiornata, la vetrina con tutte le case, la prenotazione in un secondo momento) aggiunge DonkeyTap alla schermata Home e si registra: già in Fase 1 (U1, decisione di Eros del 2026-12-18).
 
 **Percorso del titolare**
 
@@ -88,11 +88,11 @@ La Fase 1 serve a mettere QR veri nei ristoranti e nelle case di Tenerife Sud; p
 
 | Fase | Incluso | Escluso |
 | --- | --- | --- |
-| **1. Web per i primi clienti** | Account titolare, editor, schermata a icone, QR permanente, menù, guida casa, chiamata e WhatsApp, salva contatto (file vCard), 5 lingue, statistiche base, bozze regalo, codice di chi segnala, pannello admin | Pagamenti, rubrica, concorsi |
-| **2. Rubrica e ricavi** | Account utente, rubrica nella web app installabile, invito a salvare con filmato, calendari da aggiungere al proprio, eventi e volantini programmati, profilo personale, abbonamenti ai plugin, richieste di prenotazione, menù del giorno, concorsi foto, area segnalatori e agenti, pagina Comune, personalizzazione col marchio | App negli store |
+| **1. Web per i primi clienti** | Account titolare, editor, schermata a icone, QR permanente, vetrina per chi ha più sedi, menù, guida casa, chiamata e WhatsApp, salva contatto (file vCard), account utente e rubrica nella web app installabile (anticipati dalla Fase 2, decisione di Eros del 2026-12-18), 5 lingue, statistiche base, bozze regalo, codice di chi segnala, pannello admin | Pagamenti, concorsi |
+| **2. Ricavi** | Invito a salvare con filmato, calendari da aggiungere al proprio, eventi e volantini programmati, profilo personale, abbonamenti ai plugin, richieste di prenotazione, menù del giorno, concorsi foto, area segnalatori e agenti, pagina Comune, personalizzazione col marchio | App negli store |
 | **3. Aziende e app negli store (da valutare)** | Offerte e brochure con gestionale leggero; app iOS e Android con notifiche solo se i numeri della Fase 2 lo giustificano | Pagamenti degli ordini e consegne: fuori progetto |
 
-In Fase 1 e 2 chi vuole salvare non scarica un'app dagli store: usa la rubrica del telefono o, dalla Fase 2, la web app aggiunta alla schermata Home. Un'app negli store si realizza solo se i numeri lo giustificano.
+In Fase 1 e 2 chi vuole salvare non scarica un'app dagli store: usa la rubrica del telefono o, con un account, la web app aggiunta alla schermata Home. Un'app negli store si realizza solo se i numeri lo giustificano.
 
 I Comuni hanno un percorso commerciale più lungo. Se un Comune accetta prima, la sua pagina si può anticipare perché usa gli stessi blocchi.
 
@@ -133,20 +133,22 @@ Un tocco su Chiama non prova che la telefonata sia avvenuta: il contatore lo dev
 | Codice | Fase | Requisito |
 | --- | --- | --- |
 | C1 | 1 | Guida: Wi-Fi, arrivo e partenza, regole, elettrodomestici, emergenze, consigli |
-| C2 | 1 | Due versioni con QR distinti: **Piattaforme** (predefinita) e **Ospiti diretti** |
-| C3 | 1 | In versione Piattaforme: nessun invito a prenotare diretto, nessuna richiesta di dati, nessun invito a registrarsi; Salva scarica solo il contatto |
+| C2 | 1 | **Una sola schermata per casa** (decisione di Eros del 2026-12-18: le due versioni Piattaforme e Ospiti diretti non servono, il proprietario decide dove far prenotare). Nella casa due QR: quello **generico** del titolare (la vetrina, G1, uguale in tutte le sue case) e quello **Wi-Fi** della casa, che passa sempre da DonkeyTap e apre la schermata di quella casa sul pannello Wi-Fi, con la guida a un tocco. Nessun QR "Prenota": l'ospite prenota più tardi dalla rubrica |
+| C3 | 1 | Cosa mostrare, "Prenota" compreso, lo decide il proprietario, come per qualsiasi icona, senza blocchi né avvisi nell'editor: la responsabilità verso le piattaforme è scritta una volta sola nel contratto che ogni titolare firma alla registrazione, anche gratuita, e che copre tutte le funzioni, anche se poi cambia attività (decisioni di Eros, 2026-12-18). L'etichetta è "Prenota". Nessuna richiesta di dati per il proprietario; Salva scarica solo il contatto. La registrazione a DonkeyTap per i servizi dell'ospite è ammessa in tutte le schermate; i dati dell'ospite non vanno al proprietario |
 | C4 | 1 | Wi-Fi e codici di accesso protetti da PIN facoltativo, non indicizzati, mai copiati nella rubrica |
-| C5 | 2 | Richiesta di prenotazione diretta, disponibile solo nella versione Ospiti diretti (plugin) |
+| C5 | 2 | Richiesta di prenotazione diretta (plugin); dove mostrarla lo decide il proprietario (C3) |
 | C6 | 2 | Gestione di molti alloggi per le agenzie: duplica, modifica in blocco |
 | C7 | 2 | Consigli su locali del circuito, con dichiarazione visibile se c'è un compenso |
 
-C2, C3 e C7 tengono conto delle [regole Airbnb](https://www.airbnb.com/help/article/4169) valide per le prenotazioni dal 20 novembre 2026. La pagina ufficiale non parla di QR né di prenotazione diretta: il divieto di invito in C3 è una scelta prudente da confermare.
+| G1 | 1 | **Vetrina** del titolare con più sedi: un profilo con logo, sito e contatti e un'icona per ogni sua casa o ristorante; ha il QR generico. Ogni sede resta un profilo con dati, Wi-Fi e statistiche propri. Chi la salva nella rubrica ritrova tutte le sedi e prenota da lì |
+
+C2, C3 e C7 tengono conto delle [regole Airbnb](https://www.airbnb.com/help/article/4169) valide per le prenotazioni dal 20 novembre 2026. La pagina ufficiale non parla di QR né di prenotazione diretta. La Off-Platform Policy di Airbnb vieta all'host di incoraggiare pagamenti fuori piattaforma anche per prenotazioni future o ripetute: per questo il modello della casa parte senza invito a prenotare; se il proprietario lo aggiunge, ne risponde lui secondo il contratto (C3).
 
 ### Comuni, privati, aziende
 
 | Codice | Fase | Requisito |
 | --- | --- | --- |
-| U1 | 2 | Rubrica: il profilo salvato si presenta come contatto e apre la sua schermata aggiornata; si rimuove in un tocco |
+| U1 | 1 | Rubrica (anticipata in Fase 1, decisione di Eros del 2026-12-18): il profilo salvato si presenta come contatto e apre la sua schermata aggiornata; si rimuove in un tocco |
 | M1 | 2 | Pagina con numeri utili, uffici e orari, avvisi, calendario rifiuti per zona |
 | M2 | 2 | Profilo Comune pubblicabile solo dopo verifica dell'admin; gratuito |
 | M3 | 2 | Lettera alle famiglie: PDF stampabile con QR |
@@ -176,7 +178,7 @@ L'utente aggiunge al proprio calendario quello pubblicato dal profilo e sceglie 
 | --- | --- | --- |
 | V1 | 2 | Sotto **Salva**, un link "Perché salvarlo?" con filmato di 5–10 secondi, avviato al tocco e caricato dopo la pagina |
 | V2 | 2 | Testo personalizzabile dal titolare; il filmato promette solo funzioni disponibili su quel telefono |
-| V3 | 2 | Si chiude, non blocca contenuti e non compare nella versione Piattaforme delle case vacanza |
+| V3 | 2 | Si chiude e non blocca contenuti |
 
 ### Eventi e volantini
 
@@ -200,7 +202,8 @@ Prezzi, percentuali e funzioni incluse devono essere dati modificabili dall'admi
 | --- | --- | --- |
 | Aperto | 0 €, senza scadenza (deciso) | Schermata, QR, menù o guida, statistiche base |
 | Fondatore | 0 € | Marcatore per i primi 1.000 clienti tra ristoranti e case di Tenerife Sud: livello Aperto garantito gratis per sempre |
-| Plugin | 2–5 € al mese ciascuno | R6, R7, C5 e successivi |
+| Pro | Un solo prezzo al mese, da definire (decisione di Eros del 2026-12-18) | Tutte le funzioni a pagamento (moduli), compresi R6, R7, C5 e la rimozione della scritta DonkeyTap |
+| Più sedi | A consuntivo, cliente per cliente | Per chi ha più case o ristoranti; l'admin accende i moduli come regalo o a prezzo concordato |
 | Personalizzazione | Da definire | Nome, colori, icona e dominio del cliente; scritta DonkeyTap rimossa |
 | Aziende | Da definire | A1 e gestionale leggero |
 
@@ -299,7 +302,7 @@ Questi requisiti valgono in ogni tappa; i testi legali vanno rivisti da un profe
 
 ## Piano di lavoro per Claude Code
 
-La Fase 1 è divisa in sette tappe; si passa alla successiva solo quando i test della precedente sono verdi ed Eros l'ha provata dal telefono.
+La Fase 1 è divisa in otto tappe; si passa alla successiva solo quando i test della precedente sono verdi ed Eros l'ha provata dal telefono.
 
 | Tappa | Contenuto | Fatta quando |
 | --- | --- | --- |
@@ -308,7 +311,8 @@ La Fase 1 è divisa in sette tappe; si passa alla successiva solo quando i test 
 | T2 | Accesso, profili, editor, permessi | Un secondo account non può leggere bozze né modificare i dati del primo |
 | T3 | QR permanente e download | Cambiata la destinazione, il QR già stampato apre quella nuova |
 | T4 | Menù (R1–R4) e 5 lingue | Un locale reale carica il menù e lo consulta in due lingue |
-| T5 | Guida casa (C1–C4) e salva contatto | Il QR Piattaforme rispetta C3; il file contatto non contiene codici |
+| T5 | Guida casa (C1–C4), vetrina (G1), QR Wi-Fi e salva contatto | Il QR Wi-Fi apre la casa giusta sul pannello Wi-Fi; il file contatto non contiene codici |
+| T5.5 | Account utente, rubrica (U1) e web app installabile *(posizione proposta)* | Un ospite si registra dal browser, salva la vetrina e la ritrova dalla schermata Home |
 | T6 | Statistiche (R5), bozze regalo, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
 
 **Collaudo sul campo:** dopo T6, 5 ristoranti e 5 case usano il servizio per due settimane prima della campagna *(proposta)*. Si misurano minuti di attivazione, scansioni e richieste di aiuto.
@@ -444,7 +448,8 @@ Nome e dominio vanno chiusi prima di stampare i QR; le altre entro la scadenza i
 | --- | --- | --- |
 | Nome e dominio | **Deciso:** logo Donkey Lab / Digital Tap; donkeytap.com e donkeytap.ch subito, poi .it, .es, .uk reindirizzati al .com; tutto dopo verifica di disponibilità e marchio | Prima stampa |
 | Lingue al lancio | **Deciso:** spagnolo, inglese, italiano, tedesco, russo | T4 |
-| Cosa ricevono i primi 1.000 | **Deciso:** livello Aperto gratis per sempre; plugin a pagamento | T6 |
+| Cosa ricevono i primi 1.000 | **Deciso:** livello Aperto gratis per sempre; versione Pro a pagamento; più sedi a consuntivo | T6 |
+| Prezzo della versione Pro e cosa include | Da decidere (un solo prezzo al mese) | T6 |
 | Compenso del segnalatore | **Deciso:** 10% dei pagamenti dei primi 12 mesi, in un'unica soluzione | Fase 2 |
 | Durata del 10% dell'agente | **Deciso:** finché il cliente paga e il contratto d'agenzia è attivo; contratto da far rivedere a un legale | Fase 2 |
 | Conservazione dei dati | **Deciso:** 24 mesi le statistiche, 90 giorni i moduli chiusi | T6 |

@@ -47,6 +47,7 @@ npm test             # Vitest: logica (unit) e permessi RLS con due account (db)
 npm run e2e          # Playwright su telefono 360 px (compila e avvia l'app sulla porta 3100)
 npm run check        # tutto quanto sopra in sequenza
 npm run db:reset     # ricrea il database locale dalle migrazioni
+npm run brand:icons  # rigenera i loghi dei servizi in public/brand/
 ```
 
 - Migrazioni in `supabase/migrations/`, una per modifica, mai riscritte dopo il push.
@@ -106,11 +107,11 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 ## La schermata pubblica
 
-- **Struttura, dall'alto:**
-  - intestazione: sfondo, foto o logo, nome, una riga di descrizione, stato aperto/chiuso;
-  - widget facoltativo;
-  - griglia di icone a 4 colonne, con il nome sotto ogni icona;
-  - barra fissa con al massimo 4 azioni (Chiama, WhatsApp, Salva, Condividi).
+- **Struttura (stile Vetro, T1.5, `docs/PIANO-GRAFICA.md`):**
+  - foto di sfondo a tutto schermo dalla raccolta DonkeyTap (gratis); sfondo personalizzato come modulo a pagamento;
+  - griglia 4×6 da sfogliare di lato, con i puntini; la prima pagina ha in alto il riquadro del profilo (logo, nome, una riga di descrizione, stato aperto/chiuso) e l'avviso facoltativo;
+  - nome sotto ogni icona; loghi dei servizi come le icone ufficiali delle app, icone nostre piatte a colori;
+  - barra fissa in vetro con al massimo 4 azioni (Chiama, WhatsApp, Salva, Condividi).
 - **Stile:** ispirato alla schermata di uno smartphone ma originale. Niente icone, font, cornici o marchi Apple. I loghi di terzi vanno usati secondo le loro linee guida.
 - **Prestazioni:**
   - progettare prima per uno schermo largo 360 px; su computer la schermata resta centrata a larghezza telefono;
@@ -123,20 +124,15 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
   - temi chiaro e scuro; i colori del titolare si correggono in automatico se il testo diventa illeggibile.
 - **Stati da gestire:** caricamento, profilo vuoto, sospeso, non trovato, connessione assente.
 
-## Case vacanza: regole Airbnb
+## Più sedi e case vacanza (decisioni di Eros del 2026-12-18)
 
-Ogni casa ha due schermate con QR distinti:
-
-- **Piattaforme**, quella predefinita;
-- **Ospiti diretti**, raggiungibile solo dal proprio QR e mai collegata dalla prima.
-
-Nella schermata Piattaforme è vietato:
-
-- invitare a prenotare in modo diretto;
-- chiedere dati personali, anche dal Wi-Fi;
-- chiedere di registrarsi o di installare qualcosa.
-
-Lì "Salva" scarica solo il file del contatto. I codici Wi-Fi e d'accesso non entrano mai nel file contatto e non vengono indicizzati.
+- **Un profilo per sede** (casa, ristorante), con dati, Wi-Fi e statistiche propri, sotto la stessa organizzazione.
+- **Vetrina (G1):** profilo facoltativo del titolare con un'icona per ogni sua sede; ha il **QR generico**, uguale in tutte le sue case.
+- **QR Wi-Fi per casa:** passa sempre da DonkeyTap e apre la schermata di quella casa sul pannello Wi-Fi, con la guida a un tocco. Nessun QR "Prenota": l'ospite prenota più tardi dalla rubrica.
+- **Una sola schermata per casa (C2):** niente più Piattaforme e Ospiti diretti. Il codice di T1 ha ancora le due schermate (`screens.audience = direct_guest`) e i loro test: si tolgono dal modello e dagli esempi in T2/T5.
+- **"Prenota" lo decide il proprietario (C3)**, senza blocchi né avvisi nell'editor: la responsabilità verso Airbnb e Booking è scritta una volta sola nel contratto che ogni titolare firma alla registrazione, anche gratuita, e che copre tutte le funzioni presenti e future (testo legale da professionista, segnaposto). L'etichetta è "Prenota", non "Prenota di nuovo".
+- **Salva:** senza account scarica solo il contatto nel telefono. Con l'account (web app sulla schermata Home, registrazione dal browser) salva tutto nella rubrica: anticipata in Fase 1 (U1). I dati dell'ospite non vanno mai al proprietario.
+- I codici Wi-Fi e d'accesso non entrano mai nel file contatto e non vengono indicizzati.
 
 ## Sicurezza e privacy
 
@@ -169,20 +165,53 @@ Lì "Salva" scarica solo il file del contatto. I codici Wi-Fi e d'accesso non en
 | T2 | Accesso, organizzazioni, profili, editor dal telefono, permessi | Un secondo account non legge bozze né modifica dati del primo |
 | T3 | QR permanente e download (PNG, SVG, PDF stampabile) | Cambiata la destinazione, il QR già stampato apre quella nuova |
 | T4 | Menù con allergeni (R1–R4) e 5 lingue | Un locale reale carica il menù e lo consulta in due lingue |
-| T5 | Guida casa (C1–C4) e Salva contatto (vCard) | Il QR Piattaforme rispetta C3; il file contatto non contiene codici |
+| T5 | Guida casa (C1–C4), vetrina (G1), QR Wi-Fi e Salva contatto (vCard) | Il QR Wi-Fi apre la casa giusta sul pannello Wi-Fi; il file contatto non contiene codici |
+| T5.5 | Account utente, rubrica (U1) e web app installabile *(posizione proposta)* | Un ospite si registra dal browser, salva la vetrina e la ritrova dalla schermata Home |
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
 
-**Tappa attuale: T0** (impianto fatto; manca la pubblicazione di prova su Vercel). Al primo avvio di T0 era richiesto di:
+**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) completata il 2026-12-18** sul ramo `t1-schermata` (decisioni in `docs/PIANO-GRAFICA.md`; `npm run check` verde: 74 test Vitest, 64 Playwright). Si chiude quando Eros consente l'unione in `main`, che applica le 6 migrazioni `…_t15_*` al Supabase di prova, e la prova dal telefono su https://donkeytap.vercel.app. Poi **T2**: all'inizio proponi un piano breve e aspetta l'ok.
 
-- non scrivere ancora codice;
-- leggi la specifica e riassumila in poche righe;
-- elenca contraddizioni, rischi e domande che bloccano T0–T2;
-- proponi struttura delle cartelle, schema dei dati di T0–T3 e piano di T0.
+### Ambiente di prova (T0)
+
+| Cosa | Dove |
+| --- | --- |
+| Indirizzo pubblico | https://donkeytap.vercel.app (`/api/health` per il monitoraggio) |
+| Vercel | team DonkeyLab, progetto `donkeytap`, piano Hobby, pubblica il ramo `main`; Vercel Authentication attiva sulle anteprime |
+| Supabase | organizzazione DonkeyLab, progetto `donkeytap-prova`, Central EU (Frankfurt), piano Free |
+| Variabili su Vercel | le 4 di `.env.example`, tipo Config, per Production e Preview |
+
+- Migrazioni e dati di esempio arrivano sul Supabase di prova con `.github/workflows/db-deploy.yml`: parte quando la CI di `main` è verde ed esegue `supabase db push --include-seed` (si avvia anche a mano da Actions → Migrazioni Supabase → Run workflow). I server di GitHub non hanno IPv6, quindi si passa dal pooler di sessione IPv4 (`aws-0-eu-central-1.pooler.supabase.com:5432`) con utente `postgres.{ref}` e la password del database. Segreti: `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF` e `SUPABASE_ACCESS_TOKEN` (oggi non usato dai comandi). La migrazione di T0, eseguita a mano, viene registrata come applicata. Il token `GitHub DonkeyTap` vale solo per il progetto `donkeytap-prova` (Database in scrittura; Database config e Project settings in lettura) e **scade il 2027-12-17**: prima di allora va creato un token nuovo con gli stessi permessi e sostituito su GitHub.
+- `NEXT_PUBLIC_SITE_URL` e `QR_BASE_URL` puntano oggi a `donkeytap-git-main-donkey-lab1.vercel.app`: in T3, prima di generare QR, vanno portate all'indirizzo pubblico definitivo.
+- Prova sull'indirizzo pubblicato: `E2E_BASE_URL=https://donkeytap.vercel.app npm run e2e`.
+
+### Schermata pubblica (T1)
+
+| Cosa | Dove |
+| --- | --- |
+| Rotte | `src/app/p/[slug]/` (predefinita), `…/s/[token]/` (es. Ospiti diretti), `…/i/[tile]/` (pannello) |
+| Componenti | `src/components/phone-screen/` (`screen-route.tsx` sceglie lingua e stato) |
+| Dati | solo tramite `public.get_public_screen(slug, token)`; lettura in cache per pochi minuti con tag `profile:{slug}` |
+| Logica | `src/lib/i18n` (lingua), `src/lib/theme` (temi e contrasto), `src/lib/tiles` (link ammessi), `src/lib/hours.ts` (aperto/chiuso), `src/lib/screen/pages.ts` (pagine 4×6) |
+| Testi dell'interfaccia | `messages/{es,en,it,de,ru}.json`, stesse chiavi in tutti i file (lo controlla un test) |
+| Configurazione | tipi, categorie, temi, modelli nella migrazione `…_t1_configuration_data.sql` |
+| Servizi e sfondi (T1.5) | tabelle `link_services` e `backgrounds` (migrazioni `…_t15_*`); file in `public/brand/` (generati da `scripts/brand-icons.mjs`, originali e fonti in `assets/brand-originals/`) e `public/sfondi/` (da `assets/backgrounds/`) |
+| Esempi | `supabase/seed.sql`, dati inventati; `npm run db:reset` li ricarica |
+
+- Lingua del visitatore: `?lang=xx`, poi cookie tecnico `dt_lang`, poi browser, poi lingua predefinita del profilo.
+- La barra in basso ha al massimo 3 icone di contatto del titolare più Condividi (limite nel database). Salva arriva in T5.
+- Icone nostre: elenco e gradienti in `src/components/phone-screen/tile-icon.tsx`. Un'icona con `tiles.service` mostra il logo del servizio.
+- Loghi: solo file ufficiali e marchi con uso consentito. Senza file (o, per Amazon, senza permesso scritto) il servizio ha `icon` null e mostra l'icona generica.
+- Moduli a pagamento: catalogo in `modules` (prezzi nel database), moduli accesi per profilo in `entitlements` (li accende solo l'admin; con Stripe, in Fase 2, il webhook). `public.profile_has_module(profilo, chiave)` dice se un modulo vale oggi.
+- Sfondi `premium`: con il modulo `custom_background` (o assegnati dall'admin).
+- Marchio DonkeyTap nella versione gratuita: fascia sopra la barra che porta a `/crea` e avvio di 0,8 s alla prima apertura della sessione; spariscono con il modulo `no_branding` (`get_public_screen` restituisce `branding`). Loghi in `public/brand/donkeytap*.svg`.
+- Il tono dello sfondo (`light`/`dark`) decide il colore dei testi; di notte vetro e piastrelle sono scuri.
+- Un profilo non trovato risponde 200 con `noindex` (lo streaming parte prima del controllo): se serve un vero 404, il controllo va nel `proxy`.
 
 ## Decisioni già prese
 
 - **Domini:** donkeytap.com e donkeytap.ch. Più avanti .it, .es e .uk reindirizzati al .com e mai stampati nei QR.
-- **Primi 1.000 clienti** (ristoranti e case di Tenerife Sud): livello base gratis per sempre, plugin a pagamento da 2 a 5 € al mese.
+- **Primi 1.000 clienti** (ristoranti e case di Tenerife Sud): livello base gratis per sempre.
+- **Prezzi (2026-12-18):** una versione **Pro** a prezzo unico mensile (da definire) con tutti i moduli; chi ha più sedi paga **a consuntivo**, cliente per cliente (l'admin accende i moduli come regalo o a prezzo concordato). I prezzi in `modules.monthly_price_cents` sono segnaposto e non si mostrano ai clienti.
 - **Segnalatore:** 10% dei pagamenti dei primi 12 mesi, in un'unica volta.
 - **Agente:** 10% ricorrente finché il cliente paga e il contratto è attivo.
 - **Referral:** un solo livello. L'attribuzione si registra già dalla Fase 1, anche per i clienti gratuiti.

@@ -1,0 +1,43 @@
+{
+  "screen": {
+    "openNow": "Open now",
+    "closesAt": "Closes at {time}",
+    "closedNow": "Closed now",
+    "opensToday": "Opens at {time}",
+    "opensTomorrow": "Opens tomorrow at {time}",
+    "opensOn": "Opens {day} at {time}",
+    "verified": "Verified",
+    "tiles": "Shortcuts",
+    "actions": "Quick actions",
+    "notice": "Notice",
+    "share": "Share",
+    "linkCopied": "Link copied",
+    "shareFailed": "Could not share",
+    "back": "Back",
+    "language": "Language",
+    "change": "Change",
+    "newWindow": "opens in a new window",
+    "emptyTitle": "Page coming soon",
+    "emptyBody": "All the content will be here very soon.",
+    "offline": "You're offline: some buttons may not work.",
+    "page": "Page {page} of {total}",
+    "pages": "Icon pages",
+    "brand": "Create your page with DonkeyTap"
+  },
+  "status": {
+    "loading": "Loading…",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The address may be wrong, or the page no longer exists.",
+    "suspendedTitle": "Page unavailable",
+    "suspendedBody": "This page is not available right now. Please try again later.",
+    "errorTitle": "Something went wrong",
+    "errorBody": "We couldn't load the page. Check your connection and try again.",
+    "retry": "Try again",
+    "madeWith": "Made with DonkeyTap"
+  },
+  "create": {
+    "title": "Create your page",
+    "lead": "Your own icon screen, on your customers’ phones with a QR code. No app to download.",
+    "soon": "Sign-up is coming soon."
+  }
+}

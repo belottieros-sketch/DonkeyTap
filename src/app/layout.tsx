@@ -1,6 +1,15 @@
 import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 
 import "./globals.css";
+
+// Inter ospitato da noi: next/font scarica il font in fase di build e lo serve
+// dal nostro dominio. Il sottoinsieme cirillico serve al russo.
+const inter = Inter({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   title: "DonkeyTap",
@@ -18,11 +27,11 @@ export const viewport: Viewport = {
   ],
 };
 
-// La lingua dell'interfaccia (es, en, it, de, ru) arriva in T1: per ora la pagina
-// di prova è in italiano.
+// La lingua della schermata pubblica è sul suo contenitore (attributo lang),
+// scelta per ogni visitatore; qui resta quella della pagina di prova.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="it" className="h-full antialiased">
+    <html lang="it" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full">{children}</body>
     </html>
   );

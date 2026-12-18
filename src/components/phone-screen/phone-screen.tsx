@@ -1,0 +1,451 @@
+import { ArrowLeft, BadgeCheck, Clock, Megaphone } from "lucide-react";
+import { io } from "next/cache";
+import Link from "next/link";
+import { Suspense, type ReactNode } from "react";
+
+import { openingState } from "@/lib/hours";
+import { localized, type Locale, type LocalizedText } from "@/lib/i18n/config";
+import type { Translator } from "@/lib/i18n/translator";
+import type { PublicProfile, PublicScreen, PublicTile } from "@/lib/public-screen";
+import { paginate } from "@/lib/screen/pages";
+import { screenThemeCss } from "@/lib/theme/screen-theme";
+
+import { BrandSplash, LanguageSwitcher, OfflineBanner, PageScroller, ShareButton } from "./client-parts";
+import { TileGradients, TileIcon } from "./tile-icon";
+
+/*
+ * Schermata pubblica, stile Vetro (T1.5, docs/PIANO-GRAFICA.md):
+ * foto di sfondo a tutto schermo, riquadro del profilo in vetro, griglia 4×6
+ * da sfogliare a pagine, barra in basso in vetro. Di giorno le icone nostre
+ * sono a colori su piastrella bianca; di notte piastrelle e vetro sono scuri.
+ */
+
+type OkScreen = Extract<PublicScreen, { status: "ok" }>;
+
+type Ctx = {
+  data: OkScreen;
+  locale: Locale;
+  t: Translator;
+  /** Percorso della schermata: /p/{slug} oppure /p/{slug}/s/{token}. */
+  basePath: string;
+  /** "?lang=xx" se la lingua è stata scelta nell'indirizzo: resta nei link interni. */
+  query: string;
+};
+
+/** Testo per lingua con l'attributo lang corretto se si ricade su un'altra lingua. */
+function Text({ value, ctx, as: Tag = "span", className }: {
+  value: LocalizedText | null | undefined;
+  ctx: Ctx;
+  as?: "span" | "p" | "h1" | "h2";
+  className?: string;
+}) {
+  const result = localized(value, ctx.locale, ctx.data.profile.defaultLanguage);
+  if (!result) return null;
+  return (
+    <Tag className={className} lang={result.lang === ctx.locale ? undefined : result.lang}>
+      {result.text}
+    </Tag>
+  );
+}
+
+function plain(value: LocalizedText | null | undefined, ctx: Ctx): string {
+  return localized(value, ctx.locale, ctx.data.profile.defaultLanguage)?.text ?? "";
+}
+
+/* ------------------------------------------------------------------------ */
+/* Contenitore con tema e sfondo                                             */
+/* ------------------------------------------------------------------------ */
+
+/**
+ * `wall`: foto di sfondo della schermata principale ("accent": gradiente del
+ * colore del tema). Senza (pannelli, pagine di stato) la schermata usa le
+ * superfici chiare o scure del tema.
+ */
+export function ThemedFrame({
+  profile,
+  locale,
+  wall,
+  children,
+}: {
+  profile: Pick<PublicProfile, "accent" | "tileShape">;
+  locale: Locale;
+  wall?: PublicProfile["background"] | "accent";
+  children: ReactNode;
+}) {
+  const tone = wall === undefined || wall === null ? undefined : wall === "accent" ? "dark" : wall.tone;
+  return (
+    <div data-screen="" lang={locale} className="dt-screen">
+      <style>{screenThemeCss("[data-screen]", profile.accent, profile.tileShape)}</style>
+      <div className="dt-phone" data-tone={tone}>
+        {wall === undefined || wall === null ? null : (
+          <div aria-hidden="true" className="dt-wall" data-testid="wall">
+            {wall === "accent" ? null : (
+              // Immagine statica già ridimensionata (WebP, max 828 px): niente next/image.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={wall.image} alt="" fetchPriority="high" decoding="async" />
+            )}
+          </div>
+        )}
+        <TileGradients />
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+/* Riquadro del profilo (widget) e avviso                                    */
+/* ------------------------------------------------------------------------ */
+
+function initials(name: string): string {
+  const words = name.replace(/\(.*?\)/g, "").trim().split(/\s+/).filter(Boolean);
+  return (words.length > 1 ? `${words[0]?.[0] ?? ""}${words[1]?.[0] ?? ""}` : (words[0] ?? "?").slice(0, 2)).toUpperCase();
+}
+
+async function OpeningStatus({ ctx }: { ctx: Ctx }) {
+  // L'ora corrente va letta a ogni richiesta, mai nella parte prerenderizzata.
+  await io();
+  const { profile } = ctx.data;
+  const state = openingState(profile.openingHours, profile.timezone);
+  if (!state) return null;
+  const { t } = ctx;
+
+  let detail: string | null = null;
+  if (state.open) {
+    detail = t("screen.closesAt", { time: state.closesAt });
+  } else if (state.opensAt) {
+    const { time, dayOffset, weekday } = state.opensAt;
+    if (dayOffset === 0) detail = t("screen.opensToday", { time });
+    else if (dayOffset === 1) detail = t("screen.opensTomorrow", { time });
+    else {
+      // 2026-01-05 era un lunedì: data di riferimento per il nome del giorno.
+      const index = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].indexOf(weekday);
+      const day = new Intl.DateTimeFormat(ctx.locale, { weekday: "long", timeZone: "UTC" }).format(
+        new Date(Date.UTC(2026, 0, 5 + index)),
+      );
+      detail = t("screen.opensOn", { day, time });
+    }
+  }
+
+  return (
+    <p className="dt-status" data-testid="opening-status" data-open={state.open}>
+      <span className="dt-status-state">
+        <Clock aria-hidden="true" className="size-3.5" />
+        {state.open ? t("screen.openNow") : t("screen.closedNow")}
+      </span>
+      {detail ? <span className="dt-on-muted">· {detail}</span> : null}
+    </p>
+  );
+}
+
+function Widget({ ctx }: { ctx: Ctx }) {
+  const { profile } = ctx.data;
+  const name = plain(profile.name, ctx);
+  return (
+    <header className="dt-widget dt-glass">
+      <div aria-hidden="true" className="dt-logo">
+        {initials(name)}
+      </div>
+      <div className="min-w-0 flex-1">
+        <h1 className="dt-break text-lg font-bold leading-tight" data-testid="profile-name">
+          <Text value={profile.name} ctx={ctx} />
+          {profile.verified ? (
+            <BadgeCheck role="img" aria-label={ctx.t("screen.verified")} className="ms-1 inline size-[18px] align-[-3px]" />
+          ) : null}
+        </h1>
+        <Text value={profile.tagline} ctx={ctx} as="p" className="dt-break dt-on-muted mt-0.5 text-[13px] leading-snug" />
+        {profile.openingHours ? (
+          <Suspense fallback={<p className="h-5" />}>
+            <OpeningStatus ctx={ctx} />
+          </Suspense>
+        ) : null}
+      </div>
+    </header>
+  );
+}
+
+function hasNotice(ctx: Ctx): boolean {
+  return Boolean(localized(ctx.data.screen.notice, ctx.locale, ctx.data.profile.defaultLanguage));
+}
+
+function Notice({ ctx }: { ctx: Ctx }) {
+  if (!hasNotice(ctx)) return null;
+  return (
+    <section aria-label={ctx.t("screen.notice")} className="dt-glass dt-notice" data-testid="notice">
+      <Megaphone aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+      <Text value={ctx.data.screen.notice} ctx={ctx} as="p" className="dt-break" />
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+/* Icone                                                                     */
+/* ------------------------------------------------------------------------ */
+
+function tileHref(tile: PublicTile, ctx: Ctx): { href: string; external: boolean } {
+  switch (tile.action.kind) {
+    case "panel":
+      return { href: `${ctx.basePath}/i/${tile.id}${ctx.query}`, external: false };
+    case "file":
+      return { href: tile.action.href, external: true };
+    case "external":
+      return { href: tile.action.href, external: !tile.action.href.startsWith("tel:") && !tile.action.href.startsWith("mailto:") };
+  }
+}
+
+/**
+ * Disegno dell'icona: logo del servizio come l'icona ufficiale della sua app
+ * (fondo, colore e dimensione dalla tabella link_services), oppure icona
+ * nostra a colori su piastrella chiara (scura di notte).
+ */
+function Glyph({ tile, small = false }: { tile: PublicTile; small?: boolean }) {
+  const size = small ? "dt-glyph dt-glyph-sm" : "dt-glyph";
+  const service = tile.service;
+  // Marchio senza file ufficiale (icon null): icona nostra, come le altre.
+  if (service?.icon) {
+    const side = `${Math.round(service.scale * 100)}%`;
+    return (
+      <span
+        className={`${size} dt-glyph-brand`}
+        data-night={service.night}
+        data-service={service.key}
+        style={{ background: service.background }}
+      >
+        <picture>
+          {service.iconDark ? <source media="(prefers-color-scheme: dark)" srcSet={service.iconDark} /> : null}
+          {/* File statici piccoli (SVG o PNG fino a 200 px): niente next/image. */}
+          <img src={service.icon} alt="" decoding="async" style={{ width: side, height: side }} />
+        </picture>
+      </span>
+    );
+  }
+  return (
+    <span className={`${size} dt-glyph-own`}>
+      <TileIcon name={tile.icon} colored className="dt-glyph-svg" />
+    </span>
+  );
+}
+
+function Tile({ tile, ctx }: { tile: PublicTile; ctx: Ctx }) {
+  const { href, external } = tileHref(tile, ctx);
+  const content = (
+    <>
+      <Glyph tile={tile} />
+      <Text value={tile.label} ctx={ctx} className="dt-tile-label" />
+      {external ? <span className="sr-only"> ({ctx.t("screen.newWindow")})</span> : null}
+    </>
+  );
+
+  return (
+    <li>
+      {external ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" className="dt-tile" data-tile-type={tile.type}>
+          {content}
+        </a>
+      ) : tile.action.kind === "panel" ? (
+        <Link href={href} className="dt-tile" data-tile-type={tile.type}>
+          {content}
+        </Link>
+      ) : (
+        <a href={href} className="dt-tile" data-tile-type={tile.type}>
+          {content}
+        </a>
+      )}
+    </li>
+  );
+}
+
+function TileList({ tiles, ctx }: { tiles: PublicTile[]; ctx: Ctx }) {
+  return (
+    <ul className="dt-grid">
+      {tiles.map((tile) => (
+        <Tile key={tile.id} tile={tile} ctx={ctx} />
+      ))}
+    </ul>
+  );
+}
+
+/** Griglia 4×6 a pagine: la prima con il riquadro del profilo (e l'avviso). */
+function Pages({ ctx }: { ctx: Ctx }) {
+  const pages = paginate(ctx.data.tiles, { hasNotice: hasNotice(ctx) });
+  const total = pages.length;
+  const pageLabels = pages.map((_, i) => ctx.t("screen.page", { page: i + 1, total }));
+
+  return (
+    <PageScroller labels={{ pages: ctx.t("screen.pages"), pageLabels }}>
+      {pages.map((tiles, i) => (
+        <section key={i} className="dt-page" aria-label={total > 1 ? pageLabels[i] : ctx.t("screen.tiles")}>
+          {i === 0 ? (
+            <>
+              <Widget ctx={ctx} />
+              <Notice ctx={ctx} />
+              {tiles.length === 0 ? (
+                <div className="dt-glass dt-empty" data-testid="empty-state">
+                  <h2 className="text-lg font-semibold">{ctx.t("screen.emptyTitle")}</h2>
+                  <p className="dt-on-muted mt-1">{ctx.t("screen.emptyBody")}</p>
+                </div>
+              ) : (
+                <TileList tiles={tiles} ctx={ctx} />
+              )}
+            </>
+          ) : (
+            <TileList tiles={tiles} ctx={ctx} />
+          )}
+        </section>
+      ))}
+    </PageScroller>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+/* Barra fissa in basso: al massimo 3 azioni del titolare + Condividi        */
+/* ------------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------------ */
+/* Marchio DonkeyTap (versione gratuita)                                     */
+/* ------------------------------------------------------------------------ */
+
+/** Logo DONKEY LAB · Digital Tap: chiaro sulle foto chiare, negativo sulle scure e di notte. */
+function BrandLogo({ className }: { className: string }) {
+  return (
+    <>
+      {/* SVG statici del marchio: niente next/image. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/donkeytap.svg" alt="" className={`${className} dt-logo-on-light`} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/donkeytap-negativo.svg" alt="" className={`${className} dt-logo-on-dark`} />
+    </>
+  );
+}
+
+/** Fascia sopra la barra: porta a "Crea la tua pagina". */
+function BrandStrip({ ctx }: { ctx: Ctx }) {
+  return (
+    <a
+      href={`/crea?lang=${ctx.locale}`}
+      className="dt-brand dt-glass"
+      aria-label={ctx.t("screen.brand")}
+      data-testid="brand-strip"
+    >
+      <BrandLogo className="dt-brand-logo" />
+    </a>
+  );
+}
+
+// Prima del disegno: avvio solo alla prima apertura della sessione.
+const SPLASH_GATE =
+  "try{var d=document.documentElement,s=sessionStorage;if(s.getItem('dt_splash')){d.dataset.dtSplash='off'}else{s.setItem('dt_splash','1');d.dataset.dtSplash='on'}}catch(e){}";
+
+function BrandSplashGate() {
+  return (
+    <>
+      <script dangerouslySetInnerHTML={{ __html: SPLASH_GATE }} />
+      <BrandSplash>
+        <BrandLogo className="dt-splash-logo" />
+      </BrandSplash>
+    </>
+  );
+}
+
+function ActionBar({ ctx }: { ctx: Ctx }) {
+  const actions = ctx.data.tiles.filter((tile) => tile.inActionBar && tile.action.kind === "external").slice(0, 3);
+  return (
+    <nav aria-label={ctx.t("screen.actions")} className="dt-action-bar" data-testid="action-bar">
+      {ctx.data.branding ? <BrandStrip ctx={ctx} /> : null}
+      <ul className="dt-dock dt-glass">
+        {actions.map((tile) => {
+          const { href, external } = tileHref(tile, ctx);
+          return (
+            <li key={tile.id} className="min-w-0 flex-1">
+              <a
+                href={href}
+                className="dt-action"
+                data-testid={`action-${tile.contactKind ?? tile.type}`}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                <Glyph tile={tile} small />
+                <Text value={tile.label} ctx={ctx} className="dt-action-label" />
+              </a>
+            </li>
+          );
+        })}
+        <li className="relative min-w-0 flex-1">
+          <ShareButton
+            title={plain(ctx.data.profile.name, ctx)}
+            icon={
+              <span className="dt-glyph dt-glyph-sm dt-glyph-own">
+                <TileIcon name="share-2" colored className="dt-glyph-svg" />
+              </span>
+            }
+            labels={{
+              share: ctx.t("screen.share"),
+              copied: ctx.t("screen.linkCopied"),
+              failed: ctx.t("screen.shareFailed"),
+            }}
+          />
+        </li>
+      </ul>
+    </nav>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+/* Schermata e pannello                                                      */
+/* ------------------------------------------------------------------------ */
+
+function TopBar({ ctx }: { ctx: Ctx }) {
+  const { profile } = ctx.data;
+  const languages = profile.languages.includes(ctx.locale) ? profile.languages : [ctx.locale, ...profile.languages];
+  if (languages.length < 2) return <div className="h-3" />;
+  return (
+    <div className="dt-topbar">
+      <LanguageSwitcher
+        current={ctx.locale}
+        options={languages}
+        labels={{ language: ctx.t("screen.language"), change: ctx.t("screen.change") }}
+      />
+    </div>
+  );
+}
+
+export function PhoneScreen(ctx: Ctx) {
+  const { profile } = ctx.data;
+  return (
+    <ThemedFrame profile={profile} locale={ctx.locale} wall={profile.background ?? "accent"}>
+      {ctx.data.branding ? <BrandSplashGate /> : null}
+      <OfflineBanner message={ctx.t("screen.offline")} />
+      <TopBar ctx={ctx} />
+      <main className="dt-main" data-branding={ctx.data.branding || undefined}>
+        <Pages ctx={ctx} />
+      </main>
+      <ActionBar ctx={ctx} />
+    </ThemedFrame>
+  );
+}
+
+export function PanelScreen({ tile, ...ctx }: Ctx & { tile: PublicTile & { action: { kind: "panel" } } }) {
+  return (
+    <ThemedFrame profile={ctx.data.profile} locale={ctx.locale}>
+      <OfflineBanner message={ctx.t("screen.offline")} />
+      <main className={`flex flex-1 flex-col ${ctx.data.branding ? "pb-40" : "pb-28"}`}>
+        <div className="sticky top-0 z-10 flex items-center gap-1 border-b border-[var(--dt-line)] bg-[var(--dt-bg)] px-1">
+          <Link href={`${ctx.basePath}${ctx.query}`} className="dt-back" data-testid="panel-back">
+            <ArrowLeft aria-hidden="true" className="size-5" />
+            <span>{ctx.t("screen.back")}</span>
+          </Link>
+          <span className="dt-break min-w-0 flex-1 truncate pe-3 text-end text-sm text-[var(--dt-muted)]">
+            {plain(ctx.data.profile.name, ctx)}
+          </span>
+        </div>
+        <article className="flex flex-col gap-4 p-4">
+          <div className="flex items-center gap-3">
+            <Glyph tile={tile} />
+            <Text value={tile.label} ctx={ctx} as="h1" className="dt-break text-2xl font-bold" />
+          </div>
+          <Text value={tile.action.body} ctx={ctx} as="p" className="dt-card dt-break whitespace-pre-line p-4 leading-relaxed" />
+        </article>
+      </main>
+      <ActionBar ctx={ctx} />
+    </ThemedFrame>
+  );
+}

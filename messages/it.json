@@ -1,0 +1,43 @@
+{
+  "screen": {
+    "openNow": "Aperto ora",
+    "closesAt": "Chiude alle {time}",
+    "closedNow": "Chiuso ora",
+    "opensToday": "Apre alle {time}",
+    "opensTomorrow": "Apre domani alle {time}",
+    "opensOn": "Apre {day} alle {time}",
+    "verified": "Verificato",
+    "tiles": "Collegamenti",
+    "actions": "Azioni rapide",
+    "notice": "Avviso",
+    "share": "Condividi",
+    "linkCopied": "Link copiato",
+    "shareFailed": "Condivisione non riuscita",
+    "back": "Indietro",
+    "language": "Lingua",
+    "change": "Cambia",
+    "newWindow": "si apre in un'altra finestra",
+    "emptyTitle": "Pagina in preparazione",
+    "emptyBody": "Presto qui troverai tutti i contenuti.",
+    "offline": "Sei offline: alcuni pulsanti potrebbero non funzionare.",
+    "page": "Pagina {page} di {total}",
+    "pages": "Pagine di icone",
+    "brand": "Crea la tua pagina con DonkeyTap"
+  },
+  "status": {
+    "loading": "Caricamento…",
+    "notFoundTitle": "Pagina non trovata",
+    "notFoundBody": "L'indirizzo potrebbe essere sbagliato, oppure la pagina non esiste più.",
+    "suspendedTitle": "Pagina non disponibile",
+    "suspendedBody": "Questa pagina al momento non è disponibile. Riprova più tardi.",
+    "errorTitle": "Qualcosa non ha funzionato",
+    "errorBody": "Non siamo riusciti a caricare la pagina. Controlla la connessione e riprova.",
+    "retry": "Riprova",
+    "madeWith": "Fatto con DonkeyTap"
+  },
+  "create": {
+    "title": "Crea la tua pagina",
+    "lead": "La tua schermata a icone, sul telefono dei tuoi clienti con un QR. Senza app da scaricare.",
+    "soon": "La registrazione arriva presto."
+  }
+}
