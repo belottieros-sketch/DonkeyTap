@@ -1,4 +1,6 @@
 import {
+  Bed,
+  House,
   Briefcase,
   CalendarCheck,
   Camera,
@@ -40,6 +42,7 @@ import {
  * Aggiungere qui un simbolo lo rende disponibile a tutti i profili.
  */
 export const TILE_ICONS: Record<string, LucideIcon> = {
+  bed: Bed,
   briefcase: Briefcase,
   "calendar-check": CalendarCheck,
   camera: Camera,
@@ -48,6 +51,7 @@ export const TILE_ICONS: Record<string, LucideIcon> = {
   contact: Contact,
   "file-text": FileText,
   globe: Globe,
+  house: House,
   images: Images,
   "key-round": KeyRound,
   landmark: Landmark,
@@ -111,6 +115,7 @@ const ICON_GRADIENT: Record<string, GradientKey> = {
   compass: "teal",
   landmark: "teal",
   images: "sunset",
+  bed: "sunset",
   camera: "sunset",
   "map-pin": "red",
   siren: "red",
@@ -119,6 +124,7 @@ const ICON_GRADIENT: Record<string, GradientKey> = {
   "user-plus": "indigo",
   "share-2": "indigo",
   link: "slate",
+  house: "slate",
 };
 
 const gradientId = (key: GradientKey) => `dt-g-${key}`;
