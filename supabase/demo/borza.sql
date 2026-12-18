@@ -2,7 +2,7 @@
 -- di Eros del 2026-12-18 per la demo sul sito di prova, escluso da Google).
 -- Wi-Fi e testi della guida sono inventati. Si può rieseguire.
 -- Il CI la carica sul Supabase di prova dopo seed.sql (db-deploy.yml).
-begin;
+
 delete from public.organizations where id = '00000000-0000-4000-8000-0000000b0001';
 insert into public.organizations (id, name, country, timezone, currency)
 values ('00000000-0000-4000-8000-0000000b0001', 'Borza Holidays (demo)', 'ES', 'Atlantic/Canary', 'EUR');
@@ -69,4 +69,4 @@ insert into public.tiles (screen_id, position, type, icon, service, in_action_ba
 -- Il cliente ha tutto gratis: niente marchio DonkeyTap.
 insert into public.entitlements (profile_id, module_key, origin)
 values ('00000000-0000-4000-8000-0000000b0101', 'no_branding', 'gift'), ('00000000-0000-4000-8000-0000000b0102', 'no_branding', 'gift');
-commit;
+
