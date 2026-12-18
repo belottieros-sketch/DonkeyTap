@@ -8,6 +8,9 @@
 2. **In alto un widget compatto**: logo o foto del titolare, nome, una riga di descrizione, aperto/chiuso.
 3. **Sfondo a tutto schermo** scelto da una raccolta di immagini fornite da DonkeyTap (gratis); sfondo personalizzato come modulo a pagamento (`entitlements`).
 4. **Loghi dei servizi da Simple Icons** (licenza CC0), partendo dagli screenshot inviati da Eros.
+5. **Icone stile app vere:** fondo del colore del marchio con simbolo bianco, oppure fondo bianco con logo colorato.
+6. **Marchi senza logo ufficiale disponibile** (Amazon, TheFork, Babbel, Yandex Music, Ask.fm, Trovo): icona generica con il nome, finché Eros non fornisce il file (elenco in `docs/ICONE-DA-FORNIRE.md`).
+7. **Stile scelto: A · Vetro** (riquadro in alto e barra in basso trasparenti e sfocati sopra lo sfondo), dopo la pagina di confronto con tre varianti.
 
 ## Catalogo dei servizi
 
