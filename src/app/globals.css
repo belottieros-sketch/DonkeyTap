@@ -368,6 +368,10 @@ body {
 }
 
 .dt-tile:focus-visible,
+.dt-button:focus-visible,
+.dt-option:focus-visible,
+.dt-sheet-close:focus-visible,
+.dt-showcase:focus-visible,
 .dt-action:focus-visible,
 .dt-back:focus-visible,
 .dt-lang-select:focus-visible,
@@ -616,4 +620,127 @@ html[data-dt-splash="on"] .dt-splash {
   .dt-pages {
     scroll-behavior: auto;
   }
+}
+
+/* Schede: pulsanti, Wi-Fi (C4) e avviso breve. */
+.dt-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 3rem;
+  padding-inline: 1rem;
+  border-radius: 0.875rem;
+  background: var(--dt-accent);
+  color: var(--dt-accent-ink);
+  font-weight: 600;
+  text-align: center;
+}
+
+.dt-button[data-variant="soft"] {
+  border: 1px solid var(--dt-line);
+  background: var(--dt-surface);
+  color: var(--dt-accent-text);
+}
+
+.dt-wifi-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.dt-wifi-row + .dt-wifi-row {
+  border-top: 1px solid var(--dt-line);
+}
+
+.dt-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 7.5rem;
+  z-index: 40;
+  max-width: calc(100% - 2rem);
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background: var(--dt-text);
+  color: var(--dt-bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Riquadro della casa: "di {vetrina}" (G1). */
+.dt-showcase {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Scheda Salva sopra la schermata. */
+.dt-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.dt-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 28rem;
+  padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--dt-bg);
+  color: var(--dt-text);
+  box-shadow: 0 -10px 30px rgb(0 0 0 / 0.25);
+}
+
+.dt-sheet-close {
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  color: var(--dt-accent-text);
+  font-weight: 600;
+}
+
+.dt-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--dt-line);
+  border-radius: 1rem;
+  background: var(--dt-surface);
+  color: var(--dt-text);
+}
+
+.dt-option b,
+.dt-option small {
+  display: block;
+}
+
+.dt-option small {
+  color: var(--dt-muted);
+  font-size: 0.8125rem;
+}
+
+.dt-option-main {
+  opacity: 0.85;
+}
+
+.dt-option-soon {
+  margin-top: 0.125rem;
+  font-weight: 600;
 }

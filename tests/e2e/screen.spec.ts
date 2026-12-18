@@ -390,3 +390,44 @@ test.describe("T1.5: marchio DonkeyTap nella versione gratuita", () => {
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
   });
 });
+
+test.describe("T1.5: Wi-Fi (C4), Salva e barra scelta dal titolare", () => {
+  test("il Wi-Fi apre la scheda con rete, password e Copia la password", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await openScreen(page, "/p/casa-atlantico?lang=it");
+    await page.getByRole("link", { name: "Wi-Fi" }).click();
+    await expect(page).toHaveURL(/\/p\/casa-atlantico\/i\/[0-9a-f-]{36}\?lang=it$/);
+    await expect(page.getByTestId("wifi-ssid")).toHaveText("CasaAtlantico_Ejemplo");
+    await expect(page.getByTestId("wifi-password")).toHaveText("ejemplo-2027");
+    await page.getByTestId("wifi-copy").click();
+    await expect(page.getByRole("status").filter({ hasText: "Password copiata" })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("ejemplo-2027");
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+  });
+
+  test("barra: Chiama, WhatsApp, Salva, Condividi; Salva scarica il contatto senza codici", async ({ page }) => {
+    await openScreen(page, "/p/trattoria-del-molo?lang=it");
+    const bar = page.getByTestId("action-bar");
+    await expect(bar.locator(".dt-action")).toHaveCount(4);
+    await bar.getByTestId("action-save").click();
+    const sheet = page.getByTestId("save-sheet");
+    await expect(sheet.getByRole("heading")).toContainText("Salva");
+    await expect(sheet.getByTestId("save-app")).toContainText("In arrivo");
+    const [download] = await Promise.all([page.waitForEvent("download"), sheet.getByTestId("save-phone").click()]);
+    expect(download.suggestedFilename()).toBe("trattoria-del-molo.vcf");
+    const card = await (await page.request.get("/p/casa-atlantico/contatto")).text();
+    expect(card).toContain("BEGIN:VCARD");
+    expect(card).not.toContain("ejemplo-2027");
+    expect(card).not.toContain("CasaAtlantico_Ejemplo");
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    await expect(bar.getByTestId("action-save")).toBeFocused();
+  });
+
+  test("la scheda Salva in russo resta dentro i 360 px", async ({ page }) => {
+    await openScreen(page, "/p/casa-atlantico?lang=ru");
+    await page.getByTestId("action-save").click();
+    await expect(page.getByTestId("save-sheet")).toContainText("Сохранить в телефоне");
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+  });
+});

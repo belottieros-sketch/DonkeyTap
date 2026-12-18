@@ -80,6 +80,10 @@ const okSchema = z.object({
     timezone: z.string(),
     verified: z.boolean(),
     founder: z.boolean(),
+    // Barra scelta dal titolare: Salva e Condividi si possono togliere.
+    bar: z.object({ save: z.boolean(), share: z.boolean() }).optional().default({ save: true, share: true }),
+    // G1: vetrina del titolare, se la casa ne ha una pubblicata.
+    showcase: z.object({ slug: z.string().regex(/^[a-z0-9-]{1,40}$/), name: localizedText }).nullable().optional(),
   }),
   screen: z.object({
     id: z.string().uuid(),
@@ -100,8 +104,12 @@ const responseSchema = z.discriminatedUnion("status", [
 /** Azione di un'icona, già risolta in un indirizzo ammesso. */
 export type TileAction =
   | { kind: "external"; href: string }
-  | { kind: "panel"; body: LocalizedText }
+  | { kind: "panel"; body: LocalizedText; buttons: PanelButton[] }
+  | { kind: "wifi"; ssid: string; password: string; security: "WPA" | "WEP" | "nopass" }
   | { kind: "file"; href: string };
+
+/** Pulsante sotto il testo di una scheda (Prenota, Come arrivare…). */
+export type PanelButton = { label: LocalizedText; href: string };
 
 export type TileService = {
   key: string;
@@ -115,7 +123,7 @@ export type TileService = {
 
 export type PublicTile = {
   id: string;
-  type: "link" | "contact" | "panel" | "file";
+  type: "link" | "contact" | "panel" | "wifi" | "file";
   label: LocalizedText;
   icon: string;
   color: string | null;
@@ -140,6 +148,10 @@ export type PublicProfile = {
   openingHours: OpeningHours | null;
   timezone: string;
   verified: boolean;
+  /** Azioni fisse della barra scelte dal titolare. */
+  bar: { save: boolean; share: boolean };
+  /** Vetrina del titolare (G1): "di {nome}", porta a /p/{slug}. */
+  showcase: { slug: string; name: LocalizedText } | null;
 };
 
 export type PublicScreen =
@@ -194,7 +206,14 @@ export function toPublicTile(raw: z.infer<typeof rawTile>): PublicTile | null {
       const config = tileConfigSchemas.panel.safeParse(raw.config);
       if (!config.success) return null;
       const body = localizedText.parse(config.data.body);
-      return { ...base, type: "panel", contactKind: null, inActionBar: false, action: { kind: "panel", body } };
+      const buttons = (config.data.buttons ?? []).map((b) => ({ label: localizedText.parse(b.label), href: b.href }));
+      return { ...base, type: "panel", contactKind: null, inActionBar: false, action: { kind: "panel", body, buttons } };
+    }
+    case "wifi": {
+      const config = tileConfigSchemas.wifi.safeParse(raw.config);
+      if (!config.success) return null;
+      const { ssid, password, security } = config.data;
+      return { ...base, type: "wifi", contactKind: null, inActionBar: false, action: { kind: "wifi", ssid, password, security } };
     }
     case "file": {
       const config = tileConfigSchemas.file.safeParse(raw.config);
@@ -230,6 +249,8 @@ export function parsePublicScreen(data: unknown): PublicScreen {
       openingHours: profile.opening_hours as OpeningHours | null,
       timezone: profile.timezone,
       verified: profile.verified,
+      bar: profile.bar,
+      showcase: profile.showcase ?? null,
     },
     screen,
     tiles: value.tiles.map(toPublicTile).filter((t): t is PublicTile => t !== null),

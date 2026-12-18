@@ -18,6 +18,38 @@ export function isAllowedHttpsUrl(value: string): boolean {
 const httpsUrl = z.string().refine(isAllowedHttpsUrl, "Solo indirizzi https");
 const localized = z.record(z.string(), z.string().min(1));
 
+/** Pulsante di una scheda: https, tel, mailto o una schermata DonkeyTap (/p/{slug}). */
+export function isAllowedButtonHref(value: string): boolean {
+  if (value.length > 2000) return false;
+  if (value.startsWith("tel:")) return PHONE.test(value.slice(4));
+  if (value.startsWith("mailto:")) return EMAIL.test(value.slice(7));
+  if (value.startsWith("/")) return /^\/p\/[a-z0-9-]{1,40}$/.test(value);
+  return isAllowedHttpsUrl(value);
+}
+
+const panelButton = z.object({
+  label: localized,
+  href: z.string().refine(isAllowedButtonHref, "Pulsante non ammesso"),
+});
+
+// Stessa regola del database: niente caratteri di controllo, lunghezze per protezione.
+const NO_CONTROL = /^[^\u0000-\u001f\u007f]*$/;
+const wifi = z
+  .object({
+    ssid: z.string().min(1).max(32).regex(NO_CONTROL),
+    password: z.string().max(63).regex(NO_CONTROL).optional().default(""),
+    security: z.enum(["WPA", "WEP", "nopass"]),
+  })
+  .refine(
+    (w) =>
+      w.security === "WPA"
+        ? w.password.length >= 8
+        : w.security === "WEP"
+          ? w.password.length >= 5 && w.password.length <= 26
+          : w.password === "",
+    "Password non valida per la protezione scelta",
+  );
+
 export const tileConfigSchemas = {
   link: z.object({ url: httpsUrl }),
   contact: z.discriminatedUnion("kind", [
@@ -26,7 +58,8 @@ export const tileConfigSchemas = {
     z.object({ kind: z.literal("email"), value: z.string().max(254).regex(EMAIL) }),
     z.object({ kind: z.literal("map"), value: z.string().min(1).max(300), url: httpsUrl.optional() }),
   ]),
-  panel: z.object({ body: localized }),
+  panel: z.object({ body: localized, buttons: z.array(panelButton).max(3).optional() }),
+  wifi,
   file: z.object({
     url: z
       .string()

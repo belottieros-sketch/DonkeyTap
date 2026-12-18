@@ -22,7 +22,16 @@
     "offline": "Sei offline: alcuni pulsanti potrebbero non funzionare.",
     "page": "Pagina {page} di {total}",
     "pages": "Pagine di icone",
-    "brand": "Crea la tua pagina con DonkeyTap"
+    "brand": "Crea la tua pagina con DonkeyTap",
+    "showcaseOf": "di {name}",
+    "save": "Salva",
+    "saveTitle": "Salva {name}",
+    "close": "Chiudi",
+    "savePhone": "Salva nel telefono",
+    "savePhoneHint": "Solo il contatto, senza account",
+    "saveApp": "Salva tutto in DonkeyTap",
+    "saveAppHint": "Nella tua rubrica, per ritrovarlo più tardi · registrazione gratuita",
+    "saveAppSoon": "In arrivo"
   },
   "status": {
     "loading": "Caricamento…",
@@ -39,5 +48,17 @@
     "title": "Crea la tua pagina",
     "lead": "La tua schermata a icone, sul telefono dei tuoi clienti con un QR. Senza app da scaricare.",
     "soon": "La registrazione arriva presto."
+  },
+  "wifi": {
+    "network": "Rete",
+    "password": "Password",
+    "open": "Senza password",
+    "copy": "Copia la password",
+    "copied": "Password copiata",
+    "copyFailed": "Non è stato possibile copiarla: scrivila a mano",
+    "step1": "Tocca «Copia la password»",
+    "step2": "Apri Impostazioni › Wi‑Fi",
+    "step3": "Scegli {ssid} e incolla la password",
+    "step3Open": "Scegli {ssid}"
   }
 }

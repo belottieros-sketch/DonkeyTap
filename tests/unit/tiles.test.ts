@@ -92,3 +92,31 @@ describe("servizi senza logo ufficiale", () => {
     expect(tile?.icon).toBe("shopping-bag");
   });
 });
+
+// C4: Wi-Fi vero; schede con pulsanti (Prenota, Come arrivare, guida della casa).
+describe("Wi-Fi e pulsanti delle schede", () => {
+  const base = { id: "00000000-0000-4000-8000-000000000001", label: { es: "x" }, icon: "wifi", color: null, in_action_bar: true };
+
+  it("il Wi-Fi diventa una scheda con rete e password, mai nella barra", () => {
+    const tile = toPublicTile({ ...base, type: "wifi", config: { ssid: "Casa_5G", password: "segreta-123", security: "WPA" } });
+    expect(tile?.inActionBar).toBe(false);
+    expect(tile?.action).toEqual({ kind: "wifi", ssid: "Casa_5G", password: "segreta-123", security: "WPA" });
+    expect(toPublicTile({ ...base, type: "wifi", config: { ssid: "Casa", password: "corta", security: "WPA" } })).toBeNull();
+    expect(toPublicTile({ ...base, type: "wifi", config: { ssid: "Casa", security: "nopass" } })?.action).toMatchObject({ password: "" });
+    expect(tileConfigSchemas.wifi.safeParse({ ssid: "a\nb", password: "segreta-123", security: "WPA" }).success).toBe(false);
+  });
+
+  it("pulsanti solo https, tel, mailto o /p/{slug}; al massimo 3", () => {
+    const panel = (buttons: unknown) => toPublicTile({ ...base, icon: "bed", type: "panel", config: { body: { es: "Casa" }, buttons } });
+    const ok = { label: { es: "Reservar" }, href: "https://example.com/r" };
+    expect(panel([ok, { label: { es: "Guía" }, href: "/p/casa-del-sol" }])?.action).toMatchObject({
+      kind: "panel",
+      buttons: [ok, { label: { es: "Guía" }, href: "/p/casa-del-sol" }],
+    });
+    expect(panel([ok, ok, ok, ok])).toBeNull();
+    for (const href of ["javascript:alert(1)", "http://x.com", "/p/../admin", "/admin", "tel:123"]) {
+      expect(panel([{ label: { es: "X" }, href }])).toBeNull();
+    }
+    expect(panel(undefined)?.action).toMatchObject({ kind: "panel", buttons: [] });
+  });
+});

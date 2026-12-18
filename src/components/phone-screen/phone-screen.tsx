@@ -1,4 +1,4 @@
-import { ArrowLeft, BadgeCheck, Clock, Megaphone } from "lucide-react";
+import { ArrowLeft, BadgeCheck, Clock, Copy, Megaphone } from "lucide-react";
 import { io } from "next/cache";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
@@ -10,7 +10,7 @@ import type { PublicProfile, PublicScreen, PublicTile } from "@/lib/public-scree
 import { paginate } from "@/lib/screen/pages";
 import { screenThemeCss } from "@/lib/theme/screen-theme";
 
-import { BrandSplash, LanguageSwitcher, OfflineBanner, PageScroller, ShareButton } from "./client-parts";
+import { BrandSplash, CopyButton, LanguageSwitcher, OfflineBanner, PageScroller, SaveButton, ShareButton } from "./client-parts";
 import { TileGradients, TileIcon } from "./tile-icon";
 
 /*
@@ -154,6 +154,13 @@ function Widget({ ctx }: { ctx: Ctx }) {
           ) : null}
         </h1>
         <Text value={profile.tagline} ctx={ctx} as="p" className="dt-break dt-on-muted mt-0.5 text-[13px] leading-snug" />
+        {profile.showcase ? (
+          <p className="mt-0.5">
+            <Link href={`/p/${profile.showcase.slug}${ctx.query}`} className="dt-showcase dt-break" data-testid="showcase-link">
+              {ctx.t("screen.showcaseOf", { name: plain(profile.showcase.name, ctx) })}
+            </Link>
+          </p>
+        ) : null}
         {profile.openingHours ? (
           <Suspense fallback={<p className="h-5" />}>
             <OpeningStatus ctx={ctx} />
@@ -185,6 +192,7 @@ function Notice({ ctx }: { ctx: Ctx }) {
 function tileHref(tile: PublicTile, ctx: Ctx): { href: string; external: boolean } {
   switch (tile.action.kind) {
     case "panel":
+    case "wifi":
       return { href: `${ctx.basePath}/i/${tile.id}${ctx.query}`, external: false };
     case "file":
       return { href: tile.action.href, external: true };
@@ -242,7 +250,7 @@ function Tile({ tile, ctx }: { tile: PublicTile; ctx: Ctx }) {
         <a href={href} target="_blank" rel="noopener noreferrer" className="dt-tile" data-tile-type={tile.type}>
           {content}
         </a>
-      ) : tile.action.kind === "panel" ? (
+      ) : tile.action.kind === "panel" || tile.action.kind === "wifi" ? (
         <Link href={href} className="dt-tile" data-tile-type={tile.type}>
           {content}
         </Link>
@@ -347,8 +355,19 @@ function BrandSplashGate() {
   );
 }
 
+function OwnGlyph({ name }: { name: string }) {
+  return (
+    <span className="dt-glyph dt-glyph-sm dt-glyph-own">
+      <TileIcon name={name} colored className="dt-glyph-svg" />
+    </span>
+  );
+}
+
+/** Barra scelta dal titolare: contatti segnati, poi Salva e Condividi; al massimo 4 azioni. */
 function ActionBar({ ctx }: { ctx: Ctx }) {
-  const actions = ctx.data.tiles.filter((tile) => tile.inActionBar && tile.action.kind === "external").slice(0, 3);
+  const { bar } = ctx.data.profile;
+  const slots = 4 - (bar.save ? 1 : 0) - (bar.share ? 1 : 0);
+  const actions = ctx.data.tiles.filter((tile) => tile.inActionBar && tile.action.kind === "external").slice(0, slots);
   return (
     <nav aria-label={ctx.t("screen.actions")} className="dt-action-bar" data-testid="action-bar">
       {ctx.data.branding ? <BrandStrip ctx={ctx} /> : null}
@@ -369,21 +388,39 @@ function ActionBar({ ctx }: { ctx: Ctx }) {
             </li>
           );
         })}
-        <li className="relative min-w-0 flex-1">
-          <ShareButton
-            title={plain(ctx.data.profile.name, ctx)}
-            icon={
-              <span className="dt-glyph dt-glyph-sm dt-glyph-own">
-                <TileIcon name="share-2" colored className="dt-glyph-svg" />
-              </span>
-            }
-            labels={{
-              share: ctx.t("screen.share"),
-              copied: ctx.t("screen.linkCopied"),
-              failed: ctx.t("screen.shareFailed"),
-            }}
-          />
-        </li>
+        {bar.save ? (
+          <li className="min-w-0 flex-1">
+            <SaveButton
+              icon={<OwnGlyph name="user-plus" />}
+              phoneIcon={<OwnGlyph name="contact" />}
+              appIcon={<OwnGlyph name="star" />}
+              vcardHref={`/p/${ctx.data.profile.slug}/contatto?lang=${ctx.locale}`}
+              labels={{
+                save: ctx.t("screen.save"),
+                title: ctx.t("screen.saveTitle", { name: plain(ctx.data.profile.name, ctx) }),
+                close: ctx.t("screen.close"),
+                phone: ctx.t("screen.savePhone"),
+                phoneHint: ctx.t("screen.savePhoneHint"),
+                app: ctx.t("screen.saveApp"),
+                appHint: ctx.t("screen.saveAppHint"),
+                soon: ctx.t("screen.saveAppSoon"),
+              }}
+            />
+          </li>
+        ) : null}
+        {bar.share ? (
+          <li className="relative min-w-0 flex-1">
+            <ShareButton
+              title={plain(ctx.data.profile.name, ctx)}
+              icon={<OwnGlyph name="share-2" />}
+              labels={{
+                share: ctx.t("screen.share"),
+                copied: ctx.t("screen.linkCopied"),
+                failed: ctx.t("screen.shareFailed"),
+              }}
+            />
+          </li>
+        ) : null}
       </ul>
     </nav>
   );
@@ -423,7 +460,72 @@ export function PhoneScreen(ctx: Ctx) {
   );
 }
 
-export function PanelScreen({ tile, ...ctx }: Ctx & { tile: PublicTile & { action: { kind: "panel" } } }) {
+export type PanelTile = PublicTile & { action: { kind: "panel" } | { kind: "wifi" } };
+
+function PanelButtons({ tile, ctx }: { tile: PanelTile; ctx: Ctx }) {
+  if (tile.action.kind !== "panel" || tile.action.buttons.length === 0) return null;
+  return (
+    <div className="flex flex-col gap-2" data-testid="panel-buttons">
+      {tile.action.buttons.map((button, i) => {
+        const internal = button.href.startsWith("/p/");
+        const phoneOrMail = button.href.startsWith("tel:") || button.href.startsWith("mailto:");
+        const label = <Text value={button.label} ctx={ctx} />;
+        return internal ? (
+          <Link key={i} href={`${button.href}${ctx.query}`} className="dt-button" data-variant={i ? "soft" : undefined}>
+            {label}
+          </Link>
+        ) : (
+          <a
+            key={i}
+            href={button.href}
+            className="dt-button"
+            data-variant={i ? "soft" : undefined}
+            {...(phoneOrMail ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+          >
+            {label}
+            {phoneOrMail ? null : <span className="sr-only"> ({ctx.t("screen.newWindow")})</span>}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Wi-Fi (C4): rete e password con "Copia la password" e i passaggi per collegarsi. */
+function WifiCard({ tile, ctx }: { tile: PanelTile; ctx: Ctx }) {
+  if (tile.action.kind !== "wifi") return null;
+  const { ssid, password, security } = tile.action;
+  return (
+    <div className="flex flex-col gap-3" data-testid="wifi-card">
+      <dl className="dt-card">
+        <div className="dt-wifi-row">
+          <dt className="text-[var(--dt-muted)]">{ctx.t("wifi.network")}</dt>
+          <dd className="dt-break text-end font-semibold" data-testid="wifi-ssid">{ssid}</dd>
+        </div>
+        <div className="dt-wifi-row">
+          <dt className="text-[var(--dt-muted)]">{ctx.t("wifi.password")}</dt>
+          <dd className="dt-break text-end font-semibold" data-testid="wifi-password">
+            {security === "nopass" ? ctx.t("wifi.open") : password}
+          </dd>
+        </div>
+      </dl>
+      {security === "nopass" ? null : (
+        <CopyButton
+          value={password}
+          icon={<Copy aria-hidden="true" className="size-5" />}
+          labels={{ copy: ctx.t("wifi.copy"), copied: ctx.t("wifi.copied"), failed: ctx.t("wifi.copyFailed") }}
+        />
+      )}
+      <ol className="list-decimal space-y-1.5 ps-5 leading-relaxed">
+        {security === "nopass" ? null : <li>{ctx.t("wifi.step1")}</li>}
+        <li>{ctx.t("wifi.step2")}</li>
+        <li>{ctx.t(security === "nopass" ? "wifi.step3Open" : "wifi.step3", { ssid })}</li>
+      </ol>
+    </div>
+  );
+}
+
+export function PanelScreen({ tile, ...ctx }: Ctx & { tile: PanelTile }) {
   return (
     <ThemedFrame profile={ctx.data.profile} locale={ctx.locale}>
       <OfflineBanner message={ctx.t("screen.offline")} />
@@ -442,7 +544,11 @@ export function PanelScreen({ tile, ...ctx }: Ctx & { tile: PublicTile & { actio
             <Glyph tile={tile} />
             <Text value={tile.label} ctx={ctx} as="h1" className="dt-break text-2xl font-bold" />
           </div>
-          <Text value={tile.action.body} ctx={ctx} as="p" className="dt-card dt-break whitespace-pre-line p-4 leading-relaxed" />
+          {tile.action.kind === "panel" ? (
+            <Text value={tile.action.body} ctx={ctx} as="p" className="dt-card dt-break whitespace-pre-line p-4 leading-relaxed" />
+          ) : null}
+          <WifiCard tile={tile} ctx={ctx} />
+          <PanelButtons tile={tile} ctx={ctx} />
         </article>
       </main>
       <ActionBar ctx={ctx} />

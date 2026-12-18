@@ -22,7 +22,16 @@
     "offline": "Keine Verbindung: Einige Schaltflächen funktionieren eventuell nicht.",
     "page": "Seite {page} von {total}",
     "pages": "Symbolseiten",
-    "brand": "Erstelle deine Seite mit DonkeyTap"
+    "brand": "Erstelle deine Seite mit DonkeyTap",
+    "showcaseOf": "von {name}",
+    "save": "Speichern",
+    "saveTitle": "{name} speichern",
+    "close": "Schließen",
+    "savePhone": "Im Telefon speichern",
+    "savePhoneHint": "Nur der Kontakt, ohne Konto",
+    "saveApp": "Alles in DonkeyTap speichern",
+    "saveAppHint": "In deinem Adressbuch, um es später wiederzufinden · kostenlose Anmeldung",
+    "saveAppSoon": "Demnächst"
   },
   "status": {
     "loading": "Wird geladen…",
@@ -39,5 +48,17 @@
     "title": "Erstelle deine Seite",
     "lead": "Dein eigener Icon-Bildschirm, per QR-Code auf dem Handy deiner Kunden. Ohne App-Download.",
     "soon": "Die Anmeldung kommt bald."
+  },
+  "wifi": {
+    "network": "Netzwerk",
+    "password": "Passwort",
+    "open": "Ohne Passwort",
+    "copy": "Passwort kopieren",
+    "copied": "Passwort kopiert",
+    "copyFailed": "Kopieren nicht möglich: bitte von Hand eingeben",
+    "step1": "Tippe auf „Passwort kopieren“",
+    "step2": "Öffne Einstellungen › WLAN",
+    "step3": "Wähle {ssid} und füge das Passwort ein",
+    "step3Open": "Wähle {ssid}"
   }
 }

@@ -22,7 +22,16 @@
     "offline": "You're offline: some buttons may not work.",
     "page": "Page {page} of {total}",
     "pages": "Icon pages",
-    "brand": "Create your page with DonkeyTap"
+    "brand": "Create your page with DonkeyTap",
+    "showcaseOf": "by {name}",
+    "save": "Save",
+    "saveTitle": "Save {name}",
+    "close": "Close",
+    "savePhone": "Save to phone",
+    "savePhoneHint": "Just the contact, no account",
+    "saveApp": "Save everything in DonkeyTap",
+    "saveAppHint": "In your address book, to find it later · free sign-up",
+    "saveAppSoon": "Coming soon"
   },
   "status": {
     "loading": "Loading…",
@@ -39,5 +48,17 @@
     "title": "Create your page",
     "lead": "Your own icon screen, on your customers’ phones with a QR code. No app to download.",
     "soon": "Sign-up is coming soon."
+  },
+  "wifi": {
+    "network": "Network",
+    "password": "Password",
+    "open": "No password",
+    "copy": "Copy the password",
+    "copied": "Password copied",
+    "copyFailed": "Couldn't copy: type it in by hand",
+    "step1": "Tap “Copy the password”",
+    "step2": "Open Settings › Wi‑Fi",
+    "step3": "Choose {ssid} and paste the password",
+    "step3Open": "Choose {ssid}"
   }
 }

@@ -4,9 +4,9 @@ import { permanentRedirect } from "next/navigation";
 
 import { LOCALE_COOKIE, localized, pickLocale } from "@/lib/i18n/config";
 import { getTranslator } from "@/lib/i18n/translator";
-import { getPublicScreen, type PublicTile } from "@/lib/public-screen";
+import { getPublicScreen } from "@/lib/public-screen";
 
-import { PanelScreen, PhoneScreen } from "./phone-screen";
+import { PanelScreen, PhoneScreen, type PanelTile } from "./phone-screen";
 import { StatusScreen } from "./status-screens";
 
 type RouteParams = { slug: string; token?: string; tile?: string };
@@ -63,8 +63,8 @@ export async function ScreenRoute({
 
   if (tileId) {
     const tile = data.tiles.find(
-      (candidate): candidate is PublicTile & { action: { kind: "panel" } } =>
-        candidate.id === tileId && candidate.action.kind === "panel",
+      (candidate): candidate is PanelTile =>
+        candidate.id === tileId && (candidate.action.kind === "panel" || candidate.action.kind === "wifi"),
     );
     if (!tile) return <StatusScreen kind="not_found" locale={locale} t={t} />;
     return <PanelScreen {...ctx} tile={tile} />;

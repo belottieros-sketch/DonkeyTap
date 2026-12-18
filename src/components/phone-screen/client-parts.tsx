@@ -248,3 +248,144 @@ export function BrandSplash({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
+/* ------------------------------------------------------------------------ */
+/* Wi-Fi: copia della password (C4)                                          */
+/* ------------------------------------------------------------------------ */
+
+export function CopyButton({
+  value,
+  icon,
+  labels,
+}: {
+  value: string;
+  icon: ReactNode;
+  labels: { copy: string; copied: string; failed: string };
+}) {
+  const [feedback, setFeedback] = useState<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  async function copy() {
+    let message = labels.copied;
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      message = labels.failed;
+    }
+    setFeedback(message);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setFeedback(null), 2500);
+  }
+
+  return (
+    <>
+      <button type="button" onClick={copy} className="dt-button" data-testid="wifi-copy">
+        {icon}
+        <span>{labels.copy}</span>
+      </button>
+      <p role="status" aria-live="polite" className={feedback ? "dt-toast" : "sr-only"}>
+        {feedback}
+      </p>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+/* Salva (barra): contatto nel telefono o, con l'account (T5.5), in DonkeyTap */
+/* ------------------------------------------------------------------------ */
+
+export function SaveButton({
+  icon,
+  vcardHref,
+  phoneIcon,
+  appIcon,
+  labels,
+}: {
+  icon: ReactNode;
+  vcardHref: string;
+  phoneIcon: ReactNode;
+  appIcon: ReactNode;
+  labels: {
+    save: string;
+    title: string;
+    close: string;
+    phone: string;
+    phoneHint: string;
+    app: string;
+    appHint: string;
+    soon: string;
+  };
+}) {
+  const [open, setOpen] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
+  const first = useRef<HTMLAnchorElement>(null);
+
+  const close = useCallback(() => {
+    setOpen(false);
+    opener.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    first.current?.focus();
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, close]);
+
+  return (
+    <>
+      <button
+        ref={opener}
+        type="button"
+        onClick={() => setOpen(true)}
+        className="dt-action"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        data-testid="action-save"
+      >
+        {icon}
+        <span className="dt-action-label">{labels.save}</span>
+      </button>
+      {open ? (
+        <div className="dt-sheet-backdrop" onClick={close}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="dt-save-title"
+            className="dt-sheet"
+            data-testid="save-sheet"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h2 id="dt-save-title" className="dt-break text-xl font-bold">
+                {labels.title}
+              </h2>
+              <button type="button" onClick={close} className="dt-sheet-close">
+                {labels.close}
+              </button>
+            </div>
+            <a ref={first} href={vcardHref} download className="dt-option" data-testid="save-phone">
+              {phoneIcon}
+              <span>
+                <b>{labels.phone}</b>
+                <small>{labels.phoneHint}</small>
+              </span>
+            </a>
+            <div className="dt-option dt-option-main" aria-disabled="true" data-testid="save-app">
+              {appIcon}
+              <span>
+                <b>{labels.app}</b>
+                <small>{labels.appHint}</small>
+                <small className="dt-option-soon">{labels.soon}</small>
+              </span>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}
