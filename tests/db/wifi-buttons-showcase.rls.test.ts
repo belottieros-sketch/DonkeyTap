@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { adminClient, anonClient, createTestUser, deleteTestUser, type TestUser } from "./helpers";
+import { adminClient, anonClient, createTestUser, deleteTestUser, type TestUser, createOrganization } from "./helpers";
 
 // C4 (Wi-Fi con "Copia la password"), pulsanti nelle schede e G1 (vetrina della
 // casa). Permessi con due account: B non collega le case di A né la sua vetrina.
@@ -32,14 +32,14 @@ describe("RLS T1.5: Wi-Fi, pulsanti delle schede e vetrina", () => {
   beforeAll(async () => {
     a = await createTestUser("a");
     b = await createTestUser("b");
-    orgA = (await a.client.rpc("create_organization", { org_name: "Case A" })).data as string;
-    orgB = (await b.client.rpc("create_organization", { org_name: "Case B" })).data as string;
+    orgA = await createOrganization(a, "Case A");
+    orgB = await createOrganization(b, "Case B");
     houseA = await newProfile(a, orgA, houseSlug);
     showcaseA = await newProfile(a, orgA, showcaseSlug);
     profileB = await newProfile(b, orgB, `altra-${id}`);
     const screen = await a.client
       .from("screens")
-      .insert({ profile_id: houseA, name: "Principal", audience: "default" })
+      .insert({ profile_id: houseA, name: "Principal" })
       .select("id")
       .single();
     expect(screen.error).toBeNull();

@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { adminClient, anonClient, createTestUser, deleteTestUser, type TestUser } from "./helpers";
+import { adminClient, anonClient, createTestUser, deleteTestUser, type TestUser, createOrganization } from "./helpers";
 
 // T1.5: catalogo dei servizi (link_services) e raccolta di sfondi
 // (backgrounds), docs/PIANO-GRAFICA.md. Configurazione leggibile da tutti,
@@ -19,7 +19,7 @@ describe("RLS T1.5: servizi e sfondi", () => {
   beforeAll(async () => {
     a = await createTestUser("a");
     b = await createTestUser("b");
-    orgA = (await a.client.rpc("create_organization", { org_name: "Bar A" })).data as string;
+    orgA = await createOrganization(a, "Bar A");
 
     const profile = await a.client
       .from("profiles")
@@ -31,7 +31,7 @@ describe("RLS T1.5: servizi e sfondi", () => {
 
     const screen = await a.client
       .from("screens")
-      .insert({ profile_id: profileA, name: "Principal", audience: "default" })
+      .insert({ profile_id: profileA, name: "Principal" })
       .select("id")
       .single();
     expect(screen.error).toBeNull();

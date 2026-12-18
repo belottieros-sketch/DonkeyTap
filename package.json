@@ -13,7 +13,7 @@
     "test:db": "vitest run --project db",
     "e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm test && npm run e2e",
-    "db:start": "supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,storage-api,postgres-meta,supavisor",
+    "db:start": "supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,postgres-meta,supavisor",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "env:local": "node scripts/env-local.mjs",

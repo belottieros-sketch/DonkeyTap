@@ -77,20 +77,17 @@ values ('vecchia-trattoria', '00000000-0000-4000-8000-000000000101');
 -- Schermate
 -- ---------------------------------------------------------------------------
 
-insert into public.screens (id, profile_id, name, audience, access_token, notice) values
-  ('00000000-0000-4000-8000-000000000201', '00000000-0000-4000-8000-000000000101', 'Principal', 'default', null,
+insert into public.screens (id, profile_id, name, notice) values
+  ('00000000-0000-4000-8000-000000000201', '00000000-0000-4000-8000-000000000101', 'Principal',
    '{"es":"Hoy: risotto de marisco y tiramisú casero","en":"Today: seafood risotto and homemade tiramisu","it":"Oggi: risotto ai frutti di mare e tiramisù della casa","de":"Heute: Meeresfrüchte-Risotto und hausgemachtes Tiramisu","ru":"Сегодня: ризотто с морепродуктами и домашний тирамису"}'),
-  ('00000000-0000-4000-8000-000000000202', '00000000-0000-4000-8000-000000000102', 'Plataformas', 'default', null, null),
-  -- Token fisso solo per l'esempio; i token veri li genera il database.
-  ('00000000-0000-4000-8000-000000000203', '00000000-0000-4000-8000-000000000102', 'Huéspedes directos', 'direct_guest',
-   'esempio-ospiti-diretti-atlantico', null),
-  ('00000000-0000-4000-8000-000000000204', '00000000-0000-4000-8000-000000000103', 'Principal', 'default', null,
+  ('00000000-0000-4000-8000-000000000202', '00000000-0000-4000-8000-000000000102', 'Plataformas', null),
+  ('00000000-0000-4000-8000-000000000204', '00000000-0000-4000-8000-000000000103', 'Principal',
    '{"es":"Corte de agua programado el martes de 9:00 a 12:00 en el centro","en":"Planned water outage on Tuesday 9:00–12:00 in the centre","de":"Geplante Wasserabschaltung am Dienstag 9–12 Uhr im Zentrum"}'),
-  ('00000000-0000-4000-8000-000000000205', '00000000-0000-4000-8000-000000000104', 'Principale', 'default', null, null),
-  ('00000000-0000-4000-8000-000000000206', '00000000-0000-4000-8000-000000000105', 'Principal', 'default', null, null),
-  ('00000000-0000-4000-8000-000000000207', '00000000-0000-4000-8000-000000000106', 'Principal', 'default', null, null),
-  ('00000000-0000-4000-8000-000000000208', '00000000-0000-4000-8000-000000000107', 'Principal', 'default', null, null),
-  ('00000000-0000-4000-8000-000000000209', '00000000-0000-4000-8000-000000000108', 'Principal', 'default', null, null);
+  ('00000000-0000-4000-8000-000000000205', '00000000-0000-4000-8000-000000000104', 'Principale', null),
+  ('00000000-0000-4000-8000-000000000206', '00000000-0000-4000-8000-000000000105', 'Principal', null),
+  ('00000000-0000-4000-8000-000000000207', '00000000-0000-4000-8000-000000000106', 'Principal', null),
+  ('00000000-0000-4000-8000-000000000208', '00000000-0000-4000-8000-000000000107', 'Principal', null),
+  ('00000000-0000-4000-8000-000000000209', '00000000-0000-4000-8000-000000000108', 'Principal', null);
 
 -- ---------------------------------------------------------------------------
 -- Icone
@@ -144,18 +141,6 @@ insert into public.tiles (screen_id, position, type, icon, color, in_action_bar,
   ('00000000-0000-4000-8000-000000000202', 60, 'panel', 'compass', '#15803d', false,
    '{"es":"Consejos","en":"Local tips","it":"Consigli","de":"Ausflugstipps","ru":"Достопримечательности"}',
    '{"body":{"en":"Beach 5 minutes on foot.\nSupermarket open until 22:00.\nSunset viewpoint: 15 minutes by car.","es":"Playa a 5 minutos a pie.\nSupermercado abierto hasta las 22:00.\nMirador para el atardecer: 15 minutos en coche.","it":"Spiaggia a 5 minuti a piedi.\nSupermercato aperto fino alle 22:00.\nBelvedere per il tramonto: 15 minuti in auto.","de":"Strand 5 Minuten zu Fuß.\nSupermarkt bis 22:00 Uhr geöffnet.\nAussichtspunkt für den Sonnenuntergang: 15 Minuten mit dem Auto.","ru":"Пляж в 5 минутах пешком.\nСупермаркет открыт до 22:00.\nСмотровая площадка для заката: 15 минут на машине."}}');
-
--- Casa Atlántico: schermata Ospiti diretti (solo dal proprio QR).
-insert into public.tiles (screen_id, position, type, icon, color, in_action_bar, label, config) values
-  ('00000000-0000-4000-8000-000000000203', 10, 'panel', 'key-round', null, false,
-   '{"es":"Llegada","en":"Check-in","it":"Arrivo","de":"Anreise","ru":"Заезд"}',
-   '{"body":{"en":"Welcome back! Check-in from 15:00, same key box as before.","es":"¡Bienvenido de nuevo! Entrada desde las 15:00, misma caja de llaves.","it":"Bentornato! Arrivo dalle 15:00, stessa cassetta delle chiavi.","de":"Willkommen zurück! Anreise ab 15:00 Uhr, gleicher Schlüsselkasten.","ru":"С возвращением! Заезд с 15:00, та же ключница."}}'),
-  ('00000000-0000-4000-8000-000000000203', 20, 'contact', 'message-circle', '#15803d', true,
-   '{"es":"WhatsApp","en":"WhatsApp","it":"WhatsApp","de":"WhatsApp","ru":"WhatsApp"}',
-   '{"kind":"whatsapp","value":"+34600000002"}'),
-  ('00000000-0000-4000-8000-000000000203', 30, 'link', 'calendar-check', null, false,
-   '{"es":"Reservar","en":"Book","it":"Prenota","de":"Buchen","ru":"Забронировать"}',
-   '{"url":"https://example.com/casa-atlantico"}');
 
 -- Comune di Esempio
 insert into public.tiles (screen_id, position, type, icon, color, in_action_bar, label, config) values

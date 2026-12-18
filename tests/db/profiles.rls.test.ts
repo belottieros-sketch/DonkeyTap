@@ -2,11 +2,11 @@ import { randomUUID } from "node:crypto";
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { adminClient, anonClient, createTestUser, deleteTestUser, type TestUser } from "./helpers";
+import { adminClient, anonClient, createTestUser, deleteTestUser, type TestUser, createOrganization } from "./helpers";
 
 // T1: profili, schermate e icone. Test dei permessi con due account
 // (CLAUDE.md, "Come lavorare" punto 3) e della funzione pubblica
-// get_public_screen (C3: la schermata Ospiti diretti solo dal proprio token).
+// get_public_screen (una sola schermata per profilo, C2).
 describe("RLS T1: profili, schermate, icone e schermata pubblica", () => {
   let a: TestUser;
   let b: TestUser;
@@ -14,15 +14,13 @@ describe("RLS T1: profili, schermate, icone e schermata pubblica", () => {
   let orgB: string;
   let profileA: string;
   let screenA: string;
-  let directScreenA: string;
-  let directToken: string;
   const slug = `prova-${randomUUID().slice(0, 8)}`;
 
   beforeAll(async () => {
     a = await createTestUser("a");
     b = await createTestUser("b");
-    orgA = (await a.client.rpc("create_organization", { org_name: "Casa A" })).data as string;
-    orgB = (await b.client.rpc("create_organization", { org_name: "Casa B" })).data as string;
+    orgA = await createOrganization(a, "Casa A");
+    orgB = await createOrganization(b, "Casa B");
 
     const profile = await a.client
       .from("profiles")
@@ -41,21 +39,17 @@ describe("RLS T1: profili, schermate, icone e schermata pubblica", () => {
 
     const screens = await a.client
       .from("screens")
-      .insert([
-        { profile_id: profileA, name: "Plataformas", audience: "default" },
-        { profile_id: profileA, name: "Huéspedes directos", audience: "direct_guest" },
-      ])
-      .select("id, audience, access_token");
+      .insert({ profile_id: profileA, name: "Principal" })
+      .select("id");
     expect(screens.error).toBeNull();
-    screenA = screens.data!.find((s) => s.audience === "default")!.id;
-    const direct = screens.data!.find((s) => s.audience === "direct_guest")!;
-    directScreenA = direct.id;
-    directToken = direct.access_token as string;
-    expect(directToken).toMatch(/^[A-Za-z0-9_-]{32}$/);
+    screenA = screens.data![0].id;
+
+    // C2: una sola schermata per profilo.
+    const second = await a.client.from("screens").insert({ profile_id: profileA, name: "Seconda" });
+    expect(second.error).not.toBeNull();
 
     const tiles = await a.client.from("tiles").insert([
       { screen_id: screenA, type: "panel", icon: "key-round", label: { es: "Llegada" }, config: { body: { es: "Desde las 15:00" } } },
-      { screen_id: directScreenA, type: "link", icon: "calendar-check", label: { es: "Reservar" }, config: { url: "https://example.com/reserva" } },
     ]);
     expect(tiles.error).toBeNull();
   });
@@ -109,7 +103,7 @@ describe("RLS T1: profili, schermate, icone e schermata pubblica", () => {
       name: { es: "Intruso" },
     });
     expect(profile.error).not.toBeNull();
-    const screen = await b.client.from("screens").insert({ profile_id: profileA, name: "Intrusa", audience: "direct_guest" });
+    const screen = await b.client.from("screens").insert({ profile_id: profileA, name: "Intrusa" });
     expect(screen.error).not.toBeNull();
     const tile = await b.client.from("tiles").insert({
       screen_id: screenA, type: "link", icon: "globe", label: { es: "Spam" }, config: { url: "https://example.com" },
@@ -144,7 +138,7 @@ describe("RLS T1: profili, schermate, icone e schermata pubblica", () => {
     expect(data).toEqual({ status: "not_found" });
   });
 
-  it("pubblicato: senza token solo la schermata Piattaforme (C3)", async () => {
+  it("pubblicato: la schermata arriva ai visitatori senza campi interni", async () => {
     const publish = await a.client.from("profiles").update({ status: "published" }).eq("id", profileA);
     expect(publish.error).toBeNull();
 
@@ -154,19 +148,8 @@ describe("RLS T1: profili, schermate, icone e schermata pubblica", () => {
     expect(data.screen.noindex).toBe(true);
     expect(data.tiles.map((t: { label: { es: string } }) => t.label.es)).toEqual(["Llegada"]);
     // Nessun campo interno nella risposta pubblica.
-    expect(JSON.stringify(data)).not.toContain(directToken);
     expect(data.profile).not.toHaveProperty("organization_id");
     expect(data.profile).not.toHaveProperty("id");
-  });
-
-  it("Ospiti diretti solo con il proprio token; un token sbagliato non apre nulla", async () => {
-    const ok = await anonClient().rpc("get_public_screen", { p_slug: slug, p_token: directToken });
-    expect(ok.data.screen.id).toBe(directScreenA);
-    const wrong = await anonClient().rpc("get_public_screen", { p_slug: slug, p_token: "x".repeat(32) });
-    expect(wrong.data).toEqual({ status: "not_found" });
-    // Il token di un profilo non apre schermate di un altro profilo.
-    const other = await anonClient().rpc("get_public_screen", { p_slug: "trattoria-del-molo", p_token: directToken });
-    expect(other.data).toEqual({ status: "not_found" });
   });
 
   it("le icone nascoste non arrivano ai visitatori", async () => {

@@ -228,7 +228,7 @@
 
     "rate_limit": {
       // Number of emails that can be sent per hour. Requires auth.email.smtp to be enabled.
-      "email_sent": 2,
+      "email_sent": 100,
       // Number of SMS messages that can be sent per hour. Requires auth.sms to be enabled.
       "sms_sent": 30,
       // Number of anonymous sign-ins that can be made per hour per IP address. Requires enable_anonymous_sign_ins = true.
@@ -270,6 +270,12 @@
       "otp_length": 6,
       // Number of seconds before the email OTP expires (defaults to 1 hour).
       "otp_expiry": 3600,
+      // T2: l'accesso usa un codice di 6 cifre, non il link. Online lo stesso
+      // testo va incollato in Authentication → Emails (Magic link e Confirm signup).
+      "template": {
+        "magic_link": { "subject": "DonkeyTap: {{ .Token }}", "content_path": "./supabase/templates/codice-accesso.html" },
+        "confirmation": { "subject": "DonkeyTap: {{ .Token }}", "content_path": "./supabase/templates/codice-accesso.html" }
+      },
 
       // Use a production-ready SMTP server
       // "smtp": {

@@ -3,6 +3,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   adminClient,
   anonClient,
+  contractVersion,
+  createInviteCode,
   createTestUser,
   deleteTestUser,
   type TestUser,
@@ -18,8 +20,10 @@ describe("RLS T0: organizzazioni e impostazioni utente", () => {
   beforeAll(async () => {
     a = await createTestUser("a");
     b = await createTestUser("b");
-    const { data, error } = await a.client.rpc("create_organization", {
-      org_name: "Ristorante di prova A",
+    const { data, error } = await a.client.rpc("start_organization", {
+      p_invite: await createInviteCode(),
+      p_name: "Ristorante di prova A",
+      p_contract_version: await contractVersion(),
     });
     expect(error).toBeNull();
     orgA = data as string;

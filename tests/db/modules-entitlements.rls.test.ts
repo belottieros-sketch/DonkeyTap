@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { adminClient, anonClient, createTestUser, deleteTestUser, type TestUser } from "./helpers";
+import { adminClient, anonClient, createTestUser, deleteTestUser, type TestUser, createOrganization } from "./helpers";
 
 // T1.5: moduli a pagamento (modules) e moduli accesi per profilo
 // (entitlements), docs/PIANO-GRAFICA.md. Il catalogo è leggibile da tutti; il
@@ -20,7 +20,7 @@ describe("RLS T1.5: moduli ed entitlements", () => {
   beforeAll(async () => {
     a = await createTestUser("a");
     b = await createTestUser("b");
-    orgA = (await a.client.rpc("create_organization", { org_name: "Bar A" })).data as string;
+    orgA = await createOrganization(a, "Bar A");
 
     const profile = await a.client
       .from("profiles")
@@ -30,7 +30,7 @@ describe("RLS T1.5: moduli ed entitlements", () => {
     expect(profile.error).toBeNull();
     profileA = profile.data!.id;
 
-    const screen = await a.client.from("screens").insert({ profile_id: profileA, name: "Principal", audience: "default" });
+    const screen = await a.client.from("screens").insert({ profile_id: profileA, name: "Principal" });
     expect(screen.error).toBeNull();
     await a.client.from("profiles").update({ status: "published" }).eq("id", profileA);
 

@@ -42,3 +42,32 @@ export async function createTestUser(label: string): Promise<TestUser> {
 export async function deleteTestUser(user: TestUser | undefined) {
   if (user) await adminClient().auth.admin.deleteUser(user.id);
 }
+
+const INVITE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+/** Codice d'invito nuovo, creato con la chiave segreta (come farebbe l'admin). */
+export async function createInviteCode(maxUses = 1, expiresAt: string | null = null): Promise<string> {
+  const pick = () => Array.from({ length: 4 }, () => INVITE_ALPHABET[Math.floor(Math.random() * 32)]).join("");
+  const code = `${pick()}-${pick()}-${pick()}`;
+  const { error } = await adminClient().from("invite_codes").insert({ code, max_uses: maxUses, expires_at: expiresAt });
+  if (error) throw error;
+  return code;
+}
+
+/** Versione in vigore del contratto dei titolari (C3). */
+export async function contractVersion(): Promise<number> {
+  const { data, error } = await anonClient().rpc("current_legal_version", { p_key: "owner_contract" });
+  if (error) throw error;
+  return data as number;
+}
+
+/** Organizzazione nuova con `user` titolare, passando da invito e contratto (T2). */
+export async function createOrganization(user: TestUser, name: string): Promise<string> {
+  const { data, error } = await user.client.rpc("start_organization", {
+    p_invite: await createInviteCode(),
+    p_name: name,
+    p_contract_version: await contractVersion(),
+  });
+  if (error || !data) throw error ?? new Error("Organizzazione non creata");
+  return data as string;
+}
