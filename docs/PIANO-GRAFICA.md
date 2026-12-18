@@ -11,7 +11,7 @@
 5. **Icone stile app vere:** fondo del colore del marchio con simbolo bianco, oppure fondo bianco con logo colorato.
 6. **Marchi senza logo ufficiale disponibile** (Amazon, TheFork, Babbel, Yandex Music, Ask.fm, Trovo): icona generica con il nome, finché Eros non fornisce il file (elenco in `docs/ICONE-DA-FORNIRE.md`).
 7. **Stile scelto: A · Vetro** (riquadro in alto e barra in basso trasparenti e sfocati sopra lo sfondo), dopo la pagina di confronto con tre varianti.
-8. **Icone nostre piatte** (a linea, un colore, nel colore del profilo), niente 3D. I loghi dei marchi seguono l'icona ufficiale di ogni app: colori, fondo e grandezza del simbolo per marchio; Google, Maps e Gmail a colori dai file ufficiali.
+8. **Icone nostre piatte a colori:** ogni icona con la sua sfumatura, su piastrella bianca di giorno; di notte (telefono in modalità scura) riquadro, barra e piastrelle in vetro scuro. Niente 3D. I loghi dei marchi seguono l'icona ufficiale di ogni app: colori, fondo e grandezza del simbolo per marchio; Google, Maps e Gmail a colori dai file ufficiali.
 
 ## Catalogo dei servizi
 
@@ -36,3 +36,7 @@ Negli screenshot ci sono circa 75 servizi in 8 gruppi (più usati, contatto, soc
 2. Nella variante scelta: griglia 4×6 a pagine con i puntini, widget in alto, sfondi della raccolta, loghi dei servizi, icone nostre per le funzioni.
 3. Migrazione con il catalogo `link_services`, la raccolta di sfondi e i dati di esempio aggiornati.
 4. Test aggiornati: nessuno scorrimento orizzontale della pagina a 360 px (le pagine di icone scorrono dentro la griglia), russo, contrasto dei nomi sopra la foto di sfondo, aree toccabili, pagine sfogliabili anche da tastiera e lettore di schermo, "riduci movimento".
+
+## Sfondi gratuiti (2026-12-18)
+
+11 foto fornite da Eros, ritagliate (senza la cornice del telefono dei mockup) e convertite in WebP in `assets/backgrounds/`: spiaggia-tramonto, dune, valle-tramonto, cielo-rosso, mare-di-nuvole, montagne-alba, strada-deserto, montagne-rosse, luna-rossa, luna-rossa-notte, foresta-notte. Fonte e licenza da indicare.
