@@ -64,6 +64,7 @@ Negli screenshot ci sono circa 75 servizi in 8 gruppi (più usati, contatto, soc
 - **Catalogo completo degli screenshot:** 74 servizi. Amazon (serve il permesso scritto), Babbel, Yandex Music, Ask.fm e Trovo sono nel catalogo con l'icona generica (`icon` null) finché non arriva il file ufficiale. Esclusi Skype (chiuso nel 2025) e i marchi Apple.
 - **Limite:** Flickr è in un solo colore (manca il puntino rosa), come tutti i marchi presi da Simple Icons.
 - **Sfondi premium:** colonna `premium`; finché non esistono i moduli a pagamento li assegna solo l'admin.
+- **Forma delle icone:** una sola, con angoli arrotondati, in tutti i profili e su tutti gli sfondi (decisione di Eros, 2026-12-18); il tema decide solo il colore d'accento.
 - **Colore scelto dal titolare per un'icona (`tiles.color`):** nello stile Vetro non si usa, perché ogni icona nostra ha il suo gradiente. Da confermare con Eros.
 - **Fondo sotto la foto:** scuro (o chiaro per le foto chiare), visibile mentre la foto si carica; tiene leggibili i testi anche senza foto.
 - **Test:** pagine con puntini e frecce, sfondo e tono, loghi (file esistenti, Amazon assente), vetro scuro di notte; permessi delle nuove tabelle con due account; nessuno scorrimento orizzontale a 360 px in 5 lingue; axe WCAG 2.2 AA.

@@ -104,6 +104,15 @@ test.describe("T1: struttura e accessibilità", () => {
 });
 
 test.describe("T1.5: stile Vetro", () => {
+  test("stessa forma delle icone in tutti i profili", async ({ page }) => {
+    const radii = new Set<string>();
+    for (const slug of ["trattoria-del-molo", "comune-di-esempio", "laura-esempio", "solar-esempio"]) {
+      await openScreen(page, `/p/${slug}?lang=it`);
+      radii.add(await page.locator(".dt-glyph").first().evaluate((el) => getComputedStyle(el).borderRadius));
+    }
+    expect(radii.size).toBe(1);
+  });
+
   test("pagine da sfogliare: puntini, frecce della tastiera, 24 icone al massimo", async ({ page }) => {
     await openScreen(page, "/p/trattoria-del-molo?lang=it");
     const grid = page.getByTestId("tile-grid");
