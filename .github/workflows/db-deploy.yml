@@ -89,3 +89,13 @@ jobs:
       # quindi lo si esegue sempre, in un'unica transazione.
       - name: Ricarica i dati di esempio
         run: psql "$DB_URL" --single-transaction -v ON_ERROR_STOP=1 -q -f supabase/seed.sql
+
+      # Demo di clienti reali con il loro consenso (supabase/demo/*.sql), solo
+      # sul Supabase di prova; ogni file si può rieseguire.
+      - name: Carica le demo
+        run: |
+          for f in supabase/demo/*.sql; do
+            [ -e "$f" ] || continue
+            echo "Demo: $f"
+            psql "$DB_URL" --single-transaction -v ON_ERROR_STOP=1 -q -f "$f"
+          done

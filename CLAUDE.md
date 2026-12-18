@@ -196,6 +196,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Configurazione | tipi, categorie, temi, modelli nella migrazione `…_t1_configuration_data.sql` |
 | Servizi e sfondi (T1.5) | tabelle `link_services` e `backgrounds` (migrazioni `…_t15_*`); file in `public/brand/` (generati da `scripts/brand-icons.mjs`, originali e fonti in `assets/brand-originals/`) e `public/sfondi/` (da `assets/backgrounds/`) |
 | Esempi | `supabase/seed.sql`, dati inventati; `npm run db:reset` li ricarica |
+| Demo di clienti reali | `supabase/demo/*.sql` (oggi Borza Holidays: `/p/borza-holidays` e `/p/borza-casa-del-sol`), dati pubblici con il consenso di Eros; il CI le carica sul Supabase di prova dopo il seed; in locale `psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -f supabase/demo/borza.sql` |
 
 - Lingua del visitatore: `?lang=xx`, poi cookie tecnico `dt_lang`, poi browser, poi lingua predefinita del profilo.
 - La barra in basso ha al massimo 3 icone di contatto del titolare più Condividi (limite nel database). Salva arriva in T5.
