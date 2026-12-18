@@ -199,7 +199,10 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Demo di clienti reali | `supabase/demo/*.sql` (oggi Borza Holidays: `/p/borza-holidays` e `/p/borza-casa-del-sol`), dati pubblici con il consenso di Eros; il CI le carica sul Supabase di prova dopo il seed; in locale `psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -f supabase/demo/borza.sql` |
 
 - Lingua del visitatore: `?lang=xx`, poi cookie tecnico `dt_lang`, poi browser, poi lingua predefinita del profilo.
-- La barra in basso ha al massimo 3 icone di contatto del titolare più Condividi (limite nel database). Salva arriva in T5.
+- La barra in basso la sceglie il titolare: al massimo 4 azioni tra i contatti segnati (`tiles.in_action_bar`), Salva e Condividi (`profiles.bar_save`, `bar_share`, di partenza accesi); il limite lo controlla il database.
+- Salva (anticipo di T5): scheda con "Salva nel telefono" (file contatto da `/p/{slug}/contatto`, `src/lib/vcard.ts`, mai codici Wi-Fi o testi delle schede) e "Salva tutto in DonkeyTap" (in arrivo con T5.5).
+- Icona Wi-Fi (C4, tipo `wifi`): rete, password e protezione; la scheda ha "Copia la password" e i passaggi. Le schede (`panel`) possono avere fino a 3 pulsanti (https, tel, mailto o `/p/{slug}`).
+- Vetrina (G1, primo pezzo): `profiles.showcase_profile_id` (stessa organizzazione); il riquadro della casa mostra "di {vetrina}" e porta lì.
 - Icone nostre: elenco e gradienti in `src/components/phone-screen/tile-icon.tsx`. Un'icona con `tiles.service` mostra il logo del servizio.
 - Loghi: solo file ufficiali e marchi con uso consentito. Senza file (o, per Amazon, senza permesso scritto) il servizio ha `icon` null e mostra l'icona generica.
 - Moduli a pagamento: catalogo in `modules` (prezzi nel database), moduli accesi per profilo in `entitlements` (li accende solo l'admin; con Stripe, in Fase 2, il webhook). `public.profile_has_module(profilo, chiave)` dice se un modulo vale oggi.

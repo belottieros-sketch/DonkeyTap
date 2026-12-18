@@ -261,3 +261,9 @@ insert into public.tiles (screen_id, position, type, icon, service, label, confi
 -- marchio DonkeyTap); gli altri esempi sono nella versione gratuita.
 insert into public.entitlements (profile_id, module_key, origin)
 select id, 'no_branding', 'admin' from public.profiles where slug = 'solar-esempio';
+
+-- T1.5 (C4): Wi-Fi vero della Casa Atlántico, con "Copia la password". Dati inventati.
+insert into public.tiles (screen_id, position, type, icon, label, config) values
+  ('00000000-0000-4000-8000-000000000202', 5, 'wifi', 'wifi',
+   '{"es":"Wi-Fi","en":"Wi-Fi","it":"Wi-Fi","de":"WLAN","ru":"Wi-Fi"}',
+   '{"ssid":"CasaAtlantico_Ejemplo","password":"ejemplo-2027","security":"WPA"}');
