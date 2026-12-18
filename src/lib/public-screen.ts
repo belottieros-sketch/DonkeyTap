@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { Locale, LocalizedText } from "@/lib/i18n/config";
 import { isLocale } from "@/lib/i18n/config";
 import type { OpeningHours } from "@/lib/hours";
+import { publicEnv } from "@/lib/env";
 import { createPublicClient } from "@/lib/supabase/public-client";
 import type { TileShape } from "@/lib/theme/screen-theme";
 import { contactHref, isAllowedHref, isTileType, tileConfigSchemas, type TileConfig } from "@/lib/tiles/links";
@@ -59,8 +60,13 @@ const okSchema = z.object({
     category: z.string().nullable(),
     name: localizedText,
     tagline: localizedText,
-    logo_url: z.string().nullable(),
-    cover_url: z.string().nullable(),
+    // Percorso del logo nello Storage (bucket logos): {profilo}/{nome}.{webp|png|jpg}.
+    logo: z
+      .string()
+      .regex(/^[0-9a-f-]{36}\/[a-z0-9-]{1,40}\.(webp|png|jpg)$/)
+      .nullable()
+      .optional()
+      .catch(null),
     theme: z.object({
       key: z.string(),
       accent: z.string().regex(/^#[0-9a-f]{6}$/),
@@ -87,7 +93,6 @@ const okSchema = z.object({
   }),
   screen: z.object({
     id: z.string().uuid(),
-    audience: z.enum(["default", "direct_guest"]),
     notice: localizedText.nullable(),
     noindex: z.boolean(),
   }),
@@ -139,6 +144,8 @@ export type PublicProfile = {
   type: string;
   name: LocalizedText;
   tagline: LocalizedText;
+  /** Percorso del logo nello Storage; l'indirizzo lo compone logoUrl(). */
+  logo: string | null;
   accent: string;
   tileShape: TileShape;
   /** Sfondo della raccolta DonkeyTap; null: gradiente del colore del tema. */
@@ -160,7 +167,7 @@ export type PublicScreen =
       /** Mostrare il marchio DonkeyTap (versione gratuita). */
       branding: boolean;
       profile: PublicProfile;
-      screen: { id: string; audience: "default" | "direct_guest"; notice: LocalizedText | null; noindex: boolean };
+      screen: { id: string; notice: LocalizedText | null; noindex: boolean };
       tiles: PublicTile[];
     }
   | { status: "moved"; slug: string }
@@ -241,6 +248,7 @@ export function parsePublicScreen(data: unknown): PublicScreen {
       type: profile.type,
       name: profile.name,
       tagline: profile.tagline,
+      logo: profile.logo ?? null,
       accent: profile.theme.accent,
       tileShape: profile.theme.tile_shape,
       background: profile.background ? { image: profile.background.image, tone: profile.background.tone } : null,
@@ -258,24 +266,24 @@ export function parsePublicScreen(data: unknown): PublicScreen {
 }
 
 /**
- * Schermata pubblica di un profilo. Senza token: la schermata predefinita;
- * con token: la schermata che quel token apre (es. Ospiti diretti).
- * In cache per pochi minuti; in T2 l'editor la aggiorna con il tag del profilo.
+ * Schermata pubblica di un profilo pubblicato. In cache per pochi minuti;
+ * l'editor la aggiorna subito con updateTag(`profile:{slug}`).
  */
-export async function getPublicScreen(slug: string, token: string | null): Promise<PublicScreen> {
+export async function getPublicScreen(slug: string): Promise<PublicScreen> {
   "use cache";
   cacheLife("minutes");
   cacheTag(`profile:${slug}`);
 
   const normalized = slug.toLowerCase();
-  if (!/^[a-z0-9-]{1,40}$/.test(normalized) || (token !== null && !/^[A-Za-z0-9_-]{1,64}$/.test(token))) {
-    return { status: "not_found" };
-  }
+  if (!/^[a-z0-9-]{1,40}$/.test(normalized)) return { status: "not_found" };
 
-  const { data, error } = await createPublicClient().rpc("get_public_screen", {
-    p_slug: normalized,
-    p_token: token ?? undefined,
-  });
+  const { data, error } = await createPublicClient().rpc("get_public_screen", { p_slug: normalized });
   if (error) throw new Error(`Lettura della schermata non riuscita: ${error.message}`);
   return parsePublicScreen(data);
+}
+
+/** Indirizzo pubblico di un logo caricato dal titolare (bucket logos). */
+export function logoUrl(path: string | null): string | null {
+  if (!path) return null;
+  return `${publicEnv().NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/logos/${path}`;
 }

@@ -14,7 +14,6 @@ const TEMPLATES = [
   { slug: "solar-esempio", model: "azienda" },
 ] as const;
 const LANGS = ["es", "en", "it", "de", "ru"] as const;
-const DIRECT_TOKEN = "esempio-ospiti-diretti-atlantico";
 
 async function horizontalOverflow(page: Page) {
   return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -250,27 +249,17 @@ test.describe("T1: azioni", () => {
   });
 });
 
-test.describe("T1: case vacanza (C3)", () => {
-  test("la schermata Piattaforme non collega quella Ospiti diretti", async ({ page }) => {
+test.describe("T1/T2: case vacanza (C2, C3)", () => {
+  test("una sola schermata per casa, senza Prenota di partenza", async ({ page }) => {
     await openScreen(page, "/p/casa-atlantico?lang=en");
-    // C3: il modello parte senza "Prenota" in Piattaforme (lo aggiunge il proprietario, se vuole).
+    // C3: il modello parte senza "Prenota" (lo aggiunge il proprietario, se vuole).
     await expect(page.getByRole("link", { name: /^Book\b/ })).toHaveCount(0);
     const html = await page.content();
-    expect(html).not.toContain(DIRECT_TOKEN);
     expect(html).not.toContain("/s/");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  });
-
-  test("la schermata Ospiti diretti si apre solo con il proprio indirizzo", async ({ page }) => {
-    await openScreen(page, `/p/casa-atlantico/s/${DIRECT_TOKEN}?lang=en`);
-    await expect(page.getByRole("link", { name: /^Book\b/ })).toBeVisible();
-    await page.getByRole("link", { name: "Check-in" }).click();
-    await expect(page).toHaveURL(new RegExp(`/p/casa-atlantico/s/${DIRECT_TOKEN}/i/.+\\?lang=en$`));
-    await page.getByTestId("panel-back").click();
-    await expect(page).toHaveURL(new RegExp(`/p/casa-atlantico/s/${DIRECT_TOKEN}\\?lang=en$`));
-
-    await page.goto("/p/casa-atlantico/s/token-sbagliato-0000000000?lang=en");
-    await expect(page.getByTestId("status-not_found")).toBeVisible();
+    // C2: il vecchio indirizzo della seconda schermata non esiste più.
+    const old = await page.goto("/p/casa-atlantico/s/esempio-ospiti-diretti-atlantico");
+    expect(old?.status()).toBe(404);
   });
 });
 
@@ -348,7 +337,7 @@ test.describe("T1.5: marchio DonkeyTap nella versione gratuita", () => {
     await expect(page.getByTestId("create-title")).toHaveText("Crea la tua pagina");
   });
 
-  test("su foto chiara il logo chiaro; c'è anche nella schermata Piattaforme (C3)", async ({ page }) => {
+  test("su foto chiara il logo chiaro; c'è anche nella casa vacanza", async ({ page }) => {
     await openScreen(page, "/p/vuoto-esempio?lang=it");
     await expect(page.getByTestId("brand-strip").locator("img.dt-logo-on-light")).toBeVisible();
     await openScreen(page, "/p/casa-atlantico?lang=it");

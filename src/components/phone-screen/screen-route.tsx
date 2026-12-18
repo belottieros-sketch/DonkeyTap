@@ -4,22 +4,18 @@ import { permanentRedirect } from "next/navigation";
 
 import { LOCALE_COOKIE, localized, pickLocale } from "@/lib/i18n/config";
 import { getTranslator } from "@/lib/i18n/translator";
-import { getPublicScreen } from "@/lib/public-screen";
+import { getPublicScreen, type PublicScreen } from "@/lib/public-screen";
 
 import { PanelScreen, PhoneScreen, type PanelTile } from "./phone-screen";
 import { StatusScreen } from "./status-screens";
 
-type RouteParams = { slug: string; token?: string; tile?: string };
+type RouteParams = { slug: string; tile?: string };
 type SearchParams = Record<string, string | string[] | undefined>;
 
-function screenPath(slug: string, token?: string) {
-  return token ? `/p/${slug}/s/${encodeURIComponent(token)}` : `/p/${slug}`;
-}
-
 /**
- * Parte dinamica comune alle quattro rotte della schermata pubblica:
- * /p/{slug}, /p/{slug}/i/{tile}, /p/{slug}/s/{token}, /p/{slug}/s/{token}/i/{tile}.
- * Va sempre resa dentro <Suspense> (cacheComponents).
+ * Parte dinamica comune alle rotte della schermata pubblica:
+ * /p/{slug} e /p/{slug}/i/{tile}. Va sempre resa dentro <Suspense>
+ * (cacheComponents).
  */
 export async function ScreenRoute({
   params,
@@ -28,14 +24,24 @@ export async function ScreenRoute({
   params: Promise<RouteParams>;
   searchParams: Promise<SearchParams>;
 }) {
-  const [{ slug, token, tile: tileId }, query, cookieStore, headerList] = await Promise.all([
-    params,
-    searchParams,
-    cookies(),
-    headers(),
-  ]);
+  const [{ slug, tile: tileId }, query] = await Promise.all([params, searchParams]);
+  const data = await getPublicScreen(slug);
 
-  const data = await getPublicScreen(slug, token ?? null);
+  if (data.status === "moved") {
+    permanentRedirect(`/p/${data.slug}` + (tileId ? `/i/${tileId}` : ""));
+  }
+  return renderScreen(data, { tileId, query, basePath: data.status === "ok" ? `/p/${data.profile.slug}` : "" });
+}
+
+/**
+ * Schermata o scheda di un'icona, con la lingua del visitatore. Usata dalla
+ * schermata pubblica e dall'anteprima dell'editor (che passa il suo percorso).
+ */
+export async function renderScreen(
+  data: PublicScreen,
+  { tileId, query, basePath }: { tileId?: string; query: SearchParams; basePath: string },
+) {
+  const [cookieStore, headerList] = await Promise.all([cookies(), headers()]);
 
   const locale = pickLocale({
     query: query.lang,
@@ -45,19 +51,15 @@ export async function ScreenRoute({
   });
   const t = await getTranslator(locale);
 
-  if (data.status === "moved") {
-    const target = screenPath(data.slug, token) + (tileId ? `/i/${tileId}` : "");
-    permanentRedirect(target);
-  }
   if (data.status !== "ok") {
-    return <StatusScreen kind={data.status} locale={locale} t={t} />;
+    return <StatusScreen kind={data.status === "moved" ? "not_found" : data.status} locale={locale} t={t} />;
   }
 
   const ctx = {
     data,
     locale,
     t,
-    basePath: screenPath(data.profile.slug, token),
+    basePath,
     query: query.lang === locale ? `?lang=${locale}` : "",
   };
 
@@ -75,8 +77,8 @@ export async function ScreenRoute({
 
 /** Titolo e indicizzazione della schermata, nella lingua predefinita del profilo. */
 export async function screenMetadata(params: Promise<RouteParams>): Promise<Metadata> {
-  const { slug, token, tile: tileId } = await params;
-  const data = await getPublicScreen(slug, token ?? null);
+  const { slug, tile: tileId } = await params;
+  const data = await getPublicScreen(slug);
   if (data.status !== "ok") {
     return { title: "DonkeyTap", robots: { index: false, follow: false } };
   }

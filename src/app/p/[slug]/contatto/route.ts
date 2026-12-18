@@ -8,7 +8,7 @@ import { buildVcard, vcardFileName } from "@/lib/vcard";
  */
 export async function GET(request: Request, ctx: RouteContext<"/p/[slug]/contatto">) {
   const { slug } = await ctx.params;
-  const data = await getPublicScreen(slug, null);
+  const data = await getPublicScreen(slug);
   if (data.status !== "ok") return new Response("Not found", { status: 404 });
 
   const url = new URL(request.url);

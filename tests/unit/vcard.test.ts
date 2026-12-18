@@ -25,8 +25,7 @@ const screen = parsePublicScreen({
     category: "apartment",
     name: { es: "Casa del Sol; Adeje", it: "Casa del Sol" },
     tagline: { es: "Costa Adeje, 4 huéspedes" },
-    logo_url: null,
-    cover_url: null,
+    logo: null,
     theme: { key: "mare", accent: "#0e7490", tile_shape: "rounded" },
     background: null,
     default_language: "es",
@@ -38,7 +37,7 @@ const screen = parsePublicScreen({
     bar: { save: true, share: true },
     showcase: null,
   },
-  screen: { id: "00000000-0000-4000-8000-000000000100", audience: "default", notice: null, noindex: true },
+  screen: { id: "00000000-0000-4000-8000-000000000100", notice: null, noindex: true },
   tiles: [
     tile(1, "contact", "phone", { kind: "phone", value: "+34600000001" }, true),
     tile(2, "contact", "message-circle", { kind: "whatsapp", value: "+34600000002" }, true),

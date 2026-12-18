@@ -6,7 +6,7 @@ import { Suspense, type ReactNode } from "react";
 import { openingState } from "@/lib/hours";
 import { localized, type Locale, type LocalizedText } from "@/lib/i18n/config";
 import type { Translator } from "@/lib/i18n/translator";
-import type { PublicProfile, PublicScreen, PublicTile } from "@/lib/public-screen";
+import { logoUrl, type PublicProfile, type PublicScreen, type PublicTile } from "@/lib/public-screen";
 import { paginate } from "@/lib/screen/pages";
 import { screenThemeCss } from "@/lib/theme/screen-theme";
 
@@ -26,7 +26,7 @@ type Ctx = {
   data: OkScreen;
   locale: Locale;
   t: Translator;
-  /** Percorso della schermata: /p/{slug} oppure /p/{slug}/s/{token}. */
+  /** Percorso della schermata: /p/{slug}, o l'anteprima dell'editor. */
   basePath: string;
   /** "?lang=xx" se la lingua è stata scelta nell'indirizzo: resta nei link interni. */
   query: string;
@@ -143,9 +143,14 @@ function Widget({ ctx }: { ctx: Ctx }) {
   const name = plain(profile.name, ctx);
   return (
     <header className="dt-widget dt-glass">
-      <div aria-hidden="true" className="dt-logo">
-        {initials(name)}
-      </div>
+      {profile.logo ? (
+        // eslint-disable-next-line @next/next/no-img-element -- logo già ridotto a 512 px dall'editor
+        <img src={logoUrl(profile.logo) ?? ""} alt="" className="dt-logo dt-logo-image" data-testid="profile-logo" />
+      ) : (
+        <div aria-hidden="true" className="dt-logo">
+          {initials(name)}
+        </div>
+      )}
       <div className="min-w-0 flex-1">
         <h1 className="dt-break text-lg font-bold leading-tight" data-testid="profile-name">
           <Text value={profile.name} ctx={ctx} />
@@ -453,7 +458,8 @@ export function PhoneScreen(ctx: Ctx) {
   const { profile } = ctx.data;
   return (
     <ThemedFrame profile={profile} locale={ctx.locale} wall={profile.background ?? "accent"}>
-      {ctx.data.branding ? <BrandSplashGate /> : null}
+      {/* Avvio col logo solo sulla schermata pubblica, non nell'anteprima dell'editor. */}
+      {ctx.data.branding && ctx.basePath.startsWith("/p/") ? <BrandSplashGate /> : null}
       <OfflineBanner message={ctx.t("screen.offline")} />
       <TopBar ctx={ctx} />
       <main className="dt-main" data-branding={ctx.data.branding || undefined}>
