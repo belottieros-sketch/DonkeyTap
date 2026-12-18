@@ -92,6 +92,26 @@ $$;
 revoke all on function public.create_invite_code(text, integer, timestamptz) from public, anon;
 grant execute on function public.create_invite_code(text, integer, timestamptz) to authenticated;
 
+-- Vero se il codice vale ancora: la pagina di accesso lo controlla prima di
+-- creare un account nuovo. Un codice ha 60 bit casuali: non si indovina.
+create or replace function public.invite_code_valid(p_code text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.invite_codes
+    where code = upper(btrim(coalesce(p_code, '')))
+      and (expires_at is null or expires_at > now())
+      and used_count < max_uses
+  )
+$$;
+
+revoke all on function public.invite_code_valid(text) from public;
+grant execute on function public.invite_code_valid(text) to anon, authenticated;
+
 -- ---------------------------------------------------------------------------
 -- Testi legali e consensi
 -- ---------------------------------------------------------------------------

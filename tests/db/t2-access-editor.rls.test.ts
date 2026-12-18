@@ -92,6 +92,15 @@ describe("RLS T2: inviti e contratto", () => {
     expect(res.data).toBeNull();
   });
 
+  it("invite_code_valid dice solo sì o no, anche ai visitatori", async () => {
+    const good = await createInviteCode(1);
+    const expired = await createInviteCode(1, new Date(Date.now() - 60_000).toISOString());
+    expect((await anonClient().rpc("invite_code_valid", { p_code: good })).data).toBe(true);
+    expect((await anonClient().rpc("invite_code_valid", { p_code: good.toLowerCase() })).data).toBe(true);
+    expect((await anonClient().rpc("invite_code_valid", { p_code: expired })).data).toBe(false);
+    expect((await anonClient().rpc("invite_code_valid", { p_code: "AAAA-BBBB-CCCC" })).data).toBe(false);
+  });
+
   it("dopo 10 tentativi sbagliati in un'ora si ferma, anche con un codice buono", async () => {
     const version = await contractVersion();
     for (let i = 0; i < 10; i++) {
