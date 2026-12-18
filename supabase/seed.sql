@@ -154,7 +154,7 @@ insert into public.tiles (screen_id, position, type, icon, color, in_action_bar,
    '{"es":"WhatsApp","en":"WhatsApp","it":"WhatsApp","de":"WhatsApp","ru":"WhatsApp"}',
    '{"kind":"whatsapp","value":"+34600000002"}'),
   ('00000000-0000-4000-8000-000000000203', 30, 'link', 'calendar-check', null, false,
-   '{"es":"Volver a reservar","en":"Book again","it":"Prenota di nuovo","de":"Wieder buchen","ru":"Забронировать снова"}',
+   '{"es":"Reservar","en":"Book","it":"Prenota","de":"Buchen","ru":"Забронировать"}',
    '{"url":"https://example.com/casa-atlantico"}');
 
 -- Comune di Esempio
