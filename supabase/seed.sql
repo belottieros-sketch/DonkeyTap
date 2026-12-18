@@ -256,3 +256,8 @@ insert into public.tiles (screen_id, position, type, icon, service, label, confi
   ('00000000-0000-4000-8000-000000000205', 60, 'link', 'images', 'behance',   '{"it":"Behance","es":"Behance","en":"Behance"}',   '{"url":"https://example.com/behance"}'),
   ('00000000-0000-4000-8000-000000000205', 70, 'link', 'camera', 'vsco',      '{"it":"VSCO","es":"VSCO","en":"VSCO"}',            '{"url":"https://example.com/vsco"}'),
   ('00000000-0000-4000-8000-000000000205', 80, 'link', 'images', 'pinterest', '{"it":"Pinterest","es":"Pinterest","en":"Pinterest"}', '{"url":"https://example.com/pinterest"}');
+
+-- T1.5: Solar ha il modulo "Senza marchio" (esempio di profilo senza il
+-- marchio DonkeyTap); gli altri esempi sono nella versione gratuita.
+insert into public.entitlements (profile_id, module_key, origin)
+select id, 'no_branding', 'admin' from public.profiles where slug = 'solar-esempio';

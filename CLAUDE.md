@@ -207,7 +207,9 @@ Lì "Salva" scarica solo il file del contatto. I codici Wi-Fi e d'accesso non en
 - La barra in basso ha al massimo 3 icone di contatto del titolare più Condividi (limite nel database). Salva arriva in T5.
 - Icone nostre: elenco e gradienti in `src/components/phone-screen/tile-icon.tsx`. Un'icona con `tiles.service` mostra il logo del servizio.
 - Loghi: solo file ufficiali e marchi con uso consentito. Senza file (o, per Amazon, senza permesso scritto) il servizio ha `icon` null e mostra l'icona generica.
-- Sfondi `premium`: li assegna solo l'admin finché non esistono i moduli a pagamento (entitlements).
+- Moduli a pagamento: catalogo in `modules` (prezzi nel database), moduli accesi per profilo in `entitlements` (li accende solo l'admin; con Stripe, in Fase 2, il webhook). `public.profile_has_module(profilo, chiave)` dice se un modulo vale oggi.
+- Sfondi `premium`: con il modulo `custom_background` (o assegnati dall'admin).
+- Marchio DonkeyTap nella versione gratuita: fascia sopra la barra che porta a `/crea` e avvio di 0,8 s alla prima apertura della sessione; spariscono con il modulo `no_branding` (`get_public_screen` restituisce `branding`). Loghi in `public/brand/donkeytap*.svg`.
 - Il tono dello sfondo (`light`/`dark`) decide il colore dei testi; di notte vetro e piastrelle sono scuri.
 - Un profilo non trovato risponde 200 con `noindex` (lo streaming parte prima del controllo): se serve un vero 404, il controllo va nel `proxy`.
 

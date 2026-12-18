@@ -21,7 +21,8 @@
     "emptyBody": "Presto qui troverai tutti i contenuti.",
     "offline": "Sei offline: alcuni pulsanti potrebbero non funzionare.",
     "page": "Pagina {page} di {total}",
-    "pages": "Pagine di icone"
+    "pages": "Pagine di icone",
+    "brand": "Crea la tua pagina con DonkeyTap"
   },
   "status": {
     "loading": "Caricamento…",
@@ -33,5 +34,10 @@
     "errorBody": "Non siamo riusciti a caricare la pagina. Controlla la connessione e riprova.",
     "retry": "Riprova",
     "madeWith": "Fatto con DonkeyTap"
+  },
+  "create": {
+    "title": "Crea la tua pagina",
+    "lead": "La tua schermata a icone, sul telefono dei tuoi clienti con un QR. Senza app da scaricare.",
+    "soon": "La registrazione arriva presto."
   }
 }

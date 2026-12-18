@@ -21,7 +21,8 @@
     "emptyBody": "All the content will be here very soon.",
     "offline": "You're offline: some buttons may not work.",
     "page": "Page {page} of {total}",
-    "pages": "Icon pages"
+    "pages": "Icon pages",
+    "brand": "Create your page with DonkeyTap"
   },
   "status": {
     "loading": "Loading…",
@@ -33,5 +34,10 @@
     "errorBody": "We couldn't load the page. Check your connection and try again.",
     "retry": "Try again",
     "madeWith": "Made with DonkeyTap"
+  },
+  "create": {
+    "title": "Create your page",
+    "lead": "Your own icon screen, on your customers’ phones with a QR code. No app to download.",
+    "soon": "Sign-up is coming soon."
   }
 }

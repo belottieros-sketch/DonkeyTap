@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Browser, type BrowserContextOptions, type Page } from "@playwright/test";
 
 // T1: schermata pubblica. Criterio di chiusura (CLAUDE.md): a 360 px nessuno
 // scorrimento orizzontale, anche con testi in russo.
@@ -19,6 +19,16 @@ const DIRECT_TOKEN = "esempio-ospiti-diretti-atlantico";
 async function horizontalOverflow(page: Page) {
   return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 }
+
+// L'avvio con il logo (0,8 s alla prima apertura) ha i suoi test: negli altri
+// la sessione risulta già aperta, così l'avvio non copre la schermata.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    try {
+      sessionStorage.setItem("dt_splash", "1");
+    } catch {}
+  });
+});
 
 async function openScreen(page: Page, path: string) {
   await page.goto(path);
@@ -311,5 +321,72 @@ test.describe("T1: stati della schermata", () => {
     expect(box?.width).toBeLessThanOrEqual(448);
     expect(Math.round((box?.x ?? 0) + (box?.width ?? 0) / 2)).toBe(640);
     await context.close();
+  });
+});
+
+// Pagina senza la sessione già aperta, con le stesse impostazioni del progetto
+// (telefono 360 px, indirizzo di base).
+async function freshPage(browser: Browser, extra: BrowserContextOptions = {}) {
+  const { viewport, baseURL, isMobile, hasTouch, deviceScaleFactor, userAgent, locale } = test.info().project.use;
+  const context = await browser.newContext({ viewport, baseURL, isMobile, hasTouch, deviceScaleFactor, userAgent, locale, ...extra });
+  return { context, page: await context.newPage() };
+}
+
+test.describe("T1.5: marchio DonkeyTap nella versione gratuita", () => {
+  test("fascia sopra la barra con il logo, porta a 'Crea la tua pagina'", async ({ page }) => {
+    await openScreen(page, "/p/trattoria-del-molo?lang=it");
+    const strip = page.getByTestId("brand-strip");
+    await expect(strip).toBeVisible();
+    await expect(strip).toHaveAttribute("aria-label", "Crea la tua pagina con DonkeyTap");
+    // Foto scura: logo negativo.
+    await expect(strip.locator("img.dt-logo-on-dark")).toBeVisible();
+    await expect(strip.locator("img.dt-logo-on-light")).toBeHidden();
+    const box = await strip.boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+    await strip.click();
+    await expect(page).toHaveURL(/\/crea\?lang=it$/);
+    await expect(page.getByTestId("create-title")).toHaveText("Crea la tua pagina");
+  });
+
+  test("su foto chiara il logo chiaro; c'è anche nella schermata Piattaforme (C3)", async ({ page }) => {
+    await openScreen(page, "/p/vuoto-esempio?lang=it");
+    await expect(page.getByTestId("brand-strip").locator("img.dt-logo-on-light")).toBeVisible();
+    await openScreen(page, "/p/casa-atlantico?lang=it");
+    await expect(page.getByTestId("brand-strip")).toBeVisible();
+  });
+
+  test("con il modulo 'Senza marchio' niente fascia e niente avvio", async ({ browser }) => {
+    const { context, page } = await freshPage(browser);
+    await openScreen(page, "/p/solar-esempio?lang=it");
+    await expect(page.getByTestId("brand-strip")).toHaveCount(0);
+    await expect(page.getByTestId("brand-splash")).toHaveCount(0);
+    await context.close();
+  });
+
+  test("avvio di 0,8 s solo alla prima apertura della sessione", async ({ browser }) => {
+    const { context, page } = await freshPage(browser);
+    await page.goto("/p/trattoria-del-molo?lang=it");
+    const splash = page.getByTestId("brand-splash");
+    await expect(splash).toBeVisible();
+    await expect(splash).toHaveAttribute("aria-hidden", "true");
+    await expect(splash).toBeHidden({ timeout: 2000 });
+    await page.reload();
+    await expect(page.getByTestId("profile-name")).toBeVisible();
+    await expect(splash).toBeHidden();
+    await context.close();
+  });
+
+  test("con 'riduci movimento' l'avvio non compare", async ({ browser }) => {
+    const { context, page } = await freshPage(browser, { reducedMotion: "reduce" });
+    await page.goto("/p/trattoria-del-molo?lang=it");
+    await expect(page.getByTestId("profile-name")).toBeVisible();
+    await expect(page.getByTestId("brand-splash")).toBeHidden();
+    await context.close();
+  });
+
+  test("'Crea la tua pagina' in russo senza scorrimento orizzontale", async ({ page }) => {
+    await page.goto("/crea?lang=ru");
+    await expect(page.getByTestId("create-title")).toHaveText("Создайте свою страницу");
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
   });
 });

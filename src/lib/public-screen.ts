@@ -51,6 +51,8 @@ const rawTile = z.object({
 
 const okSchema = z.object({
   status: z.literal("ok"),
+  // Marchio DonkeyTap: falso solo con il modulo "Senza marchio" attivo.
+  branding: z.boolean().optional().default(true),
   profile: z.object({
     slug: z.string(),
     type: z.string(),
@@ -143,6 +145,8 @@ export type PublicProfile = {
 export type PublicScreen =
   | {
       status: "ok";
+      /** Mostrare il marchio DonkeyTap (versione gratuita). */
+      branding: boolean;
       profile: PublicProfile;
       screen: { id: string; audience: "default" | "direct_guest"; notice: LocalizedText | null; noindex: boolean };
       tiles: PublicTile[];
@@ -212,6 +216,7 @@ export function parsePublicScreen(data: unknown): PublicScreen {
   const { profile, screen } = value;
   return {
     status: "ok",
+    branding: value.branding,
     profile: {
       slug: profile.slug,
       type: profile.type,

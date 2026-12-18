@@ -78,11 +78,11 @@ Negli screenshot ci sono circa 75 servizi in 8 gruppi (più usati, contatto, soc
 
 ### Da tenere presente
 
-- **Tempo di apertura:** la regola è "utilizzabile entro 2 secondi su 4G". Un avvio fisso di 1 secondo ne consuma metà. Proposta: avvio di **0,8 secondi**, che si chiude prima se il visitatore tocca lo schermo, mostrato **solo alla prima apertura della sessione** (non a ogni ritorno dal pannello o al cambio lingua) e saltato con "riduci movimento".
+- **Tempo di apertura:** la regola è "utilizzabile entro 2 secondi su 4G". Un avvio fisso di 1 secondo ne consuma metà. Deciso (Eros, 2026-12-18): avvio di **0,8 secondi**, che si chiude prima se il visitatore tocca lo schermo, mostrato **solo alla prima apertura della sessione** (non a ogni ritorno dal pannello o al cambio lingua) e saltato con "riduci movimento".
 - **Lettori di schermo:** l'avvio è decorativo (nascosto ai lettori di schermo), così chi usa un lettore non aspetta.
 - **File del logo:** arrivati il 2026-12-18 (SVG, versione per sfondi chiari e negativa per sfondi scuri), in `assets/brand-originals/` e `public/brand/donkeytap-*.svg`. Manca la pagina "Crea la tua pagina" (in T2 ci sarà la registrazione; fino ad allora porta a una pagina segnaposto).
 
-### Proposta di schema (da confermare prima della migrazione)
+### Schema (confermato da Eros il 2026-12-18, migrazione `…_t15_modules_entitlements.sql`)
 
 | Tabella | Campi | Note |
 | --- | --- | --- |
@@ -91,3 +91,10 @@ Negli screenshot ci sono circa 75 servizi in 8 gruppi (più usati, contatto, soc
 
 - `get_public_screen` restituisce `branding: true/false` (vero se il profilo non ha `no_branding` attivo oggi).
 - Lo stesso schema sblocca gli sfondi `premium` (modulo `custom_background`), che oggi assegna solo l'admin.
+
+### Fatto (2026-12-18)
+
+- **Fascia:** logo in una pillola di vetro sopra la barra (alta almeno 44 px, logo di 28 px), chiaro sulle foto chiare e negativo su quelle scure e di notte. Porta a `/crea` ("Crea la tua pagina", segnaposto fino alla registrazione di T2), anche nella schermata Piattaforme.
+- **Avvio:** logo a tutto schermo per 0,8 s alla prima apertura della sessione (`sessionStorage`), si chiude al tocco, non compare con "riduci movimento", nascosto ai lettori di schermo.
+- **Moduli:** `no_branding` (3 €/mese) e `custom_background` (2 €/mese). **Prezzi provvisori**, da confermare con Eros; si cambiano dall'admin. Nei dati di esempio Solar ha "Senza marchio".
+- **Test:** permessi con due account (`tests/db/modules-entitlements.rls.test.ts`), fascia, avvio, "riduci movimento", "Senza marchio" e `/crea` in russo (`tests/e2e/screen.spec.ts`).

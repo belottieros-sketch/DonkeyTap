@@ -216,3 +216,35 @@ export function PageScroller({
     </>
   );
 }
+
+/* ------------------------------------------------------------------------ */
+/* Avvio con il marchio DonkeyTap (versione gratuita)                        */
+/* ------------------------------------------------------------------------ */
+
+/** Durata dell'avvio: 0,8 s (decisione di Eros, docs/PIANO-GRAFICA.md). */
+export const SPLASH_MS = 800;
+
+/**
+ * Logo a tutto schermo alla prima apertura della sessione. Lo accende lo
+ * script in linea di `BrandSplashGate` (attributo data-dt-splash su <html>)
+ * prima che la pagina si disegni; qui si spegne dopo 0,8 s o al tocco, così
+ * non riparte tornando da un pannello. Decorativo: nascosto ai lettori di
+ * schermo; con "riduci movimento" non compare (CSS).
+ */
+export function BrandSplash({ children }: { children: ReactNode }) {
+  const [hidden, setHidden] = useState(false);
+  const close = useCallback(() => {
+    document.documentElement.dataset.dtSplash = "off";
+    setHidden(true);
+  }, []);
+  useEffect(() => {
+    const timer = window.setTimeout(close, SPLASH_MS);
+    return () => window.clearTimeout(timer);
+  }, [close]);
+  if (hidden) return null;
+  return (
+    <div aria-hidden="true" className="dt-splash" data-testid="brand-splash" onClick={close}>
+      {children}
+    </div>
+  );
+}

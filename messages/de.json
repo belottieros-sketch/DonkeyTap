@@ -21,7 +21,8 @@
     "emptyBody": "Hier finden Sie bald alle Inhalte.",
     "offline": "Keine Verbindung: Einige Schaltflächen funktionieren eventuell nicht.",
     "page": "Seite {page} von {total}",
-    "pages": "Symbolseiten"
+    "pages": "Symbolseiten",
+    "brand": "Erstelle deine Seite mit DonkeyTap"
   },
   "status": {
     "loading": "Wird geladen…",
@@ -33,5 +34,10 @@
     "errorBody": "Die Seite konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
     "retry": "Erneut versuchen",
     "madeWith": "Erstellt mit DonkeyTap"
+  },
+  "create": {
+    "title": "Erstelle deine Seite",
+    "lead": "Dein eigener Icon-Bildschirm, per QR-Code auf dem Handy deiner Kunden. Ohne App-Download.",
+    "soon": "Die Anmeldung kommt bald."
   }
 }

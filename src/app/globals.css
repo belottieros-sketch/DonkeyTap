@@ -519,6 +519,99 @@ body {
   white-space: nowrap;
 }
 
+/* Marchio DonkeyTap nella versione gratuita (docs/PIANO-GRAFICA.md). */
+.dt-main[data-branding] {
+  padding-bottom: 10.75rem;
+}
+
+.dt-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 44px;
+  margin: 0 auto 0.5rem;
+  padding: 0.375rem 1rem;
+  border-radius: 999px;
+}
+
+.dt-brand:focus-visible {
+  outline: 3px solid var(--dt-focus);
+  outline-offset: 2px;
+}
+
+/* Sotto i 28 px la riga "digital tap" non si legge. */
+.dt-brand-logo {
+  height: 28px;
+  width: auto;
+}
+
+/* Logo chiaro sulle superfici chiare, negativo su foto scure e di notte. */
+.dt-logo-on-dark {
+  display: none;
+}
+
+.dt-phone[data-tone="dark"] .dt-logo-on-light {
+  display: none;
+}
+
+.dt-phone[data-tone="dark"] .dt-logo-on-dark {
+  display: block;
+}
+
+.dt-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  place-items: center;
+  padding: 2rem;
+  background: #f5f6f8;
+  cursor: pointer;
+}
+
+.dt-phone[data-tone="dark"] .dt-splash {
+  background: #0b0f14;
+}
+
+html[data-dt-splash="on"] .dt-splash {
+  display: grid;
+  animation: dt-splash-out 0.2s ease-in 0.6s forwards;
+}
+
+.dt-splash-logo {
+  width: min(78vw, 340px);
+  height: auto;
+}
+
+@keyframes dt-splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .dt-logo-on-light {
+    display: none;
+  }
+
+  .dt-logo-on-dark {
+    display: block;
+  }
+
+  .dt-splash,
+  .dt-phone[data-tone] .dt-splash {
+    background: #0b0f14;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-dt-splash="on"] .dt-splash {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dt-pages {
     scroll-behavior: auto;

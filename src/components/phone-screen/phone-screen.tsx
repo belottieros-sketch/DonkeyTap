@@ -10,7 +10,7 @@ import type { PublicProfile, PublicScreen, PublicTile } from "@/lib/public-scree
 import { paginate } from "@/lib/screen/pages";
 import { screenThemeCss } from "@/lib/theme/screen-theme";
 
-import { LanguageSwitcher, OfflineBanner, PageScroller, ShareButton } from "./client-parts";
+import { BrandSplash, LanguageSwitcher, OfflineBanner, PageScroller, ShareButton } from "./client-parts";
 import { TileGradients, TileIcon } from "./tile-icon";
 
 /*
@@ -301,10 +301,57 @@ function Pages({ ctx }: { ctx: Ctx }) {
 /* Barra fissa in basso: al massimo 3 azioni del titolare + Condividi        */
 /* ------------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------------ */
+/* Marchio DonkeyTap (versione gratuita)                                     */
+/* ------------------------------------------------------------------------ */
+
+/** Logo DONKEY LAB · Digital Tap: chiaro sulle foto chiare, negativo sulle scure e di notte. */
+function BrandLogo({ className }: { className: string }) {
+  return (
+    <>
+      {/* SVG statici del marchio: niente next/image. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/donkeytap.svg" alt="" className={`${className} dt-logo-on-light`} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/donkeytap-negativo.svg" alt="" className={`${className} dt-logo-on-dark`} />
+    </>
+  );
+}
+
+/** Fascia sopra la barra: porta a "Crea la tua pagina". */
+function BrandStrip({ ctx }: { ctx: Ctx }) {
+  return (
+    <a
+      href={`/crea?lang=${ctx.locale}`}
+      className="dt-brand dt-glass"
+      aria-label={ctx.t("screen.brand")}
+      data-testid="brand-strip"
+    >
+      <BrandLogo className="dt-brand-logo" />
+    </a>
+  );
+}
+
+// Prima del disegno: avvio solo alla prima apertura della sessione.
+const SPLASH_GATE =
+  "try{var d=document.documentElement,s=sessionStorage;if(s.getItem('dt_splash')){d.dataset.dtSplash='off'}else{s.setItem('dt_splash','1');d.dataset.dtSplash='on'}}catch(e){}";
+
+function BrandSplashGate() {
+  return (
+    <>
+      <script dangerouslySetInnerHTML={{ __html: SPLASH_GATE }} />
+      <BrandSplash>
+        <BrandLogo className="dt-splash-logo" />
+      </BrandSplash>
+    </>
+  );
+}
+
 function ActionBar({ ctx }: { ctx: Ctx }) {
   const actions = ctx.data.tiles.filter((tile) => tile.inActionBar && tile.action.kind === "external").slice(0, 3);
   return (
     <nav aria-label={ctx.t("screen.actions")} className="dt-action-bar" data-testid="action-bar">
+      {ctx.data.branding ? <BrandStrip ctx={ctx} /> : null}
       <ul className="dt-dock dt-glass">
         {actions.map((tile) => {
           const { href, external } = tileHref(tile, ctx);
@@ -365,9 +412,10 @@ export function PhoneScreen(ctx: Ctx) {
   const { profile } = ctx.data;
   return (
     <ThemedFrame profile={profile} locale={ctx.locale} wall={profile.background ?? "accent"}>
+      {ctx.data.branding ? <BrandSplashGate /> : null}
       <OfflineBanner message={ctx.t("screen.offline")} />
       <TopBar ctx={ctx} />
-      <main className="dt-main">
+      <main className="dt-main" data-branding={ctx.data.branding || undefined}>
         <Pages ctx={ctx} />
       </main>
       <ActionBar ctx={ctx} />
@@ -379,7 +427,7 @@ export function PanelScreen({ tile, ...ctx }: Ctx & { tile: PublicTile & { actio
   return (
     <ThemedFrame profile={ctx.data.profile} locale={ctx.locale}>
       <OfflineBanner message={ctx.t("screen.offline")} />
-      <main className="flex flex-1 flex-col pb-28">
+      <main className={`flex flex-1 flex-col ${ctx.data.branding ? "pb-40" : "pb-28"}`}>
         <div className="sticky top-0 z-10 flex items-center gap-1 border-b border-[var(--dt-line)] bg-[var(--dt-bg)] px-1">
           <Link href={`${ctx.basePath}${ctx.query}`} className="dt-back" data-testid="panel-back">
             <ArrowLeft aria-hidden="true" className="size-5" />
