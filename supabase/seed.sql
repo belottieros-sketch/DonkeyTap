@@ -1,0 +1,208 @@
+-- Dati di ESEMPIO per la schermata pubblica (T1). Tutto inventato: nessun
+-- locale, persona o numero reale. Domini example.com riservati; numeri di
+-- telefono fittizi della serie +34 600 000 0xx.
+--
+-- Il file si può rieseguire: cancella e ricrea l'organizzazione degli esempi
+-- (la cancellazione si propaga a profili, schermate, icone e storico slug).
+
+delete from public.organizations where id = '00000000-0000-4000-8000-000000000001';
+
+insert into public.organizations (id, name, country, timezone, currency)
+values ('00000000-0000-4000-8000-000000000001', 'DonkeyLab · esempi', 'ES', 'Atlantic/Canary', 'EUR');
+
+-- ---------------------------------------------------------------------------
+-- Profili
+-- ---------------------------------------------------------------------------
+
+insert into public.profiles (id, organization_id, profile_type, category, template, slug, status,
+  theme, default_language, languages, name, tagline, opening_hours, verified, founder)
+values
+  ('00000000-0000-4000-8000-000000000101', '00000000-0000-4000-8000-000000000001',
+   'restaurant', 'restaurant', 'restaurant', 'trattoria-del-molo', 'published', 'lava', 'es',
+   array['es', 'en', 'it', 'de', 'ru'],
+   '{"es":"Trattoria del Molo (ejemplo)","en":"Trattoria del Molo (example)","it":"Trattoria del Molo (esempio)","de":"Trattoria del Molo (Beispiel)","ru":"Траттория дель Моло (пример)"}',
+   '{"es":"Cocina italiana frente al mar, pasta fresca cada día","en":"Italian seaside cooking, fresh pasta every day","it":"Cucina italiana sul mare, pasta fresca ogni giorno","de":"Italienische Küche am Meer, täglich frische Pasta","ru":"Итальянская кухня у моря, свежая паста каждый день"}',
+   '{"tue":[["12:30","16:00"],["19:00","23:30"]],"wed":[["12:30","16:00"],["19:00","23:30"]],"thu":[["12:30","16:00"],["19:00","23:30"]],"fri":[["12:30","16:00"],["19:00","00:30"]],"sat":[["12:30","00:30"]],"sun":[["12:30","17:00"]]}',
+   true, true),
+
+  ('00000000-0000-4000-8000-000000000102', '00000000-0000-4000-8000-000000000001',
+   'rental', 'apartment', 'rental', 'casa-atlantico', 'published', 'mare', 'en',
+   array['en', 'es', 'it', 'de', 'ru'],
+   '{"es":"Casa Atlántico (ejemplo)","en":"Casa Atlántico (example)","it":"Casa Atlántico (esempio)","de":"Casa Atlántico (Beispiel)","ru":"Каса Атлантико (пример)"}',
+   '{"es":"Guía de la casa para tu estancia","en":"House guide for your stay","it":"Guida della casa per il tuo soggiorno","de":"Hausführer für Ihren Aufenthalt","ru":"Путеводитель по дому на время отдыха"}',
+   null, false, false),
+
+  ('00000000-0000-4000-8000-000000000103', '00000000-0000-4000-8000-000000000001',
+   'municipality', 'town_hall', 'municipality', 'comune-di-esempio', 'published', 'ardesia', 'es',
+   array['es', 'en', 'de'],
+   '{"es":"Ayuntamiento de Ejemplo","en":"Example Town Council","de":"Gemeinde Beispiel"}',
+   '{"es":"Servicios municipales al alcance de la mano","en":"Town services at your fingertips","de":"Gemeindedienste auf einen Blick"}',
+   '{"mon":[["08:00","14:00"]],"tue":[["08:00","14:00"]],"wed":[["08:00","14:00"]],"thu":[["08:00","14:00"],["16:00","18:30"]],"fri":[["08:00","14:00"]]}',
+   true, false),
+
+  ('00000000-0000-4000-8000-000000000104', '00000000-0000-4000-8000-000000000001',
+   'person', 'professional', 'person', 'laura-esempio', 'published', 'fiore', 'it',
+   array['it', 'es', 'en'],
+   '{"it":"Laura Esempio","es":"Laura Ejemplo","en":"Laura Example"}',
+   '{"it":"Fotografa di matrimoni ed eventi a Tenerife","es":"Fotógrafa de bodas y eventos en Tenerife","en":"Wedding and event photographer in Tenerife"}',
+   null, false, false),
+
+  ('00000000-0000-4000-8000-000000000105', '00000000-0000-4000-8000-000000000001',
+   'business', 'services', 'business', 'solar-esempio', 'published', 'bosco', 'es',
+   array['es', 'en', 'de', 'ru'],
+   '{"es":"Solar Ejemplo S.L.","en":"Solar Example Ltd","de":"Solar Beispiel GmbH","ru":"Солар Пример"}',
+   '{"es":"Instalación de placas solares para casas y empresas","en":"Solar panel installation for homes and businesses","de":"Solaranlagen für Häuser und Unternehmen","ru":"Установка солнечных панелей для домов и компаний"}',
+   '{"mon":[["09:00","18:00"]],"tue":[["09:00","18:00"]],"wed":[["09:00","18:00"]],"thu":[["09:00","18:00"]],"fri":[["09:00","15:00"]]}',
+   false, false),
+
+  -- Profili per gli stati della schermata.
+  ('00000000-0000-4000-8000-000000000106', '00000000-0000-4000-8000-000000000001',
+   'restaurant', 'bar', null, 'sospeso-esempio', 'suspended', 'mare', 'es', array['es'],
+   '{"es":"Bar suspendido (ejemplo)"}', '{}', null, false, false),
+
+  ('00000000-0000-4000-8000-000000000107', '00000000-0000-4000-8000-000000000001',
+   'business', 'shop', null, 'vuoto-esempio', 'published', 'notte', 'es', array['es', 'en'],
+   '{"es":"Tienda en preparación (ejemplo)","en":"Shop coming soon (example)"}',
+   '{"es":"Pronto con todos los contenidos","en":"All content coming soon"}', null, false, false),
+
+  ('00000000-0000-4000-8000-000000000108', '00000000-0000-4000-8000-000000000001',
+   'person', 'creator', null, 'bozza-esempio', 'draft', 'sabbia', 'es', array['es'],
+   '{"es":"Borrador (ejemplo)"}', '{}', null, false, false);
+
+-- Vecchio slug della trattoria: l'indirizzo precedente porta a quello nuovo.
+insert into public.slug_history (old_slug, profile_id)
+values ('vecchia-trattoria', '00000000-0000-4000-8000-000000000101');
+
+-- ---------------------------------------------------------------------------
+-- Schermate
+-- ---------------------------------------------------------------------------
+
+insert into public.screens (id, profile_id, name, audience, access_token, notice) values
+  ('00000000-0000-4000-8000-000000000201', '00000000-0000-4000-8000-000000000101', 'Principal', 'default', null,
+   '{"es":"Hoy: risotto de marisco y tiramisú casero","en":"Today: seafood risotto and homemade tiramisu","it":"Oggi: risotto ai frutti di mare e tiramisù della casa","de":"Heute: Meeresfrüchte-Risotto und hausgemachtes Tiramisu","ru":"Сегодня: ризотто с морепродуктами и домашний тирамису"}'),
+  ('00000000-0000-4000-8000-000000000202', '00000000-0000-4000-8000-000000000102', 'Plataformas', 'default', null, null),
+  -- Token fisso solo per l'esempio; i token veri li genera il database.
+  ('00000000-0000-4000-8000-000000000203', '00000000-0000-4000-8000-000000000102', 'Huéspedes directos', 'direct_guest',
+   'esempio-ospiti-diretti-atlantico', null),
+  ('00000000-0000-4000-8000-000000000204', '00000000-0000-4000-8000-000000000103', 'Principal', 'default', null,
+   '{"es":"Corte de agua programado el martes de 9:00 a 12:00 en el centro","en":"Planned water outage on Tuesday 9:00–12:00 in the centre","de":"Geplante Wasserabschaltung am Dienstag 9–12 Uhr im Zentrum"}'),
+  ('00000000-0000-4000-8000-000000000205', '00000000-0000-4000-8000-000000000104', 'Principale', 'default', null, null),
+  ('00000000-0000-4000-8000-000000000206', '00000000-0000-4000-8000-000000000105', 'Principal', 'default', null, null),
+  ('00000000-0000-4000-8000-000000000207', '00000000-0000-4000-8000-000000000106', 'Principal', 'default', null, null),
+  ('00000000-0000-4000-8000-000000000208', '00000000-0000-4000-8000-000000000107', 'Principal', 'default', null, null),
+  ('00000000-0000-4000-8000-000000000209', '00000000-0000-4000-8000-000000000108', 'Principal', 'default', null, null);
+
+-- ---------------------------------------------------------------------------
+-- Icone
+-- ---------------------------------------------------------------------------
+
+-- Trattoria del Molo
+insert into public.tiles (screen_id, position, type, icon, color, in_action_bar, label, config) values
+  ('00000000-0000-4000-8000-000000000201', 10, 'panel', 'utensils', null, false,
+   '{"es":"Menú","en":"Menu","it":"Menù","de":"Speisekarte","ru":"Меню"}',
+   '{"body":{"es":"ENTRANTES\nBurrata con tomates de la isla · 12 €\nCarpaccio de pulpo · 14 €\n\nPASTA FRESCA\nTagliatelle al ragú · 15 €\nLinguine con almejas · 18 €\n\nPOSTRES\nTiramisú de la casa · 6 €\n\nCarta de alérgenos completa disponible en T4.","en":"STARTERS\nBurrata with island tomatoes · €12\nOctopus carpaccio · €14\n\nFRESH PASTA\nTagliatelle with ragù · €15\nLinguine with clams · €18\n\nDESSERTS\nHomemade tiramisu · €6\n\nFull allergen menu coming in T4.","it":"ANTIPASTI\nBurrata con pomodori dell''isola · 12 €\nCarpaccio di polpo · 14 €\n\nPASTA FRESCA\nTagliatelle al ragù · 15 €\nLinguine alle vongole · 18 €\n\nDOLCI\nTiramisù della casa · 6 €\n\nMenù completo con allergeni in T4.","de":"VORSPEISEN\nBurrata mit Inseltomaten · 12 €\nOktopus-Carpaccio · 14 €\n\nFRISCHE PASTA\nTagliatelle mit Ragù · 15 €\nLinguine mit Venusmuscheln · 18 €\n\nDESSERTS\nHausgemachtes Tiramisu · 6 €\n\nVollständige Allergenkarte folgt in T4.","ru":"ЗАКУСКИ\nБуррата с островными томатами · 12 €\nКарпаччо из осьминога · 14 €\n\nСВЕЖАЯ ПАСТА\nТальятелле с рагу · 15 €\nЛингвини с вонголе · 18 €\n\nДЕСЕРТЫ\nДомашний тирамису · 6 €\n\nПолное меню с аллергенами появится в T4."}}'),
+  ('00000000-0000-4000-8000-000000000201', 20, 'contact', 'phone', null, true,
+   '{"es":"Reservar","en":"Book","it":"Prenota","de":"Reservieren","ru":"Бронирование"}',
+   '{"kind":"phone","value":"+34600000001"}'),
+  ('00000000-0000-4000-8000-000000000201', 30, 'contact', 'message-circle', '#15803d', true,
+   '{"es":"WhatsApp","en":"WhatsApp","it":"WhatsApp","de":"WhatsApp","ru":"WhatsApp"}',
+   '{"kind":"whatsapp","value":"+34600000001"}'),
+  ('00000000-0000-4000-8000-000000000201', 40, 'link', 'shopping-bag', '#b45309', false,
+   '{"es":"Para llevar","en":"Takeaway","it":"Asporto","de":"Zum Mitnehmen","ru":"Еда с собой"}',
+   '{"url":"https://example.com/asporto"}'),
+  ('00000000-0000-4000-8000-000000000201', 50, 'contact', 'map-pin', '#0e7490', false,
+   '{"es":"Cómo llegar","en":"Directions","it":"Come arrivare","de":"Anfahrt","ru":"Как добраться"}',
+   '{"kind":"map","value":"Paseo de Ejemplo 1, Los Cristianos"}'),
+  ('00000000-0000-4000-8000-000000000201', 60, 'link', 'camera', '#be185d', false,
+   '{"es":"Instagram","en":"Instagram","it":"Instagram","de":"Instagram","ru":"Instagram"}',
+   '{"url":"https://example.com/instagram"}'),
+  ('00000000-0000-4000-8000-000000000201', 70, 'link', 'star', '#4338ca', false,
+   '{"es":"Reseñas","en":"Reviews","it":"Recensioni","de":"Bewertungen","ru":"Отзывы"}',
+   '{"url":"https://example.com/recensioni"}'),
+  ('00000000-0000-4000-8000-000000000201', 80, 'link', 'calendar-check', '#334155', false,
+   '{"es":"Reservar online","en":"Book online","it":"Prenota online","de":"Online reservieren","ru":"Онлайн-бронирование"}',
+   '{"url":"https://example.com/prenota"}');
+
+-- Casa Atlántico: schermata Piattaforme (C3: niente prenotazione diretta,
+-- niente dati personali, niente registrazione o installazioni).
+insert into public.tiles (screen_id, position, type, icon, color, in_action_bar, label, config) values
+  ('00000000-0000-4000-8000-000000000202', 10, 'panel', 'key-round', null, false,
+   '{"es":"Llegada","en":"Check-in","it":"Arrivo","de":"Anreise","ru":"Заезд"}',
+   '{"body":{"en":"Check-in from 15:00.\nThe key box is to the right of the door; the code is in your booking app.\nParking space number 12.","es":"Entrada a partir de las 15:00.\nLa caja de llaves está a la derecha de la puerta; el código está en la app de tu reserva.\nPlaza de aparcamiento número 12.","it":"Arrivo dalle 15:00.\nLa cassetta delle chiavi è a destra della porta; il codice è nell''app della prenotazione.\nPosto auto numero 12.","de":"Anreise ab 15:00 Uhr.\nDer Schlüsselkasten befindet sich rechts neben der Tür; den Code finden Sie in Ihrer Buchungs-App.\nStellplatz Nummer 12.","ru":"Заезд с 15:00.\nКлючница справа от двери; код указан в приложении, где вы бронировали.\nПарковочное место № 12."}}'),
+  ('00000000-0000-4000-8000-000000000202', 20, 'panel', 'log-out', null, false,
+   '{"es":"Salida","en":"Check-out","it":"Partenza","de":"Abreise","ru":"Выезд"}',
+   '{"body":{"en":"Check-out by 11:00.\nLeave the keys in the key box and close the windows.","es":"Salida antes de las 11:00.\nDeja las llaves en la caja y cierra las ventanas.","it":"Partenza entro le 11:00.\nLascia le chiavi nella cassetta e chiudi le finestre.","de":"Abreise bis 11:00 Uhr.\nBitte Schlüssel in den Kasten legen und Fenster schließen.","ru":"Выезд до 11:00.\nОставьте ключи в ключнице и закройте окна."}}'),
+  ('00000000-0000-4000-8000-000000000202', 30, 'panel', 'scroll-text', null, false,
+   '{"es":"Normas","en":"House rules","it":"Regole","de":"Hausregeln","ru":"Правила"}',
+   '{"body":{"en":"No smoking inside.\nQuiet hours from 22:00 to 08:00.\nNo parties.","es":"No se fuma dentro.\nSilencio de 22:00 a 08:00.\nNo se permiten fiestas.","it":"Vietato fumare all''interno.\nSilenzio dalle 22:00 alle 08:00.\nNiente feste.","de":"Rauchen im Haus verboten.\nNachtruhe von 22:00 bis 08:00 Uhr.\nKeine Partys.","ru":"Курение в помещении запрещено.\nТишина с 22:00 до 08:00.\nВечеринки запрещены."}}'),
+  ('00000000-0000-4000-8000-000000000202', 40, 'panel', 'washing-machine', null, false,
+   '{"es":"Aparatos","en":"Appliances","it":"Elettrodomestici","de":"Haushaltsgeräte","ru":"Бытовая техника"}',
+   '{"body":{"en":"Washing machine: programme 3 (40°), detergent under the sink.\nAir conditioning: remote in the bedroom drawer.","es":"Lavadora: programa 3 (40°), detergente bajo el fregadero.\nAire acondicionado: mando en el cajón del dormitorio.","it":"Lavatrice: programma 3 (40°), detersivo sotto il lavello.\nAria condizionata: telecomando nel cassetto della camera.","de":"Waschmaschine: Programm 3 (40°), Waschmittel unter der Spüle.\nKlimaanlage: Fernbedienung in der Schlafzimmerschublade.","ru":"Стиральная машина: программа 3 (40°), средство под раковиной.\nКондиционер: пульт в ящике в спальне."}}'),
+  ('00000000-0000-4000-8000-000000000202', 50, 'panel', 'siren', '#c2410c', false,
+   '{"es":"Emergencias","en":"Emergencies","it":"Emergenze","de":"Notfälle","ru":"Экстренные службы"}',
+   '{"body":{"en":"General emergencies: 112\nNearest pharmacy: Calle de Ejemplo 5 (example)","es":"Emergencias: 112\nFarmacia más cercana: Calle de Ejemplo 5 (ejemplo)","it":"Emergenze: 112\nFarmacia più vicina: Calle de Ejemplo 5 (esempio)","de":"Notruf: 112\nNächste Apotheke: Calle de Ejemplo 5 (Beispiel)","ru":"Экстренные службы: 112\nБлижайшая аптека: Calle de Ejemplo 5 (пример)"}}'),
+  ('00000000-0000-4000-8000-000000000202', 60, 'panel', 'compass', '#15803d', false,
+   '{"es":"Consejos","en":"Local tips","it":"Consigli","de":"Ausflugstipps","ru":"Достопримечательности"}',
+   '{"body":{"en":"Beach 5 minutes on foot.\nSupermarket open until 22:00.\nSunset viewpoint: 15 minutes by car.","es":"Playa a 5 minutos a pie.\nSupermercado abierto hasta las 22:00.\nMirador para el atardecer: 15 minutos en coche.","it":"Spiaggia a 5 minuti a piedi.\nSupermercato aperto fino alle 22:00.\nBelvedere per il tramonto: 15 minuti in auto.","de":"Strand 5 Minuten zu Fuß.\nSupermarkt bis 22:00 Uhr geöffnet.\nAussichtspunkt für den Sonnenuntergang: 15 Minuten mit dem Auto.","ru":"Пляж в 5 минутах пешком.\nСупермаркет открыт до 22:00.\nСмотровая площадка для заката: 15 минут на машине."}}');
+
+-- Casa Atlántico: schermata Ospiti diretti (solo dal proprio QR).
+insert into public.tiles (screen_id, position, type, icon, color, in_action_bar, label, config) values
+  ('00000000-0000-4000-8000-000000000203', 10, 'panel', 'key-round', null, false,
+   '{"es":"Llegada","en":"Check-in","it":"Arrivo","de":"Anreise","ru":"Заезд"}',
+   '{"body":{"en":"Welcome back! Check-in from 15:00, same key box as before.","es":"¡Bienvenido de nuevo! Entrada desde las 15:00, misma caja de llaves.","it":"Bentornato! Arrivo dalle 15:00, stessa cassetta delle chiavi.","de":"Willkommen zurück! Anreise ab 15:00 Uhr, gleicher Schlüsselkasten.","ru":"С возвращением! Заезд с 15:00, та же ключница."}}'),
+  ('00000000-0000-4000-8000-000000000203', 20, 'contact', 'message-circle', '#15803d', true,
+   '{"es":"WhatsApp","en":"WhatsApp","it":"WhatsApp","de":"WhatsApp","ru":"WhatsApp"}',
+   '{"kind":"whatsapp","value":"+34600000002"}'),
+  ('00000000-0000-4000-8000-000000000203', 30, 'link', 'calendar-check', null, false,
+   '{"es":"Volver a reservar","en":"Book again","it":"Prenota di nuovo","de":"Wieder buchen","ru":"Забронировать снова"}',
+   '{"url":"https://example.com/casa-atlantico"}');
+
+-- Comune di Esempio
+insert into public.tiles (screen_id, position, type, icon, color, in_action_bar, label, config) values
+  ('00000000-0000-4000-8000-000000000204', 10, 'panel', 'landmark', null, false,
+   '{"es":"Oficinas","en":"Offices","de":"Ämter"}',
+   '{"body":{"es":"Registro: lunes a viernes 8:00–14:00.\nPadrón: jueves también 16:00–18:30.","en":"Registry: Monday to Friday 8:00–14:00.\nResidents'' register: Thursday also 16:00–18:30.","de":"Bürgerbüro: Montag bis Freitag 8–14 Uhr.\nEinwohnermeldeamt: donnerstags auch 16–18:30 Uhr."}}'),
+  ('00000000-0000-4000-8000-000000000204', 20, 'panel', 'phone-call', null, false,
+   '{"es":"Teléfonos útiles","en":"Useful numbers","de":"Wichtige Nummern"}',
+   '{"body":{"es":"Emergencias: 112\nPolicía local: 092","en":"Emergencies: 112\nLocal police: 092","de":"Notruf: 112\nOrtspolizei: 092"}}'),
+  ('00000000-0000-4000-8000-000000000204', 30, 'panel', 'megaphone', '#b45309', false,
+   '{"es":"Avisos","en":"Notices","de":"Bekanntmachungen"}',
+   '{"body":{"es":"Fiestas patronales del 10 al 15 de agosto.","en":"Town festival from 10 to 15 August.","de":"Stadtfest vom 10. bis 15. August."}}'),
+  ('00000000-0000-4000-8000-000000000204', 40, 'link', 'globe', null, false,
+   '{"es":"Web","en":"Website","de":"Website"}',
+   '{"url":"https://example.com/comune"}'),
+  ('00000000-0000-4000-8000-000000000204', 50, 'contact', 'phone', null, true,
+   '{"es":"Llamar","en":"Call","de":"Anrufen"}',
+   '{"kind":"phone","value":"+34600000003"}');
+
+-- Laura Esempio
+insert into public.tiles (screen_id, position, type, icon, color, in_action_bar, label, config) values
+  ('00000000-0000-4000-8000-000000000205', 10, 'contact', 'phone', null, true,
+   '{"it":"Chiama","es":"Llamar","en":"Call"}', '{"kind":"phone","value":"+34600000004"}'),
+  ('00000000-0000-4000-8000-000000000205', 20, 'contact', 'message-circle', '#15803d', true,
+   '{"it":"WhatsApp","es":"WhatsApp","en":"WhatsApp"}', '{"kind":"whatsapp","value":"+34600000004"}'),
+  ('00000000-0000-4000-8000-000000000205', 30, 'contact', 'mail', '#0e7490', false,
+   '{"it":"Email","es":"Email","en":"Email"}', '{"kind":"email","value":"laura@example.com"}'),
+  ('00000000-0000-4000-8000-000000000205', 40, 'link', 'briefcase', '#334155', false,
+   '{"it":"LinkedIn","es":"LinkedIn","en":"LinkedIn"}', '{"url":"https://example.com/linkedin"}'),
+  ('00000000-0000-4000-8000-000000000205', 50, 'link', 'camera', null, false,
+   '{"it":"Portfolio","es":"Portafolio","en":"Portfolio"}', '{"url":"https://example.com/portfolio"}');
+
+-- Solar Esempio S.L.
+insert into public.tiles (screen_id, position, type, icon, color, in_action_bar, label, config) values
+  ('00000000-0000-4000-8000-000000000206', 10, 'file', 'file-text', null, false,
+   '{"es":"Catálogo","en":"Brochure","de":"Broschüre","ru":"Буклет"}',
+   '{"url":"/esempi/brochure-esempio.pdf"}'),
+  ('00000000-0000-4000-8000-000000000206', 20, 'link', 'globe', '#0e7490', false,
+   '{"es":"Web","en":"Website","de":"Website","ru":"Сайт"}', '{"url":"https://example.com/solar"}'),
+  ('00000000-0000-4000-8000-000000000206', 30, 'contact', 'mail', '#b45309', false,
+   '{"es":"Presupuesto","en":"Get a quote","de":"Angebot anfordern","ru":"Рассчитать стоимость"}',
+   '{"kind":"email","value":"preventivi@example.com"}'),
+  ('00000000-0000-4000-8000-000000000206', 40, 'contact', 'map-pin', '#4338ca', false,
+   '{"es":"Dónde estamos","en":"Find us","de":"Standort","ru":"Где мы находимся"}',
+   '{"kind":"map","value":"Polígono de Ejemplo 7, Granadilla"}'),
+  ('00000000-0000-4000-8000-000000000206', 50, 'contact', 'phone', null, true,
+   '{"es":"Llamar","en":"Call","de":"Anrufen","ru":"Позвонить"}', '{"kind":"phone","value":"+34600000005"}'),
+  ('00000000-0000-4000-8000-000000000206', 60, 'panel', 'sun', '#b45309', false,
+   '{"es":"Ahorro","en":"Savings","de":"Ersparnis","ru":"Экономия"}',
+   '{"body":{"es":"Una instalación de 4 kW cubre de media el 70 % del consumo de una casa (dato de ejemplo).","en":"A 4 kW system covers on average 70% of a home''s consumption (example figure).","de":"Eine 4-kW-Anlage deckt im Schnitt 70 % des Verbrauchs eines Hauses (Beispielwert).","ru":"Установка на 4 кВт в среднем покрывает 70 % потребления дома (пример)."}}');
