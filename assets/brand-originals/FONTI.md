@@ -33,3 +33,8 @@ Prima dell'uso nella schermata pubblica vanno rilette le linee guida del marchio
 - **Non usarlo nel prodotto** finché non c'è il permesso scritto di Amazon e il file ufficiale (Trademark Usage Guidelines). Fino ad allora: icona generica.
 
 - Scaricare gratis un logo non dà il diritto di usare il marchio: per Amazon serve comunque il permesso scritto.
+
+## OnlyFans (arrivato il 2026-12-18)
+
+- `onlyfans-social-icon-circle-blue.psd` (400 × 400, cerchio azzurro #00aeef con il simbolo bianco): file ufficiale "OnlyFans_Social_Icon_Circle_Blue_HC" fornito da Eros. `onlyfans-circle-400.png` è la stessa immagine esportata in PNG senza modifiche (`npm run brand:icons` la copia in `public/brand/onlyfans.png`).
+- Nell'app il cerchio sta su un fondo dello stesso azzurro, così si vede come l'icona dell'app. Fonte da indicare (pagina del kit da cui è stato scaricato).

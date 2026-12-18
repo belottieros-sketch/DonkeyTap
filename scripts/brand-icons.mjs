@@ -107,6 +107,7 @@ const COPY = [
   ["thefork.png", "thefork-crop.png"],
   ["linkedin.png", "linkedin-in-bug-white.png"],
   ["slack.svg", "slack-mark.svg"],
+  ["onlyfans.png", "onlyfans-circle-400.png"],
 ];
 
 fs.mkdirSync(out, { recursive: true });
