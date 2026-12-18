@@ -176,7 +176,7 @@ describe("RLS T1: profili, schermate, icone e schermata pubblica", () => {
     await a.client.from("tiles").update({ visible: true }).eq("screen_id", screenA);
   });
 
-  it("il database rifiuta link non ammessi e più di 3 icone nella barra", async () => {
+  it("il database rifiuta link non ammessi e più di 4 azioni nella barra (contatti, Salva, Condividi)", async () => {
     const bad = await a.client.from("tiles").insert({
       screen_id: screenA, type: "link", icon: "globe", label: { es: "X" }, config: { url: "javascript:alert(1)" },
     });
@@ -190,8 +190,18 @@ describe("RLS T1: profili, schermate, icone e schermata pubblica", () => {
       screen_id: screenA, type: "contact", icon: "phone", label: { es: `T${n}` },
       config: { kind: "phone", value: "+34600000009" }, in_action_bar: true,
     });
-    expect((await a.client.from("tiles").insert([bar(1), bar(2), bar(3)])).error).toBeNull();
-    expect((await a.client.from("tiles").insert(bar(4))).error).not.toBeNull();
+    // Di partenza Salva e Condividi sono accesi: restano 2 posti per i contatti.
+    expect((await a.client.from("tiles").insert([bar(1), bar(2)])).error).toBeNull();
+    expect((await a.client.from("tiles").insert(bar(3))).error).not.toBeNull();
+    // Il titolare toglie Condividi: c'è posto per un terzo contatto.
+    expect((await a.client.from("profiles").update({ bar_share: false }).eq("id", profileA)).error).toBeNull();
+    expect((await a.client.from("tiles").insert(bar(3))).error).toBeNull();
+    // Riaccendere Condividi supererebbe le 4 azioni.
+    expect((await a.client.from("profiles").update({ bar_share: true }).eq("id", profileA)).error).not.toBeNull();
+    const { data } = await anonClient().rpc("get_public_screen", { p_slug: slug });
+    expect(data.profile.bar).toEqual({ save: true, share: false });
+    await a.client.from("tiles").delete().eq("screen_id", screenA).eq("in_action_bar", true);
+    expect((await a.client.from("profiles").update({ bar_share: true }).eq("id", profileA)).error).toBeNull();
   });
 
   it("cambiato lo slug, il vecchio indirizzo porta al nuovo e B non lo riprende", async () => {
