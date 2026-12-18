@@ -26,3 +26,8 @@ Prima dell'uso nella schermata pubblica vanno rilette le linee guida del marchio
 ## TheFork (arrivato il 2026-12-18)
 
 - `thefork.png` (512 × 466, fondo trasparente, verde #589442): fornito da Eros. Fonte da indicare (pagina da cui è stato scaricato).
+
+## Amazon (arrivato il 2026-12-18, solo per l'anteprima)
+
+- `amazon-225.png` (225 × 225, fondo trasparente): fornito da Eros, fonte da indicare. Misura bassa, tipica delle miniature dei motori di ricerca: non è un file del kit ufficiale.
+- **Non usarlo nel prodotto** finché non c'è il permesso scritto di Amazon e il file ufficiale (Trademark Usage Guidelines). Fino ad allora: icona generica.

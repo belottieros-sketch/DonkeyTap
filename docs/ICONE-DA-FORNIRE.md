@@ -21,7 +21,7 @@ Nomi dei file: usa la chiave della tabella, ad esempio `thefork.svg`, `wifi.svg`
 | # | Servizio | Priorità | Dove cercare | Note |
 | --- | --- | --- | --- | --- |
 | 1 | **TheFork** | Arrivato | `assets/brand-originals/thefork.png` | Manca solo la pagina da cui è stato scaricato |
-| 2 | **Amazon** | Media | Pagina "Trademark Usage Guidelines" di Amazon; per i venditori Seller Central, per gli affiliati il programma Amazon Associates | Amazon chiede un permesso scritto per usare il logo: senza permesso resta l'icona generica |
+| 2 | **Amazon** | In attesa del permesso | Pagina "Trademark Usage Guidelines" di Amazon; per i venditori Seller Central, per gli affiliati Amazon Associates | Arrivato un file da 225 px (`amazon-225.png`), usato solo nell'anteprima: nel prodotto serve il permesso scritto e il file ufficiale |
 | 3 | **Babbel** | Bassa | Pagina stampa di Babbel (Press / Newsroom), oppure l'indirizzo email dell'ufficio stampa | Non ho trovato un kit pubblico |
 | 4 | **Yandex Music** | Bassa (utile per clienti e ospiti russi) | Pagina delle linee guida del marchio Yandex, oppure l'ufficio stampa di Yandex | La pagina stampa che ho provato non esiste più |
 | 5 | **Ask.fm** | Molto bassa | Sito del servizio, sezione stampa | Il sito non era raggiungibile: verifica che il servizio sia ancora attivo prima di cercarlo |
