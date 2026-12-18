@@ -80,5 +80,12 @@ jobs:
       - name: Migrazioni in sospeso
         run: npx supabase migration list --remote="$DB_URL"
 
-      - name: Applica migrazioni e dati di esempio
-        run: npx supabase db push --remote="$DB_URL" --include-seed --yes
+      - name: Applica le migrazioni
+        run: npx supabase db push --remote="$DB_URL" --yes
+
+      # `db push --include-seed` esegue seed.sql solo la prima volta: se il file
+      # cambia, aggiorna l'impronta senza rieseguirlo. Il seed si può rieseguire
+      # (cancella e ricrea solo l'organizzazione degli esempi, dati inventati),
+      # quindi lo si esegue sempre, in un'unica transazione.
+      - name: Ricarica i dati di esempio
+        run: psql "$DB_URL" --single-transaction -v ON_ERROR_STOP=1 -q -f supabase/seed.sql
