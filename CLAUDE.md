@@ -34,15 +34,31 @@ Non aggiungere librerie pesanti senza motivarlo. Prima di introdurre una dipende
 
 ## Comandi
 
-Da completare in T0, appena il progetto esiste. Aggiorna questa sezione con i comandi reali.
+Servono Node 22.12 o successivo (`.nvmrc` indica 24, come Vercel) e Docker per il database locale.
 
 ```
-npm run dev        # avvio in locale
-npm run lint       # controllo del codice
-npm run typecheck  # controllo dei tipi
-npm test           # test Vitest
-npm run e2e        # test Playwright
+npm install          # dipendenze
+npm run db:start     # Supabase locale con le migrazioni (Docker); db:stop per fermarlo
+npm run env:local    # scrive .env.local con le chiavi del Supabase LOCALE
+npm run dev          # avvio in locale su http://localhost:3000
+npm run lint         # controllo del codice
+npm run typecheck    # controllo dei tipi (genera prima i tipi delle rotte)
+npm test             # Vitest: logica (unit) e permessi RLS con due account (db)
+npm run e2e          # Playwright su telefono 360 px (compila e avvia l'app sulla porta 3100)
+npm run check        # tutto quanto sopra in sequenza
+npm run db:reset     # ricrea il database locale dalle migrazioni
 ```
+
+- Migrazioni in `supabase/migrations/`, una per modifica, mai riscritte dopo il push.
+- I test `db` leggono URL e chiavi dalla CLI di Supabase: nessuna chiave nei file.
+- `E2E_BASE_URL=https://… npm run e2e` prova un'anteprima pubblicata invece del server locale.
+- GitHub Actions (`.github/workflows/ci.yml`) esegue lint, tipi, Vitest e Playwright a ogni push.
+
+## Note su Next.js 16.5
+
+- `cacheComponents` è attivo: i dati dinamici vanno dentro `<Suspense>` o dopo `connection()`.
+- Prima di usare un'API di Next.js, leggi la guida in `node_modules/next/dist/docs/` (vedi `AGENTS.md`): molte cose sono cambiate rispetto alle versioni precedenti.
+- Le variabili d'ambiente si leggono solo da `src/lib/env.ts`; `next.config.ts` ferma avvio e build se ne manca una.
 
 ## Regole per restare scalabili
 
@@ -156,7 +172,7 @@ Lì "Salva" scarica solo il file del contatto. I codici Wi-Fi e d'accesso non en
 | T5 | Guida casa (C1–C4) e Salva contatto (vCard) | Il QR Piattaforme rispetta C3; il file contatto non contiene codici |
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
 
-**Tappa attuale: T0.** Al primo avvio:
+**Tappa attuale: T0** (impianto fatto; manca la pubblicazione di prova su Vercel). Al primo avvio di T0 era richiesto di:
 
 - non scrivere ancora codice;
 - leggi la specifica e riassumila in poche righe;
