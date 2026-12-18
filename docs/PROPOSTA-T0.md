@@ -49,7 +49,7 @@ Risposte di Eros del 2026-12-01:
 
 - **D1. Dove vive il codice:** repository GitHub privato, collegato alla sessione cloud.
 - **D2. Accesso del titolare:** codice di 6 cifre via email (Supabase Auth OTP + Resend).
-- **D3. Molte icone:** griglia a scorrimento verticale, niente pagine laterali.
+- **D3. Molte icone:** griglia a scorrimento verticale, niente pagine laterali. *Sostituita il 2026-12-18 dalla griglia 4×6 a pagine (`docs/PIANO-GRAFICA.md`): scorrono solo le pagine dentro la griglia, la pagina intera non scorre di lato.*
 - **D4. Dipendenze:** approvate tutte quelle della tabella in fondo (T0–T3).
 
 Decisioni minori, con proposta che vale se non dici altro:

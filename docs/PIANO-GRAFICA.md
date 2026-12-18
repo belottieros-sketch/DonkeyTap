@@ -50,3 +50,19 @@ Negli screenshot ci sono circa 75 servizi in 8 gruppi (più usati, contatto, soc
 
 - Su foto chiare i testi diventano scuri da soli (luminosità misurata sull'immagine); su tutte un velo leggero aiuta la lettura dei nomi.
 - Bassa risoluzione (meno di 500 px): cucina-cucchiaio, foresta-notte, luna-rossa. `dune` ricorda lo sfondo di macOS: Eros ha deciso di tenerla.
+
+## Nell'app (2026-12-18)
+
+| Cosa | Dove |
+| --- | --- |
+| Tabelle | `link_services` (26 servizi) e `backgrounds` (20 sfondi), migrazioni `…_t15_services_backgrounds.sql` e `…_t15_configuration_data.sql`; `profiles.background`, `tiles.service` |
+| Loghi | `public/brand/`, generati con `npm run brand:icons` da Simple Icons e dai file ufficiali |
+| Sfondi | `public/sfondi/` |
+| Schermata | `src/components/phone-screen/phone-screen.tsx`, stile in `src/app/globals.css` (sezione "Stile Vetro") |
+| Pagine 4×6 | `src/lib/screen/pages.ts`: prima pagina 16 icone (12 con l'avviso), poi fino a 24 |
+
+- **Fuori dal catalogo per ora:** Amazon (serve il permesso scritto), Babbel, Yandex Music, Ask.fm, Trovo (nessun file ufficiale).
+- **Sfondi premium:** colonna `premium`; finché non esistono i moduli a pagamento li assegna solo l'admin.
+- **Colore scelto dal titolare per un'icona (`tiles.color`):** nello stile Vetro non si usa, perché ogni icona nostra ha il suo gradiente. Da confermare con Eros.
+- **Fondo sotto la foto:** scuro (o chiaro per le foto chiare), visibile mentre la foto si carica; tiene leggibili i testi anche senza foto.
+- **Test:** pagine con puntini e frecce, sfondo e tono, loghi (file esistenti, Amazon assente), vetro scuro di notte; permessi delle nuove tabelle con due account; nessuno scorrimento orizzontale a 360 px in 5 lingue; axe WCAG 2.2 AA.

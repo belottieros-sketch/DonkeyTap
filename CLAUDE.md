@@ -47,6 +47,7 @@ npm test             # Vitest: logica (unit) e permessi RLS con due account (db)
 npm run e2e          # Playwright su telefono 360 px (compila e avvia l'app sulla porta 3100)
 npm run check        # tutto quanto sopra in sequenza
 npm run db:reset     # ricrea il database locale dalle migrazioni
+npm run brand:icons  # rigenera i loghi dei servizi in public/brand/
 ```
 
 - Migrazioni in `supabase/migrations/`, una per modifica, mai riscritte dopo il push.
@@ -106,11 +107,11 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 ## La schermata pubblica
 
-- **Struttura, dall'alto:**
-  - intestazione: sfondo, foto o logo, nome, una riga di descrizione, stato aperto/chiuso;
-  - widget facoltativo;
-  - griglia di icone a 4 colonne, con il nome sotto ogni icona;
-  - barra fissa con al massimo 4 azioni (Chiama, WhatsApp, Salva, Condividi).
+- **Struttura (stile Vetro, T1.5, `docs/PIANO-GRAFICA.md`):**
+  - foto di sfondo a tutto schermo dalla raccolta DonkeyTap (gratis); sfondo personalizzato come modulo a pagamento;
+  - griglia 4×6 da sfogliare di lato, con i puntini; la prima pagina ha in alto il riquadro del profilo (logo, nome, una riga di descrizione, stato aperto/chiuso) e l'avviso facoltativo;
+  - nome sotto ogni icona; loghi dei servizi come le icone ufficiali delle app, icone nostre piatte a colori;
+  - barra fissa in vetro con al massimo 4 azioni (Chiama, WhatsApp, Salva, Condividi).
 - **Stile:** ispirato alla schermata di uno smartphone ma originale. Niente icone, font, cornici o marchi Apple. I loghi di terzi vanno usati secondo le loro linee guida.
 - **Prestazioni:**
   - progettare prima per uno schermo largo 360 px; su computer la schermata resta centrata a larghezza telefono;
@@ -172,7 +173,7 @@ Lì "Salva" scarica solo il file del contatto. I codici Wi-Fi e d'accesso non en
 | T5 | Guida casa (C1–C4) e Salva contatto (vCard) | Il QR Piattaforme rispetta C3; il file contatto non contiene codici |
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
 
-**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). Prossima tappa: **T2**. All'inizio di T2 proponi un piano breve e aspetta l'ok.
+**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) in corso** sul ramo `t1-schermata`: decisioni in `docs/PIANO-GRAFICA.md`. Poi **T2**: all'inizio proponi un piano breve e aspetta l'ok.
 
 ### Ambiente di prova (T0)
 
@@ -194,14 +195,18 @@ Lì "Salva" scarica solo il file del contatto. I codici Wi-Fi e d'accesso non en
 | Rotte | `src/app/p/[slug]/` (predefinita), `…/s/[token]/` (es. Ospiti diretti), `…/i/[tile]/` (pannello) |
 | Componenti | `src/components/phone-screen/` (`screen-route.tsx` sceglie lingua e stato) |
 | Dati | solo tramite `public.get_public_screen(slug, token)`; lettura in cache per pochi minuti con tag `profile:{slug}` |
-| Logica | `src/lib/i18n` (lingua), `src/lib/theme` (temi e contrasto), `src/lib/tiles` (link ammessi), `src/lib/hours.ts` (aperto/chiuso) |
+| Logica | `src/lib/i18n` (lingua), `src/lib/theme` (temi e contrasto), `src/lib/tiles` (link ammessi), `src/lib/hours.ts` (aperto/chiuso), `src/lib/screen/pages.ts` (pagine 4×6) |
 | Testi dell'interfaccia | `messages/{es,en,it,de,ru}.json`, stesse chiavi in tutti i file (lo controlla un test) |
 | Configurazione | tipi, categorie, temi, modelli nella migrazione `…_t1_configuration_data.sql` |
+| Servizi e sfondi (T1.5) | tabelle `link_services` e `backgrounds` (migrazioni `…_t15_*`); file in `public/brand/` (generati da `scripts/brand-icons.mjs`, originali e fonti in `assets/brand-originals/`) e `public/sfondi/` (da `assets/backgrounds/`) |
 | Esempi | `supabase/seed.sql`, dati inventati; `npm run db:reset` li ricarica |
 
 - Lingua del visitatore: `?lang=xx`, poi cookie tecnico `dt_lang`, poi browser, poi lingua predefinita del profilo.
 - La barra in basso ha al massimo 3 icone di contatto del titolare più Condividi (limite nel database). Salva arriva in T5.
-- Icone disponibili: elenco in `src/components/phone-screen/tile-icon.tsx`.
+- Icone nostre: elenco e gradienti in `src/components/phone-screen/tile-icon.tsx`. Un'icona con `tiles.service` mostra il logo del servizio.
+- Loghi: solo file ufficiali e marchi con uso consentito. Amazon resta fuori finché Amazon non dà il permesso scritto.
+- Sfondi `premium`: li assegna solo l'admin finché non esistono i moduli a pagamento (entitlements).
+- Il tono dello sfondo (`light`/`dark`) decide il colore dei testi; di notte vetro e piastrelle sono scuri.
 - Un profilo non trovato risponde 200 con `noindex` (lo streaming parte prima del controllo): se serve un vero 404, il controllo va nel `proxy`.
 
 ## Decisioni già prese
