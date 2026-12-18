@@ -1,0 +1,19 @@
+# Loghi ufficiali non presenti in Simple Icons
+
+File originali, non modificati, scaricati il 2026-12-18 dalle fonti dei marchi.
+Prima dell'uso nella schermata pubblica vanno rilette le linee guida del marchio.
+
+| File | Marchio | Fonte | Note |
+| --- | --- | --- | --- |
+| `linkedin-in-bug.png`, `linkedin-in-bug-white.png` | LinkedIn | kit ufficiale `in-logo.zip` da https://brand.linkedin.com/downloads | Solo PNG nel kit. Il simbolo "in" non va ridisegnato né ricolorato. |
+| `slack-mark.svg` | Slack | logo servito da slack.com (`a.slack-edge.com/.../logo.svg`) | Simbolo a 4 colori. Il portale del marchio (brand.slackhq.com) non risponde più: linee guida da verificare in https://slack.com/terms-of-service/slack-brand |
+| `eventbrite-mark.svg` | Eventbrite | icona ufficiale del sito eventbrite.com (`safari-pinned-tab.svg`) | Simbolo "e" in un solo colore. |
+
+## Non ottenuti
+
+| Marchio | Motivo |
+| --- | --- |
+| Amazon | L'uso del logo richiede un'autorizzazione di Amazon (o i badge del programma Affiliazione). |
+| TheFork | Il sito blocca il download automatico (403). Il kit è disponibile ai ristoranti partner in TheFork Manager. |
+| Babbel, Yandex Music, Ask.fm, Trovo | Nessun file ufficiale scaricabile dalle loro pagine pubbliche (siti non raggiungibili o senza kit stampa). |
+| Skype | Servizio chiuso nel 2025: tolto dal catalogo. |

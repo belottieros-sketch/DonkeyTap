@@ -1,0 +1,34 @@
+# Piano T1.5: nuova grafica della schermata (da confermare)
+
+2026-12-18 · proposta di Claude Code, prima di T2.
+
+## Decisioni di Eros (2026-12-18)
+
+1. **Griglia 4×6 a pagine**, sfogliate a destra e sinistra con i puntini sotto. **Sostituisce la decisione D3** (scorrimento verticale) di `docs/PROPOSTA-T0.md`.
+2. **In alto un widget compatto**: logo o foto del titolare, nome, una riga di descrizione, aperto/chiuso.
+3. **Sfondo a tutto schermo** scelto da una raccolta di immagini fornite da DonkeyTap (gratis); sfondo personalizzato come modulo a pagamento (`entitlements`).
+4. **Loghi dei servizi da Simple Icons** (licenza CC0), partendo dagli screenshot inviati da Eros.
+
+## Catalogo dei servizi
+
+Negli screenshot ci sono circa 75 servizi in 8 gruppi (più usati, contatto, social, business, portfolio, finanza, musica, altro).
+
+**Già disponibili in Simple Icons (66):** WhatsApp, Instagram, Google, Google Maps, VK, Signal, Telegram, Keybase, Viber, Zoom, Discord, LINE, Gmail, Threema, WeChat, Threads, TikTok, Snapchat, X, Twitch, Facebook, Messenger, Qzone, YouTube, Zillow, Tripadvisor, Yelp, Booking.com, Blogger, GitHub, VSCO, Patreon, Behance, Dribbble, Pinterest, Flickr, Upwork, Xing, Medium, Freelancer, Fiverr, what3words, kununu, Quora, Reddit, Tumblr, Vimeo, Cash App, Venmo, Monzo, PayPal, Revolut, Mixcloud, SoundCloud, Spotify, TIDAL, Deezer, Calendly, Clubhouse, Meetup; in più, utili per i nostri clienti: Airbnb, Uber Eats, Glovo, Just Eat, Deliveroo.
+
+**Non disponibili in Simple Icons:** LinkedIn, Slack, Amazon, Eventbrite, Babbel, Yandex Music, TheFork, Ask.fm, Trovo, Skype (servizio chiuso nel 2025).
+
+**Esclusi per regola (CLAUDE.md, niente marchi Apple):** Apple Music e le icone delle app Apple (Telefono, Messaggi, Contatti, Mail, Mappe). Per telefono, SMS, email, scheda contatto, link personalizzato, menù e mappa disegno icone nostre originali.
+
+**Proposta:** il catalogo dei servizi diventa una tabella del database (`link_services`: chiave, gruppo, nome, colori, icona, formato del collegamento, ad esempio `https://instagram.com/{utente}`). In T2 l'editor la mostra al titolare, che sceglie il servizio e scrive solo il nome utente o il numero. Dati, non codice: un servizio nuovo si aggiunge dall'admin.
+
+## Limiti da conoscere
+
+- Simple Icons ha ogni logo **in un solo colore**. Per i marchi a più colori (Google, Google Maps, Gmail, Instagram) il risultato è il simbolo bianco su un fondo del colore del marchio, oppure il simbolo colorato su fondo bianco. Le versioni a più colori si aggiungono più avanti dai kit ufficiali, un marchio alla volta.
+- I loghi restano **come li pubblica il marchio**: niente modifiche di forma o colore oltre a quanto permesso dalle linee guida.
+
+## Cosa costruisco dopo la conferma
+
+1. **Pagina di confronto** con 2–3 varianti sulle stesse schermate di esempio, da guardare sul telefono.
+2. Nella variante scelta: griglia 4×6 a pagine con i puntini, widget in alto, sfondi della raccolta, loghi dei servizi, icone nostre per le funzioni.
+3. Migrazione con il catalogo `link_services`, la raccolta di sfondi e i dati di esempio aggiornati.
+4. Test aggiornati: nessuno scorrimento orizzontale della pagina a 360 px (le pagine di icone scorrono dentro la griglia), russo, contrasto dei nomi sopra la foto di sfondo, aree toccabili, pagine sfogliabili anche da tastiera e lettore di schermo, "riduci movimento".
