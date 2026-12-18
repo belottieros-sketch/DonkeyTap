@@ -134,13 +134,13 @@ Un tocco su Chiama non prova che la telefonata sia avvenuta: il contatore lo dev
 | --- | --- | --- |
 | C1 | 1 | Guida: Wi-Fi, arrivo e partenza, regole, elettrodomestici, emergenze, consigli |
 | C2 | 1 | Due versioni con QR distinti: **Piattaforme** (predefinita) e **Ospiti diretti** |
-| C3 | 1 | In versione Piattaforme, **per impostazione predefinita**: nessun invito a prenotare diretto e nessuna richiesta di dati per il proprietario; Salva scarica solo il contatto. Il proprietario può scegliere di mostrare "Prenota" a tutti gli ospiti: l'editor lo avvisa del rischio con le piattaforme e le condizioni di affiliazione gli attribuiscono la responsabilità (decisione di Eros, 2026-12-18). La registrazione a DonkeyTap per i servizi dell'ospite è ammessa in tutte le schermate; i dati dell'ospite non vanno al proprietario |
+| C3 | 1 | Cosa mostrare nella versione Piattaforme lo decide il proprietario, come per qualsiasi icona, senza blocchi né avvisi nell'editor: la responsabilità verso le piattaforme è scritta una volta sola nelle condizioni contrattuali che accetta (decisione di Eros, 2026-12-18). Il modello parte con "Prenota" solo in Ospiti diretti; l'etichetta è "Prenota". Nessuna richiesta di dati per il proprietario; Salva scarica solo il contatto. La registrazione a DonkeyTap per i servizi dell'ospite è ammessa in tutte le schermate; i dati dell'ospite non vanno al proprietario |
 | C4 | 1 | Wi-Fi e codici di accesso protetti da PIN facoltativo, non indicizzati, mai copiati nella rubrica |
 | C5 | 2 | Richiesta di prenotazione diretta, disponibile solo nella versione Ospiti diretti (plugin) |
 | C6 | 2 | Gestione di molti alloggi per le agenzie: duplica, modifica in blocco |
 | C7 | 2 | Consigli su locali del circuito, con dichiarazione visibile se c'è un compenso |
 
-C2, C3 e C7 tengono conto delle [regole Airbnb](https://www.airbnb.com/help/article/4169) valide per le prenotazioni dal 20 novembre 2026. La pagina ufficiale non parla di QR né di prenotazione diretta. La Off-Platform Policy di Airbnb vieta all'host di incoraggiare pagamenti fuori piattaforma anche per prenotazioni future o ripetute: per questo l'invito a prenotare è spento all'inizio e lo accende il proprietario, a suo rischio (C3).
+C2, C3 e C7 tengono conto delle [regole Airbnb](https://www.airbnb.com/help/article/4169) valide per le prenotazioni dal 20 novembre 2026. La pagina ufficiale non parla di QR né di prenotazione diretta. La Off-Platform Policy di Airbnb vieta all'host di incoraggiare pagamenti fuori piattaforma anche per prenotazioni future o ripetute: per questo il modello parte senza invito a prenotare in Piattaforme; se il proprietario lo aggiunge, ne risponde lui secondo le condizioni contrattuali (C3).
 
 ### Comuni, privati, aziende
 

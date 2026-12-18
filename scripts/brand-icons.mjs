@@ -137,4 +137,19 @@ const eventbrite = fs
   .trim();
 fs.writeFileSync(path.join(out, "eventbrite.svg"), `${eventbrite}\n`);
 
+// Marchio DonkeyTap (file di Eros): chiaro per sfondi chiari, negativo per
+// sfondi scuri. Si tolgono intestazioni e attributi dell'editor grafico.
+for (const [file, source] of [
+  ["donkeytap.svg", "donkeytap-logo.svg"],
+  ["donkeytap-negativo.svg", "donkeytap-logo-negativo.svg"],
+]) {
+  const svg = fs
+    .readFileSync(path.join(originals, source), "utf8")
+    .replace(/<\?xml[^>]*>|<!DOCTYPE[^>]*>/g, "")
+    .replace(/\s(width|height|version|xml:space|xmlns:xlink|xmlns:affinity)="[^"]*"/g, "")
+    .replace(/\sid="[^"]*"/g, "")
+    .trim();
+  fs.writeFileSync(path.join(out, file), `${svg}\n`);
+}
+
 console.log(`Loghi scritti in ${path.relative(root, out)}/`);

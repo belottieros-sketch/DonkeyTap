@@ -131,14 +131,10 @@ Ogni casa ha due schermate con QR distinti:
 - **Piattaforme**, quella predefinita;
 - **Ospiti diretti**, raggiungibile solo dal proprio QR e mai collegata dalla prima.
 
-Nella schermata Piattaforme, **per impostazione predefinita**:
+Cosa mostrare in ogni schermata lo decide il proprietario, come per qualsiasi icona (C3, decisione di Eros del 2026-12-18):
 
-- nessun invito a prenotare in modo diretto;
-- nessuna richiesta di dati personali per il proprietario, anche dal Wi-Fi.
-
-Decide però il proprietario (C3, decisione di Eros del 2026-12-18):
-
-- può mostrare "Prenota" a tutti gli ospiti; l'editor lo avvisa del rischio con Airbnb e Booking e le condizioni di affiliazione gli attribuiscono la responsabilità (testo legale da professionista, segnaposto);
+- nessun blocco e nessun avviso nell'editor: la responsabilità verso Airbnb e Booking è scritta una volta sola nelle condizioni contrattuali che il proprietario accetta (testo legale da professionista, segnaposto);
+- il modello della casa parte con "Prenota" solo nella schermata Ospiti diretti; il proprietario può aggiungerlo anche a Piattaforme;
 - l'etichetta è "Prenota", non "Prenota di nuovo": il proprietario può avere altre case.
 
 La registrazione a DonkeyTap per i servizi dell'ospite è ammessa in tutte le schermate; i dati dell'ospite non vanno mai al proprietario.

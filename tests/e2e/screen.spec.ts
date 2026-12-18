@@ -234,7 +234,7 @@ test.describe("T1: azioni", () => {
 test.describe("T1: case vacanza (C3)", () => {
   test("la schermata Piattaforme non collega quella Ospiti diretti", async ({ page }) => {
     await openScreen(page, "/p/casa-atlantico?lang=en");
-    // C3: senza la scelta del proprietario, nessun invito a prenotare.
+    // C3: il modello parte senza "Prenota" in Piattaforme (lo aggiunge il proprietario, se vuole).
     await expect(page.getByRole("link", { name: /^Book\b/ })).toHaveCount(0);
     const html = await page.content();
     expect(html).not.toContain(DIRECT_TOKEN);
