@@ -67,3 +67,26 @@ Negli screenshot ci sono circa 75 servizi in 8 gruppi (più usati, contatto, soc
 - **Colore scelto dal titolare per un'icona (`tiles.color`):** nello stile Vetro non si usa, perché ogni icona nostra ha il suo gradiente. Da confermare con Eros.
 - **Fondo sotto la foto:** scuro (o chiaro per le foto chiare), visibile mentre la foto si carica; tiene leggibili i testi anche senza foto.
 - **Test:** pagine con puntini e frecce, sfondo e tono, loghi (file esistenti, Amazon assente), vetro scuro di notte; permessi delle nuove tabelle con due account; nessuno scorrimento orizzontale a 360 px in 5 lingue; axe WCAG 2.2 AA.
+
+## Marchio DonkeyTap nella versione gratuita (scelte di Eros, 2026-12-18)
+
+1. **Fascia sopra la barra in basso:** piccola scritta DONKEY LAB · Digital Tap tra i puntini e la barra, sempre visibile, senza coprire le icone del titolare.
+2. **Schermata di avvio con il logo a ogni apertura**, per circa 1 secondo, anche se la pagina è già pronta.
+3. **Al tocco** il marchio apre la pagina "Crea la tua pagina" di DonkeyTap. Nella schermata **Piattaforme** delle case vacanza resta solo il logo, senza link né invito (C3: niente inviti a registrarsi).
+4. **Si può togliere** con un modulo a pagamento "Senza marchio", acceso per profilo (`entitlements`); il prezzo sta nel database e si cambia dall'admin.
+
+### Da tenere presente
+
+- **Tempo di apertura:** la regola è "utilizzabile entro 2 secondi su 4G". Un avvio fisso di 1 secondo ne consuma metà. Proposta: avvio di **0,8 secondi**, che si chiude prima se il visitatore tocca lo schermo, mostrato **solo alla prima apertura della sessione** (non a ogni ritorno dal pannello o al cambio lingua) e saltato con "riduci movimento".
+- **Lettori di schermo:** l'avvio è decorativo (nascosto ai lettori di schermo), così chi usa un lettore non aspetta.
+- **Serve il file del logo:** SVG (meglio) o PNG trasparente almeno 1024 px, versione chiara e scura, più la pagina "Crea la tua pagina" (in T2 ci sarà la registrazione; fino ad allora porta a una pagina segnaposto).
+
+### Proposta di schema (da confermare prima della migrazione)
+
+| Tabella | Campi | Note |
+| --- | --- | --- |
+| `modules` | chiave (es. `no_branding`, `custom_background`), nomi per lingua, descrizione per lingua, prezzo mensile in centesimi, valuta, attivo | Catalogo dei moduli a pagamento: dati, non codice. Lettura pubblica, scrittura solo admin. |
+| `entitlements` | profilo, modulo, origine (`admin`, `gift`, `subscription`), dal, al (facoltativo), creato da | Un modulo acceso per un profilo. In Fase 1 lo accende solo l'admin (o un regalo); con Stripe (Fase 2) lo accende il webhook. Il titolare legge i suoi, non li scrive. |
+
+- `get_public_screen` restituisce `branding: true/false` (vero se il profilo non ha `no_branding` attivo oggi) e `branding_link: true/false` (falso nella schermata Piattaforme delle case vacanza).
+- Lo stesso schema sblocca gli sfondi `premium` (modulo `custom_background`), che oggi assegna solo l'admin.
