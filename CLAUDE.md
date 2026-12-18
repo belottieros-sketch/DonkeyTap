@@ -124,22 +124,15 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
   - temi chiaro e scuro; i colori del titolare si correggono in automatico se il testo diventa illeggibile.
 - **Stati da gestire:** caricamento, profilo vuoto, sospeso, non trovato, connessione assente.
 
-## Case vacanza: regole Airbnb
+## Più sedi e case vacanza (decisioni di Eros del 2026-12-18)
 
-Ogni casa ha due schermate con QR distinti:
-
-- **Piattaforme**, quella predefinita;
-- **Ospiti diretti**, raggiungibile solo dal proprio QR e mai collegata dalla prima.
-
-Cosa mostrare in ogni schermata lo decide il proprietario, come per qualsiasi icona (C3, decisione di Eros del 2026-12-18):
-
-- nessun blocco e nessun avviso nell'editor: la responsabilità verso Airbnb e Booking è scritta una volta sola nel contratto che ogni titolare firma alla registrazione, anche gratuita: accettandolo accetta l'uso di tutte le funzioni, presenti e future, senza nuove conferme se cambia attività (testo legale da professionista, segnaposto);
-- il modello della casa parte con "Prenota" solo nella schermata Ospiti diretti; il proprietario può aggiungerlo anche a Piattaforme;
-- l'etichetta è "Prenota", non "Prenota di nuovo": il proprietario può avere altre case.
-
-La registrazione a DonkeyTap per i servizi dell'ospite è ammessa in tutte le schermate; i dati dell'ospite non vanno mai al proprietario.
-
-Lì "Salva" scarica solo il file del contatto. I codici Wi-Fi e d'accesso non entrano mai nel file contatto e non vengono indicizzati.
+- **Un profilo per sede** (casa, ristorante), con dati, Wi-Fi e statistiche propri, sotto la stessa organizzazione.
+- **Vetrina (G1):** profilo facoltativo del titolare con un'icona per ogni sua sede; ha il **QR generico**, uguale in tutte le sue case.
+- **QR Wi-Fi per casa:** passa sempre da DonkeyTap e apre la schermata di quella casa sul pannello Wi-Fi, con la guida a un tocco. Nessun QR "Prenota": l'ospite prenota più tardi dalla rubrica.
+- **Una sola schermata per casa (C2):** niente più Piattaforme e Ospiti diretti. Il codice di T1 ha ancora le due schermate (`screens.audience = direct_guest`) e i loro test: si tolgono dal modello e dagli esempi in T2/T5.
+- **"Prenota" lo decide il proprietario (C3)**, senza blocchi né avvisi nell'editor: la responsabilità verso Airbnb e Booking è scritta una volta sola nel contratto che ogni titolare firma alla registrazione, anche gratuita, e che copre tutte le funzioni presenti e future (testo legale da professionista, segnaposto). L'etichetta è "Prenota", non "Prenota di nuovo".
+- **Salva:** senza account scarica solo il contatto nel telefono. Con l'account (web app sulla schermata Home, registrazione dal browser) salva tutto nella rubrica: anticipata in Fase 1 (U1). I dati dell'ospite non vanno mai al proprietario.
+- I codici Wi-Fi e d'accesso non entrano mai nel file contatto e non vengono indicizzati.
 
 ## Sicurezza e privacy
 
@@ -172,7 +165,8 @@ Lì "Salva" scarica solo il file del contatto. I codici Wi-Fi e d'accesso non en
 | T2 | Accesso, organizzazioni, profili, editor dal telefono, permessi | Un secondo account non legge bozze né modifica dati del primo |
 | T3 | QR permanente e download (PNG, SVG, PDF stampabile) | Cambiata la destinazione, il QR già stampato apre quella nuova |
 | T4 | Menù con allergeni (R1–R4) e 5 lingue | Un locale reale carica il menù e lo consulta in due lingue |
-| T5 | Guida casa (C1–C4) e Salva contatto (vCard) | Il QR Piattaforme rispetta C3; il file contatto non contiene codici |
+| T5 | Guida casa (C1–C4), vetrina (G1), QR Wi-Fi e Salva contatto (vCard) | Il QR Wi-Fi apre la casa giusta sul pannello Wi-Fi; il file contatto non contiene codici |
+| T5.5 | Account utente, rubrica (U1) e web app installabile *(posizione proposta)* | Un ospite si registra dal browser, salva la vetrina e la ritrova dalla schermata Home |
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
 
 **T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) in corso** sul ramo `t1-schermata`: decisioni in `docs/PIANO-GRAFICA.md`. Poi **T2**: all'inizio proponi un piano breve e aspetta l'ok.
@@ -216,7 +210,8 @@ Lì "Salva" scarica solo il file del contatto. I codici Wi-Fi e d'accesso non en
 ## Decisioni già prese
 
 - **Domini:** donkeytap.com e donkeytap.ch. Più avanti .it, .es e .uk reindirizzati al .com e mai stampati nei QR.
-- **Primi 1.000 clienti** (ristoranti e case di Tenerife Sud): livello base gratis per sempre, plugin a pagamento da 2 a 5 € al mese.
+- **Primi 1.000 clienti** (ristoranti e case di Tenerife Sud): livello base gratis per sempre.
+- **Prezzi (2026-12-18):** una versione **Pro** a prezzo unico mensile (da definire) con tutti i moduli; chi ha più sedi paga **a consuntivo**, cliente per cliente (l'admin accende i moduli come regalo o a prezzo concordato). I prezzi in `modules.monthly_price_cents` sono segnaposto e non si mostrano ai clienti.
 - **Segnalatore:** 10% dei pagamenti dei primi 12 mesi, in un'unica volta.
 - **Agente:** 10% ricorrente finché il cliente paga e il contratto è attivo.
 - **Referral:** un solo livello. L'attribuzione si registra già dalla Fase 1, anche per i clienti gratuiti.
