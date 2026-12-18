@@ -169,7 +169,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | T5.5 | Account utente, rubrica (U1) e web app installabile *(posizione proposta)* | Un ospite si registra dal browser, salva la vetrina e la ritrova dalla schermata Home |
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
 
-**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) in corso** sul ramo `t1-schermata`: decisioni in `docs/PIANO-GRAFICA.md`. Poi **T2**: all'inizio proponi un piano breve e aspetta l'ok.
+**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) completata il 2026-12-18** sul ramo `t1-schermata` (decisioni in `docs/PIANO-GRAFICA.md`; `npm run check` verde: 74 test Vitest, 64 Playwright). Si chiude quando Eros consente l'unione in `main`, che applica le 6 migrazioni `…_t15_*` al Supabase di prova, e la prova dal telefono su https://donkeytap.vercel.app. Poi **T2**: all'inizio proponi un piano breve e aspetta l'ok.
 
 ### Ambiente di prova (T0)
 

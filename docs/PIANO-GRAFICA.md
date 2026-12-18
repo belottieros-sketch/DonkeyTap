@@ -98,3 +98,19 @@ Negli screenshot ci sono circa 75 servizi in 8 gruppi (più usati, contatto, soc
 - **Avvio:** logo a tutto schermo per 0,8 s alla prima apertura della sessione (`sessionStorage`), si chiude al tocco, non compare con "riduci movimento", nascosto ai lettori di schermo.
 - **Moduli:** `no_branding` (3 €/mese) e `custom_background` (2 €/mese). **Prezzi provvisori**, da confermare con Eros; si cambiano dall'admin. Nei dati di esempio Solar ha "Senza marchio".
 - **Test:** permessi con due account (`tests/db/modules-entitlements.rls.test.ts`), fascia, avvio, "riduci movimento", "Senza marchio" e `/crea` in russo (`tests/e2e/screen.spec.ts`).
+
+## Chiusura T1.5 (2026-12-18)
+
+- `npm run check` verde: lint, tipi, 74 test Vitest (compresi i permessi con due account) e 64 test Playwright su telefono 360 px.
+- Prezzi di `no_branding` e `custom_background`: restano segnaposto; con la versione **Pro** a prezzo unico (decisione aperta per T6) non si mostrano ai clienti.
+- Restano per T2/T5: togliere la doppia schermata delle case (`direct_guest`), vetrina (G1), QR Wi‑Fi per casa.
+
+### Prova dal telefono (dopo l'unione in `main`)
+
+1. Apri https://donkeytap.vercel.app/p/trattoria-esempio: avvio col logo per un attimo, poi la griglia; sotto, la fascia "DonkeyTap" sopra la barra.
+2. Tocca la fascia: si apre "Crea la tua pagina" nella tua lingua.
+3. Ricarica: l'avvio non ricompare nella stessa sessione.
+4. Sfoglia le pagine di lato: tutte le icone hanno la stessa forma, i loghi dei servizi sono quelli ufficiali.
+5. Apri https://donkeytap.vercel.app/p/solar-esempio: nessuna fascia e nessun avvio (modulo "Senza marchio").
+6. Apri https://donkeytap.vercel.app/p/casa-atlantico?lang=ru: testi in cirillico, nessuno scorrimento orizzontale.
+7. Di sera (o col tema scuro) vetro e icone diventano scuri e il logo della fascia passa al negativo.
