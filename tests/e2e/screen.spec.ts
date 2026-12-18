@@ -1,0 +1,231 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+// T1: schermata pubblica. Criterio di chiusura (CLAUDE.md): a 360 px nessuno
+// scorrimento orizzontale, anche con testi in russo.
+
+const TEMPLATES = [
+  { slug: "trattoria-del-molo", model: "ristorante" },
+  { slug: "casa-atlantico", model: "casa vacanza" },
+  { slug: "comune-di-esempio", model: "Comune" },
+  { slug: "laura-esempio", model: "persona" },
+  { slug: "solar-esempio", model: "azienda" },
+] as const;
+const LANGS = ["es", "en", "it", "de", "ru"] as const;
+const DIRECT_TOKEN = "esempio-ospiti-diretti-atlantico";
+
+async function horizontalOverflow(page: Page) {
+  return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+}
+
+async function openScreen(page: Page, path: string) {
+  await page.goto(path);
+  await expect(page.getByTestId("profile-name")).toBeVisible();
+}
+
+test.describe("T1: 5 modelli × 5 lingue a 360 px", () => {
+  for (const { slug, model } of TEMPLATES) {
+    for (const lang of LANGS) {
+      test(`${model} in ${lang}: nessuno scorrimento orizzontale`, async ({ page }) => {
+        await openScreen(page, `/p/${slug}?lang=${lang}`);
+        await expect(page.locator("[data-screen]")).toHaveAttribute("lang", lang);
+        await expect(page.getByTestId("tile-grid").locator("li").first()).toBeVisible();
+        expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      });
+    }
+  }
+});
+
+test.describe("T1: struttura e accessibilità", () => {
+  test("griglia a 4 colonne con il nome sotto ogni icona", async ({ page }) => {
+    await openScreen(page, "/p/trattoria-del-molo?lang=it");
+    const tiles = page.getByTestId("tile-grid").locator("li");
+    await expect(tiles).toHaveCount(8);
+    const tops = await tiles.evaluateAll((items) => items.map((li) => Math.round(li.getBoundingClientRect().top)));
+    expect(tops.filter((top) => top === tops[0])).toHaveLength(4);
+    await expect(tiles.first()).toContainText("Menù");
+  });
+
+  test("aree toccabili di almeno 44 px", async ({ page }) => {
+    await openScreen(page, "/p/trattoria-del-molo?lang=de");
+    const small = await page.locator("[data-screen] a, [data-screen] button, [data-screen] select").evaluateAll((els) =>
+      els
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          return { text: el.textContent?.trim() ?? el.tagName, w: r.width, h: r.height };
+        })
+        .filter((r) => r.w < 44 || r.h < 44),
+    );
+    expect(small).toEqual([]);
+  });
+
+  for (const { slug, model } of TEMPLATES) {
+    test(`${model}: nessun errore di accessibilità (axe, WCAG 2.2 AA)`, async ({ page }) => {
+      await openScreen(page, `/p/${slug}?lang=ru`);
+      // Attende la fine dell'animazione d'ingresso delle icone.
+      await page.waitForTimeout(400);
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .exclude("nextjs-portal")
+        .analyze();
+      expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    });
+  }
+
+  test("tema scuro secondo il telefono", async ({ browser }) => {
+    const context = await browser.newContext({ colorScheme: "dark", viewport: { width: 360, height: 740 } });
+    const page = await context.newPage();
+    await openScreen(page, "/p/casa-atlantico?lang=en");
+    const background = await page.locator(".dt-phone").evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(background).toBe("rgb(11, 15, 20)");
+    const results = await new AxeBuilder({ page }).withTags(["wcag2aa"]).exclude("nextjs-portal").analyze();
+    expect(results.violations.map((v) => v.id)).toEqual([]);
+    await context.close();
+  });
+
+  test("animazioni spente con 'riduci movimento'", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 360, height: 740 } });
+    const page = await context.newPage();
+    await openScreen(page, "/p/trattoria-del-molo");
+    const duration = await page
+      .getByTestId("tile-grid")
+      .locator("li")
+      .first()
+      .evaluate((el) => getComputedStyle(el).animationDuration);
+    expect(Number.parseFloat(duration)).toBeLessThan(0.001);
+    await context.close();
+  });
+});
+
+test.describe("T1: azioni", () => {
+  test("barra in basso: Chiama, WhatsApp e Condividi", async ({ page }) => {
+    await openScreen(page, "/p/trattoria-del-molo?lang=it");
+    const bar = page.getByTestId("action-bar");
+    await expect(bar.getByTestId("action-phone")).toHaveAttribute("href", "tel:+34600000001");
+    await expect(bar.getByTestId("action-whatsapp")).toHaveAttribute("href", "https://wa.me/34600000001");
+    await expect(bar.getByTestId("action-share")).toHaveText("Condividi");
+    const box = await bar.boundingBox();
+    expect(box && box.y + box.height).toBeCloseTo(740, 0);
+  });
+
+  test("Condividi copia il link se il telefono non ha la condivisione", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "share", { value: undefined });
+    });
+    await openScreen(page, "/p/laura-esempio?lang=it");
+    await page.getByTestId("action-share").click();
+    await expect(page.getByRole("status").filter({ hasText: "Link copiato" })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("/p/laura-esempio");
+  });
+
+  test("i link esterni si aprono in un'altra finestra e sono solo https", async ({ page }) => {
+    await openScreen(page, "/p/solar-esempio");
+    const hrefs = await page.locator("[data-screen] a[href]").evaluateAll((els) => els.map((a) => a.getAttribute("href") ?? ""));
+    for (const href of hrefs) expect(href).toMatch(/^(https:\/\/|tel:\+|mailto:|\/p\/|\/esempi\/)/);
+    await expect(page.locator('a[data-tile-type="link"]').first()).toHaveAttribute("target", "_blank");
+  });
+
+  test("pannello interno con tasto indietro", async ({ page }) => {
+    await openScreen(page, "/p/trattoria-del-molo?lang=it");
+    await page.getByRole("link", { name: "Menù" }).click();
+    await expect(page).toHaveURL(/\/p\/trattoria-del-molo\/i\/[0-9a-f-]{36}\?lang=it$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Menù" })).toBeVisible();
+    await expect(page.locator("article").getByText(/Tiramisù della casa/)).toBeVisible();
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+    await page.getByTestId("panel-back").click();
+    await expect(page).toHaveURL(/\/p\/trattoria-del-molo\?lang=it$/);
+    await expect(page.getByTestId("tile-grid")).toBeVisible();
+  });
+
+  test("selettore di lingua: la scelta cambia la schermata e resta salvata", async ({ page, context }) => {
+    await openScreen(page, "/p/casa-atlantico?lang=en");
+    await page.getByLabel("Language").selectOption("ru");
+    await expect(page.getByTestId("action-share")).toHaveText("Поделиться");
+    await expect(page.getByTestId("profile-name")).toContainText("Каса Атлантико");
+    const cookies = await context.cookies();
+    expect(cookies.find((c) => c.name === "dt_lang")?.value).toBe("ru");
+    await page.goto("/p/casa-atlantico");
+    await expect(page.getByTestId("action-share")).toHaveText("Поделиться");
+  });
+
+  test("contenuto senza traduzione: lingua predefinita del profilo, con lang corretto", async ({ page }) => {
+    // Il Comune di esempio non ha l'italiano: interfaccia in italiano, contenuti in spagnolo.
+    await openScreen(page, "/p/comune-di-esempio?lang=it");
+    await expect(page.getByTestId("action-share")).toHaveText("Condividi");
+    await expect(page.getByTestId("profile-name").locator("[lang=es]")).toHaveText("Ayuntamiento de Ejemplo");
+  });
+});
+
+test.describe("T1: case vacanza (C3)", () => {
+  test("la schermata Piattaforme non collega quella Ospiti diretti", async ({ page }) => {
+    await openScreen(page, "/p/casa-atlantico?lang=en");
+    await expect(page.getByText("Book again")).toHaveCount(0);
+    const html = await page.content();
+    expect(html).not.toContain(DIRECT_TOKEN);
+    expect(html).not.toContain("/s/");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  });
+
+  test("la schermata Ospiti diretti si apre solo con il proprio indirizzo", async ({ page }) => {
+    await openScreen(page, `/p/casa-atlantico/s/${DIRECT_TOKEN}?lang=en`);
+    await expect(page.getByRole("link", { name: /Book again/ })).toBeVisible();
+    await page.getByRole("link", { name: "Check-in" }).click();
+    await expect(page).toHaveURL(new RegExp(`/p/casa-atlantico/s/${DIRECT_TOKEN}/i/.+\\?lang=en$`));
+    await page.getByTestId("panel-back").click();
+    await expect(page).toHaveURL(new RegExp(`/p/casa-atlantico/s/${DIRECT_TOKEN}\\?lang=en$`));
+
+    await page.goto("/p/casa-atlantico/s/token-sbagliato-0000000000?lang=en");
+    await expect(page.getByTestId("status-not_found")).toBeVisible();
+  });
+});
+
+test.describe("T1: stati della schermata", () => {
+  test("caricamento: scheletro poi contenuto", async ({ page }) => {
+    await page.goto("/p/trattoria-del-molo");
+    await expect(page.getByTestId("profile-name")).toBeVisible();
+    await expect(page.getByTestId("screen-skeleton")).toHaveCount(0);
+  });
+
+  test("profilo vuoto", async ({ page }) => {
+    await openScreen(page, "/p/vuoto-esempio?lang=es");
+    await expect(page.getByTestId("empty-state")).toContainText("Página en preparación");
+  });
+
+  test("profilo sospeso", async ({ page }) => {
+    await page.goto("/p/sospeso-esempio?lang=it");
+    await expect(page.getByTestId("status-suspended")).toContainText("Pagina non disponibile");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  });
+
+  test("non trovato, anche per una bozza", async ({ page }) => {
+    for (const slug of ["non-esiste-davvero", "bozza-esempio"]) {
+      await page.goto(`/p/${slug}?lang=en`);
+      await expect(page.getByTestId("status-not_found")).toContainText("Page not found");
+    }
+  });
+
+  test("slug cambiato: il vecchio indirizzo porta al nuovo", async ({ page }) => {
+    await page.goto("/p/vecchia-trattoria");
+    await expect(page).toHaveURL(/\/p\/trattoria-del-molo$/);
+    await expect(page.getByTestId("profile-name")).toBeVisible();
+  });
+
+  test("connessione assente: avviso in pagina", async ({ page, context }) => {
+    await openScreen(page, "/p/laura-esempio?lang=it");
+    await context.setOffline(true);
+    await expect(page.getByTestId("offline-banner")).toContainText("Sei offline");
+    await context.setOffline(false);
+    await expect(page.getByTestId("offline-banner")).toHaveAttribute("data-offline", "false");
+  });
+
+  test("su computer la schermata resta centrata a larghezza telefono", async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    await openScreen(page, "/p/trattoria-del-molo");
+    const box = await page.locator(".dt-phone").boundingBox();
+    expect(box?.width).toBeLessThanOrEqual(448);
+    expect(Math.round((box?.x ?? 0) + (box?.width ?? 0) / 2)).toBe(640);
+    await context.close();
+  });
+});
