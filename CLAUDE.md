@@ -172,7 +172,7 @@ Lì "Salva" scarica solo il file del contatto. I codici Wi-Fi e d'accesso non en
 | T5 | Guida casa (C1–C4) e Salva contatto (vCard) | Il QR Piattaforme rispetta C3; il file contatto non contiene codici |
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
 
-**T0 chiusa il 2026-12-18.** Prossima tappa: **T1**. All'inizio di T1 proponi un piano breve e aspetta l'ok.
+**T0 chiusa il 2026-12-18.** **T1** (piano in `docs/PIANO-T1.md`) è completa sul ramo `t1-schermata` e si chiude quando, unita in `main`, è online e provata dal telefono. Poi **T2**: all'inizio proponi un piano breve e aspetta l'ok.
 
 ### Ambiente di prova (T0)
 
@@ -183,9 +183,26 @@ Lì "Salva" scarica solo il file del contatto. I codici Wi-Fi e d'accesso non en
 | Supabase | organizzazione DonkeyLab, progetto `donkeytap-prova`, Central EU (Frankfurt), piano Free |
 | Variabili su Vercel | le 4 di `.env.example`, tipo Config, per Production e Preview |
 
-- Le migrazioni sul Supabase di prova finora sono state eseguite a mano dall'SQL Editor. Prima di T2 va automatizzato `supabase db push` (proponilo a Eros) e va registrata come già applicata la migrazione di T0.
+- Migrazioni e dati di esempio arrivano sul Supabase di prova con `.github/workflows/db-deploy.yml`: parte quando la CI di `main` è verde ed esegue `supabase db push --remote --include-seed`. Servono i segreti `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF`. La migrazione di T0, eseguita a mano, viene registrata come applicata.
 - `NEXT_PUBLIC_SITE_URL` e `QR_BASE_URL` puntano oggi a `donkeytap-git-main-donkey-lab1.vercel.app`: in T3, prima di generare QR, vanno portate all'indirizzo pubblico definitivo.
 - Prova sull'indirizzo pubblicato: `E2E_BASE_URL=https://donkeytap.vercel.app npm run e2e`.
+
+### Schermata pubblica (T1)
+
+| Cosa | Dove |
+| --- | --- |
+| Rotte | `src/app/p/[slug]/` (predefinita), `…/s/[token]/` (es. Ospiti diretti), `…/i/[tile]/` (pannello) |
+| Componenti | `src/components/phone-screen/` (`screen-route.tsx` sceglie lingua e stato) |
+| Dati | solo tramite `public.get_public_screen(slug, token)`; lettura in cache per pochi minuti con tag `profile:{slug}` |
+| Logica | `src/lib/i18n` (lingua), `src/lib/theme` (temi e contrasto), `src/lib/tiles` (link ammessi), `src/lib/hours.ts` (aperto/chiuso) |
+| Testi dell'interfaccia | `messages/{es,en,it,de,ru}.json`, stesse chiavi in tutti i file (lo controlla un test) |
+| Configurazione | tipi, categorie, temi, modelli nella migrazione `…_t1_configuration_data.sql` |
+| Esempi | `supabase/seed.sql`, dati inventati; `npm run db:reset` li ricarica |
+
+- Lingua del visitatore: `?lang=xx`, poi cookie tecnico `dt_lang`, poi browser, poi lingua predefinita del profilo.
+- La barra in basso ha al massimo 3 icone di contatto del titolare più Condividi (limite nel database). Salva arriva in T5.
+- Icone disponibili: elenco in `src/components/phone-screen/tile-icon.tsx`.
+- Un profilo non trovato risponde 200 con `noindex` (lo streaming parte prima del controllo): se serve un vero 404, il controllo va nel `proxy`.
 
 ## Decisioni già prese
 

@@ -1,0 +1,65 @@
+name: Migrazioni Supabase
+
+# Applica le migrazioni (e i dati di esempio di supabase/seed.sql) al Supabase
+# di prova quando una modifica entra in `main`, solo dopo che i test sono verdi.
+# Decisione di Eros del 2026-12-18 (docs/PIANO-T1.md).
+#
+# Segreti del repository (Settings → Secrets and variables → Actions):
+#   SUPABASE_ACCESS_TOKEN  token personale di Supabase (Account → Access Tokens)
+#   SUPABASE_DB_PASSWORD   password del database del progetto donkeytap-prova
+#   SUPABASE_PROJECT_REF   riferimento del progetto (la parte prima di .supabase.co)
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: db-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  push:
+    name: supabase db push
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # Proprio il commit che ha superato i test.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Collega il progetto
+        run: npx supabase link --project-ref "$SUPABASE_PROJECT_REF"
+
+      # La migrazione di T0 è stata eseguita a mano dall'SQL Editor: la si
+      # registra come già applicata. Serve una sola volta: se è già registrata il
+      # passo può segnalare un avviso senza fermare il lavoro.
+      - name: Registra la migrazione T0 eseguita a mano
+        continue-on-error: true
+        run: npx supabase migration repair --remote --status applied 20261218100000 --password "$SUPABASE_DB_PASSWORD"
+
+      - name: Migrazioni in sospeso
+        run: npx supabase migration list --remote --password "$SUPABASE_DB_PASSWORD"
+
+      - name: Applica migrazioni e dati di esempio
+        run: npx supabase db push --remote --include-seed --password "$SUPABASE_DB_PASSWORD"
