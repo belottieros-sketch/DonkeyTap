@@ -172,7 +172,7 @@ Lì "Salva" scarica solo il file del contatto. I codici Wi-Fi e d'accesso non en
 | T5 | Guida casa (C1–C4) e Salva contatto (vCard) | Il QR Piattaforme rispetta C3; il file contatto non contiene codici |
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
 
-**T0 chiusa il 2026-12-18.** **T1** (piano in `docs/PIANO-T1.md`) è online dal 2026-12-18 (52 test Playwright verdi sull'indirizzo pubblico) e si chiude quando Eros l'ha provata dal telefono. Poi **T2**: all'inizio proponi un piano breve e aspetta l'ok.
+**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). Prossima tappa: **T2**. All'inizio di T2 proponi un piano breve e aspetta l'ok.
 
 ### Ambiente di prova (T0)
 
