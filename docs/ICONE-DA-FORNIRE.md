@@ -37,7 +37,7 @@ Oggi questi loghi sono in un solo colore (simbolo bianco su fondo colorato, oppu
 
 | Servizio | Dove cercare |
 | --- | --- |
-| Google, Google Maps, Gmail | Linee guida dei marchi Google (Google Brand Resource Center) |
+| Google, Google Maps, Gmail | Già arrivati dai file ufficiali di Google (`google-g.png`, `google-maps-192.png`, `gmail-192.png`); servirebbe solo la versione SVG |
 | Instagram | Instagram Brand Resources (il glifo a colori) |
 | Slack | Già arrivato: `slack-mark.svg` |
 | LinkedIn | Già arrivato: `linkedin-in-bug*.png` |

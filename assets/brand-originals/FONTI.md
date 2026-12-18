@@ -17,3 +17,8 @@ Prima dell'uso nella schermata pubblica vanno rilette le linee guida del marchio
 | TheFork | Il sito blocca il download automatico (403). Il kit è disponibile ai ristoranti partner in TheFork Manager. |
 | Babbel, Yandex Music, Ask.fm, Trovo | Nessun file ufficiale scaricabile dalle loro pagine pubbliche (siti non raggiungibili o senza kit stampa). |
 | Skype | Servizio chiuso nel 2025: tolto dal catalogo. |
+
+## Google (aggiunti il 2026-12-18)
+
+- `google-g.png` (200 × 204): https://developers.google.com/static/identity/images/g-logo.png, risorse ufficiali di Google per il pulsante di accesso.
+- `google-maps-192.png` e `gmail-192.png` (192 × 192): icone di prodotto ufficiali da https://www.gstatic.com/images/branding/product/2x/ (`maps_96dp.png`, `gmail_2020q4_96dp.png`). Bastano per icone fino a 96 px; per misure più grandi serve l'SVG dal kit di Google.
