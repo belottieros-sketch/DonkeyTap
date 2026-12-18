@@ -206,3 +206,47 @@ insert into public.tiles (screen_id, position, type, icon, color, in_action_bar,
   ('00000000-0000-4000-8000-000000000206', 60, 'panel', 'sun', '#b45309', false,
    '{"es":"Ahorro","en":"Savings","de":"Ersparnis","ru":"Экономия"}',
    '{"body":{"es":"Una instalación de 4 kW cubre de media el 70 % del consumo de una casa (dato de ejemplo).","en":"A 4 kW system covers on average 70% of a home''s consumption (example figure).","de":"Eine 4-kW-Anlage deckt im Schnitt 70 % des Verbrauchs eines Hauses (Beispielwert).","ru":"Установка на 4 кВт в среднем покрывает 70 % потребления дома (пример)."}}');
+
+-- ---------------------------------------------------------------------------
+-- T1.5: sfondi e loghi dei servizi
+-- ---------------------------------------------------------------------------
+
+update public.profiles p set background = v.bg
+from (values
+  ('trattoria-del-molo', 'bistrot-giardino'),
+  ('casa-atlantico', 'spiaggia-tramonto'),
+  ('comune-di-esempio', 'citta-viale'),
+  ('laura-esempio', 'valle-tramonto'),
+  ('solar-esempio', 'montagne-alba'),
+  ('vuoto-esempio', 'mare-scogli')
+) as v (slug, bg)
+where p.slug = v.slug;
+
+-- Icone con il logo del servizio (la configurazione resta quella di T1).
+update public.tiles t set service = 'whatsapp'
+where t.config ->> 'kind' = 'whatsapp'
+  and t.screen_id in (select s.id from public.screens s join public.profiles p on p.id = s.profile_id
+                      where p.organization_id = '00000000-0000-4000-8000-000000000001');
+
+update public.tiles t set service = v.service
+from (values
+  ('00000000-0000-4000-8000-000000000201'::uuid, 50, 'google_maps'),
+  ('00000000-0000-4000-8000-000000000201'::uuid, 60, 'instagram'),
+  ('00000000-0000-4000-8000-000000000201'::uuid, 70, 'google_reviews'),
+  ('00000000-0000-4000-8000-000000000205'::uuid, 40, 'linkedin'),
+  ('00000000-0000-4000-8000-000000000206'::uuid, 40, 'google_maps')
+) as v (screen_id, position, service)
+where t.screen_id = v.screen_id and t.position = v.position;
+
+-- La Trattoria ha più di 16 icone: la griglia va su due pagine (4×6).
+insert into public.tiles (screen_id, position, type, icon, service, label, config) values
+  ('00000000-0000-4000-8000-000000000201', 90,  'link', 'star',         'tripadvisor', '{"es":"Tripadvisor","en":"Tripadvisor","it":"Tripadvisor","de":"Tripadvisor","ru":"Tripadvisor"}', '{"url":"https://example.com/tripadvisor"}'),
+  ('00000000-0000-4000-8000-000000000201', 100, 'link', 'calendar-check','thefork',    '{"es":"TheFork","en":"TheFork","it":"TheFork","de":"TheFork","ru":"TheFork"}', '{"url":"https://example.com/thefork"}'),
+  ('00000000-0000-4000-8000-000000000201', 110, 'link', 'shopping-bag', 'ubereats',    '{"es":"Uber Eats","en":"Uber Eats","it":"Uber Eats","de":"Uber Eats","ru":"Uber Eats"}', '{"url":"https://example.com/ubereats"}'),
+  ('00000000-0000-4000-8000-000000000201', 120, 'link', 'shopping-bag', 'glovo',       '{"es":"Glovo","en":"Glovo","it":"Glovo","de":"Glovo","ru":"Glovo"}', '{"url":"https://example.com/glovo"}'),
+  ('00000000-0000-4000-8000-000000000201', 130, 'link', 'shopping-bag', 'justeat',     '{"es":"Just Eat","en":"Just Eat","it":"Just Eat","de":"Just Eat","ru":"Just Eat"}', '{"url":"https://example.com/justeat"}'),
+  ('00000000-0000-4000-8000-000000000201', 140, 'link', 'camera',       'facebook',    '{"es":"Facebook","en":"Facebook","it":"Facebook","de":"Facebook","ru":"Facebook"}', '{"url":"https://example.com/facebook"}'),
+  ('00000000-0000-4000-8000-000000000201', 150, 'link', 'camera',       'tiktok',      '{"es":"TikTok","en":"TikTok","it":"TikTok","de":"TikTok","ru":"TikTok"}', '{"url":"https://example.com/tiktok"}'),
+  ('00000000-0000-4000-8000-000000000201', 160, 'link', 'globe',        null,          '{"es":"Web","en":"Website","it":"Sito web","de":"Website","ru":"Сайт"}', '{"url":"https://example.com/trattoria"}'),
+  ('00000000-0000-4000-8000-000000000201', 170, 'link', 'camera',       'youtube',     '{"es":"YouTube","en":"YouTube","it":"YouTube","de":"YouTube","ru":"YouTube"}', '{"url":"https://example.com/youtube"}'),
+  ('00000000-0000-4000-8000-000000000201', 180, 'link', 'link',         'paypal',      '{"es":"Propina","en":"Tip","it":"Mancia","de":"Trinkgeld","ru":"Чаевые"}', '{"url":"https://example.com/paypal"}');
