@@ -1,0 +1,35 @@
+{
+  "screen": {
+    "openNow": "Jetzt geöffnet",
+    "closesAt": "Schließt um {time}",
+    "closedNow": "Jetzt geschlossen",
+    "opensToday": "Öffnet um {time}",
+    "opensTomorrow": "Öffnet morgen um {time}",
+    "opensOn": "Öffnet am {day} um {time}",
+    "verified": "Verifiziert",
+    "tiles": "Schnellzugriffe",
+    "actions": "Schnellaktionen",
+    "notice": "Hinweis",
+    "share": "Teilen",
+    "linkCopied": "Link kopiert",
+    "shareFailed": "Teilen nicht möglich",
+    "back": "Zurück",
+    "language": "Sprache",
+    "change": "Ändern",
+    "newWindow": "öffnet sich in einem neuen Fenster",
+    "emptyTitle": "Seite in Vorbereitung",
+    "emptyBody": "Hier finden Sie bald alle Inhalte.",
+    "offline": "Keine Verbindung: Einige Schaltflächen funktionieren eventuell nicht."
+  },
+  "status": {
+    "loading": "Wird geladen…",
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundBody": "Die Adresse ist möglicherweise falsch oder die Seite existiert nicht mehr.",
+    "suspendedTitle": "Seite nicht verfügbar",
+    "suspendedBody": "Diese Seite ist im Moment nicht verfügbar. Bitte versuchen Sie es später erneut.",
+    "errorTitle": "Etwas ist schiefgelaufen",
+    "errorBody": "Die Seite konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+    "retry": "Erneut versuchen",
+    "madeWith": "Erstellt mit DonkeyTap"
+  }
+}
