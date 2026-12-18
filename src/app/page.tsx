@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { checkHealth } from "@/lib/health";
@@ -10,7 +11,7 @@ export default function Home() {
           Donkey Lab
         </p>
         <h1 className="text-3xl font-bold">DonkeyTap</h1>
-        <p className="text-muted">Ambiente di prova · tappa T0</p>
+        <p className="text-muted">Ambiente di prova · tappa T1</p>
       </header>
 
       <section
@@ -25,13 +26,41 @@ export default function Home() {
         </Suspense>
       </section>
 
+      <section aria-labelledby="examples-title" className="flex flex-col gap-2">
+        <h2 id="examples-title" className="text-base font-semibold">
+          Schermate di esempio (dati inventati)
+        </h2>
+        <ul className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-surface">
+          {EXAMPLES.map(([href, label]) => (
+            <li key={href}>
+              <Link href={href} className="flex min-h-12 items-center justify-between gap-3 px-4 py-2">
+                <span>{label}</span>
+                <span className="font-mono text-xs text-muted break-all">{href}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <p className="text-sm text-muted">
-        Questa pagina serve solo a verificare che pubblicazione e database
-        funzionino. La schermata dei profili arriva in T1.
+        Questa pagina serve solo a verificare pubblicazione, database e
+        schermate di esempio. Non è la pagina pubblica del prodotto.
       </p>
     </main>
   );
 }
+
+const EXAMPLES = [
+  ["/p/trattoria-del-molo", "Ristorante"],
+  ["/p/casa-atlantico", "Casa vacanza · Piattaforme"],
+  ["/p/casa-atlantico/s/esempio-ospiti-diretti-atlantico", "Casa vacanza · Ospiti diretti"],
+  ["/p/comune-di-esempio", "Comune"],
+  ["/p/laura-esempio", "Persona"],
+  ["/p/solar-esempio", "Azienda"],
+  ["/p/vuoto-esempio", "Stato: profilo vuoto"],
+  ["/p/sospeso-esempio", "Stato: sospeso"],
+  ["/p/non-esiste", "Stato: non trovato"],
+] as const;
 
 async function LiveStatus() {
   const report = await checkHealth();
