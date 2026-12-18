@@ -20,7 +20,7 @@ Nomi dei file: usa la chiave della tabella, ad esempio `thefork.svg`, `wifi.svg`
 
 | # | Servizio | Priorità | Dove cercare | Note |
 | --- | --- | --- | --- | --- |
-| 1 | **TheFork** | Alta (ristoranti) | TheFork Manager, la sezione con i materiali di marketing (badge e loghi per il sito del locale); in alternativa chiedi all'account manager di TheFork | Il sito pubblico blocca lo scaricamento automatico, quindi serve il tuo accesso o quello di un ristorante cliente |
+| 1 | **TheFork** | Arrivato | `assets/brand-originals/thefork.png` | Manca solo la pagina da cui è stato scaricato |
 | 2 | **Amazon** | Media | Pagina "Trademark Usage Guidelines" di Amazon; per i venditori Seller Central, per gli affiliati il programma Amazon Associates | Amazon chiede un permesso scritto per usare il logo: senza permesso resta l'icona generica |
 | 3 | **Babbel** | Bassa | Pagina stampa di Babbel (Press / Newsroom), oppure l'indirizzo email dell'ufficio stampa | Non ho trovato un kit pubblico |
 | 4 | **Yandex Music** | Bassa (utile per clienti e ospiti russi) | Pagina delle linee guida del marchio Yandex, oppure l'ufficio stampa di Yandex | La pagina stampa che ho provato non esiste più |

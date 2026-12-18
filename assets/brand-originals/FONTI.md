@@ -22,3 +22,7 @@ Prima dell'uso nella schermata pubblica vanno rilette le linee guida del marchio
 
 - `google-g.png` (200 × 204): https://developers.google.com/static/identity/images/g-logo.png, risorse ufficiali di Google per il pulsante di accesso.
 - `google-maps-192.png` e `gmail-192.png` (192 × 192): icone di prodotto ufficiali da https://www.gstatic.com/images/branding/product/2x/ (`maps_96dp.png`, `gmail_2020q4_96dp.png`). Bastano per icone fino a 96 px; per misure più grandi serve l'SVG dal kit di Google.
+
+## TheFork (arrivato il 2026-12-18)
+
+- `thefork.png` (512 × 466, fondo trasparente, verde #589442): fornito da Eros. Fonte da indicare (pagina da cui è stato scaricato).
