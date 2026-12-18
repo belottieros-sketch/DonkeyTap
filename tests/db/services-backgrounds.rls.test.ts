@@ -66,6 +66,8 @@ describe("RLS T1.5: servizi e sfondi", () => {
     );
     // Amazon: icona generica finché manca il permesso scritto, mai il logo.
     expect(services.data!.find((s) => s.key === "amazon")?.icon).toBeNull();
+    // OnlyFans: nessun kit del marchio ufficiale, icona generica.
+    expect(services.data!.find((s) => s.key === "onlyfans")?.icon).toBeNull();
 
     const backgrounds = await anon.from("backgrounds").select("key, image, premium").eq("premium", false);
     expect(backgrounds.error).toBeNull();
