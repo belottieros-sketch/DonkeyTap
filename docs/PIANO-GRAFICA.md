@@ -107,7 +107,7 @@ Negli screenshot ci sono circa 75 servizi in 8 gruppi (più usati, contatto, soc
 
 ### Prova dal telefono (dopo l'unione in `main`)
 
-1. Apri https://donkeytap.vercel.app/p/trattoria-esempio: avvio col logo per un attimo, poi la griglia; sotto, la fascia "DonkeyTap" sopra la barra.
+1. Apri https://donkeytap.vercel.app/p/trattoria-del-molo: avvio col logo per un attimo, poi la griglia; sotto, la fascia "DonkeyTap" sopra la barra.
 2. Tocca la fascia: si apre "Crea la tua pagina" nella tua lingua.
 3. Ricarica: l'avvio non ricompare nella stessa sessione.
 4. Sfoglia le pagine di lato: tutte le icone hanno la stessa forma, i loghi dei servizi sono quelli ufficiali.
