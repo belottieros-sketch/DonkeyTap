@@ -8,6 +8,8 @@ import { z } from "zod";
 
 const HTTPS_URL = /^https:\/\/[A-Za-z0-9.-]+(:\d+)?(\/[^\s<>"]*)?$/;
 const PHONE = /^\+[1-9]\d{6,14}$/;
+/** Numero da chiamare: internazionale, oppure breve (112, 118, 1522, 116117). */
+const CALL = /^(\+[1-9]\d{6,14}|[1-9]\d{2,5})$/;
 const EMAIL = /^[^@\s<>"]+@[^@\s<>"]+\.[A-Za-z]{2,}$/;
 const SITE_PDF = /^\/[a-z0-9][a-z0-9/._-]*\.pdf$/;
 
@@ -21,7 +23,7 @@ const localized = z.record(z.string(), z.string().min(1));
 /** Pulsante di una scheda: https, tel, mailto o una schermata DonkeyTap (/p/{slug}). */
 export function isAllowedButtonHref(value: string): boolean {
   if (value.length > 2000) return false;
-  if (value.startsWith("tel:")) return PHONE.test(value.slice(4));
+  if (value.startsWith("tel:")) return CALL.test(value.slice(4));
   if (value.startsWith("mailto:")) return EMAIL.test(value.slice(7));
   if (value.startsWith("/")) return /^\/p\/[a-z0-9-]{1,40}$/.test(value);
   return isAllowedHttpsUrl(value);
@@ -56,7 +58,7 @@ export const tileConfigSchemas = {
     url: z.string().refine((v) => isAllowedHttpsUrl(v) || /^\/p\/[a-z0-9-]{1,40}$/.test(v), "Link non ammesso"),
   }),
   contact: z.discriminatedUnion("kind", [
-    z.object({ kind: z.literal("phone"), value: z.string().regex(PHONE) }),
+    z.object({ kind: z.literal("phone"), value: z.string().regex(CALL) }),
     z.object({ kind: z.literal("whatsapp"), value: z.string().regex(PHONE) }),
     z.object({ kind: z.literal("email"), value: z.string().max(254).regex(EMAIL) }),
     z.object({ kind: z.literal("map"), value: z.string().min(1).max(300), url: httpsUrl.optional() }),
@@ -97,7 +99,7 @@ export function contactHref(config: ContactConfig): string {
 
 /** Controllo finale su un indirizzo prima di metterlo nella pagina. */
 export function isAllowedHref(href: string): boolean {
-  if (href.startsWith("tel:")) return PHONE.test(href.slice(4));
+  if (href.startsWith("tel:")) return CALL.test(href.slice(4));
   if (href.startsWith("mailto:")) return EMAIL.test(href.slice(7));
   if (href.startsWith("/")) return SITE_PDF.test(href) || /^\/p\/[a-z0-9-]+(\/[A-Za-z0-9_/-]*)?$/.test(href);
   return isAllowedHttpsUrl(href);

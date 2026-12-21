@@ -217,7 +217,7 @@
       "deleteTile": "Eliminar el icono",
       "errLabel": "Escribe el nombre bajo el icono (máximo 40 caracteres).",
       "errUrl": "Dirección no válida: usa https://… o /p/nombre-pagina.",
-      "errPhone": "Número no válido: escríbelo con prefijo, por ejemplo +34 600 000 000.",
+      "errPhone": "Número no válido: escríbelo con el prefijo, por ejemplo +34 600 000 000, o un número corto como 112.",
       "errEmail": "Email no válido.",
       "errAddress": "Escribe la dirección (máximo 300 caracteres).",
       "errBody": "Escribe el texto de la ficha.",

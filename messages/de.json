@@ -217,7 +217,7 @@
       "deleteTile": "Symbol löschen",
       "errLabel": "Gib den Namen unter dem Symbol ein (höchstens 40 Zeichen).",
       "errUrl": "Ungültige Adresse: Verwende https://… oder /p/seitenname.",
-      "errPhone": "Ungültige Nummer: mit Vorwahl angeben, zum Beispiel +34 600 000 000.",
+      "errPhone": "Ungültige Nummer: mit Ländervorwahl schreiben, zum Beispiel +34 600 000 000, oder eine Kurznummer wie 112.",
       "errEmail": "Ungültige E-Mail.",
       "errAddress": "Gib die Adresse ein (höchstens 300 Zeichen).",
       "errBody": "Gib den Text der Karte ein.",

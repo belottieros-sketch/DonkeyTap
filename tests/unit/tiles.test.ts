@@ -42,6 +42,13 @@ describe("link e configurazione delle icone", () => {
     expect(isAllowedHref("mailto:a@example.com")).toBe(true);
     expect(isAllowedHref("/p/casa/i/abc")).toBe(true);
     expect(isAllowedHref("tel:javascript")).toBe(false);
+    // Numeri brevi (Comuni): 3–6 cifre, senza zero iniziale.
+    expect(isAllowedHref("tel:112")).toBe(true);
+    expect(isAllowedHref("tel:116117")).toBe(true);
+    expect(isAllowedHref("tel:12")).toBe(false);
+    expect(isAllowedHref("tel:0112")).toBe(false);
+    expect(tileConfigSchemas.contact.safeParse({ kind: "phone", value: "112" }).success).toBe(true);
+    expect(tileConfigSchemas.contact.safeParse({ kind: "whatsapp", value: "112" }).success).toBe(false);
     expect(isAllowedHref("vbscript:x")).toBe(false);
   });
 
@@ -114,7 +121,7 @@ describe("Wi-Fi e pulsanti delle schede", () => {
       buttons: [ok, { label: { es: "Guía" }, href: "/p/casa-del-sol" }],
     });
     expect(panel([ok, ok, ok, ok])).toBeNull();
-    for (const href of ["javascript:alert(1)", "http://x.com", "/p/../admin", "/admin", "tel:123"]) {
+    for (const href of ["javascript:alert(1)", "http://x.com", "/p/../admin", "/admin", "tel:12"]) {
       expect(panel([{ label: { es: "X" }, href }])).toBeNull();
     }
     expect(panel(undefined)?.action).toMatchObject({ kind: "panel", buttons: [] });

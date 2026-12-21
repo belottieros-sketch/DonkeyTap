@@ -217,7 +217,7 @@
       "deleteTile": "Delete the icon",
       "errLabel": "Enter the name under the icon (up to 40 characters).",
       "errUrl": "Invalid address: use https://… or /p/page-name.",
-      "errPhone": "Invalid number: include the country code, for example +34 600 000 000.",
+      "errPhone": "Invalid number: include the country code, for example +34 600 000 000, or use a short number such as 112.",
       "errEmail": "Invalid email.",
       "errAddress": "Enter the address (up to 300 characters).",
       "errBody": "Enter the card text.",

@@ -45,6 +45,7 @@ const screen = parsePublicScreen({
     tile(4, "link", "globe", { url: "https://example.com" }),
     tile(5, "wifi", "wifi", { ssid: "CasaDelSol_5G", password: "Sol-Adeje-2027", security: "WPA" }),
     tile(6, "panel", "key-round", { body: { es: "Código de la caja de llaves: 4321" } }),
+    tile(7, "contact", "siren", { kind: "phone", value: "112" }),
   ],
 });
 
@@ -55,6 +56,7 @@ describe("file contatto (vCard)", () => {
     expect(card).toMatch(/^BEGIN:VCARD\r\nVERSION:3\.0\r\nFN:Casa del Sol\r\n/);
     expect(card).toContain("TEL;TYPE=VOICE:+34600000001\r\n");
     expect(card).toContain("TEL;TYPE=CELL:+34600000002\r\n");
+    expect(card).not.toContain(":112\r\n"); // i numeri brevi restano fuori
     expect(card).toContain("EMAIL:hola@example.com\r\n");
     expect(card).toContain("URL:https://example.com\r\n");
     expect(card).toContain("URL:https://donkeytap.example/p/casa-del-sol\r\nEND:VCARD\r\n");

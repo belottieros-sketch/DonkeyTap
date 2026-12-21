@@ -27,9 +27,12 @@ export function buildVcard(data: OkScreen, locale: Locale, pageUrl: string): str
   for (const tile of data.tiles) {
     if (tile.type === "contact" && tile.action.kind === "external") {
       const href = tile.action.href;
-      if (href.startsWith("tel:") && !seen.has(href)) {
-        seen.add(href);
-        lines.push(`TEL;TYPE=VOICE:${href.slice(4)}`);
+      if (href.startsWith("tel:")) {
+        // I numeri brevi (112, 118…) non vanno nel file contatto: valgono solo nel paese.
+        if (href.startsWith("tel:+") && !seen.has(href)) {
+          seen.add(href);
+          lines.push(`TEL;TYPE=VOICE:${href.slice(4)}`);
+        }
       } else if (tile.contactKind === "whatsapp") {
         const phone = `tel:+${href.replace(/\D/g, "")}`;
         if (!seen.has(phone)) {
