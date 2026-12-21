@@ -10,8 +10,10 @@
  *   chiede le pagine intere: la pagina manda «dt-warm» con quelle da tenere
  *   (quella aperta e, nella rubrica, le pagine salvate) e i suoi file.
  */
-const VERSION = "dt-v2";
-const PAGES = `${VERSION}-pages`;
+const VERSION = "dt-v3";
+// Le pagine non cambiano nome a ogni versione: un aggiornamento non deve
+// svuotare la rubrica tenuta per quando manca la rete.
+const PAGES = "dt-pages";
 const STATIC = `${VERSION}-static`;
 const OFFLINE = "/offline";
 const MAX_PAGES = 60;
@@ -24,10 +26,24 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((key) => !key.startsWith(VERSION)).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim()),
+    (async () => {
+      const pages = await caches.open(PAGES);
+      for (const key of await caches.keys()) {
+        if (key === PAGES || key.startsWith(VERSION)) continue;
+        // Versioni vecchie: le pagine passano nella memoria nuova, il resto si butta.
+        if (key.endsWith("-pages")) {
+          const old = await caches.open(key);
+          for (const request of await old.keys()) {
+            const path = new URL(request.url).pathname;
+            if (path === OFFLINE || (await pages.match(path))) continue;
+            const response = await old.match(request);
+            if (response) await pages.put(path, response);
+          }
+        }
+        await caches.delete(key);
+      }
+      await self.clients.claim();
+    })(),
   );
 });
 

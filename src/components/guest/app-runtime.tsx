@@ -46,7 +46,9 @@ function warmOffline(pathname: string) {
         .map((entry) => new URL(entry.name))
         .filter((url) => url.origin === window.location.origin)
         .map((url) => url.pathname);
-      registration.active?.postMessage({ type: "dt-warm", pages, assets });
+      // Durante un aggiornamento il nuovo service worker può non essere ancora
+      // quello attivo: si riprova quando prende il controllo (controllerchange).
+      (navigator.serviceWorker.controller ?? registration.active)?.postMessage({ type: "dt-warm", pages, assets });
     })
     .catch(() => {});
 }
@@ -56,7 +58,12 @@ function OfflineWarm() {
   useEffect(() => {
     // Dopo il disegno della pagina, così i suoi collegamenti ci sono già.
     const timer = window.setTimeout(() => warmOffline(pathname), 800);
-    return () => window.clearTimeout(timer);
+    const onChange = () => warmOffline(window.location.pathname);
+    navigator.serviceWorker?.addEventListener("controllerchange", onChange);
+    return () => {
+      window.clearTimeout(timer);
+      navigator.serviceWorker?.removeEventListener("controllerchange", onChange);
+    };
   }, [pathname]);
   return null;
 }
