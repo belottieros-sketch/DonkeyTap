@@ -8,7 +8,7 @@ import { getPublicScreen, type PublicScreen } from "@/lib/public-screen";
 import { publicEnv } from "@/lib/env";
 import QRCode from "qrcode";
 
-import { renderOpening } from "./opening-status";
+import { renderNow, renderOpening } from "./opening-status";
 import type { PublicMenu } from "@/lib/menu/menu-data";
 import { getPublicMenu } from "@/lib/public-menu";
 
@@ -85,6 +85,7 @@ export async function renderScreen(
     basePath,
     query: query.lang === locale ? `?lang=${locale}` : "",
     renderOpening,
+    renderNow,
   };
 
   if (tileId) {

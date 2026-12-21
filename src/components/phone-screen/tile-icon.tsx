@@ -1,5 +1,6 @@
 import {
   Bed,
+  Recycle,
   House,
   Briefcase,
   CalendarCheck,
@@ -66,6 +67,7 @@ export const TILE_ICONS: Record<string, LucideIcon> = {
   phone: Phone,
   "phone-call": PhoneCall,
   pharmacy: Cross,
+  recycle: Recycle,
   "scroll-text": ScrollText,
   "share-2": Share2,
   "shopping-bag": ShoppingBag,
@@ -129,6 +131,7 @@ const ICON_GRADIENT: Record<string, GradientKey> = {
   link: "slate",
   house: "slate",
   pharmacy: "pharmacy",
+  recycle: "green",
 };
 
 /**

@@ -10,6 +10,7 @@ import { eventKindOf } from "@/lib/qr";
 import { paginate } from "@/lib/screen/pages";
 import { screenThemeCss } from "@/lib/theme/screen-theme";
 
+import { BlocksView, openingDetail } from "./blocks-view";
 import { BrandSplash, CopyButton, EventBeacon, LanguageSwitcher, OfflineBanner, PageScroller, SaveButton, ShareButton } from "./client-parts";
 import { TileGradients, TileIcon } from "./tile-icon";
 
@@ -39,6 +40,8 @@ export type Ctx = {
   query: string;
   /** Stato aperto/chiuso; senza, si calcola subito (anteprima nel browser). */
   renderOpening?: (ctx: Ctx) => ReactNode;
+  /** Parti che dipendono dall'ora (blocchi orari e calendario); senza, si calcolano subito. */
+  renderNow?: (render: () => ReactNode, fallback: ReactNode) => ReactNode;
   /** Pannello accanto al telefono sugli schermi larghi (schermata pubblica). */
   aside?: ReactNode;
 };
@@ -120,22 +123,7 @@ export function OpeningStatus({ ctx }: { ctx: Ctx }) {
   if (!state) return null;
   const { t } = ctx;
 
-  let detail: string | null = null;
-  if (state.open) {
-    detail = t("screen.closesAt", { time: state.closesAt });
-  } else if (state.opensAt) {
-    const { time, dayOffset, weekday } = state.opensAt;
-    if (dayOffset === 0) detail = t("screen.opensToday", { time });
-    else if (dayOffset === 1) detail = t("screen.opensTomorrow", { time });
-    else {
-      // 2026-01-05 era un lunedì: data di riferimento per il nome del giorno.
-      const index = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].indexOf(weekday);
-      const day = new Intl.DateTimeFormat(ctx.locale, { weekday: "long", timeZone: "UTC" }).format(
-        new Date(Date.UTC(2026, 0, 5 + index)),
-      );
-      detail = t("screen.opensOn", { day, time });
-    }
-  }
+  const detail = openingDetail(state, ctx);
 
   return (
     <p className="dt-status" data-testid="opening-status" data-open={state.open}>
@@ -600,9 +588,10 @@ export function PanelScreen({ tile, body, ...ctx }: Ctx & { tile: PanelTile; bod
             <Glyph tile={tile} />
             <Text value={tile.label} ctx={ctx} as="h1" className="dt-break text-2xl font-bold" />
           </div>
-          {tile.action.kind === "panel" ? (
+          {tile.action.kind === "panel" && plain(tile.action.body, ctx) ? (
             <Text value={tile.action.body} ctx={ctx} as="p" className="dt-card dt-break whitespace-pre-line p-4 leading-relaxed" />
           ) : null}
+          {tile.action.kind === "panel" ? <BlocksView blocks={tile.action.blocks} ctx={ctx} tileId={tile.id} /> : null}
           <WifiCard tile={tile} ctx={ctx} />
           <PanelButtons tile={tile} ctx={ctx} />
           {body}

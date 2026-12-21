@@ -49,6 +49,12 @@
       "instagram": "Instagram",
       "soldOut": "Esaurito",
       "allergens": "Allergeni"
+    },
+    "blocks": {
+      "now": "In corso",
+      "closed": "Chiuso",
+      "today": "Oggi",
+      "tomorrow": "Domani"
     }
   },
   "status": {

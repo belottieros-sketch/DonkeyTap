@@ -49,6 +49,12 @@
       "instagram": "Instagram",
       "soldOut": "Нет в наличии",
       "allergens": "Аллергены"
+    },
+    "blocks": {
+      "now": "Сейчас",
+      "closed": "Закрыто",
+      "today": "Сегодня",
+      "tomorrow": "Завтра"
     }
   },
   "status": {
