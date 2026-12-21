@@ -104,7 +104,7 @@ async function Tiles({ params }: { params: PageProps<"/app/p/[id]/icone">["param
                     </button>
                   </form>
                   {editable ? (
-                    <Link href={`/app/p/${profile.id}/icone/${tile.id}`} className="grid size-11 place-items-center rounded-lg" aria-label={t("editor.tiles.edit")} data-testid="tile-edit">
+                    <Link href={`/app/p/${profile.id}/${tile.type === "menu" ? "menu" : "icone"}/${tile.id}`} className="grid size-11 place-items-center rounded-lg" aria-label={t("editor.tiles.edit")} data-testid="tile-edit">
                       <Pencil aria-hidden="true" className="size-4" />
                     </Link>
                   ) : (

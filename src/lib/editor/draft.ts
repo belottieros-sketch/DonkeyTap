@@ -95,6 +95,11 @@ export function applyLook(base: OkScreen, form: FormData, look: LookOptions): Ok
  * campi non bastano ancora per un'icona valida, la schermata resta com'è.
  * Le schede e il Wi-Fi si mostrano aperti.
  */
+/** Icone che si aprono in una scheda: nell'anteprima dal vivo si mostrano aperte. */
+function isOpenable(tile: PublicTile): boolean {
+  return tile.action.kind === "panel" || tile.action.kind === "wifi" || tile.action.kind === "menu";
+}
+
 export function applyTile(
   base: OkScreen,
   source: Extract<DraftSource, { mode: "tile" }>,
@@ -106,7 +111,7 @@ export function applyTile(
   const existing = base.tiles.find((t) => t.id === id) ?? null;
   const options: ServiceOption[] = services.map((s) => ({ key: s.key, name: s.name, urlTemplate: s.url_template }));
   const result = tileFromForm(source.kind, form, lang, options);
-  if (!result.ok) return { screen: base, panelTile: existing?.action.kind === "panel" || existing?.action.kind === "wifi" ? existing : null };
+  if (!result.ok) return { screen: base, panelTile: existing && isOpenable(existing) ? existing : null };
 
   const draft = result.tile;
   const service = services.find((s) => s.key === draft.service) ?? null;
@@ -134,6 +139,6 @@ export function applyTile(
   if (!tile) return { screen: base, panelTile: null };
 
   const tiles = existing ? base.tiles.map((t) => (t.id === id ? tile : t)) : [...base.tiles, tile];
-  const panelTile = tile.action.kind === "panel" || tile.action.kind === "wifi" ? tile : null;
+  const panelTile = isOpenable(tile) ? tile : null;
   return { screen: { ...base, tiles }, panelTile };
 }

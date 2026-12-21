@@ -203,6 +203,7 @@ export async function saveTile(
   const draft = result.tile;
 
   let error;
+  let createdId: string | null = null;
   if (tileId) {
     const { data: previous } = await supabase
       .from("tiles")
@@ -230,7 +231,8 @@ export async function saveTile(
       .order("position", { ascending: false })
       .limit(1)
       .maybeSingle();
-    ({ error } = await supabase.from("tiles").insert({
+    let created;
+    ({ data: created, error } = await supabase.from("tiles").insert({
       screen_id: profile.screenId,
       type: draft.type,
       service: draft.service,
@@ -239,13 +241,16 @@ export async function saveTile(
       config: draft.config,
       in_action_bar: draft.inActionBar,
       position: (last?.position ?? 0) + 10,
-    }));
+    }).select("id").single());
+    createdId = created?.id ?? null;
   }
   if (error) {
     if (/barra in basso/i.test(error.message)) return { error: t("editor.tiles.errBarFull") };
     return failed(t("editor.errorGeneric"), error.message);
   }
   refresh(profile.slug);
+  // Un menù nuovo (T4) si riempie subito: dal foglio o piatto per piatto.
+  if (draft.type === "menu" && createdId) redirect(`/app/p/${profile.id}/menu/${createdId}`);
   redirect(`/app/p/${profile.id}/icone`);
 }
 

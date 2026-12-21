@@ -44,7 +44,7 @@ async function QrList({ params }: { params: PageProps<"/app/p/[id]/qr">["params"
       .from("tiles")
       .select("id, label, type")
       .eq("screen_id", profile.screenId)
-      .in("type", ["panel", "wifi"])
+      .in("type", ["panel", "wifi", "menu"])
       .order("position")
       .order("created_at"),
     supabase.from("events").select("qr_id, count").eq("profile_id", profile.id).eq("kind", "scan").gte("day", since),

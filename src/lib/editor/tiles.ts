@@ -6,7 +6,7 @@ import { isAllowedButtonHref, isAllowedHttpsUrl, MAX_PANEL_BUTTONS, tileConfigSc
  * public.is_valid_tile_config). Logica pura, provata in tests/unit.
  */
 
-export const TILE_KINDS = ["service", "link", "phone", "whatsapp", "email", "map", "panel", "wifi"] as const;
+export const TILE_KINDS = ["service", "link", "phone", "whatsapp", "email", "map", "panel", "wifi", "menu"] as const;
 export type TileKind = (typeof TILE_KINDS)[number];
 
 export function isTileKind(value: unknown): value is TileKind {
@@ -23,6 +23,7 @@ export const DEFAULT_ICON: Record<TileKind, string> = {
   map: "map-pin",
   panel: "scroll-text",
   wifi: "wifi",
+  menu: "utensils",
 };
 
 /** Servizio con il logo per i contatti che ne hanno uno. */
@@ -42,7 +43,7 @@ export type TileErrorCode =
   | "errService";
 
 export type TileDraft = {
-  type: "link" | "contact" | "panel" | "wifi";
+  type: "link" | "contact" | "panel" | "wifi" | "menu";
   service: string | null;
   icon: string;
   label: string;
@@ -55,6 +56,7 @@ export function kindOf(tile: { type: string; service: string | null; config: Rec
   if (tile.type === "link") return tile.service ? "service" : "link";
   if (tile.type === "panel") return "panel";
   if (tile.type === "wifi") return "wifi";
+  if (tile.type === "menu") return "menu";
   if (tile.type === "contact") {
     const kind = tile.config.kind;
     return isTileKind(kind) ? kind : null;
@@ -150,6 +152,9 @@ export function tileFromForm(
       if (!tileConfigSchemas.wifi.safeParse(config).success) return { ok: false, error: "errWifi" };
       return { ok: true, tile: { ...base, type: "wifi", config } };
     }
+    case "menu":
+      // I piatti stanno nelle tabelle del menù (T4), non nella configurazione.
+      return { ok: true, tile: { ...base, type: "menu", config: {} } };
   }
 }
 
