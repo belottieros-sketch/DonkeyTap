@@ -6,10 +6,11 @@ import { openingState } from "@/lib/hours";
 import { localized, type Locale, type LocalizedText } from "@/lib/i18n/config";
 import type { Translator } from "@/lib/i18n/translator";
 import { logoUrl, type PublicProfile, type PublicScreen, type PublicTile } from "@/lib/screen-data";
+import { eventKindOf } from "@/lib/qr";
 import { paginate } from "@/lib/screen/pages";
 import { screenThemeCss } from "@/lib/theme/screen-theme";
 
-import { BrandSplash, CopyButton, LanguageSwitcher, OfflineBanner, PageScroller, SaveButton, ShareButton } from "./client-parts";
+import { BrandSplash, CopyButton, EventBeacon, LanguageSwitcher, OfflineBanner, PageScroller, SaveButton, ShareButton } from "./client-parts";
 import { TileGradients, TileIcon } from "./tile-icon";
 
 /*
@@ -248,8 +249,14 @@ function Glyph({ tile, small = false }: { tile: PublicTile; small?: boolean }) {
   );
 }
 
+/** Attributi per il conteggio dei tocchi (R5), letti da EventBeacon. */
+function ev(kind: string, tileId?: string) {
+  return { "data-ev": kind, ...(tileId ? { "data-ev-tile": tileId } : {}) };
+}
+
 function Tile({ tile, ctx }: { tile: PublicTile; ctx: Ctx }) {
   const { href, external } = tileHref(tile, ctx);
+  const count = ev(eventKindOf(tile), tile.id);
   const content = (
     <>
       <Glyph tile={tile} />
@@ -261,15 +268,15 @@ function Tile({ tile, ctx }: { tile: PublicTile; ctx: Ctx }) {
   return (
     <li>
       {external ? (
-        <a href={href} target="_blank" rel="noopener noreferrer" className="dt-tile" data-tile-type={tile.type}>
+        <a href={href} target="_blank" rel="noopener noreferrer" className="dt-tile" data-tile-type={tile.type} {...count}>
           {content}
         </a>
       ) : tile.action.kind === "panel" || tile.action.kind === "wifi" || href.startsWith("/p/") ? (
-        <Link href={href} className="dt-tile" data-tile-type={tile.type}>
+        <Link href={href} className="dt-tile" data-tile-type={tile.type} {...count}>
           {content}
         </Link>
       ) : (
-        <a href={href} className="dt-tile" data-tile-type={tile.type}>
+        <a href={href} className="dt-tile" data-tile-type={tile.type} {...count}>
           {content}
         </a>
       )}
@@ -394,6 +401,7 @@ function ActionBar({ ctx }: { ctx: Ctx }) {
                 href={href}
                 className="dt-action"
                 data-testid={`action-${tile.contactKind ?? tile.type}`}
+                {...ev(eventKindOf(tile), tile.id)}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
                 <Glyph tile={tile} small />
@@ -493,6 +501,7 @@ export function PhoneScreen(ctx: Ctx) {
       {/* Avvio col logo solo sulla schermata pubblica, non nell'anteprima dell'editor. */}
       {ctx.data.branding && ctx.basePath.startsWith("/p/") ? <BrandSplashGate /> : null}
       <OfflineBanner message={ctx.t("screen.offline")} />
+      {ctx.basePath.startsWith("/p/") ? <EventBeacon slug={ctx.data.profile.slug} /> : null}
       <TopBar ctx={ctx} />
       <main className="dt-main" data-branding={ctx.data.branding || undefined}>
         <Pages ctx={ctx} />
@@ -513,8 +522,9 @@ function PanelButtons({ tile, ctx }: { tile: PanelTile; ctx: Ctx }) {
         const internal = button.href.startsWith("/p/");
         const phoneOrMail = button.href.startsWith("tel:") || button.href.startsWith("mailto:");
         const label = <Text value={button.label} ctx={ctx} />;
+        const count = ev(button.href.startsWith("tel:") ? "call" : button.href.startsWith("mailto:") ? "email" : "link", tile.id);
         return internal ? (
-          <Link key={i} href={`${button.href}${ctx.query}`} className="dt-button" data-variant={i ? "soft" : undefined}>
+          <Link key={i} href={`${button.href}${ctx.query}`} className="dt-button" data-variant={i ? "soft" : undefined} {...count}>
             {label}
           </Link>
         ) : (
@@ -523,6 +533,7 @@ function PanelButtons({ tile, ctx }: { tile: PanelTile; ctx: Ctx }) {
             href={button.href}
             className="dt-button"
             data-variant={i ? "soft" : undefined}
+            {...count}
             {...(phoneOrMail ? {} : { target: "_blank", rel: "noopener noreferrer" })}
           >
             {label}
@@ -572,6 +583,7 @@ export function PanelScreen({ tile, ...ctx }: Ctx & { tile: PanelTile }) {
   return (
     <ThemedFrame profile={ctx.data.profile} locale={ctx.locale}>
       <OfflineBanner message={ctx.t("screen.offline")} />
+      {ctx.basePath.startsWith("/p/") ? <EventBeacon slug={ctx.data.profile.slug} /> : null}
       <main className={`flex flex-1 flex-col ${ctx.data.branding ? "pb-40" : "pb-28"}`}>
         <div className="sticky top-0 z-10 flex items-center gap-1 border-b border-[var(--dt-line)] bg-[var(--dt-bg)] px-1">
           <Link href={`${ctx.basePath}${ctx.query}`} className="dt-back" data-testid="panel-back">

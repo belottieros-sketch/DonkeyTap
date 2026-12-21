@@ -81,7 +81,7 @@ export function ShareButton({
 
   return (
     <>
-      <button type="button" onClick={share} className="dt-action" data-testid="action-share">
+      <button type="button" onClick={share} className="dt-action" data-testid="action-share" data-ev="share">
         {icon}
         <span className="dt-action-label">{labels.share}</span>
       </button>
@@ -346,6 +346,7 @@ export function SaveButton({
         aria-haspopup="dialog"
         aria-expanded={open}
         data-testid="action-save"
+        data-ev="save"
       >
         {icon}
         <span className="dt-action-label">{labels.save}</span>
@@ -388,4 +389,29 @@ export function SaveButton({
       ) : null}
     </>
   );
+}
+
+/**
+ * Conteggio dei tocchi (R5) sulla schermata pubblica: un segnale anonimo per
+ * ogni elemento con data-ev (Chiama, WhatsApp, link, schede, Salva,
+ * Condividi). Niente cookie né dati di chi tocca; mai nell'anteprima.
+ */
+export function EventBeacon({ slug }: { slug: string }) {
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-ev]") : null;
+      if (!target) return;
+      const body = JSON.stringify({ s: slug, k: target.dataset.ev, t: target.dataset.evTile });
+      try {
+        if (!navigator.sendBeacon?.("/api/e", new Blob([body], { type: "application/json" }))) {
+          void fetch("/api/e", { method: "POST", body, keepalive: true, headers: { "Content-Type": "application/json" } });
+        }
+      } catch {
+        // Il conteggio non deve mai disturbare chi usa la pagina.
+      }
+    };
+    document.addEventListener("click", onClick, { capture: true });
+    return () => document.removeEventListener("click", onClick, { capture: true });
+  }, [slug]);
+  return null;
 }
