@@ -42,7 +42,7 @@ test("T3: QR principale, download, cambio destinazione e campagna", async ({ pag
   await page.getByTestId("tile-label").filter({ visible: true }).fill("Orari");
   await page.getByTestId("tile-body").filter({ visible: true }).fill("Tutti i giorni 9–23");
   await page.getByRole("button", { name: "Salva" }).click();
-  await expect(page).toHaveURL(/\/icone$/);
+  await expect(page).toHaveURL(/\/scheda\/[0-9a-f-]{36}$/); // T5: una scheda nuova porta ai blocchi
   await page.goto(profileUrl);
   await page.getByTestId("hub-publish").click();
   await expect(page.getByTestId("hub-status")).toHaveAttribute("data-status", "published");

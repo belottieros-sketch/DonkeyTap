@@ -237,6 +237,17 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - I nomi degli allergeni stanno nel database e non si traducono in automatico.
 - Nuove colonne del foglio: aggiungere il titolo in `HEADERS` (5 lingue) e rigenerare i modelli.
 
+### Schede a blocchi (T5, C1, `docs/PIANO-T5.md`, in corso sul ramo `t5-blocchi`)
+
+| Cosa | Dove |
+| --- | --- |
+| Dati | `tiles.config.blocks` (fino a 20): `contacts`, `hours` (periodi con date), `weekly`, `list`, `notice`, `text`; schema in `src/lib/tiles/blocks.ts`, stesso controllo in `public.is_valid_panel_blocks` |
+| Pubblico | `blocks-view.tsx` dentro `PanelScreen`; le parti legate all'ora passano da `ctx.renderNow` |
+| Editor | `/app/p/{id}/scheda/{icona}`, un blocco per pagina; logica `src/lib/editor/blocks.ts`, azioni `src/app/app/block-actions.ts` |
+
+- Testo e blocchi di una scheda sono facoltativi; il testo vecchio resta valido.
+- `docs/conversioni/*.sql` sono conversioni da eseguire a mano, mai dal CI, e solo con l'ok di Eros.
+
 ### Schermata pubblica (T1)
 
 | Cosa | Dove |

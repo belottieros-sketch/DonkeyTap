@@ -5,6 +5,7 @@ import { openingState, WEEKDAYS, type OpeningState, type Weekday } from "@/lib/h
 import {
   activePeriodIndex,
   contactItemHref,
+  displayPhone,
   groupDays,
   localWeekday,
   nextWeekday,
@@ -144,7 +145,12 @@ function ContactsBlock({ block, ctx, tileId }: { block: BlockOf<"contacts">; ctx
         {block.items.map((item, i) => {
           const Icon = CONTACT_ICON[item.kind];
           const external = item.kind === "web" || item.kind === "whatsapp";
-          const shown = item.kind === "web" ? item.value.replace(/^https:\/\//, "").replace(/\/$/, "") : item.value;
+          const shown =
+            item.kind === "web"
+              ? item.value.replace(/^https:\/\//, "").replace(/\/$/, "")
+              : item.kind === "phone" || item.kind === "whatsapp"
+                ? displayPhone(item.value)
+                : item.value;
           return (
             <li key={i}>
               <a

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { activePeriodIndex, blocksSchema, contactItemHref, groupDays, localWeekday, periodCovers } from "@/lib/tiles/blocks";
+import { activePeriodIndex, blocksSchema, contactItemHref, displayPhone, groupDays, localWeekday, periodCovers } from "@/lib/tiles/blocks";
 import { tileConfigSchemas } from "@/lib/tiles/links";
 
 // T5: schede a blocchi. Stesse regole di public.is_valid_panel_blocks.
@@ -89,5 +89,16 @@ describe("blocchi: periodi e giorni", () => {
       { from: "fri", to: "fri", ranges: am },
       { from: "sat", to: "sat", ranges: [] },
     ]);
+  });
+});
+
+describe("blocchi: numeri leggibili", () => {
+  it("separa il prefisso internazionale e, in Italia e Spagna, il resto", () => {
+    expect(displayPhone("+390307479207")).toBe("+39 030 7479207");
+    expect(displayPhone("+390212345678")).toBe("+39 02 12345678");
+    expect(displayPhone("+393346744150")).toBe("+39 334 6744150");
+    expect(displayPhone("+34603292153")).toBe("+34 603 292 153");
+    expect(displayPhone("+41441234567")).toBe("+41 441234567");
+    expect(displayPhone("112")).toBe("112");
   });
 });

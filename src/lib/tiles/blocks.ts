@@ -170,3 +170,23 @@ export function groupDays(days: Partial<Record<Weekday, [string, string][]>>): {
   }
   return groups;
 }
+
+/** Prefissi dei paesi più frequenti: solo per mostrare il numero più leggibile. */
+const COUNTRY_CODES = ["1", "7", "33", "34", "39", "41", "43", "44", "49", "351", "352", "353"];
+
+/** "+390307479207" → "+39 030 7479207"; i numeri brevi e gli altri restano come sono. */
+export function displayPhone(value: string): string {
+  if (!value.startsWith("+")) return value;
+  const digits = value.slice(1);
+  const cc = COUNTRY_CODES.filter((c) => digits.startsWith(c)).sort((a, b) => b.length - a.length)[0];
+  if (!cc) return value;
+  const rest = digits.slice(cc.length);
+  // In Italia i fissi iniziano con 0 e il prefisso di zona ha 2–4 cifre: si separa solo per 02/06 e 0xx.
+  if (cc === "39" && rest.startsWith("0")) {
+    const area = /^0[26]/.test(rest) ? 2 : 3;
+    return `+39 ${rest.slice(0, area)} ${rest.slice(area)}`;
+  }
+  if (cc === "39" && rest.startsWith("3")) return `+39 ${rest.slice(0, 3)} ${rest.slice(3)}`;
+  if (cc === "34" && rest.length === 9) return `+34 ${rest.slice(0, 3)} ${rest.slice(3, 6)} ${rest.slice(6)}`;
+  return `+${cc} ${rest}`;
+}
