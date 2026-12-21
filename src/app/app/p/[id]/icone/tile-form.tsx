@@ -1,5 +1,5 @@
 import { ActionForm } from "@/components/editor/action-form";
-import { TILE_ICONS, TileIcon } from "@/components/phone-screen/tile-icon";
+import { TILE_ICONS, TileGradients, TileIcon } from "@/components/phone-screen/tile-icon";
 import type { EditorProfile } from "@/lib/editor/context";
 import type { TileKind } from "@/lib/editor/tiles";
 import { DEFAULT_ICON } from "@/lib/editor/tiles";
@@ -167,11 +167,12 @@ export function TileForm({
       {showIconPicker ? (
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-1 font-semibold">{t("editor.tiles.icon")}</legend>
+          <TileGradients />
           <div className="ed-icon-grid">
             {Object.keys(TILE_ICONS).map((name) => (
               <label key={name} className="ed-icon-choice" title={name}>
                 <input type="radio" name="icon" value={name} defaultChecked={name === icon} className="sr-only" aria-label={name} />
-                <TileIcon name={name} className="size-5" />
+                <TileIcon name={name} className="size-6" colored />
               </label>
             ))}
           </div>
