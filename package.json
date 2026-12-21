@@ -17,7 +17,8 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "env:local": "node scripts/env-local.mjs",
-    "brand:icons": "node scripts/brand-icons.mjs"
+    "brand:icons": "node scripts/brand-icons.mjs",
+    "menu:templates": "node scripts/menu-templates.mjs"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "1.1.1",
