@@ -15,7 +15,8 @@ create unique index qr_codes_one_wifi on public.qr_codes (profile_id) where is_w
 comment on column public.qr_codes.is_wifi is
   'QR Wi-Fi (C2): uno per pagina, creato con la prima icona Wi-Fi, sempre acceso.';
 
--- Destinazione: come prima, più il QR Wi-Fi che apre solo un Wi-Fi.
+-- Destinazione: come prima (scheda, menù o Wi-Fi, …_t4_menus.sql), più il
+-- QR Wi-Fi che apre solo un Wi-Fi.
 create or replace function public.check_qr_destination()
 returns trigger
 language plpgsql
@@ -27,9 +28,9 @@ begin
     from public.tiles t
     join public.screens s on s.id = t.screen_id
     where t.id = new.tile_id and s.profile_id = new.profile_id
-      and t.type in ('panel', 'wifi') and (not new.is_wifi or t.type = 'wifi')
+      and t.type in ('panel', 'wifi', 'menu') and (not new.is_wifi or t.type = 'wifi')
   ) then
-    raise exception 'Il QR può aprire solo una scheda o il Wi-Fi della stessa pagina'
+    raise exception 'Il QR può aprire solo una scheda, il menù o il Wi-Fi della stessa pagina'
       using errcode = 'check_violation';
   end if;
   if tg_op = 'UPDATE' and (new.code <> old.code or new.profile_id <> old.profile_id

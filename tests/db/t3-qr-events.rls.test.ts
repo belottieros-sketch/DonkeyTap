@@ -55,7 +55,8 @@ describe("RLS T3: QR permanenti e statistiche (R5)", () => {
   });
 
   it("ogni pagina nasce con il suo QR principale, con un codice casuale che non deriva dallo slug", async () => {
-    const res = await a.client.from("qr_codes").select("code, is_primary, active, name, tile_id").eq("profile_id", profileA);
+    // Il QR Wi-Fi (C2, T5) nasce con l'icona Wi-Fi: qui si guardano gli altri.
+    const res = await a.client.from("qr_codes").select("code, is_primary, active, name, tile_id").eq("profile_id", profileA).eq("is_wifi", false);
     expect(res.error).toBeNull();
     expect(res.data).toHaveLength(1);
     const qr = res.data![0];

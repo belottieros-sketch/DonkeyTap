@@ -189,6 +189,8 @@ begin
   if scr_id is null then
     raise exception 'Schermata mancante' using errcode = 'no_data_found';
   end if;
+  -- Un PIN nuovo, o nessun PIN, azzera i tentativi sbagliati.
+  delete from public.pin_attempts where profile_id = p_profile;
   if p_pin is null or p_pin = '' then
     delete from public.screen_pins where screen_id = scr_id;
     return;
@@ -199,8 +201,6 @@ begin
   insert into public.screen_pins (screen_id, pin_hash)
   values (scr_id, extensions.crypt(p_pin, extensions.gen_salt('bf', 8)))
   on conflict (screen_id) do update set pin_hash = excluded.pin_hash, updated_at = now();
-  -- Un PIN nuovo azzera i tentativi sbagliati.
-  delete from public.pin_attempts where profile_id = p_profile;
 end;
 $$;
 

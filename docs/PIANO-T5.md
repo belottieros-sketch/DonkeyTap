@@ -48,3 +48,23 @@ tappa (C1–C4, G1, QR Wi-Fi, vCard) segue con un piano a parte.
 ## Esito
 
 - 2026-12-21: in `main`; conversione di Pontoglio eseguita da Eros sul Supabase di prova; provata dal telefono: "molto meglio, più pulito e più semplice anche per i meno giovani".
+
+## Casa: codici, PIN, QR Wi-Fi e guida (C1, C2, C4, G1) – decisioni di Eros del 2026-12-21
+
+- **PIN solo per i codici:** la schermata resta aperta a tutti; password del Wi-Fi e blocchi «Codici d'accesso» chiedono il PIN (4-6 cifre) che il proprietario manda all'ospite. Senza PIN restano visibili come prima.
+- **Nuovo blocco Codici:** nome, codice e tasto Copia; mai nel file contatto, mai indicizzato.
+- **QR Wi-Fi automatico:** nasce con la prima icona Wi-Fi, sempre acceso, con un cartoncino suo; se l'icona cambia, lo stesso codice stampato apre quella nuova.
+- **Guida pronta:** la casa creata dal modello ha Arrivo, Partenza, Regole, Elettrodomestici, Emergenze (112) e Consigli, a blocchi e nascoste finché il proprietario non le completa.
+- **Tentativi contati per rete** (approvato): codice cifrato che cambia ogni giorno, mai l'indirizzo; 5 errori ogni 15 minuti per rete e 30 all'ora per casa, così un estraneo non blocca facilmente l'ospite vero.
+
+Migrazioni: `…_t5_codes_pin.sql`, `…_t5_wifi_qr.sql`, `…_t5_rental_guide.sql`. Test: `tests/db/t5-pin.rls.test.ts` (due account), `tests/e2e/codes.spec.ts` (360 px, italiano e russo), unit in `blocks.test.ts`, `editor-blocks.test.ts`, `tiles.test.ts`, `vcard.test.ts`.
+
+### Prova dal telefono (dopo il passaggio in `main`)
+
+1. Editor → **Nuova pagina** → modello **Casa vacanza**: in **Icone** ci sono le sei schede della guida, barrate (nascoste).
+2. Apri **Arrivo** → blocco **Codici** → scrivi il codice vero della cassetta → Salva. Torna a **Icone** e tocca l'occhio di Arrivo per mostrarla.
+3. **Icone → Aggiungi → Wi-Fi**: nome rete e password.
+4. Dalla pagina della casa → **PIN dei codici** → scrivi 4 cifre → **Attiva il PIN**.
+5. **Pubblica**, poi **QR**: c'è il **QR Wi-Fi** con il suo cartoncino (in prova porta la scritta «PROVA»).
+6. Inquadra il QR Wi-Fi con un altro telefono: si apre il pannello Wi-Fi con la password nascosta e il riquadro del PIN. Un PIN sbagliato dice «PIN sbagliato»; quello giusto mostra password e codici. Riaprendo la scheda Arrivo il codice si vede subito.
+7. Tocca **Salva** nella barra: il contatto scaricato non contiene né la password né i codici.

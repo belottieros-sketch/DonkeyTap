@@ -248,6 +248,21 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - Testo e blocchi di una scheda sono facoltativi; il testo vecchio resta valido.
 - `docs/conversioni/*.sql` sono conversioni da eseguire a mano, mai dal CI, e solo con l'ok di Eros.
 
+### Casa: codici, PIN, QR Wi-Fi e guida (T5, C1, C2, C4, G1, `docs/PIANO-T5.md`, ramo `t5-casa`)
+
+| Cosa | Dove |
+| --- | --- |
+| Blocco Codici | tipo `code` nei blocchi (nome e codice, fino a 10); `CodeBlock` in `blocks-view.tsx`, campi `k{n}_label/_value` nell'editor |
+| PIN della casa | `screen_pins` (solo hash bcrypt, nessun client lo legge), `public.set_profile_pin` e `profile_has_pin`; editor `/app/p/{id}/pin` |
+| Pagina con il PIN | `screen_payload(profilo, reveal)`: per i visitatori (`get_public_screen`) toglie password Wi-Fi e codici (`hide_codes`) e segna `screen.locked`; l'anteprima dell'editor mostra tutto |
+| Sblocco | `src/components/phone-screen/codes.tsx` (`CodesProvider`, `PinGate`, `SecretText`, `SecretCopy`; PIN ricordato in `localStorage`) → `POST /api/pin` → `public.reveal_codes(slug, pin, rete)` |
+| Tentativi | `pin_attempts`: codice di rete = sha256(indirizzo, giorno, `pin_salt`), mai l'indirizzo; 5 errori in 15 minuti per rete, 30 all'ora per casa; righe cancellate dopo un'ora |
+| QR Wi-Fi (C2) | `qr_codes.is_wifi`: uno per pagina, creato dal trigger con la prima icona Wi-Fi (`sync_wifi_qr`), sempre acceso, apre solo un Wi-Fi; cartoncino con il simbolo del Wi-Fi (`wifiPath` in `src/lib/qr-card.ts`) |
+| Vetrina (G1) | nella pagina QR di una casa con vetrina c'è anche il QR generico della vetrina, da scaricare |
+| Guida (C1) | modello `rental` con blocchi d'esempio; `create_profile` crea le icone del modello che hanno `config`, nascoste e nella sola lingua scelta (`pick_language`) |
+
+- Le schede con password o codici hanno sempre `noindex` e non entrano mai nel file contatto.
+
 ### Schermata pubblica (T1)
 
 | Cosa | Dove |
