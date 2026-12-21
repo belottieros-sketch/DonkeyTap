@@ -8,6 +8,7 @@ import {
   Clock,
   Compass,
   Contact,
+  Cross,
   FileText,
   Globe,
   Images,
@@ -64,6 +65,7 @@ export const TILE_ICONS: Record<string, LucideIcon> = {
   "message-square": MessageSquare,
   phone: Phone,
   "phone-call": PhoneCall,
+  pharmacy: Cross,
   "scroll-text": ScrollText,
   "share-2": Share2,
   "shopping-bag": ShoppingBag,
@@ -88,6 +90,7 @@ const GRADIENTS = {
   red: ["#ef4444", "#f59e0b"],
   indigo: ["#8b5cf6", "#6366f1"],
   slate: ["#64748b", "#334155"],
+  pharmacy: ["#22c55e", "#15803d"],
 } as const;
 
 type GradientKey = keyof typeof GRADIENTS;
@@ -125,7 +128,15 @@ const ICON_GRADIENT: Record<string, GradientKey> = {
   "share-2": "indigo",
   link: "slate",
   house: "slate",
+  pharmacy: "pharmacy",
 };
+
+/**
+ * Icone piene invece che a tratto. La croce della farmacia è il simbolo
+ * generico (croce greca verde), non il logo di un ente; sempre verde: una
+ * croce rossa non si usa, è un emblema protetto.
+ */
+const FILLED = new Set(["pharmacy"]);
 
 const gradientId = (key: GradientKey) => `dt-g-${key}`;
 
@@ -152,5 +163,14 @@ export function TileGradients() {
 export function TileIcon({ name, className, colored = false }: { name: string; className?: string; colored?: boolean }) {
   const Icon = TILE_ICONS[name] ?? Circle;
   const stroke = colored ? `url(#${gradientId(ICON_GRADIENT[name] ?? "slate")})` : undefined;
-  return <Icon aria-hidden="true" className={className} strokeWidth={colored ? 2.3 : 2} {...(stroke ? { stroke } : {})} />;
+  const fill = FILLED.has(name) ? (stroke ?? "currentColor") : undefined;
+  return (
+    <Icon
+      aria-hidden="true"
+      className={className}
+      strokeWidth={colored ? 2.3 : 2}
+      {...(stroke ? { stroke } : {})}
+      {...(fill ? { fill } : {})}
+    />
+  );
 }
