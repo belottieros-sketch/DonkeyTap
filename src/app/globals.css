@@ -1000,3 +1000,8 @@ textarea.ed-input {
   outline: 3px solid var(--ed-accent);
   outline-offset: 2px;
 }
+
+/* Pulsanti delle schede: tutti i compilati più un solo riquadro vuoto. */
+.ed-button-row:has(> input:first-child:placeholder-shown) ~ .ed-button-row:has(> input:first-child:placeholder-shown) {
+  display: none;
+}

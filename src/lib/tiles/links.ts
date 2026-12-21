@@ -29,6 +29,9 @@ export function isAllowedButtonHref(value: string): boolean {
   return isAllowedHttpsUrl(value);
 }
 
+/** Pulsanti di una scheda: uno per ufficio basta anche a un Comune (Eros, 2026-12-21). */
+export const MAX_PANEL_BUTTONS = 12;
+
 const panelButton = z.object({
   label: localized,
   href: z.string().refine(isAllowedButtonHref, "Pulsante non ammesso"),
@@ -63,7 +66,7 @@ export const tileConfigSchemas = {
     z.object({ kind: z.literal("email"), value: z.string().max(254).regex(EMAIL) }),
     z.object({ kind: z.literal("map"), value: z.string().min(1).max(300), url: httpsUrl.optional() }),
   ]),
-  panel: z.object({ body: localized, buttons: z.array(panelButton).max(3).optional() }),
+  panel: z.object({ body: localized, buttons: z.array(panelButton).max(MAX_PANEL_BUTTONS).optional() }),
   wifi,
   file: z.object({
     url: z

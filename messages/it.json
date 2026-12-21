@@ -204,7 +204,7 @@
       "address": "Indirizzo",
       "mapUrl": "Link della mappa (facoltativo)",
       "body": "Testo",
-      "buttons": "Pulsanti (facoltativi, fino a 3)",
+      "buttons": "Pulsanti (facoltativi, fino a 12): scrivi nell'ultimo e ne compare un altro",
       "buttonLabel": "Testo del pulsante {n}",
       "buttonHref": "Link del pulsante {n} (https://, tel:, mailto: o /p/…)",
       "ssid": "Nome della rete",

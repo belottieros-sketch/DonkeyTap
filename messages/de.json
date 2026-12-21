@@ -204,7 +204,7 @@
       "address": "Adresse",
       "mapUrl": "Kartenlink (optional)",
       "body": "Text",
-      "buttons": "Schaltflächen (optional, bis zu 3)",
+      "buttons": "Schaltflächen (optional, bis zu 12): im letzten schreiben, dann erscheint eine weitere",
       "buttonLabel": "Text der Schaltfläche {n}",
       "buttonHref": "Link der Schaltfläche {n} (https://, tel:, mailto: oder /p/…)",
       "ssid": "Netzwerkname",

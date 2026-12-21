@@ -204,7 +204,7 @@
       "address": "Address",
       "mapUrl": "Map link (optional)",
       "body": "Text",
-      "buttons": "Buttons (optional, up to 3)",
+      "buttons": "Buttons (optional, up to 12): type in the last one and another appears",
       "buttonLabel": "Button {n} text",
       "buttonHref": "Button {n} link (https://, tel:, mailto: or /p/…)",
       "ssid": "Network name",

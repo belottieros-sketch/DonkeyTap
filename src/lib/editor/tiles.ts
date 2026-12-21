@@ -1,4 +1,4 @@
-import { isAllowedButtonHref, isAllowedHttpsUrl, tileConfigSchemas } from "@/lib/tiles/links";
+import { isAllowedButtonHref, isAllowedHttpsUrl, MAX_PANEL_BUTTONS, tileConfigSchemas } from "@/lib/tiles/links";
 
 /**
  * Icone dall'editor (T2): dai campi del modulo alla riga di `tiles`, con gli
@@ -133,7 +133,7 @@ export function tileFromForm(
       const body = String(form.get("body") ?? "").replace(/\r\n/g, "\n").trim();
       if (body.length < 1 || body.length > 5000) return { ok: false, error: "errBody" };
       const buttons: { label: Record<string, string>; href: string }[] = [];
-      for (const n of [1, 2, 3]) {
+      for (let n = 1; n <= MAX_PANEL_BUTTONS; n++) {
         const text = get(form, `button_label_${n}`);
         const href = get(form, `button_href_${n}`);
         if (!text && !href) continue;

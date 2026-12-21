@@ -71,14 +71,15 @@ describe("RLS T1.5: Wi-Fi, pulsanti delle schede e vetrina", () => {
     expect(tile.config).toEqual({ ssid: "Casa_5G", password: "segreta-123", security: "WPA" });
   });
 
-  it("le schede hanno al massimo 3 pulsanti con link ammessi", async () => {
+  it("le schede hanno al massimo 12 pulsanti con link ammessi", async () => {
     const panel = (buttons: unknown) =>
       a.client.from("tiles").insert({
         screen_id: screenA, type: "panel", icon: "bed", label: { es: "Casa" }, config: { body: { es: "Costa Adeje" }, buttons },
       });
     const ok = { label: { es: "Reservar" }, href: "https://example.com/reserva" };
     expect((await panel([ok, { label: { es: "Guía" }, href: `/p/${houseSlug}` }, { label: { es: "Llamar" }, href: "tel:+34600000009" }])).error).toBeNull();
-    expect((await panel([ok, ok, ok, ok])).error).not.toBeNull();
+    expect((await panel(Array(12).fill(ok))).error).toBeNull();
+    expect((await panel(Array(13).fill(ok))).error).not.toBeNull();
     expect((await panel([{ label: { es: "X" }, href: "javascript:alert(1)" }])).error).not.toBeNull();
     expect((await panel([{ label: { es: "X" }, href: "http://example.com" }])).error).not.toBeNull();
     expect((await panel([{ label: {}, href: "https://example.com" }])).error).not.toBeNull();

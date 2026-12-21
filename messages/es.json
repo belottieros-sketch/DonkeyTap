@@ -204,7 +204,7 @@
       "address": "Dirección",
       "mapUrl": "Enlace del mapa (opcional)",
       "body": "Texto",
-      "buttons": "Botones (opcionales, hasta 3)",
+      "buttons": "Botones (opcionales, hasta 12): escribe en el último y aparece otro",
       "buttonLabel": "Texto del botón {n}",
       "buttonHref": "Enlace del botón {n} (https://, tel:, mailto: o /p/…)",
       "ssid": "Nombre de la red",

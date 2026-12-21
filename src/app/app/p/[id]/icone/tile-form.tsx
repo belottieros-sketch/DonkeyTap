@@ -4,6 +4,7 @@ import type { EditorProfile } from "@/lib/editor/context";
 import type { TileKind } from "@/lib/editor/tiles";
 import { DEFAULT_ICON } from "@/lib/editor/tiles";
 import type { Translator } from "@/lib/i18n/translator";
+import { MAX_PANEL_BUTTONS } from "@/lib/tiles/links";
 
 import { saveTile } from "../../../actions";
 
@@ -118,8 +119,9 @@ export function TileForm({
           </label>
           <fieldset className="flex flex-col gap-2">
             <legend className="mb-1 font-semibold">{t("editor.tiles.buttons")}</legend>
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="grid gap-2">
+            {/* Si vedono i pulsanti compilati più uno vuoto: scrivendo nell'ultimo ne compare un altro (CSS, .ed-button-row). */}
+            {Array.from({ length: MAX_PANEL_BUTTONS }, (_, i) => i + 1).map((n) => (
+              <div key={n} className="ed-button-row grid gap-2" data-testid={`button-row-${n}`}>
                 <input
                   className="ed-input"
                   name={`button_label_${n}`}

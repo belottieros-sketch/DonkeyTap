@@ -118,6 +118,22 @@ test("T2: invito, contratto, nuova pagina, icona, logo, pubblica", async ({ page
   await expect(page.getByTestId("tile-row")).toHaveCount(1);
   await noHorizontalScroll(page);
 
+  // (la pagina precedente resta nascosta nel DOM: si usano solo i campi visibili.)
+  // Scheda con pulsanti Chiama (Comuni): numero breve, e un riquadro nuovo compare scrivendo nell'ultimo.
+  await page.getByTestId("add-tile").click();
+  await page.getByTestId("kind-panel").click();
+  await expect(page).toHaveURL(/\/icone\/nuova\/panel$/);
+  await page.getByTestId("tile-label").filter({ visible: true }).fill("Numeri utili");
+  await page.getByTestId("tile-body").filter({ visible: true }).fill("Emergenze e uffici");
+  await expect(page.getByTestId("button-row-1")).toBeVisible();
+  await expect(page.getByTestId("button-row-2")).toBeHidden();
+  await page.locator("input[name=button_label_1]").fill("Emergenze");
+  await page.locator("input[name=button_href_1]").fill("tel:112");
+  await expect(page.getByTestId("button-row-2")).toBeVisible();
+  await expect(page.getByTestId("button-row-3")).toBeHidden();
+  await page.getByRole("button", { name: "Salva" }).click();
+  await expect(page.getByTestId("tile-row")).toHaveCount(2);
+
   // Logo: rimpicciolito nel browser e caricato nello spazio del profilo.
   await page.goto(`${profileUrl}/dati`);
   await expect(page.getByTestId("details-form")).toBeVisible();

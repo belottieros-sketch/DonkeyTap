@@ -113,14 +113,15 @@ describe("Wi-Fi e pulsanti delle schede", () => {
     expect(tileConfigSchemas.wifi.safeParse({ ssid: "a\nb", password: "segreta-123", security: "WPA" }).success).toBe(false);
   });
 
-  it("pulsanti solo https, tel, mailto o /p/{slug}; al massimo 3", () => {
+  it("pulsanti solo https, tel, mailto o /p/{slug}; al massimo 12", () => {
     const panel = (buttons: unknown) => toPublicTile({ ...base, icon: "bed", type: "panel", config: { body: { es: "Casa" }, buttons } });
     const ok = { label: { es: "Reservar" }, href: "https://example.com/r" };
     expect(panel([ok, { label: { es: "Guía" }, href: "/p/casa-del-sol" }])?.action).toMatchObject({
       kind: "panel",
       buttons: [ok, { label: { es: "Guía" }, href: "/p/casa-del-sol" }],
     });
-    expect(panel([ok, ok, ok, ok])).toBeNull();
+    expect(panel(Array(12).fill(ok))?.action).toMatchObject({ kind: "panel" });
+    expect(panel(Array(13).fill(ok))).toBeNull();
     for (const href of ["javascript:alert(1)", "http://x.com", "/p/../admin", "/admin", "tel:12"]) {
       expect(panel([{ label: { es: "X" }, href }])).toBeNull();
     }
