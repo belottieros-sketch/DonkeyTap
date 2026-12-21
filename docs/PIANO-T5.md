@@ -44,3 +44,7 @@ tappa (C1–C4, G1, QR Wi-Fi, vCard) segue con un piano a parte.
 3. Aggiungi → Orari, due giorni con orari; Aggiungi → Calendario settimanale con un colore.
 4. Vedi la scheda: tocca il numero (si apre la chiamata), controlla "Aperto ora / Chiuso ora".
 5. Cambia lingua in fondo alla pagina pubblica: i giorni e "Chiuso" sono tradotti.
+
+## Esito
+
+- 2026-12-21: in `main`; conversione di Pontoglio eseguita da Eros sul Supabase di prova; provata dal telefono: "molto meglio, più pulito e più semplice anche per i meno giovani".

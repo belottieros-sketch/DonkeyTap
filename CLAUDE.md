@@ -237,7 +237,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - I nomi degli allergeni stanno nel database e non si traducono in automatico.
 - Nuove colonne del foglio: aggiungere il titolo in `HEADERS` (5 lingue) e rigenerare i modelli.
 
-### Schede a blocchi (T5, C1, `docs/PIANO-T5.md`, in corso sul ramo `t5-blocchi`)
+### Schede a blocchi (T5, C1, `docs/PIANO-T5.md`, in `main`, provata da Eros il 2026-12-21 su Pontoglio)
 
 | Cosa | Dove |
 | --- | --- |
