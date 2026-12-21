@@ -43,7 +43,7 @@ Test: `tests/db/t55-address-book.rls.test.ts` (due ospiti e il titolare), `tests
 1. Apri https://donkeytap.vercel.app/p/borza-holidays → **Salva** → **Salva tutto in DonkeyTap**.
 2. Scrivi la tua email, poi il codice che arriva → **Salva nella rubrica**.
 3. Nella rubrica c'è Borza Holidays con l'elenco delle case: toccane una, si apre la sua pagina.
-4. iPhone: tocca **Mostrami come** e segui i tre passaggi. Android: tocca **Installa**.
-5. Chiudi il browser e apri **DonkeyTap** dalla schermata Home: si apre la rubrica.
+4. Riquadro **Installa DonkeyTap sul telefono**: su iPhone tocca **Mostrami come** e segui i tre passaggi; su Android tocca **Installa**. DonkeyTap compare tra le app (e sulla Home, se la tieni lì).
+5. Chiudi il browser e apri **DonkeyTap** tra le app: si apre la rubrica.
 6. Metti il telefono in modalità aereo e riapri DonkeyTap: la rubrica e le pagine già viste si aprono lo stesso.
 7. **Account** → **Scarica i miei dati**; poi, se vuoi, prova **Cancella l'account** con un indirizzo di prova.

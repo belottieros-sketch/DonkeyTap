@@ -597,13 +597,13 @@
       "removeName": "Togli {name} dalla rubrica"
     },
     "install": {
-      "title": "Metti DonkeyTap sulla schermata Home",
-      "hint": "Un'icona sul telefono che apre la tua rubrica, anche senza connessione.",
+      "title": "Installa DonkeyTap sul telefono",
+      "hint": "La trovi tra le tue app e si apre sulla tua rubrica, anche senza connessione.",
       "install": "Installa",
-      "iosTitle": "Metti DonkeyTap sulla schermata Home",
+      "iosTitle": "Installa DonkeyTap sul telefono",
       "iosStep1": "Tocca il pulsante Condividi del browser (il quadrato con la freccia in su).",
       "iosStep2": "Scorri e scegli «Aggiungi alla schermata Home».",
-      "iosStep3": "Tocca «Aggiungi»: l'icona DonkeyTap apre la tua rubrica.",
+      "iosStep3": "Tocca «Aggiungi»: DonkeyTap compare tra le tue app e apre la tua rubrica.",
       "show": "Mostrami come",
       "later": "Più tardi"
     },

@@ -597,13 +597,13 @@
       "removeName": "Quitar {name} de la agenda"
     },
     "install": {
-      "title": "Pon DonkeyTap en la pantalla de inicio",
-      "hint": "Un icono en el móvil que abre tu agenda, también sin conexión.",
+      "title": "Instala DonkeyTap en el móvil",
+      "hint": "La encontrarás entre tus apps y abre tu agenda, también sin conexión.",
       "install": "Instalar",
-      "iosTitle": "Pon DonkeyTap en la pantalla de inicio",
+      "iosTitle": "Instala DonkeyTap en el móvil",
       "iosStep1": "Toca el botón Compartir del navegador (el cuadrado con la flecha hacia arriba).",
       "iosStep2": "Desliza y elige «Añadir a pantalla de inicio».",
-      "iosStep3": "Toca «Añadir»: el icono de DonkeyTap abre tu agenda.",
+      "iosStep3": "Toca «Añadir»: DonkeyTap aparece entre tus apps y abre tu agenda.",
       "show": "Muéstrame cómo",
       "later": "Más tarde"
     },
