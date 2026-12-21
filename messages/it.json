@@ -82,7 +82,8 @@
     "errorRate": "Troppe richieste: riprova tra qualche minuto.",
     "errorGeneric": "Qualcosa non ha funzionato. Riprova.",
     "teamInvite": "{organization} ti invita a collaborare. Entra con {email}.",
-    "signOut": "Esci"
+    "signOut": "Esci",
+    "errorSend": "Non riusciamo a mandare l'email in questo momento. Riprova tra qualche minuto."
   },
   "editor": {
     "myPages": "Le mie pagine",

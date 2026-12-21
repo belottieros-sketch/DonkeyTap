@@ -82,7 +82,8 @@
     "errorRate": "Zu viele Anfragen: versuche es in ein paar Minuten erneut.",
     "errorGeneric": "Etwas hat nicht funktioniert. Bitte versuche es erneut.",
     "teamInvite": "{organization} lädt dich zur Mitarbeit ein. Melde dich mit {email} an.",
-    "signOut": "Abmelden"
+    "signOut": "Abmelden",
+    "errorSend": "Wir können die E-Mail gerade nicht senden. Versuche es in ein paar Minuten erneut."
   },
   "editor": {
     "myPages": "Meine Seiten",

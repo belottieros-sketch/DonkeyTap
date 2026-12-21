@@ -56,8 +56,9 @@ export async function sendCode(_prev: AuthState, form: FormData): Promise<AuthSt
     if (!createUser && /signup|not allowed|not found/i.test(error.message)) {
       return { step: "email", error: t("auth.errorNoAccount") };
     }
-    console.error("Invio del codice non riuscito", error.message);
-    return { step: "email", error: t("auth.errorGeneric") };
+    console.error("Invio del codice non riuscito", error.status, error.message);
+    // 500 da /otp: di solito l'email non parte (SMTP), non un errore di chi scrive.
+    return { step: "email", error: (error.status ?? 0) >= 500 ? t("auth.errorSend") : t("auth.errorGeneric") };
   }
   return { step: "code", email, next };
 }

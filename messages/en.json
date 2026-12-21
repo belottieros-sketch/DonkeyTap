@@ -82,7 +82,8 @@
     "errorRate": "Too many requests: try again in a few minutes.",
     "errorGeneric": "Something went wrong. Please try again.",
     "teamInvite": "{organization} invites you to collaborate. Sign in with {email}.",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "errorSend": "We can't send the email right now. Please try again in a few minutes."
   },
   "editor": {
     "myPages": "My pages",

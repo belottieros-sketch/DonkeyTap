@@ -82,7 +82,8 @@
     "errorRate": "Demasiadas solicitudes: inténtalo dentro de unos minutos.",
     "errorGeneric": "Algo no ha funcionado. Inténtalo de nuevo.",
     "teamInvite": "{organization} te invita a colaborar. Entra con {email}.",
-    "signOut": "Salir"
+    "signOut": "Salir",
+    "errorSend": "Ahora no podemos enviar el correo. Inténtalo de nuevo en unos minutos."
   },
   "editor": {
     "myPages": "Mis páginas",
