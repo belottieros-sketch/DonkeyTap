@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import sharp from "sharp";
 import * as si from "simple-icons";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -29,7 +30,6 @@ const BACKING = {
 /** [file, icona Simple Icons, colore del simbolo ("brand" = colore del marchio), fondo sotto il simbolo] */
 const SIMPLE = [
   ["whatsapp", "siWhatsapp", "#ffffff"],
-  ["instagram", "siInstagram", "#ffffff"],
   ["facebook", "siFacebook", "brand", "circle"],
   ["tiktok", "siTiktok", "#ffffff"],
   ["tripadvisor", "siTripadvisor", "#000000"],
@@ -151,6 +151,20 @@ for (const [file, source] of [
     .replace(/\sid="[^"]*"/g, "")
     .trim();
   fs.writeFileSync(path.join(out, file), `${svg}\n`);
+}
+
+// Instagram: glifo ufficiale a gradiente (kit di Meta). Si toglie il bordo
+// trasparente e un 3% per lato, così gli angoli li arrotonda la piastrella.
+{
+  const source = path.join(originals, "instagram-glyph-gradient.png");
+  const { data, info } = await sharp(source).trim().toBuffer({ resolveWithObject: true });
+  const inset = Math.round(Math.min(info.width, info.height) * 0.03);
+  const side = Math.min(info.width, info.height) - 2 * inset;
+  await sharp(data)
+    .extract({ left: inset, top: inset, width: side, height: side })
+    .resize(180, 180)
+    .webp({ quality: 88 })
+    .toFile(path.join(out, "instagram.webp"));
 }
 
 console.log(`Loghi scritti in ${path.relative(root, out)}/`);

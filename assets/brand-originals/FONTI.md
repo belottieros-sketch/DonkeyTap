@@ -38,3 +38,4 @@ Prima dell'uso nella schermata pubblica vanno rilette le linee guida del marchio
 
 - `onlyfans-social-icon-circle-blue.psd` (400 × 400, cerchio azzurro #00aeef con il simbolo bianco): file ufficiale "OnlyFans_Social_Icon_Circle_Blue_HC" fornito da Eros. `onlyfans-circle-400.png` è la stessa immagine esportata in PNG senza modifiche (`npm run brand:icons` la copia in `public/brand/onlyfans.png`).
 - Nell'app il cerchio sta su un fondo dello stesso azzurro, così si vede come l'icona dell'app. Fonte da indicare (pagina del kit da cui è stato scaricato).
+- `instagram-glyph-gradient.png` (1000 × 1000): glifo di Instagram a gradiente, come nel kit ufficiale di Meta (https://about.meta.com/brand/resources/instagram/); fornito da Eros il 2026-12-21. `npm run brand:icons` toglie il bordo trasparente, ritaglia il 3% per lato e scrive `public/brand/instagram.webp` (180 px). Se arriva l'SVG dal kit, sostituirlo qui.

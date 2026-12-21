@@ -130,6 +130,6 @@ describe("RLS T1.5: servizi e sfondi", () => {
     const { data } = await anonClient().rpc("get_public_screen", { p_slug: slug });
     expect(data.status).toBe("ok");
     expect(data.profile.background).toEqual({ key: "dune", image: "/sfondi/dune.webp", tone: "dark" });
-    expect(data.tiles[0].service).toMatchObject({ key: "instagram", icon: "/brand/instagram.svg", night: "keep" });
+    expect(data.tiles[0].service).toMatchObject({ key: "instagram", icon: "/brand/instagram.webp", night: "keep" });
   });
 });

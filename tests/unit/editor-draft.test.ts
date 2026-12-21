@@ -51,7 +51,7 @@ const services: ServiceDisplay[] = [
   {
     key: "instagram",
     name: "Instagram",
-    icon: "/brand/instagram.svg",
+    icon: "/brand/instagram.webp",
     icon_dark: null,
     background: "#ffffff",
     night: "keep",
@@ -104,7 +104,7 @@ describe("anteprima dal vivo", () => {
     expect(screen.tiles).toHaveLength(2);
     expect(screen.tiles[1]).toMatchObject({
       id: NEW_TILE_ID,
-      service: { key: "instagram", icon: "/brand/instagram.svg" },
+      service: { key: "instagram", icon: "/brand/instagram.webp" },
       action: { kind: "external", href: "https://www.instagram.com/comune" },
     });
   });
