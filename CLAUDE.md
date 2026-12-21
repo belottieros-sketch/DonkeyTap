@@ -44,7 +44,7 @@ npm run dev          # avvio in locale su http://localhost:3000
 npm run lint         # controllo del codice
 npm run typecheck    # controllo dei tipi (genera prima i tipi delle rotte)
 npm test             # Vitest: logica (unit) e permessi RLS con due account (db)
-npm run e2e          # Playwright su telefono 360 px (compila e avvia l'app sulla porta 3100)
+npm run e2e          # Playwright su telefono 360 px e su PC 1280 px (compila e avvia l'app sulla porta 3100)
 npm run check        # tutto quanto sopra in sequenza
 npm run db:reset     # ricrea il database locale dalle migrazioni
 npm run brand:icons  # rigenera i loghi dei servizi in public/brand/
@@ -201,6 +201,15 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 - Admin della piattaforma: `update user_settings set platform_role = 'admin' where user_id = (select id from auth.users where email = '…');` dall'editor SQL di Supabase.
 - Il Supabase locale manda le email a Mailpit (http://127.0.0.1:54324); i test e2e leggono lì il codice. `db:start` ora avvia anche lo Storage.
+
+### Editor largo e schermata da PC (`docs/PIANO-WEB.md`)
+
+| Cosa | Dove |
+| --- | --- |
+| Anteprima dal vivo | Da 1024 px, nelle pagine di un profilo: modulo a sinistra, telefono a destra (`src/app/app/p/[id]/layout.tsx`). I moduli avvolti da `DraftSourceArea` mandano i campi non salvati a `LivePhone` (`src/components/editor/live/`); `src/lib/editor/draft.ts` calcola la schermata. Sotto 1024 px il telefono non si disegna |
+| Schermata isomorfa | `phone-screen.tsx` non usa API solo server: lo stato aperto/chiuso sul server passa da `opening-status.tsx` (`renderOpening`), i dati puri da `src/lib/screen-data.ts` (`public-screen.ts` aggiunge solo la lettura in cache) |
+| Pagina pubblica da PC (versione A) | Da 1024 px: sfondo sfocato (`.dt-backdrop`) e riquadro con il QR (`DesktopAside`, libreria `qrcode`, SVG sul server). Il QR porta a `/p/{slug}` dell'indirizzo visitato: non è il QR da stampare (T3) |
+| Test | progetto Playwright `pc-1280` (`tests/e2e/desktop.spec.ts`); aiuti dell'editor in `tests/e2e/editor-helpers.ts` |
 - Email vere: il servizio email predefinito di Supabase scrive solo agli indirizzi del team del progetto; per i titolari serve un SMTP (es. Resend) impostato nel pannello di Supabase.
 
 ### Schermata pubblica (T1)
