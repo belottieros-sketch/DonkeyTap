@@ -1,8 +1,21 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import type { Locale } from "@/lib/i18n/config";
+
+import { GuestLanguage } from "./language";
+
 /** Cornice delle pagine dell'ospite (T5.5): logo che porta alla rubrica e contenuto a larghezza telefono. */
-export function GuestShell({ children, nav }: { children: ReactNode; nav?: ReactNode }) {
+export function GuestShell({
+  children,
+  nav,
+  language,
+}: {
+  children: ReactNode;
+  nav?: ReactNode;
+  /** Scelta della lingua in fondo alla pagina. */
+  language?: { current: Locale; label: string };
+}) {
   return (
     <div className="min-h-dvh bg-surface">
       <header className="sticky top-0 z-10 border-b border-line bg-background/95 backdrop-blur">
@@ -17,6 +30,7 @@ export function GuestShell({ children, nav }: { children: ReactNode; nav?: React
         </div>
       </header>
       <main>{children}</main>
+      {language ? <GuestLanguage current={language.current} label={language.label} /> : null}
     </div>
   );
 }

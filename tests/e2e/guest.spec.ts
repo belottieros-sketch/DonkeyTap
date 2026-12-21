@@ -36,6 +36,11 @@ test("T5.5: l'ospite salva una pagina dalla schermata e la ritrova nella rubrica
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Entra in DonkeyTap");
   await expect(page.getByTestId("providers")).toHaveCount(0);
   await noHorizontalScroll(page);
+  // La lingua si sceglie anche qui (il browser può dichiararne un'altra).
+  await page.getByTestId("guest-language").selectOption("en");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sign in to DonkeyTap");
+  await page.getByTestId("guest-language").selectOption("it");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Entra in DonkeyTap");
   await guestSignIn(page, email);
 
   // Conferma e salvataggio.

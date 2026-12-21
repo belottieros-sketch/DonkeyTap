@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { AuthForm } from "@/app/accedi/auth-form";
 import { signInWithProvider } from "@/app/accedi/actions";
+import { GuestLanguage } from "@/components/guest/language";
 import { GuestShell } from "@/components/guest/shell";
 import { serverEnv } from "@/lib/env";
 import { guestTranslator, safeNext } from "@/lib/guest";
@@ -33,7 +34,7 @@ async function SignIn({ searchParams }: { searchParams: PageProps<"/entra">["sea
   const { data } = await supabase.auth.getUser();
   if (data.user) redirect(next);
 
-  const { t } = await guestTranslator(query.lang);
+  const { t, locale } = await guestTranslator(query.lang);
   const providers = serverEnv().AUTH_PROVIDERS;
   return (
     <div className="ed-page">
@@ -91,6 +92,7 @@ async function SignIn({ searchParams }: { searchParams: PageProps<"/entra">["sea
       <p className="text-sm text-muted" data-testid="guest-privacy">
         {t("guest.signIn.privacy")}
       </p>
+      <GuestLanguage current={locale} label={t("screen.language")} />
     </div>
   );
 }

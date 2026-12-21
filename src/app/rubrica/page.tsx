@@ -49,6 +49,7 @@ async function Book({ searchParams }: { searchParams: PageProps<"/rubrica">["sea
 
   return (
     <GuestShell
+      language={{ current: locale, label: t("screen.language") }}
       nav={
         <Link href="/account" className="ed-button" data-variant="soft" data-testid="account-link">
           <UserRound aria-hidden="true" className="size-4" />

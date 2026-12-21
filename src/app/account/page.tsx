@@ -27,11 +27,12 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
   const supabase = await createSessionClient();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) redirect("/entra?next=%2Faccount");
-  const { t } = await guestTranslator(query.lang);
+  const { t, locale } = await guestTranslator(query.lang);
   const error = Array.isArray(query.errore) ? query.errore[0] : query.errore;
 
   return (
     <GuestShell
+      language={{ current: locale, label: t("screen.language") }}
       nav={
         <Link href="/rubrica" className="ed-button" data-variant="soft" data-testid="book-link">
           <BookUser aria-hidden="true" className="size-4" />
