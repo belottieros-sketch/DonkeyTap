@@ -27,7 +27,10 @@ test("senza invito non si entra: l'email sconosciuta non riceve un account", asy
 
 test("T2: invito, contratto, nuova pagina, icona, logo, pubblica", async ({ page }) => {
   test.setTimeout(120_000);
-  await page.context().addCookies([{ name: "dt_lang", value: "it", url: "http://localhost" }]);
+  await page.context().addCookies([
+    { name: "dt_lang", value: "it", url: "http://localhost" },
+    { name: "dt_ui", value: "it", url: "http://localhost" },
+  ]);
   const invite = await newInviteCode();
 
   await login(page, ownerEmail, invite);

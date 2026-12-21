@@ -20,7 +20,10 @@ let profileUrl = "";
 
 test("T5: guida pronta, codici col PIN e QR Wi-Fi", async ({ page }) => {
   test.setTimeout(180_000);
-  await page.context().addCookies([{ name: "dt_lang", value: "it", url: "http://localhost" }]);
+  await page.context().addCookies([
+    { name: "dt_lang", value: "it", url: "http://localhost" },
+    { name: "dt_ui", value: "it", url: "http://localhost" },
+  ]);
   await login(page, `casa-${run}@test.donkeytap.local`, await newInviteCode());
   await expect(page).toHaveURL(/\/app\/benvenuto/);
   await page.getByTestId("welcome-name").fill(`Casa ${run}`);
@@ -116,6 +119,12 @@ test("T5: guida pronta, codici col PIN e QR Wi-Fi", async ({ page }) => {
   await expect(visible("code-value")).toHaveText(CODE);
   await expect(visible("code-copy")).toBeVisible();
   await noHorizontalScroll(page);
+
+  // La lingua scelta sulla pagina pubblica (russo) non cambia quella dell'editor;
+  // la matita di una scheda apre i suoi blocchi.
+  await page.goto(`${profileUrl}/icone`);
+  await expect(page.getByRole("heading", { level: 1 }).filter({ visible: true })).toHaveText("Icone");
+  await expect(visible("tile-row").filter({ hasText: "Arrivo" }).getByTestId("tile-edit")).toHaveAttribute("href", new RegExp(`/scheda/${arrivalId}$`));
 
   // Il file contatto non contiene mai rete, password o codici.
   const vcard = await (await page.request.get(`/p/${slug}/contatto`)).text();

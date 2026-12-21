@@ -1,7 +1,7 @@
 import { cookies, headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 
-import { LOCALE_COOKIE, pickLocale, type Locale } from "@/lib/i18n/config";
+import { EDITOR_LOCALE_COOKIE, pickLocale, type Locale } from "@/lib/i18n/config";
 import { getTranslator } from "@/lib/i18n/translator";
 import { createSessionClient } from "@/lib/supabase/server-client";
 
@@ -22,7 +22,8 @@ export async function editorLocale(): Promise<Locale> {
   const [cookieStore, headerList] = await Promise.all([cookies(), headers()]);
   return pickLocale({
     query: undefined,
-    cookie: cookieStore.get(LOCALE_COOKIE)?.value,
+    // Solo la scelta fatta nell'editor (Organizzazione), poi la lingua del telefono.
+    cookie: cookieStore.get(EDITOR_LOCALE_COOKIE)?.value,
     acceptLanguage: headerList.get("accept-language"),
     fallback: null,
   });

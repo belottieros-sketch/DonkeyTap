@@ -28,7 +28,10 @@ const sheet = (price: string) =>
 
 test("T4: menù dal foglio, esaurito e lettura in due lingue", async ({ page }) => {
   test.setTimeout(150_000);
-  await page.context().addCookies([{ name: "dt_lang", value: "it", url: "http://localhost" }]);
+  await page.context().addCookies([
+    { name: "dt_lang", value: "it", url: "http://localhost" },
+    { name: "dt_ui", value: "it", url: "http://localhost" },
+  ]);
   await login(page, `menu-${run}@test.donkeytap.local`, await newInviteCode());
   await expect(page).toHaveURL(/\/app\/benvenuto/);
   await page.getByTestId("welcome-name").fill(`Trattoria ${run}`);

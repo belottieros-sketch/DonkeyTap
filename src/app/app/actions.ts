@@ -16,7 +16,7 @@ import {
   tileFromForm,
   type ServiceOption,
 } from "@/lib/editor/tiles";
-import { LOCALE_COOKIE, isLocale } from "@/lib/i18n/config";
+import { EDITOR_LOCALE_COOKIE, isLocale } from "@/lib/i18n/config";
 
 /*
  * Azioni dell'editor (T2). Ogni azione usa il client con la sessione
@@ -368,7 +368,7 @@ export async function setUiLanguage(form: FormData) {
   const locale = text(form, "locale");
   if (!isLocale(locale)) return;
   const { supabase, user } = await requireUser("/app/organizzazione");
-  (await cookies()).set(LOCALE_COOKIE, locale, { path: "/", sameSite: "lax", maxAge: 60 * 60 * 24 * 365 });
+  (await cookies()).set(EDITOR_LOCALE_COOKIE, locale, { path: "/", sameSite: "lax", maxAge: 60 * 60 * 24 * 365 });
   await supabase.from("user_settings").update({ ui_language: locale }).eq("user_id", user.id);
 }
 

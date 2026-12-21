@@ -12,7 +12,10 @@ test.describe("editor largo: anteprima dal vivo", () => {
   test("il telefono a destra cambia mentre si scrive, prima di salvare", async ({ page }) => {
     test.setTimeout(120_000);
     const run = randomUUID().slice(0, 8);
-    await page.context().addCookies([{ name: "dt_lang", value: "it", url: "http://localhost" }]);
+    await page.context().addCookies([
+      { name: "dt_lang", value: "it", url: "http://localhost" },
+      { name: "dt_ui", value: "it", url: "http://localhost" },
+    ]);
     await login(page, `pc-${run}@test.donkeytap.local`, await newInviteCode());
     await expect(page).toHaveURL(/\/app\/benvenuto/);
     await page.getByTestId("welcome-name").fill(`Comune ${run}`);

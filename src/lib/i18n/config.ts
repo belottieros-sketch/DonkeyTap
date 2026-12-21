@@ -9,6 +9,11 @@ export const DEFAULT_LOCALE: Locale = "es";
 
 /** Cookie tecnico con la lingua scelta dal visitatore (nessuna profilazione). */
 export const LOCALE_COOKIE = "dt_lang";
+/**
+ * Lingua dell'editor, separata da quella scelta sulle pagine pubbliche: chi
+ * prova una pagina in inglese non si ritrova l'editor in inglese.
+ */
+export const EDITOR_LOCALE_COOKIE = "dt_ui";
 
 /** Nome di ogni lingua scritto nella lingua stessa, per il selettore. */
 export const LOCALE_NAMES: Record<Locale, string> = {

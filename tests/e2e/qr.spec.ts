@@ -21,7 +21,10 @@ let code = "";
 
 test("T3: QR principale, download, cambio destinazione e campagna", async ({ page }) => {
   test.setTimeout(120_000);
-  await page.context().addCookies([{ name: "dt_lang", value: "it", url: "http://localhost" }]);
+  await page.context().addCookies([
+    { name: "dt_lang", value: "it", url: "http://localhost" },
+    { name: "dt_ui", value: "it", url: "http://localhost" },
+  ]);
   await login(page, `qr-${run}@test.donkeytap.local`, await newInviteCode());
   await expect(page).toHaveURL(/\/app\/benvenuto/);
   await page.getByTestId("welcome-name").fill(`Bar ${run}`);

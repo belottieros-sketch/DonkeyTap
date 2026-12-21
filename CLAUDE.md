@@ -243,7 +243,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | --- | --- |
 | Dati | `tiles.config.blocks` (fino a 20): `contacts`, `hours` (periodi con date), `weekly`, `list`, `notice`, `text`; schema in `src/lib/tiles/blocks.ts`, stesso controllo in `public.is_valid_panel_blocks` |
 | Pubblico | `blocks-view.tsx` dentro `PanelScreen`; le parti legate all'ora passano da `ctx.renderNow` |
-| Editor | `/app/p/{id}/scheda/{icona}`, un blocco per pagina; logica `src/lib/editor/blocks.ts`, azioni `src/app/app/block-actions.ts` |
+| Editor | `/app/p/{id}/scheda/{icona}` (la matita di una scheda in Icone porta qui), un blocco per pagina; logica `src/lib/editor/blocks.ts`, azioni `src/app/app/block-actions.ts` |
 
 - Testo e blocchi di una scheda sono facoltativi; il testo vecchio resta valido.
 - `docs/conversioni/*.sql` sono conversioni da eseguire a mano, mai dal CI, e solo con l'ok di Eros.
@@ -278,6 +278,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Demo di clienti reali | `supabase/demo/*.sql` (oggi Borza Holidays: vetrina `/p/borza-holidays` e una pagina per ognuna delle 18 case, es. `/p/borza-casa-del-sol`), dati pubblici con il consenso di Eros; il CI le carica sul Supabase di prova dopo il seed; in locale `psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -f supabase/demo/borza.sql` |
 
 - Lingua del visitatore: `?lang=xx`, poi cookie tecnico `dt_lang`, poi browser, poi lingua predefinita del profilo.
+- Lingua dell'editor: cookie `dt_ui` (scelta in Organizzazione), poi lingua del telefono; non segue mai `dt_lang` delle pagine pubbliche (dal 2026-12-21).
 - La barra in basso la sceglie il titolare: al massimo 4 azioni tra i contatti segnati (`tiles.in_action_bar`), Salva e Condividi (`profiles.bar_save`, `bar_share`, di partenza accesi); il limite lo controlla il database.
 - Salva (anticipo di T5): scheda con "Salva nel telefono" (file contatto da `/p/{slug}/contatto`, `src/lib/vcard.ts`, mai codici Wi-Fi o testi delle schede) e "Salva tutto in DonkeyTap" (in arrivo con T5.5).
 - Icona Wi-Fi (C4, tipo `wifi`): rete, password e protezione; la scheda ha "Copia la password" e i passaggi. Le schede (`panel`) possono avere fino a 12 pulsanti (https, tel, mailto o `/p/{slug}`; `tel` anche con numeri brevi come 112; dal 2026-12-21, per i Comuni: un pulsante per ufficio). Un'icona `link` può aprire una schermata DonkeyTap (`/p/{slug}`, stessa finestra): così la vetrina apre le pagine delle case.

@@ -18,7 +18,10 @@ let panelUrl = "";
 
 test("T5: scheda a blocchi dal telefono e lettura in due lingue", async ({ page }) => {
   test.setTimeout(150_000);
-  await page.context().addCookies([{ name: "dt_lang", value: "it", url: "http://localhost" }]);
+  await page.context().addCookies([
+    { name: "dt_lang", value: "it", url: "http://localhost" },
+    { name: "dt_ui", value: "it", url: "http://localhost" },
+  ]);
   await login(page, `blocchi-${run}@test.donkeytap.local`, await newInviteCode());
   await expect(page).toHaveURL(/\/app\/benvenuto/);
   await page.getByTestId("welcome-name").fill(`Comune ${run}`);
