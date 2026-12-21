@@ -1351,3 +1351,46 @@ textarea.ed-input {
 .ed-repeat:has(> input[data-key]:placeholder-shown) ~ .ed-repeat:has(> input[data-key]:placeholder-shown) {
   display: none;
 }
+
+/* Codici d'accesso (C4): blocco Codice, tasto Copia piccolo, campo del PIN */
+.dt-block-code {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.625rem 1rem;
+  border-top: 1px solid var(--dt-line);
+}
+.dt-copy {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--dt-line);
+  border-radius: 0.875rem;
+  color: var(--dt-accent);
+}
+.dt-copy:focus-visible {
+  outline: 3px solid var(--dt-accent);
+  outline-offset: 2px;
+}
+.dt-pin-input {
+  width: 100%;
+  min-height: 3rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--dt-line);
+  border-radius: 0.875rem;
+  background: var(--dt-bg);
+  color: inherit;
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3em;
+}
+.dt-pin-input:focus-visible {
+  outline: 3px solid var(--dt-accent);
+  outline-offset: 1px;
+}
+.dt-button:disabled {
+  opacity: 0.55;
+}

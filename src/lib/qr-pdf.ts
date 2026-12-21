@@ -1,7 +1,7 @@
 import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, degrees, rgb, type PDFFont } from "pdf-lib";
 
-import { CARD_SIZE, INK, PROOF, PROOF_ANGLE, cardLayout, qrMatrix, qrPath, type CardFormat, type CardLogo, type CardText } from "./qr-card";
+import { CARD_SIZE, INK, PROOF, PROOF_ANGLE, cardLayout, qrMatrix, qrPath, wifiPath, type CardFormat, type CardLogo, type CardText } from "./qr-card";
 import type { CardFonts } from "./qr-fonts";
 
 /*
@@ -32,6 +32,10 @@ export async function cardPdf(format: CardFormat, url: string, text: CardText, f
     const image = await doc.embedPng(logo.png);
     const { x, y: top, size } = layout.logo;
     page.drawImage(image, { x: x * PT, y: y(top + size), width: size * PT, height: size * PT });
+  }
+
+  if (layout.icon) {
+    page.drawSvgPath(wifiPath(layout.icon.x, layout.icon.y, layout.icon.size), { x: 0, y: h * PT, scale: PT, color: color(INK), borderWidth: 0 });
   }
 
   for (const line of layout.lines) {

@@ -55,7 +55,22 @@
       "closed": "Geschlossen",
       "today": "Heute",
       "tomorrow": "Morgen"
-    }
+    },
+    "codes": {
+      "copy": "Code kopieren",
+      "copied": "Code kopiert"
+    },
+    "pin": {
+      "title": "Geschützte Codes",
+      "hint": "Gib die PIN ein, die dir dein Gastgeber geschickt hat, um Passwörter und Codes zu sehen.",
+      "label": "PIN",
+      "submit": "Codes anzeigen",
+      "wrong": "Falsche PIN. Versuch es noch einmal.",
+      "wait": "Zu viele Versuche. Versuch es in ein paar Minuten noch einmal.",
+      "error": "Die PIN konnte nicht geprüft werden. Versuch es noch einmal.",
+      "remember": "PIN auf diesem Telefon merken"
+    },
+    "scanWifi": "Scannen für das WLAN"
   },
   "status": {
     "loading": "Wird geladen…",
@@ -167,7 +182,8 @@
       "deletePage": "Seite löschen",
       "deleteConfirm": "Ja, endgültig löschen",
       "deleteHint": "Die Seite und ihre Symbole werden gelöscht. Das lässt sich nicht rückgängig machen.",
-      "errorConfirm": "Setze das Häkchen zur Bestätigung."
+      "errorConfirm": "Setze das Häkchen zur Bestätigung.",
+      "pin": "PIN für die Codes"
     },
     "details": {
       "name": "Name",
@@ -346,7 +362,11 @@
       "errorSave": "Der QR konnte nicht gespeichert werden.",
       "proofHint": "Testadresse: Die Dateien tragen „TEST – nicht drucken“. Echte QR-Codes gibt es, sobald die endgültige Domain verbunden ist.",
       "proofMark": "TEST – nicht drucken",
-      "draftHint": "Die Seite ist ein Entwurf: Wer den QR scannt, sieht sie erst nach der Veröffentlichung."
+      "draftHint": "Die Seite ist ein Entwurf: Wer den QR scannt, sieht sie erst nach der Veröffentlichung.",
+      "wifi": "WLAN-QR",
+      "wifiHint": "Entsteht automatisch mit dem WLAN-Symbol und öffnet die Unterkunft im WLAN-Bereich. Leg ihn neben den Router oder an den Eingang: Wenn du das WLAN-Symbol änderst, öffnet derselbe gedruckte QR das neue.",
+      "showcase": "Allgemeiner QR von {name}",
+      "showcaseHint": "Das ist der QR des Schaufensters, gleich in all deinen Unterkünften: Er führt Gäste zu all deinen Standorten."
     },
     "menu": {
       "preview": "Speisekarte ansehen",
@@ -488,7 +508,8 @@
         "weekly": "Wochenkalender",
         "list": "Liste",
         "notice": "Hinweis",
-        "text": "Text"
+        "text": "Text",
+        "code": "Zugangscodes"
       },
       "typeHint": {
         "contacts": "Antippbare Nummern, E-Mails und Websites",
@@ -496,7 +517,8 @@
         "weekly": "Was an jedem Tag passiert, z. B. Müllabfuhr",
         "list": "Aufzählung",
         "notice": "Farbig hervorgehobenes Feld",
-        "text": "Freier Text"
+        "text": "Freier Text",
+        "code": "Tür, Schlüsselbox: durch die PIN geschützt"
       },
       "kind": {
         "phone": "Telefon",
@@ -516,7 +538,27 @@
         "purple": "lila",
         "black": "schwarz"
       },
-      "preview": "Infoseite ansehen"
+      "preview": "Infoseite ansehen",
+      "codeHint": "Name und Code, z. B. „Schlüsselbox“ und „4821“. Mit der PIN der Unterkunft sehen Gäste sie erst nach der Eingabe. Sie landen nie in der Kontaktdatei.",
+      "codeLabel": "Name",
+      "codeValue": "Code",
+      "errCode": "Schreib in jede verwendete Zeile Name und Code."
+    },
+    "pin": {
+      "title": "PIN für die Codes",
+      "intro": "Die PIN schützt das WLAN-Passwort und die Blöcke „Zugangscodes“. Der Rest der Seite bleibt für alle sichtbar. Schick die PIN dem Gast zusammen mit den Buchungsdaten.",
+      "active": "PIN aktiv: Passwort und Codes bleiben verborgen, bis der Gast sie eingibt.",
+      "none": "Keine PIN: Passwort und Codes sind für alle sichtbar, die die Seite öffnen.",
+      "label": "Neue PIN",
+      "hint": "4 bis 6 Ziffern. Sie lässt sich nicht wieder anzeigen: Wenn du sie vergisst, leg eine neue fest.",
+      "set": "PIN aktivieren",
+      "change": "PIN ändern",
+      "remove": "PIN entfernen",
+      "removeHint": "Ohne PIN sind Passwort und Codes wieder für alle sichtbar.",
+      "saved": "PIN gespeichert.",
+      "removed": "PIN entfernt.",
+      "errorFormat": "Die PIN hat 4 bis 6 Ziffern.",
+      "note": "Nach 5 falschen PINs aus demselben Netz muss man 15 Minuten warten. Die PIN wird nur verschlüsselt gespeichert."
     }
   }
 }

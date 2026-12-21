@@ -1,4 +1,4 @@
-import { Clock, Globe, Info, Mail, MessageCircle, Phone, TriangleAlert } from "lucide-react";
+import { Clock, Copy, Globe, Info, KeyRound, Mail, MessageCircle, Phone, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { openingState, WEEKDAYS, type OpeningState, type Weekday } from "@/lib/hours";
@@ -16,6 +16,7 @@ import {
   type WeeklyColor,
 } from "@/lib/tiles/blocks";
 
+import { SecretCopy, SecretText } from "./codes";
 import { ev, Text, type Ctx } from "./phone-screen";
 
 /*
@@ -69,14 +70,16 @@ export function BlocksView({ blocks, ctx, tileId }: { blocks: Block[]; ctx: Ctx;
   return (
     <div className="flex flex-col gap-4" data-testid="panel-blocks">
       {blocks.map((block, i) => (
-        <BlockView key={i} block={block} ctx={ctx} tileId={tileId} />
+        <BlockView key={i} block={block} ctx={ctx} tileId={tileId} index={i} />
       ))}
     </div>
   );
 }
 
-function BlockView({ block, ctx, tileId }: { block: Block; ctx: Ctx; tileId: string }) {
+function BlockView({ block, ctx, tileId, index }: { block: Block; ctx: Ctx; tileId: string; index: number }) {
   switch (block.type) {
+    case "code":
+      return <CodeBlock block={block} ctx={ctx} tileId={tileId} index={index} />;
     case "contacts":
       return <ContactsBlock block={block} ctx={ctx} tileId={tileId} />;
     case "hours":
@@ -262,6 +265,43 @@ function WeeklyBlock({ block, ctx, now }: { block: BlockOf<"weekly">; ctx: Ctx; 
                   </li>
                 ))}
             </ul>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/**
+ * Codici d'accesso (C4): nome, codice e tasto Copia. Con il PIN il codice
+ * arriva vuoto e lo mostra SecretText dopo lo sblocco (codes.tsx).
+ */
+function CodeBlock({ block, ctx, tileId, index }: { block: BlockOf<"code">; ctx: Ctx; tileId: string; index: number }) {
+  const labels = { copy: ctx.t("screen.codes.copy"), copied: ctx.t("screen.codes.copied"), failed: ctx.t("wifi.copyFailed") };
+  return (
+    <Section block={block} ctx={ctx} type="code">
+      <ul>
+        {block.items.map((item, i) => (
+          <li key={i} className="dt-block-code">
+            <span className="dt-block-contact-icon">
+              <KeyRound aria-hidden="true" className="size-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <Text value={item.label} ctx={ctx} className="dt-break block text-sm text-[var(--dt-muted)]" />
+              <span className="block font-mono text-lg font-semibold tracking-wide">
+                <SecretText value={item.value} tileId={tileId} block={index} index={i} testId="code-value" />
+              </span>
+            </span>
+            <SecretCopy
+              value={item.value}
+              tileId={tileId}
+              block={index}
+              index={i}
+              labels={labels}
+              icon={<Copy aria-hidden="true" className="size-5" />}
+              testId="code-copy"
+              compact
+            />
           </li>
         ))}
       </ul>

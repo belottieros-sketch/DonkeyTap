@@ -119,6 +119,26 @@ describe("blocchi dal modulo", () => {
     expect(blockFromForm("text", form({ body: "  " }), "it")).toEqual({ ok: false, error: "errBodyRequired" });
     expect(blockFromForm("text", form({ title: "x".repeat(61), body: "ok" }), "it")).toEqual({ ok: false, error: "errTitle" });
   });
+
+  it("C4: codici d'accesso, righe vuote saltate, righe a metà rifiutate", () => {
+    expect(
+      blockFromForm("code", form({ title: "Codici", k1_label: "Cassetta delle chiavi", k1_value: "4821", k2_label: "", k2_value: "", k3_label: "Portone", k3_value: "A 12#" }), "it"),
+    ).toEqual({
+      ok: true,
+      block: {
+        type: "code",
+        title: { it: "Codici" },
+        items: [
+          { label: { it: "Cassetta delle chiavi" }, value: "4821" },
+          { label: { it: "Portone" }, value: "A 12#" },
+        ],
+      },
+    });
+    expect(blockFromForm("code", form({ k1_label: "Porta" }), "it")).toEqual({ ok: false, error: "errCode" });
+    expect(blockFromForm("code", form({ k1_value: "1234" }), "it")).toEqual({ ok: false, error: "errCode" });
+    expect(blockFromForm("code", form({}), "it")).toEqual({ ok: false, error: "errCode" });
+    expect(blockFromForm("code", form({ k1_label: "Porta", k1_value: "x".repeat(41) }), "it")).toEqual({ ok: false, error: "errTooLong" });
+  });
 });
 
 describe("elenco dei blocchi", () => {

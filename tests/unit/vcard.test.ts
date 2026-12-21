@@ -46,6 +46,9 @@ const screen = parsePublicScreen({
     tile(5, "wifi", "wifi", { ssid: "CasaDelSol_5G", password: "Sol-Adeje-2027", security: "WPA" }),
     tile(6, "panel", "key-round", { body: { es: "Código de la caja de llaves: 4321" } }),
     tile(7, "contact", "siren", { kind: "phone", value: "112" }),
+    tile(8, "panel", "door-open", {
+      blocks: [{ type: "code", items: [{ label: { es: "Portal" }, value: "PORTA-9876" }] }],
+    }),
   ],
 });
 
@@ -65,7 +68,8 @@ describe("file contatto (vCard)", () => {
   it("non contiene mai rete, password Wi-Fi o codici delle schede", () => {
     if (screen.status !== "ok") throw new Error("schermata non valida");
     const card = buildVcard(screen, "es", "https://donkeytap.example/p/casa-del-sol");
-    for (const secret of ["CasaDelSol_5G", "Sol-Adeje-2027", "4321", "llaves"]) expect(card).not.toContain(secret);
+    // C4: nemmeno i blocchi "Codici d'accesso".
+    for (const secret of ["CasaDelSol_5G", "Sol-Adeje-2027", "4321", "llaves", "PORTA-9876", "Portal"]) expect(card).not.toContain(secret);
     expect(card).toContain("FN:Casa del Sol\\; Adeje");
   });
 

@@ -158,6 +158,23 @@ export async function deleteProfile(profileId: string, _prev: ActionState, form:
   redirect("/app");
 }
 
+/**
+ * PIN della casa (C4): protegge password del Wi-Fi e codici. Si salva solo
+ * cifrato (public.set_profile_pin); "remove" lo toglie.
+ */
+export async function savePin(profileId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}/pin`);
+  const remove = form.get("remove") === "1";
+  const pin = remove ? "" : text(form, "pin");
+  if (!remove && !/^\d{4,6}$/.test(pin)) return { error: t("editor.pin.errorFormat") };
+  const { error } = await supabase.rpc("set_profile_pin", { p_profile: profile.id, p_pin: pin });
+  if (error) return failed(t("editor.errorGeneric"), error.message);
+  refresh(profile.slug);
+  refreshRoute();
+  return { ok: t(remove ? "editor.pin.removed" : "editor.pin.saved") };
+}
+
 export async function saveLook(profileId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
   const { t } = await editorTranslator();
   const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}/aspetto`);
@@ -417,6 +434,6 @@ export async function saveQr(profileId: string, qrId: string, _prev: ActionState
 
 export async function toggleQr(profileId: string, qrId: string, active: boolean) {
   const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}/qr`);
-  await supabase.from("qr_codes").update({ active }).eq("id", qrId).eq("profile_id", profile.id).eq("is_primary", false);
+  await supabase.from("qr_codes").update({ active }).eq("id", qrId).eq("profile_id", profile.id).eq("is_primary", false).eq("is_wifi", false);
   refreshRoute();
 }

@@ -9,9 +9,11 @@ import { logoUrl, type PublicProfile, type PublicScreen, type PublicTile } from 
 import { eventKindOf } from "@/lib/qr";
 import { paginate } from "@/lib/screen/pages";
 import { screenThemeCss } from "@/lib/theme/screen-theme";
+import { hasCodeBlocks } from "@/lib/tiles/blocks";
 
 import { BlocksView, openingDetail } from "./blocks-view";
-import { BrandSplash, CopyButton, EventBeacon, LanguageSwitcher, OfflineBanner, PageScroller, SaveButton, ShareButton } from "./client-parts";
+import { CodesProvider, PinGate, SecretCopy, SecretText } from "./codes";
+import { BrandSplash, EventBeacon, LanguageSwitcher, OfflineBanner, PageScroller, SaveButton, ShareButton } from "./client-parts";
 import { TileGradients, TileIcon } from "./tile-icon";
 
 /*
@@ -548,15 +550,17 @@ function WifiCard({ tile, ctx }: { tile: PanelTile; ctx: Ctx }) {
         <div className="dt-wifi-row">
           <dt className="text-[var(--dt-muted)]">{ctx.t("wifi.password")}</dt>
           <dd className="dt-break text-end font-semibold" data-testid="wifi-password">
-            {security === "nopass" ? ctx.t("wifi.open") : password}
+            {security === "nopass" ? ctx.t("wifi.open") : <SecretText value={password} tileId={tile.id} />}
           </dd>
         </div>
       </dl>
       {security === "nopass" ? null : (
-        <CopyButton
+        <SecretCopy
           value={password}
+          tileId={tile.id}
           icon={<Copy aria-hidden="true" className="size-5" />}
           labels={{ copy: ctx.t("wifi.copy"), copied: ctx.t("wifi.copied"), failed: ctx.t("wifi.copyFailed") }}
+          testId="wifi-copy"
         />
       )}
       <ol className="list-decimal space-y-1.5 ps-5 leading-relaxed">
@@ -568,7 +572,35 @@ function WifiCard({ tile, ctx }: { tile: PanelTile; ctx: Ctx }) {
   );
 }
 
+/** La scheda ha segreti che il PIN nasconde (password del Wi-Fi o blocchi Codice)? */
+export function tileHasCodes(tile: PublicTile): boolean {
+  if (tile.action.kind === "wifi") return tile.action.security !== "nopass";
+  if (tile.action.kind === "panel") return hasCodeBlocks(tile.action.blocks);
+  return false;
+}
+
+function PinGateFor({ ctx }: { ctx: Ctx }) {
+  return (
+    <PinGate
+      labels={{
+        title: ctx.t("screen.pin.title"),
+        hint: ctx.t("screen.pin.hint"),
+        pin: ctx.t("screen.pin.label"),
+        submit: ctx.t("screen.pin.submit"),
+        wrong: ctx.t("screen.pin.wrong"),
+        wait: ctx.t("screen.pin.wait"),
+        error: ctx.t("screen.pin.error"),
+        remember: ctx.t("screen.pin.remember"),
+      }}
+    />
+  );
+}
+
 export function PanelScreen({ tile, body, ...ctx }: Ctx & { tile: PanelTile; body?: ReactNode }) {
+  // C4: con il PIN password e codici arrivano vuoti; il PIN li sblocca nel telefono.
+  const locked = ctx.data.screen.locked && tileHasCodes(tile);
+  const wrap = (content: ReactNode) =>
+    locked ? <CodesProvider slug={ctx.data.profile.slug}>{content}</CodesProvider> : content;
   return (
     <ThemedFrame profile={ctx.data.profile} locale={ctx.locale}>
       <OfflineBanner message={ctx.t("screen.offline")} />
@@ -583,19 +615,22 @@ export function PanelScreen({ tile, body, ...ctx }: Ctx & { tile: PanelTile; bod
             {plain(ctx.data.profile.name, ctx)}
           </span>
         </div>
-        <article className="flex flex-col gap-4 p-4">
-          <div className="flex items-center gap-3">
-            <Glyph tile={tile} />
-            <Text value={tile.label} ctx={ctx} as="h1" className="dt-break text-2xl font-bold" />
-          </div>
-          {tile.action.kind === "panel" && plain(tile.action.body, ctx) ? (
-            <Text value={tile.action.body} ctx={ctx} as="p" className="dt-card dt-break whitespace-pre-line p-4 leading-relaxed" />
-          ) : null}
-          {tile.action.kind === "panel" ? <BlocksView blocks={tile.action.blocks} ctx={ctx} tileId={tile.id} /> : null}
-          <WifiCard tile={tile} ctx={ctx} />
-          <PanelButtons tile={tile} ctx={ctx} />
-          {body}
-        </article>
+        {wrap(
+          <article className="flex flex-col gap-4 p-4">
+            <div className="flex items-center gap-3">
+              <Glyph tile={tile} />
+              <Text value={tile.label} ctx={ctx} as="h1" className="dt-break text-2xl font-bold" />
+            </div>
+            {locked ? <PinGateFor ctx={ctx} /> : null}
+            {tile.action.kind === "panel" && plain(tile.action.body, ctx) ? (
+              <Text value={tile.action.body} ctx={ctx} as="p" className="dt-card dt-break whitespace-pre-line p-4 leading-relaxed" />
+            ) : null}
+            {tile.action.kind === "panel" ? <BlocksView blocks={tile.action.blocks} ctx={ctx} tileId={tile.id} /> : null}
+            <WifiCard tile={tile} ctx={ctx} />
+            <PanelButtons tile={tile} ctx={ctx} />
+            {body}
+          </article>
+        )}
       </main>
       <ActionBar ctx={ctx} />
     </ThemedFrame>

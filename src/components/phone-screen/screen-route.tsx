@@ -13,7 +13,7 @@ import type { PublicMenu } from "@/lib/menu/menu-data";
 import { getPublicMenu } from "@/lib/public-menu";
 
 import { MenuView } from "./menu-view";
-import { DesktopAside, PanelScreen, PhoneScreen, type PanelTile } from "./phone-screen";
+import { DesktopAside, PanelScreen, PhoneScreen, tileHasCodes, type PanelTile } from "./phone-screen";
 import { StatusScreen } from "./status-screens";
 
 type RouteParams = { slug: string; tile?: string };
@@ -130,6 +130,7 @@ export async function screenMetadata(params: Promise<RouteParams>): Promise<Meta
   return {
     title: tileLabel ? `${tileLabel} · ${name}` : name,
     description: localized(data.profile.tagline, lang, lang)?.text,
-    robots: data.screen.noindex ? { index: false, follow: false } : undefined,
+    // C4: le schede con password o codici non si indicizzano mai.
+    robots: data.screen.noindex || (tile && tileHasCodes(tile)) ? { index: false, follow: false } : undefined,
   };
 }

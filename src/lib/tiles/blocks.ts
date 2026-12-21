@@ -10,7 +10,7 @@ import { WEEKDAYS, localWeekMinute, type OpeningHours, type Weekday } from "@/li
  */
 
 export const MAX_BLOCKS = 20;
-export const BLOCK_TYPES = ["contacts", "hours", "weekly", "list", "notice", "text"] as const;
+export const BLOCK_TYPES = ["contacts", "hours", "weekly", "list", "notice", "text", "code"] as const;
 export type BlockType = (typeof BLOCK_TYPES)[number];
 
 export const BLOCK_LIMITS = {
@@ -27,6 +27,9 @@ export const BLOCK_LIMITS = {
   periodLabel: 60,
   periods: 4,
   ranges: 3,
+  codeLabel: 60,
+  codeValue: 40,
+  codes: 10,
 } as const;
 
 /** Colori del calendario: quelli dei bidoni, più neutri. */
@@ -72,6 +75,18 @@ const contactItem = z
   })
   .refine((c) => isValidContactValue(c.kind, c.value));
 
+/*
+ * Codici d'accesso (C4): porta, cassetta delle chiavi. Con il PIN della casa la
+ * pagina pubblica arriva senza `value` (lo toglie il database) e la vista lo
+ * chiede a reveal_codes(); qui il valore vuoto è quindi ammesso, il database
+ * richiede almeno un carattere quando si salva.
+ */
+const NO_CONTROL = /^[^\u0000-\u001f\u007f]*$/;
+const codeItem = z.object({
+  label: required(BLOCK_LIMITS.codeLabel),
+  value: z.string().max(BLOCK_LIMITS.codeValue).regex(NO_CONTROL),
+});
+
 const range = z.tuple([z.string().regex(TIME), z.string().regex(TIME)]).refine(([a, b]) => a !== b);
 const days = z
   .partialRecord(z.enum(WEEKDAYS), z.array(range).max(BLOCK_LIMITS.ranges))
@@ -100,6 +115,7 @@ export const blockSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("list"), title, items: z.array(required(BLOCK_LIMITS.listItem)).min(1).max(BLOCK_LIMITS.listItems) }),
   z.object({ type: z.literal("notice"), title, body: required(BLOCK_LIMITS.notice), tone: z.enum(["info", "warning"]) }),
   z.object({ type: z.literal("text"), title, body: required(BLOCK_LIMITS.text) }),
+  z.object({ type: z.literal("code"), title, items: z.array(codeItem).min(1).max(BLOCK_LIMITS.codes) }),
 ]);
 
 export const blocksSchema = z.array(blockSchema).min(1).max(MAX_BLOCKS);
@@ -108,6 +124,23 @@ export type Block = z.infer<typeof blockSchema>;
 export type BlockOf<T extends BlockType> = Extract<Block, { type: T }>;
 export type HoursPeriod = BlockOf<"hours">["periods"][number];
 export type ContactItem = BlockOf<"contacts">["items"][number];
+
+/** Ha segreti da proteggere col PIN (C4)? Wi-Fi con password o blocchi Codice. */
+export function hasCodeBlocks(blocks: readonly Block[] | undefined): boolean {
+  return (blocks ?? []).some((b) => b.type === "code");
+}
+
+/** Configurazione grezza dal database: i codici nascosti dal PIN arrivano senza `value`. */
+export function fillHiddenCodes(config: unknown): unknown {
+  if (!config || typeof config !== "object" || !Array.isArray((config as { blocks?: unknown }).blocks)) return config;
+  const blocks = (config as { blocks: unknown[] }).blocks.map((b) => {
+    if (!b || typeof b !== "object" || (b as { type?: unknown }).type !== "code") return b;
+    const items = (b as { items?: unknown }).items;
+    if (!Array.isArray(items)) return b;
+    return { ...b, items: items.map((i) => (i && typeof i === "object" && !("value" in i) ? { ...i, value: "" } : i)) };
+  });
+  return { ...config, blocks };
+}
 
 /** Indirizzo di un contatto di un blocco. */
 export function contactItemHref(item: Pick<ContactItem, "kind" | "value">): string {

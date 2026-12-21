@@ -48,6 +48,7 @@ export function BlockForm({ profile, tileId, index, type, block, t, locale }: Pr
         {type === "contacts" ? <ContactsFields block={of("contacts")} lang={lang} t={t} /> : null}
         {type === "hours" ? <HoursFields block={of("hours")} lang={lang} t={t} locale={locale} /> : null}
         {type === "weekly" ? <WeeklyFields block={of("weekly")} lang={lang} t={t} locale={locale} /> : null}
+        {type === "code" ? <CodeFields block={of("code")} lang={lang} t={t} /> : null}
 
         {type === "list" ? (
           <label className="ed-field">
@@ -92,6 +93,44 @@ export function BlockForm({ profile, tileId, index, type, block, t, locale }: Pr
         ) : null}
       </ActionForm>
     </DraftSourceArea>
+  );
+}
+
+/** C4: codici d'accesso. Con il PIN della casa gli ospiti li vedono solo dopo averlo scritto. */
+function CodeFields({ block, lang, t }: { block: BlockOf<"code"> | undefined; lang: string; t: Translator }) {
+  const items = block?.items ?? [];
+  return (
+    <fieldset className="flex flex-col gap-2">
+      <legend className="mb-1 font-semibold">{t("editor.blocks.type.code")}</legend>
+      <p className="ed-hint">{t("editor.blocks.codeHint")}</p>
+      {Array.from({ length: BLOCK_LIMITS.codes }, (_, i) => i + 1).map((n) => {
+        const item = items[n - 1];
+        return (
+          <div key={n} className="ed-repeat grid grid-cols-2 gap-2 rounded-xl border border-line p-2" data-testid={`code-row-${n}`}>
+            <input
+              className="ed-input"
+              name={`k${n}_label`}
+              data-key=""
+              maxLength={BLOCK_LIMITS.codeLabel}
+              lang={lang}
+              placeholder={`${t("editor.blocks.codeLabel")} ${n}`}
+              aria-label={`${t("editor.blocks.codeLabel")} ${n}`}
+              defaultValue={pick(item?.label, lang)}
+            />
+            <input
+              className="ed-input font-mono"
+              name={`k${n}_value`}
+              maxLength={BLOCK_LIMITS.codeValue}
+              autoComplete="off"
+              spellCheck={false}
+              placeholder={t("editor.blocks.codeValue")}
+              aria-label={`${t("editor.blocks.codeValue")} ${n}`}
+              defaultValue={item?.value ?? ""}
+            />
+          </div>
+        );
+      })}
+    </fieldset>
   );
 }
 

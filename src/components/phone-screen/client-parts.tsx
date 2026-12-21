@@ -250,17 +250,22 @@ export function BrandSplash({ children }: { children: ReactNode }) {
 }
 
 /* ------------------------------------------------------------------------ */
-/* Wi-Fi: copia della password (C4)                                          */
+/* Copia: password del Wi-Fi e codici (C4)                                 */
 /* ------------------------------------------------------------------------ */
 
 export function CopyButton({
   value,
   icon,
   labels,
+  testId = "wifi-copy",
+  compact,
 }: {
   value: string;
   icon: ReactNode;
   labels: { copy: string; copied: string; failed: string };
+  testId?: string;
+  /** Tasto piccolo accanto a un codice (blocco Codice). */
+  compact?: boolean;
 }) {
   const [feedback, setFeedback] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -280,9 +285,9 @@ export function CopyButton({
 
   return (
     <>
-      <button type="button" onClick={copy} className="dt-button" data-testid="wifi-copy">
+      <button type="button" onClick={copy} className={compact ? "dt-copy" : "dt-button"} data-testid={testId}>
         {icon}
-        <span>{labels.copy}</span>
+        <span className={compact ? "sr-only" : undefined}>{labels.copy}</span>
       </button>
       <p role="status" aria-live="polite" className={feedback ? "dt-toast" : "sr-only"}>
         {feedback}

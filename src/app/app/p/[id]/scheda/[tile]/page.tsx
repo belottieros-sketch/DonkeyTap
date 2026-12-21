@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { AlignLeft, ArrowDown, ArrowUp, CalendarDays, Clock, Contact, Eye, List, Megaphone, Pencil, Plus } from "lucide-react";
+import { AlignLeft, ArrowDown, ArrowUp, CalendarDays, Clock, Contact, Eye, KeyRound, List, Megaphone, Pencil, Plus } from "lucide-react";
 
 import { editorTranslator, textIn } from "@/lib/editor/context";
 import { BLOCK_TYPES, type Block, type BlockType } from "@/lib/tiles/blocks";
@@ -16,6 +16,7 @@ const BLOCK_ICONS: Record<BlockType, typeof Contact> = {
   list: List,
   notice: Megaphone,
   text: AlignLeft,
+  code: KeyRound,
 };
 
 export default function Page({ params }: PageProps<"/app/p/[id]/scheda/[tile]">) {
@@ -38,6 +39,8 @@ function summary(block: Block, lang: string): string {
       return block.items.map((i) => textIn(i.label, lang)).join(" · ");
     case "list":
       return block.items.map((i) => textIn(i, lang)).join(" · ");
+    case "code":
+      return block.items.map((i) => textIn(i.label, lang)).join(" · ");
     case "notice":
     case "text":
       return textIn(block.body, lang);

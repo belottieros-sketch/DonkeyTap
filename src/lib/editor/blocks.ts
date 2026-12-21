@@ -33,6 +33,7 @@ export type BlockErrorCode =
   | "errWeeklyEmpty"
   | "errList"
   | "errBodyRequired"
+  | "errCode"
   | "errTooLong";
 
 type Localized = Record<string, string>;
@@ -134,6 +135,21 @@ export function blockFromForm(type: BlockType, form: FormData, lang: string): { 
       block = { type, ...title, items: lines.map((line) => loc(lang, line)) };
       break;
     }
+    case "code": {
+      // C4: nome e codice; il codice si scrive com'è (spazi interni compresi).
+      const items = [];
+      for (let n = 1; n <= BLOCK_LIMITS.codes; n++) {
+        const label = get(form, `k${n}_label`);
+        const value = get(form, `k${n}_value`);
+        if (!label && !value) continue;
+        if (!label || !value || /[\u0000-\u001f\u007f]/.test(value)) return { ok: false, error: "errCode" };
+        if (len(label) > BLOCK_LIMITS.codeLabel || len(value) > BLOCK_LIMITS.codeValue) return { ok: false, error: "errTooLong" };
+        items.push({ label: loc(lang, label), value });
+      }
+      if (items.length === 0) return { ok: false, error: "errCode" };
+      block = { type, ...title, items };
+      break;
+    }
     case "notice":
     case "text": {
       const body = multiline(form, "body");
@@ -195,6 +211,10 @@ export function mergeBlock(next: Block, previous: Block | undefined, lang: strin
     case "list": {
       const prev = previous as typeof next;
       return withTitle({ ...next, items: next.items.map((item, i) => keep(prev.items[i], item, lang)!) });
+    }
+    case "code": {
+      const prev = previous as typeof next;
+      return withTitle({ ...next, items: next.items.map((item, i) => ({ ...item, label: keep(prev.items[i]?.label, item.label, lang)! })) });
     }
     case "notice":
     case "text": {

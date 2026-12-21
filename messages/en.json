@@ -55,7 +55,22 @@
       "closed": "Closed",
       "today": "Today",
       "tomorrow": "Tomorrow"
-    }
+    },
+    "codes": {
+      "copy": "Copy the code",
+      "copied": "Code copied"
+    },
+    "pin": {
+      "title": "Protected codes",
+      "hint": "Enter the PIN your host sent you to see passwords and codes.",
+      "label": "PIN",
+      "submit": "Show the codes",
+      "wrong": "Wrong PIN. Try again.",
+      "wait": "Too many attempts. Try again in a few minutes.",
+      "error": "The PIN could not be checked. Try again.",
+      "remember": "Remember the PIN on this phone"
+    },
+    "scanWifi": "Scan for the Wi-Fi"
   },
   "status": {
     "loading": "Loading…",
@@ -167,7 +182,8 @@
       "deletePage": "Delete the page",
       "deleteConfirm": "Yes, delete it forever",
       "deleteHint": "This deletes the page and its icons. It can't be undone.",
-      "errorConfirm": "Tick the confirmation to delete."
+      "errorConfirm": "Tick the confirmation to delete.",
+      "pin": "Codes PIN"
     },
     "details": {
       "name": "Name",
@@ -346,7 +362,11 @@
       "errorSave": "The QR could not be saved.",
       "proofHint": "Test address: the files carry “TEST – do not print”. Real QR codes come once the final domain is connected.",
       "proofMark": "TEST – do not print",
-      "draftHint": "The page is a draft: people who scan the QR will see it once it is published."
+      "draftHint": "The page is a draft: people who scan the QR will see it once it is published.",
+      "wifi": "Wi-Fi QR",
+      "wifiHint": "Created automatically with the Wi-Fi icon; it opens the property on the Wi-Fi panel. Put it near the router or at the entrance: if you change the Wi-Fi icon, the same printed QR opens the new one.",
+      "showcase": "{name} generic QR",
+      "showcaseHint": "This is the showcase QR, the same in all your properties: it takes guests to all your places."
     },
     "menu": {
       "preview": "View the menu",
@@ -488,7 +508,8 @@
         "weekly": "Weekly calendar",
         "list": "List",
         "notice": "Notice",
-        "text": "Text"
+        "text": "Text",
+        "code": "Access codes"
       },
       "typeHint": {
         "contacts": "Tappable numbers, emails and websites",
@@ -496,7 +517,8 @@
         "weekly": "What happens each day, e.g. waste collection",
         "list": "Bullet points",
         "notice": "Highlighted coloured box",
-        "text": "Free text"
+        "text": "Free text",
+        "code": "Door, key box: protected by the PIN"
       },
       "kind": {
         "phone": "Phone",
@@ -516,7 +538,27 @@
         "purple": "purple",
         "black": "black"
       },
-      "preview": "View panel"
+      "preview": "View panel",
+      "codeHint": "Name and code, e.g. “Key box” and “4821”. With the property PIN, guests only see them after entering it. They never go into the contact file.",
+      "codeLabel": "Name",
+      "codeValue": "Code",
+      "errCode": "Write a name and a code in every row you use."
+    },
+    "pin": {
+      "title": "Codes PIN",
+      "intro": "The PIN protects the Wi-Fi password and the “Access codes” blocks. The rest of the page stays visible to everyone. Send the PIN to your guest with the booking details.",
+      "active": "PIN on: password and codes stay hidden until the guest enters it.",
+      "none": "No PIN: password and codes are visible to anyone who opens the page.",
+      "label": "New PIN",
+      "hint": "4 to 6 digits. It can't be read back: if you forget it, set a new one.",
+      "set": "Turn on the PIN",
+      "change": "Change the PIN",
+      "remove": "Remove the PIN",
+      "removeHint": "Without a PIN, password and codes are visible to everyone again.",
+      "saved": "PIN saved.",
+      "removed": "PIN removed.",
+      "errorFormat": "The PIN has 4 to 6 digits.",
+      "note": "After 5 wrong PINs from the same network there is a 15-minute wait. The PIN is only stored encrypted."
     }
   }
 }

@@ -107,10 +107,16 @@ describe("Wi-Fi e pulsanti delle schede", () => {
   it("il Wi-Fi diventa una scheda con rete e password, mai nella barra", () => {
     const tile = toPublicTile({ ...base, type: "wifi", config: { ssid: "Casa_5G", password: "segreta-123", security: "WPA" } });
     expect(tile?.inActionBar).toBe(false);
-    expect(tile?.action).toEqual({ kind: "wifi", ssid: "Casa_5G", password: "segreta-123", security: "WPA" });
+    expect(tile?.action).toEqual({ kind: "wifi", ssid: "Casa_5G", password: "segreta-123", security: "WPA", locked: false });
     expect(toPublicTile({ ...base, type: "wifi", config: { ssid: "Casa", password: "corta", security: "WPA" } })).toBeNull();
     expect(toPublicTile({ ...base, type: "wifi", config: { ssid: "Casa", security: "nopass" } })?.action).toMatchObject({ password: "" });
     expect(tileConfigSchemas.wifi.safeParse({ ssid: "a\nb", password: "segreta-123", security: "WPA" }).success).toBe(false);
+  });
+
+  it("C4: con il PIN la password non arriva e il Wi-Fi resta da sbloccare", () => {
+    const tile = toPublicTile({ ...base, type: "wifi", config: { ssid: "Casa_5G", security: "WPA" } });
+    expect(tile?.action).toEqual({ kind: "wifi", ssid: "Casa_5G", password: "", security: "WPA", locked: true });
+    expect(toPublicTile({ ...base, type: "wifi", config: { ssid: "Casa", security: "nopass" } })?.action).toMatchObject({ locked: false });
   });
 
   it("pulsanti solo https, tel, mailto o /p/{slug}; al massimo 12", () => {

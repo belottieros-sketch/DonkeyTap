@@ -26,6 +26,8 @@ export type CardText = {
   address: string;
   /** Scritta di prova, se l'indirizzo non è definitivo. */
   proof: string | null;
+  /** QR Wi-Fi della casa (C2): simbolo del Wi-Fi al posto del logo. */
+  icon?: "wifi";
 };
 
 /** Misura e disegna i testi (src/lib/qr-fonts.ts, font Inter). */
@@ -103,6 +105,7 @@ export function cardSvg(format: CardFormat, url: string, text: CardText, render:
     const data = Buffer.from(logo.png).toString("base64");
     parts.push(`<image x="${n(x)}" y="${n(y)}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,${data}"/>`);
   }
+  if (layout.icon) parts.push(`<path fill="${INK}" d="${wifiPath(layout.icon.x, layout.icon.y, layout.icon.size)}"/>`);
   for (const line of layout.lines) parts.push(centered(render, line, w / 2));
   parts.push(`<path fill="${INK}" d="${qrPath(qrMatrix(url), layout.qr.x, layout.qr.y, layout.qr.size)}"/>`);
 
@@ -122,8 +125,28 @@ export type CardLayout = {
   lines: CardLine[];
   qr: { x: number; y: number; size: number };
   logo: { x: number; y: number; size: number } | null;
+  /** Simbolo del Wi-Fi (cartoncino del QR Wi-Fi), nello stesso posto del logo. */
+  icon: { x: number; y: number; size: number } | null;
   proof: { text: string; size: number } | null;
 };
+
+/**
+ * Simbolo del Wi-Fi pieno (tre archi e un punto) nel quadrato x, y, size (mm):
+ * un tracciato solo, uguale in SVG e PDF.
+ */
+export function wifiPath(x: number, y: number, size: number): string {
+  const k = size / 24;
+  const cx = 12;
+  const cy = 20;
+  const p = (px: number, py: number) => `${n(x + px * k)} ${n(y + py * k)}`;
+  const s45 = Math.SQRT1_2;
+  const ring = (inner: number, outer: number) =>
+    `M${p(cx - outer * s45, cy - outer * s45)}A${n(outer * k)} ${n(outer * k)} 0 0 1 ${p(cx + outer * s45, cy - outer * s45)}` +
+    `L${p(cx + inner * s45, cy - inner * s45)}A${n(inner * k)} ${n(inner * k)} 0 0 0 ${p(cx - inner * s45, cy - inner * s45)}Z`;
+  const r = 1.9;
+  const dot = `M${p(cx - r, cy)}A${n(r * k)} ${n(r * k)} 0 1 0 ${p(cx + r, cy)}A${n(r * k)} ${n(r * k)} 0 1 0 ${p(cx - r, cy)}Z`;
+  return ring(4.2, 6.8) + ring(8.6, 11.2) + ring(13, 15.6) + dot;
+}
 
 /**
  * Posizioni del cartoncino (mm; y dei testi = linea di base). Condiviso da
@@ -141,23 +164,26 @@ export function cardLayout(format: CardFormat, text: CardText, render: TextRende
     return {
       qr: { x: (w - size) / 2, y: 13, size },
       logo: null,
+      icon: null,
       proof,
       lines: [fitLine(measure, { text: text.cta, y: 10, size: 5.5, weight: "bold" }, max), fitLine(measure, { text: text.address, y: 74, size: 3.2, weight: "medium" }, max)],
     };
   }
 
   const max = w - 20;
-  const logo = hasLogo ? { x: (w - 18) / 2, y: 9, size: 18 } : null;
+  const slot = { x: (w - 18) / 2, y: 9, size: 18 };
+  const icon = text.icon === "wifi" ? slot : null;
+  const logo = hasLogo && !icon ? slot : null;
   const names = wrap(text.name, (line) => measure(line, 7, "bold"), max, 2);
-  const first = logo ? 36 : 20;
+  const first = logo || icon ? 36 : 20;
   const lines: CardLine[] = names.map((line, i) => ({ text: line, y: first + i * 8, size: 7, weight: "bold" }));
   const ctaY = first + Math.max(names.length - 1, 0) * 8 + (names.length ? 14 : 0);
   lines.push(fitLine(measure, { text: text.cta, y: ctaY, size: 5.5, weight: "bold" }, max));
-  const qrSize = logo ? 62 : 70;
+  const qrSize = logo || icon ? 62 : 70;
   const qrY = ctaY + 5;
   lines.push(fitLine(measure, { text: text.address, y: qrY + qrSize + 8, size: 3.6, weight: "medium" }, max));
   lines.push({ text: "DONKEY LAB · Digital Tap", y: h - 8, size: 2.8, weight: "medium", color: MUTED });
-  return { qr: { x: (w - qrSize) / 2, y: qrY, size: qrSize }, logo, proof, lines };
+  return { qr: { x: (w - qrSize) / 2, y: qrY, size: qrSize }, logo, icon, proof, lines };
 }
 
 /** Va a capo sulle parole entro `max` mm; al massimo `rows` righe, l'ultima si accorcia con "…". */

@@ -55,7 +55,22 @@
       "closed": "Chiuso",
       "today": "Oggi",
       "tomorrow": "Domani"
-    }
+    },
+    "codes": {
+      "copy": "Copia il codice",
+      "copied": "Codice copiato"
+    },
+    "pin": {
+      "title": "Codici protetti",
+      "hint": "Scrivi il PIN che ti ha mandato chi ti ospita per vedere password e codici.",
+      "label": "PIN",
+      "submit": "Mostra i codici",
+      "wrong": "PIN sbagliato. Riprova.",
+      "wait": "Troppi tentativi. Riprova tra qualche minuto.",
+      "error": "Non è stato possibile controllare il PIN. Riprova.",
+      "remember": "Ricorda il PIN su questo telefono"
+    },
+    "scanWifi": "Inquadra per il Wi-Fi"
   },
   "status": {
     "loading": "Caricamento…",
@@ -167,7 +182,8 @@
       "deletePage": "Elimina la pagina",
       "deleteConfirm": "Sì, voglio eliminarla per sempre",
       "deleteHint": "Elimini la pagina e le sue icone. Non si può annullare.",
-      "errorConfirm": "Spunta la conferma per eliminare."
+      "errorConfirm": "Spunta la conferma per eliminare.",
+      "pin": "PIN dei codici"
     },
     "details": {
       "name": "Nome",
@@ -346,7 +362,11 @@
       "errorSave": "Non è stato possibile salvare il QR.",
       "proofHint": "Indirizzo di prova: i file portano la scritta «PROVA – non stampare». I QR veri arrivano quando il dominio definitivo è collegato.",
       "proofMark": "PROVA – non stampare",
-      "draftHint": "La pagina è in bozza: chi inquadra il QR la vede solo dopo la pubblicazione."
+      "draftHint": "La pagina è in bozza: chi inquadra il QR la vede solo dopo la pubblicazione.",
+      "wifi": "QR Wi-Fi",
+      "wifiHint": "Si crea da solo con l'icona Wi-Fi e apre la casa sul pannello Wi-Fi. Mettilo vicino al router o in ingresso: se cambi l'icona Wi-Fi, lo stesso QR stampato apre quella nuova.",
+      "showcase": "QR generico di {name}",
+      "showcaseHint": "È il QR della vetrina, uguale in tutte le tue case: porta l'ospite a tutte le tue sedi."
     },
     "menu": {
       "preview": "Vedi il menù",
@@ -488,7 +508,8 @@
         "weekly": "Calendario settimanale",
         "list": "Elenco",
         "notice": "Avviso",
-        "text": "Testo"
+        "text": "Testo",
+        "code": "Codici d'accesso"
       },
       "typeHint": {
         "contacts": "Numeri, email e siti da toccare",
@@ -496,7 +517,8 @@
         "weekly": "Cosa succede ogni giorno, es. raccolta rifiuti",
         "list": "Voci con il pallino",
         "notice": "Riquadro colorato in evidenza",
-        "text": "Testo libero"
+        "text": "Testo libero",
+        "code": "Porta, cassetta delle chiavi: protetti dal PIN"
       },
       "kind": {
         "phone": "Telefono",
@@ -516,7 +538,27 @@
         "purple": "viola",
         "black": "nero"
       },
-      "preview": "Vedi la scheda"
+      "preview": "Vedi la scheda",
+      "codeHint": "Nome e codice, es. «Cassetta delle chiavi» e «4821». Con il PIN della casa gli ospiti li vedono solo dopo averlo scritto. Non finiscono mai nel file contatto.",
+      "codeLabel": "Nome",
+      "codeValue": "Codice",
+      "errCode": "Scrivi nome e codice in ogni riga usata."
+    },
+    "pin": {
+      "title": "PIN dei codici",
+      "intro": "Il PIN protegge la password del Wi-Fi e i blocchi «Codici d'accesso». Il resto della pagina resta visibile a tutti. Manda il PIN all'ospite insieme ai dati della prenotazione.",
+      "active": "PIN attivo: password e codici sono nascosti finché l'ospite non lo scrive.",
+      "none": "Nessun PIN: password e codici sono visibili a chi apre la pagina.",
+      "label": "Nuovo PIN",
+      "hint": "Da 4 a 6 cifre. Non si può rileggere: se lo dimentichi, scrivine uno nuovo.",
+      "set": "Attiva il PIN",
+      "change": "Cambia il PIN",
+      "remove": "Togli il PIN",
+      "removeHint": "Senza PIN password e codici tornano visibili a tutti.",
+      "saved": "PIN salvato.",
+      "removed": "PIN tolto.",
+      "errorFormat": "Il PIN ha da 4 a 6 cifre.",
+      "note": "Dopo 5 PIN sbagliati dalla stessa rete bisogna aspettare 15 minuti. Il PIN si salva solo cifrato."
     }
   }
 }

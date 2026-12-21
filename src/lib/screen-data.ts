@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { Locale, LocalizedText } from "@/lib/i18n/config";
 import { isLocale } from "@/lib/i18n/config";
 import type { OpeningHours } from "@/lib/hours";
-import type { Block } from "@/lib/tiles/blocks";
+import { fillHiddenCodes, type Block } from "@/lib/tiles/blocks";
 import { publicEnv } from "@/lib/env";
 import type { TileShape } from "@/lib/theme/screen-theme";
 import { contactHref, isAllowedHref, isTileType, tileConfigSchemas, type TileConfig } from "@/lib/tiles/links";
@@ -94,6 +94,9 @@ const okSchema = z.object({
     id: z.string().uuid(),
     notice: localizedText.nullable(),
     noindex: z.boolean(),
+    // C4: la casa ha un PIN; `locked`: password e codici tolti da questa risposta.
+    pin: z.boolean().optional().default(false),
+    locked: z.boolean().optional().default(false),
   }),
   tiles: z.array(rawTile),
 });
@@ -109,7 +112,8 @@ const responseSchema = z.discriminatedUnion("status", [
 export type TileAction =
   | { kind: "external"; href: string }
   | { kind: "panel"; body: LocalizedText; blocks: Block[]; buttons: PanelButton[] }
-  | { kind: "wifi"; ssid: string; password: string; security: "WPA" | "WEP" | "nopass" }
+  /** `locked`: la password c'è ma la pagina pubblica la mostra solo dopo il PIN (C4). */
+  | { kind: "wifi"; ssid: string; password: string; security: "WPA" | "WEP" | "nopass"; locked: boolean }
   | { kind: "file"; href: string }
   /** T4: menù con sezioni, piatti e allergeni; i dati li legge la scheda. */
   | { kind: "menu" };
@@ -168,12 +172,18 @@ export type PublicScreen =
       /** Mostrare il marchio DonkeyTap (versione gratuita). */
       branding: boolean;
       profile: PublicProfile;
-      screen: { id: string; notice: LocalizedText | null; noindex: boolean };
+      screen: { id: string; notice: LocalizedText | null; noindex: boolean; pin: boolean; locked: boolean };
       tiles: PublicTile[];
     }
   | { status: "moved"; slug: string }
   | { status: "suspended" }
   | { status: "not_found" };
+
+const lockedWifi = z.object({
+  ssid: z.string().min(1).max(32),
+  security: z.enum(["WPA", "WEP"]),
+  password: z.literal("").optional().default(""),
+});
 
 /** Converte un'icona grezza; restituisce null se tipo o configurazione non sono ammessi. */
 export function toPublicTile(raw: z.infer<typeof rawTile>): PublicTile | null {
@@ -211,7 +221,7 @@ export function toPublicTile(raw: z.infer<typeof rawTile>): PublicTile | null {
       return { ...base, type: "contact", contactKind: config.data.kind, action: { kind: "external", href } };
     }
     case "panel": {
-      const config = tileConfigSchemas.panel.safeParse(raw.config);
+      const config = tileConfigSchemas.panel.safeParse(fillHiddenCodes(raw.config));
       if (!config.success) return null;
       const body = localizedText.parse(config.data.body ?? {});
       const blocks = config.data.blocks ?? [];
@@ -219,10 +229,15 @@ export function toPublicTile(raw: z.infer<typeof rawTile>): PublicTile | null {
       return { ...base, type: "panel", contactKind: null, inActionBar: false, action: { kind: "panel", body, blocks, buttons } };
     }
     case "wifi": {
-      const config = tileConfigSchemas.wifi.safeParse(raw.config);
+      // Con il PIN il database toglie la password: la si chiede a reveal_codes().
+      const rawConfig = (raw.config ?? {}) as Record<string, unknown>;
+      const locked = typeof rawConfig === "object" && !("password" in rawConfig) && rawConfig.security !== "nopass";
+      const config = locked
+        ? lockedWifi.safeParse(rawConfig)
+        : tileConfigSchemas.wifi.safeParse(raw.config);
       if (!config.success) return null;
       const { ssid, password, security } = config.data;
-      return { ...base, type: "wifi", contactKind: null, inActionBar: false, action: { kind: "wifi", ssid, password, security } };
+      return { ...base, type: "wifi", contactKind: null, inActionBar: false, action: { kind: "wifi", ssid, password, security, locked } };
     }
     case "menu":
       return { ...base, type: "menu", contactKind: null, inActionBar: false, action: { kind: "menu" } };

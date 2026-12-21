@@ -84,6 +84,7 @@ async function Hub({ params }: { params: PageProps<"/app/p/[id]">["params"] }) {
             [`${base}/icone`, t("editor.hub.tiles"), "hub-tiles"],
             [`${base}/aspetto`, t("editor.hub.look"), "hub-look"],
             [`${base}/qr`, t("editor.hub.qr"), "hub-qr"],
+            [`${base}/pin`, t("editor.hub.pin"), "hub-pin"],
           ].map(([href, label, testId]) => (
             <li key={href}>
               <Link href={href} className="ed-link font-medium" data-testid={testId}>

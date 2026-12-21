@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { activePeriodIndex, blocksSchema, contactItemHref, displayPhone, groupDays, localWeekday, periodCovers } from "@/lib/tiles/blocks";
+import { activePeriodIndex, blocksSchema, fillHiddenCodes, hasCodeBlocks, contactItemHref, displayPhone, groupDays, localWeekday, periodCovers } from "@/lib/tiles/blocks";
 import { tileConfigSchemas } from "@/lib/tiles/links";
 
 // T5: schede a blocchi. Stesse regole di public.is_valid_panel_blocks.
@@ -50,6 +50,25 @@ describe("blocchi: validazione", () => {
     expect(contactItemHref({ kind: "phone", value: "+390307479200" })).toBe("tel:+390307479200");
     expect(contactItemHref({ kind: "whatsapp", value: "+34600000000" })).toBe("https://wa.me/34600000000");
     expect(contactItemHref({ kind: "email", value: "a@b.it" })).toBe("mailto:a@b.it");
+  });
+});
+
+describe("blocchi: codici d'accesso (C4)", () => {
+  it("nome e codice, al massimo 10 righe, niente caratteri di controllo", () => {
+    expect(ok([{ type: "code", items: [{ label: { it: "Cassetta" }, value: "4821" }] }])).toBe(true);
+    expect(ok([{ type: "code", items: [] }])).toBe(false);
+    expect(ok([{ type: "code", items: [{ label: { it: "Cassetta" }, value: "48\n21" }] }])).toBe(false);
+    expect(ok([{ type: "code", items: [{ label: { it: "Cassetta" }, value: "x".repeat(41) }] }])).toBe(false);
+    expect(ok([{ type: "code", items: Array.from({ length: 11 }, () => ({ label: { it: "x" }, value: "1" })) }])).toBe(false);
+  });
+
+  it("con il PIN i codici arrivano senza valore e la scheda resta valida", () => {
+    const hidden = { blocks: [{ type: "code", items: [{ label: { it: "Cassetta" } }] }, { type: "text", body: { it: "Ciao" } }] };
+    const filled = fillHiddenCodes(hidden) as { blocks: { items?: { value?: string }[] }[] };
+    expect(filled.blocks[0].items?.[0].value).toBe("");
+    expect(tileConfigSchemas.panel.safeParse(filled).success).toBe(true);
+    expect(hasCodeBlocks(tileConfigSchemas.panel.parse(filled).blocks)).toBe(true);
+    expect(hasCodeBlocks([{ type: "text", body: { it: "x" } }])).toBe(false);
   });
 });
 

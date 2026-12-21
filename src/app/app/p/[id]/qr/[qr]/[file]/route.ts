@@ -14,6 +14,7 @@ import { createSessionClient } from "@/lib/supabase/server-client";
  * Download dei file di un QR (T3), solo per chi può modificare il profilo
  * (client con la sessione: decide la RLS). File: qr.png, qr.svg, a6.svg e
  * a6.pdf (cartoncino da tavolo), sticker.svg e sticker.pdf (adesivo 8×8 cm).
+ * Il QR Wi-Fi (C2) ha un cartoncino suo: simbolo del Wi-Fi e invito a collegarsi.
  */
 
 const FILES = ["qr.png", "qr.svg", "a6.svg", "a6.pdf", "sticker.svg", "sticker.pdf"] as const;
@@ -29,7 +30,7 @@ export async function GET(_request: Request, ctx: RouteContext<"/app/p/[id]/qr/[
   const { data: user } = await supabase.auth.getUser();
   if (!user.user) return missing();
   const [{ data: code }, { data: profile }] = await Promise.all([
-    supabase.from("qr_codes").select("code").eq("id", qr).eq("profile_id", id).maybeSingle(),
+    supabase.from("qr_codes").select("code, is_wifi").eq("id", qr).eq("profile_id", id).maybeSingle(),
     supabase.from("profiles").select("slug, name, default_language, logo_path").eq("id", id).maybeSingle(),
   ]);
   if (!code || !profile) return missing();
@@ -41,7 +42,8 @@ export async function GET(_request: Request, ctx: RouteContext<"/app/p/[id]/qr/[
   const [t, editor, fonts] = await Promise.all([getTranslator(lang), editorLocale().then(getTranslator), loadCardFonts()]);
   const proof = final ? null : editor("editor.qr.proofMark");
   const [stem, ext] = kind.split(".");
-  const filename = `${final ? "" : "PROVA-"}donkeytap-${profile.slug}-${code.code}-${stem}.${ext}`;
+  const wifi = code.is_wifi === true;
+  const filename = `${final ? "" : "PROVA-"}donkeytap-${profile.slug}-${wifi ? "wifi-" : ""}${code.code}-${stem}.${ext}`;
 
   if (kind === "qr.svg") return send(qrSvg(url, proof, fonts.render), "image/svg+xml", filename);
   if (kind === "qr.png") {
@@ -57,11 +59,13 @@ export async function GET(_request: Request, ctx: RouteContext<"/app/p/[id]/qr/[
   const format: CardFormat = stem === "a6" ? "a6" : "sticker";
   const text = {
     name: textIn(profile.name as Record<string, string>, lang),
-    cta: t("screen.scanMe"),
+    // C2: il cartoncino del QR Wi-Fi ha il simbolo del Wi-Fi e "Inquadra per il Wi-Fi".
+    cta: t(wifi ? "screen.scanWifi" : "screen.scanMe"),
     address: shortQrAddress(base, code.code),
     proof,
+    ...(wifi ? { icon: "wifi" as const } : {}),
   };
-  const logo = format === "a6" ? await loadLogo(supabase, profile.logo_path) : null;
+  const logo = format === "a6" && !wifi ? await loadLogo(supabase, profile.logo_path) : null;
   if (ext === "svg") return send(cardSvg(format, url, text, fonts.render, logo), "image/svg+xml", filename);
   return send(new Uint8Array(await cardPdf(format, url, text, fonts, logo)), "application/pdf", filename);
 }

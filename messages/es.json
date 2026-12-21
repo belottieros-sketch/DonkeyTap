@@ -55,7 +55,22 @@
       "closed": "Cerrado",
       "today": "Hoy",
       "tomorrow": "Mañana"
-    }
+    },
+    "codes": {
+      "copy": "Copiar el código",
+      "copied": "Código copiado"
+    },
+    "pin": {
+      "title": "Códigos protegidos",
+      "hint": "Escribe el PIN que te ha enviado tu anfitrión para ver contraseñas y códigos.",
+      "label": "PIN",
+      "submit": "Ver los códigos",
+      "wrong": "PIN incorrecto. Inténtalo de nuevo.",
+      "wait": "Demasiados intentos. Vuelve a intentarlo en unos minutos.",
+      "error": "No se ha podido comprobar el PIN. Inténtalo de nuevo.",
+      "remember": "Recordar el PIN en este teléfono"
+    },
+    "scanWifi": "Escanea para el Wi-Fi"
   },
   "status": {
     "loading": "Cargando…",
@@ -167,7 +182,8 @@
       "deletePage": "Eliminar la página",
       "deleteConfirm": "Sí, quiero eliminarla para siempre",
       "deleteHint": "Eliminas la página y sus iconos. No se puede deshacer.",
-      "errorConfirm": "Marca la confirmación para eliminar."
+      "errorConfirm": "Marca la confirmación para eliminar.",
+      "pin": "PIN de los códigos"
     },
     "details": {
       "name": "Nombre",
@@ -346,7 +362,11 @@
       "errorSave": "No se ha podido guardar el QR.",
       "proofHint": "Dirección de prueba: los archivos llevan «PRUEBA – no imprimir». Los QR reales llegan cuando el dominio definitivo esté conectado.",
       "proofMark": "PRUEBA – no imprimir",
-      "draftHint": "La página es un borrador: quien escanee el QR la verá después de publicarla."
+      "draftHint": "La página es un borrador: quien escanee el QR la verá después de publicarla.",
+      "wifi": "QR Wi-Fi",
+      "wifiHint": "Se crea solo con el icono Wi-Fi y abre el alojamiento en el panel Wi-Fi. Ponlo cerca del router o en la entrada: si cambias el icono Wi-Fi, el mismo QR impreso abre el nuevo.",
+      "showcase": "QR genérico de {name}",
+      "showcaseHint": "Es el QR del escaparate, igual en todos tus alojamientos: lleva al huésped a todas tus sedes."
     },
     "menu": {
       "preview": "Ver la carta",
@@ -488,7 +508,8 @@
         "weekly": "Calendario semanal",
         "list": "Lista",
         "notice": "Aviso",
-        "text": "Texto"
+        "text": "Texto",
+        "code": "Códigos de acceso"
       },
       "typeHint": {
         "contacts": "Números, emails y webs para tocar",
@@ -496,7 +517,8 @@
         "weekly": "Qué pasa cada día, p. ej. recogida de residuos",
         "list": "Elementos con viñeta",
         "notice": "Recuadro de color destacado",
-        "text": "Texto libre"
+        "text": "Texto libre",
+        "code": "Puerta, caja de llaves: protegidos por el PIN"
       },
       "kind": {
         "phone": "Teléfono",
@@ -516,7 +538,27 @@
         "purple": "morado",
         "black": "negro"
       },
-      "preview": "Ver la ficha"
+      "preview": "Ver la ficha",
+      "codeHint": "Nombre y código, p. ej. «Caja de llaves» y «4821». Con el PIN del alojamiento los huéspedes solo los ven después de escribirlo. Nunca van al archivo de contacto.",
+      "codeLabel": "Nombre",
+      "codeValue": "Código",
+      "errCode": "Escribe nombre y código en cada fila usada."
+    },
+    "pin": {
+      "title": "PIN de los códigos",
+      "intro": "El PIN protege la contraseña del Wi-Fi y los bloques «Códigos de acceso». El resto de la página sigue visible para todos. Envía el PIN al huésped junto con los datos de la reserva.",
+      "active": "PIN activo: contraseña y códigos están ocultos hasta que el huésped lo escriba.",
+      "none": "Sin PIN: contraseña y códigos son visibles para quien abre la página.",
+      "label": "Nuevo PIN",
+      "hint": "De 4 a 6 cifras. No se puede volver a leer: si lo olvidas, escribe uno nuevo.",
+      "set": "Activar el PIN",
+      "change": "Cambiar el PIN",
+      "remove": "Quitar el PIN",
+      "removeHint": "Sin PIN, contraseña y códigos vuelven a ser visibles para todos.",
+      "saved": "PIN guardado.",
+      "removed": "PIN quitado.",
+      "errorFormat": "El PIN tiene de 4 a 6 cifras.",
+      "note": "Tras 5 PIN incorrectos desde la misma red hay que esperar 15 minutos. El PIN solo se guarda cifrado."
     }
   }
 }
