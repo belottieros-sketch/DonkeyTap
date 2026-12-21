@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { renderScreen } from "@/components/phone-screen/screen-route";
 import { editorTranslator, requireProfile } from "@/lib/editor/context";
+import { parsePublicMenu } from "@/lib/menu/menu-data";
 import { parsePublicScreen } from "@/lib/public-screen";
 
 /** Anteprima dell'editor: la stessa schermata pubblica, anche in bozza (solo per i membri). */
@@ -28,7 +29,13 @@ export async function Preview({
           {t("editor.preview.backToEditor")}
         </Link>
       </div>
-      {await renderScreen(screen, { tileId, query, basePath: `/app/p/${profile.id}/anteprima` })}
+      {await renderScreen(screen, {
+        tileId,
+        query,
+        basePath: `/app/p/${profile.id}/anteprima`,
+        loadMenu: async (tile) =>
+          parsePublicMenu((await supabase.rpc("get_preview_menu", { p_profile: profile.id, p_tile: tile })).data),
+      })}
     </>
   );
 }

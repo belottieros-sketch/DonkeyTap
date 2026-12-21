@@ -69,7 +69,7 @@ export function isEventKind(value: unknown): value is EventKind {
 
 /** Tipo di tocco per un'icona della schermata. */
 export function eventKindOf(tile: PublicTile): EventKind {
-  if (tile.action.kind === "panel" || tile.action.kind === "wifi") return "panel";
+  if (tile.action.kind === "panel" || tile.action.kind === "wifi" || tile.action.kind === "menu") return "panel";
   switch (tile.contactKind) {
     case "phone":
       return "call";

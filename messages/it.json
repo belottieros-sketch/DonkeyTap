@@ -34,7 +34,22 @@
     "saveAppSoon": "In arrivo",
     "openOnPhone": "Aprila sul telefono",
     "openOnPhoneHint": "Inquadra il codice con la fotocamera del telefono.",
-    "scanMe": "Inquadrami"
+    "scanMe": "Inquadrami",
+    "menu": {
+      "empty": "Il menù è ancora vuoto.",
+      "sections": "Sezioni del menù",
+      "filter": "Allergeni",
+      "filterHint": "Nascondi i piatti che contengono:",
+      "filterActive": "{count} nascosti",
+      "legend": "Allergeni",
+      "allergenNotice": "Se hai allergie o intolleranze, chiedi sempre al personale prima di ordinare.",
+      "pdf": "Menù in PDF",
+      "call": "Chiama",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "soldOut": "Esaurito",
+      "allergens": "Allergeni"
+    }
   },
   "status": {
     "loading": "Caricamento…",

@@ -44,10 +44,10 @@ export type Ctx = {
 };
 
 /** Testo per lingua con l'attributo lang corretto se si ricade su un'altra lingua. */
-function Text({ value, ctx, as: Tag = "span", className }: {
+export function Text({ value, ctx, as: Tag = "span", className }: {
   value: LocalizedText | null | undefined;
   ctx: Ctx;
-  as?: "span" | "p" | "h1" | "h2";
+  as?: "span" | "p" | "h1" | "h2" | "h3";
   className?: string;
 }) {
   const result = localized(value, ctx.locale, ctx.data.profile.defaultLanguage);
@@ -59,7 +59,7 @@ function Text({ value, ctx, as: Tag = "span", className }: {
   );
 }
 
-function plain(value: LocalizedText | null | undefined, ctx: Ctx): string {
+export function plain(value: LocalizedText | null | undefined, ctx: Ctx): string {
   return localized(value, ctx.locale, ctx.data.profile.defaultLanguage)?.text ?? "";
 }
 
@@ -204,6 +204,7 @@ function tileHref(tile: PublicTile, ctx: Ctx): { href: string; external: boolean
   switch (tile.action.kind) {
     case "panel":
     case "wifi":
+    case "menu":
       return { href: `${ctx.basePath}/i/${tile.id}${ctx.query}`, external: false };
     case "file":
       return { href: tile.action.href, external: true };
@@ -250,7 +251,7 @@ function Glyph({ tile, small = false }: { tile: PublicTile; small?: boolean }) {
 }
 
 /** Attributi per il conteggio dei tocchi (R5), letti da EventBeacon. */
-function ev(kind: string, tileId?: string) {
+export function ev(kind: string, tileId?: string) {
   return { "data-ev": kind, ...(tileId ? { "data-ev-tile": tileId } : {}) };
 }
 
@@ -271,7 +272,7 @@ function Tile({ tile, ctx }: { tile: PublicTile; ctx: Ctx }) {
         <a href={href} target="_blank" rel="noopener noreferrer" className="dt-tile" data-tile-type={tile.type} {...count}>
           {content}
         </a>
-      ) : tile.action.kind === "panel" || tile.action.kind === "wifi" || href.startsWith("/p/") ? (
+      ) : tile.action.kind === "panel" || tile.action.kind === "wifi" || tile.action.kind === "menu" || href.startsWith("/p/") ? (
         <Link href={href} className="dt-tile" data-tile-type={tile.type} {...count}>
           {content}
         </Link>
@@ -512,7 +513,7 @@ export function PhoneScreen(ctx: Ctx) {
   );
 }
 
-export type PanelTile = PublicTile & { action: { kind: "panel" } | { kind: "wifi" } };
+export type PanelTile = PublicTile & { action: { kind: "panel" } | { kind: "wifi" } | { kind: "menu" } };
 
 function PanelButtons({ tile, ctx }: { tile: PanelTile; ctx: Ctx }) {
   if (tile.action.kind !== "panel" || tile.action.buttons.length === 0) return null;
@@ -579,7 +580,7 @@ function WifiCard({ tile, ctx }: { tile: PanelTile; ctx: Ctx }) {
   );
 }
 
-export function PanelScreen({ tile, ...ctx }: Ctx & { tile: PanelTile }) {
+export function PanelScreen({ tile, body, ...ctx }: Ctx & { tile: PanelTile; body?: ReactNode }) {
   return (
     <ThemedFrame profile={ctx.data.profile} locale={ctx.locale}>
       <OfflineBanner message={ctx.t("screen.offline")} />
@@ -604,6 +605,7 @@ export function PanelScreen({ tile, ...ctx }: Ctx & { tile: PanelTile }) {
           ) : null}
           <WifiCard tile={tile} ctx={ctx} />
           <PanelButtons tile={tile} ctx={ctx} />
+          {body}
         </article>
       </main>
       <ActionBar ctx={ctx} />

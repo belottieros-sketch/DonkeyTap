@@ -34,7 +34,22 @@
     "saveAppSoon": "Coming soon",
     "openOnPhone": "Open it on your phone",
     "openOnPhoneHint": "Scan the code with your phone camera.",
-    "scanMe": "Scan me"
+    "scanMe": "Scan me",
+    "menu": {
+      "empty": "The menu is still empty.",
+      "sections": "Menu sections",
+      "filter": "Allergens",
+      "filterHint": "Hide dishes that contain:",
+      "filterActive": "{count} hidden",
+      "legend": "Allergens",
+      "allergenNotice": "If you have allergies or intolerances, always ask the staff before ordering.",
+      "pdf": "Menu as PDF",
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "soldOut": "Sold out",
+      "allergens": "Allergens"
+    }
   },
   "status": {
     "loading": "Loading…",

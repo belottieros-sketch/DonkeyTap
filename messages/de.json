@@ -34,7 +34,22 @@
     "saveAppSoon": "Demnächst",
     "openOnPhone": "Auf dem Handy öffnen",
     "openOnPhoneHint": "Scanne den Code mit der Handykamera.",
-    "scanMe": "Scan mich"
+    "scanMe": "Scan mich",
+    "menu": {
+      "empty": "Die Speisekarte ist noch leer.",
+      "sections": "Bereiche der Speisekarte",
+      "filter": "Allergene",
+      "filterHint": "Gerichte ausblenden, die Folgendes enthalten:",
+      "filterActive": "{count} ausgeblendet",
+      "legend": "Allergene",
+      "allergenNotice": "Bei Allergien oder Unverträglichkeiten frag bitte vor der Bestellung das Personal.",
+      "pdf": "Speisekarte als PDF",
+      "call": "Anrufen",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "soldOut": "Ausverkauft",
+      "allergens": "Allergene"
+    }
   },
   "status": {
     "loading": "Wird geladen…",

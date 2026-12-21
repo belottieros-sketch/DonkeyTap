@@ -1132,3 +1132,88 @@ textarea.ed-input {
     height: auto;
   }
 }
+
+/* ------------------------------------------------------------------------ */
+/* Menù (T4)                                                                 */
+/* ------------------------------------------------------------------------ */
+
+/* Sezioni da scorrere di lato, ferme sotto la barra "Indietro". */
+.dt-menu-nav {
+  position: sticky;
+  top: 2.8rem;
+  z-index: 5;
+  display: flex;
+  gap: 0.5rem;
+  margin-inline: -1rem;
+  padding: 0.5rem 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--dt-bg);
+}
+.dt-menu-nav::-webkit-scrollbar {
+  display: none;
+}
+.dt-menu-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--dt-line);
+  border-radius: 999px;
+  background: var(--dt-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dt-menu-chip:focus-visible {
+  outline: 3px solid var(--dt-focus);
+  outline-offset: 2px;
+}
+.dt-menu-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  scroll-margin-top: 6.5rem;
+}
+.dt-menu-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+}
+.dt-menu-item:not([data-available]) {
+  opacity: 0.55;
+}
+.dt-menu-photo {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 0.75rem;
+  object-fit: cover;
+}
+/* Allergene numerato: cerchio piccolo, leggibile anche in bianco e nero. */
+.dt-allergen {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding-inline: 0.25rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.dt-menu-soldout {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--dt-line);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-menu] {
+    scroll-behavior: smooth;
+  }
+}

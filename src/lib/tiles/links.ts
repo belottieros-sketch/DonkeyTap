@@ -68,6 +68,8 @@ export const tileConfigSchemas = {
   ]),
   panel: z.object({ body: localized, buttons: z.array(panelButton).max(MAX_PANEL_BUTTONS).optional() }),
   wifi,
+  // T4: il contenuto del menù sta nelle sue tabelle (menus, menu_sections, menu_items).
+  menu: z.object({}).strict(),
   file: z.object({
     url: z
       .string()

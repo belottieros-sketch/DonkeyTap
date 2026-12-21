@@ -109,7 +109,9 @@ export type TileAction =
   | { kind: "external"; href: string }
   | { kind: "panel"; body: LocalizedText; buttons: PanelButton[] }
   | { kind: "wifi"; ssid: string; password: string; security: "WPA" | "WEP" | "nopass" }
-  | { kind: "file"; href: string };
+  | { kind: "file"; href: string }
+  /** T4: menù con sezioni, piatti e allergeni; i dati li legge la scheda. */
+  | { kind: "menu" };
 
 /** Pulsante sotto il testo di una scheda (Prenota, Come arrivare…). */
 export type PanelButton = { label: LocalizedText; href: string };
@@ -126,7 +128,7 @@ export type TileService = {
 
 export type PublicTile = {
   id: string;
-  type: "link" | "contact" | "panel" | "wifi" | "file";
+  type: "link" | "contact" | "panel" | "wifi" | "file" | "menu";
   label: LocalizedText;
   icon: string;
   color: string | null;
@@ -220,6 +222,8 @@ export function toPublicTile(raw: z.infer<typeof rawTile>): PublicTile | null {
       const { ssid, password, security } = config.data;
       return { ...base, type: "wifi", contactKind: null, inActionBar: false, action: { kind: "wifi", ssid, password, security } };
     }
+    case "menu":
+      return { ...base, type: "menu", contactKind: null, inActionBar: false, action: { kind: "menu" } };
     case "file": {
       const config = tileConfigSchemas.file.safeParse(raw.config);
       if (!config.success) return null;

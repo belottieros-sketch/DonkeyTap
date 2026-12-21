@@ -34,7 +34,22 @@
     "saveAppSoon": "Muy pronto",
     "openOnPhone": "Ábrela en el móvil",
     "openOnPhoneHint": "Escanea el código con la cámara del móvil.",
-    "scanMe": "Escanéame"
+    "scanMe": "Escanéame",
+    "menu": {
+      "empty": "La carta todavía está vacía.",
+      "sections": "Secciones de la carta",
+      "filter": "Alérgenos",
+      "filterHint": "Oculta los platos que contienen:",
+      "filterActive": "{count} ocultos",
+      "legend": "Alérgenos",
+      "allergenNotice": "Si tienes alergias o intolerancias, pregunta siempre al personal antes de pedir.",
+      "pdf": "Carta en PDF",
+      "call": "Llamar",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "soldOut": "Agotado",
+      "allergens": "Alérgenos"
+    }
   },
   "status": {
     "loading": "Cargando…",

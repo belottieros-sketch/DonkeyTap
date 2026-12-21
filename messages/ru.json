@@ -34,7 +34,22 @@
     "saveAppSoon": "Скоро",
     "openOnPhone": "Откройте на телефоне",
     "openOnPhoneHint": "Наведите камеру телефона на код.",
-    "scanMe": "Отсканируйте меня"
+    "scanMe": "Отсканируйте меня",
+    "menu": {
+      "empty": "Меню пока пустое.",
+      "sections": "Разделы меню",
+      "filter": "Аллергены",
+      "filterHint": "Скрыть блюда, которые содержат:",
+      "filterActive": "Скрыто: {count}",
+      "legend": "Аллергены",
+      "allergenNotice": "Если у вас аллергия или непереносимость, перед заказом обязательно спросите персонал.",
+      "pdf": "Меню в PDF",
+      "call": "Позвонить",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "soldOut": "Нет в наличии",
+      "allergens": "Аллергены"
+    }
   },
   "status": {
     "loading": "Загрузка…",

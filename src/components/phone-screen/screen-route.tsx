@@ -9,6 +9,10 @@ import { publicEnv } from "@/lib/env";
 import QRCode from "qrcode";
 
 import { renderOpening } from "./opening-status";
+import type { PublicMenu } from "@/lib/menu/menu-data";
+import { getPublicMenu } from "@/lib/public-menu";
+
+import { MenuView } from "./menu-view";
 import { DesktopAside, PanelScreen, PhoneScreen, type PanelTile } from "./phone-screen";
 import { StatusScreen } from "./status-screens";
 
@@ -33,7 +37,12 @@ export async function ScreenRoute({
   if (data.status === "moved") {
     permanentRedirect(`/p/${data.slug}` + (tileId ? `/i/${tileId}` : ""));
   }
-  return renderScreen(data, { tileId, query, basePath: data.status === "ok" ? `/p/${data.profile.slug}` : "" });
+  return renderScreen(data, {
+    tileId,
+    query,
+    basePath: data.status === "ok" ? `/p/${data.profile.slug}` : "",
+    loadMenu: data.status === "ok" ? (tile) => getPublicMenu(data.profile.slug, tile) : undefined,
+  });
 }
 
 /**
@@ -42,7 +51,18 @@ export async function ScreenRoute({
  */
 export async function renderScreen(
   data: PublicScreen,
-  { tileId, query, basePath }: { tileId?: string; query: SearchParams; basePath: string },
+  {
+    tileId,
+    query,
+    basePath,
+    loadMenu,
+  }: {
+    tileId?: string;
+    query: SearchParams;
+    basePath: string;
+    /** Menù di un'icona menu (T4): pubblico o anteprima dell'editor. */
+    loadMenu?: (tileId: string) => Promise<PublicMenu | null>;
+  },
 ) {
   const [cookieStore, headerList] = await Promise.all([cookies(), headers()]);
 
@@ -70,9 +90,14 @@ export async function renderScreen(
   if (tileId) {
     const tile = data.tiles.find(
       (candidate): candidate is PanelTile =>
-        candidate.id === tileId && (candidate.action.kind === "panel" || candidate.action.kind === "wifi"),
+        candidate.id === tileId &&
+        (candidate.action.kind === "panel" || candidate.action.kind === "wifi" || candidate.action.kind === "menu"),
     );
     if (!tile) return <StatusScreen kind="not_found" locale={locale} t={t} />;
+    if (tile.action.kind === "menu") {
+      const menu = loadMenu ? await loadMenu(tile.id) : null;
+      return <PanelScreen {...ctx} tile={tile} body={<MenuView menu={menu} ctx={ctx} tileId={tile.id} />} />;
+    }
     return <PanelScreen {...ctx} tile={tile} />;
   }
 
