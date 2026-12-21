@@ -17,6 +17,7 @@ export default defineConfig({
     {
       // Telefono largo 360 px: la misura di riferimento della specifica.
       name: "telefono-360",
+      testIgnore: /desktop\.spec\.ts/,
       use: {
         browserName: "chromium",
         viewport: { width: 360, height: 740 },
@@ -24,6 +25,12 @@ export default defineConfig({
         isMobile: true,
         hasTouch: true,
       },
+    },
+    {
+      // Computer: editor largo e schermata pubblica in versione A (docs/PIANO-WEB.md).
+      name: "pc-1280",
+      testMatch: /desktop\.spec\.ts/,
+      use: { browserName: "chromium", viewport: { width: 1280, height: 800 } },
     },
   ],
   // Con E2E_BASE_URL si provano anche le anteprime pubblicate, senza server locale.

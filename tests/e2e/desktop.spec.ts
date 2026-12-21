@@ -1,0 +1,90 @@
+import { randomUUID } from "node:crypto";
+
+import { expect, test } from "@playwright/test";
+
+import { login, newInviteCode, noHorizontalScroll } from "./editor-helpers";
+
+// Editor largo e schermata da PC (docs/PIANO-WEB.md), su uno schermo da 1280 px.
+
+test.describe("editor largo: anteprima dal vivo", () => {
+  test.skip(!!process.env.E2E_BASE_URL, "Solo con il Supabase locale");
+
+  test("il telefono a destra cambia mentre si scrive, prima di salvare", async ({ page }) => {
+    test.setTimeout(120_000);
+    const run = randomUUID().slice(0, 8);
+    await page.context().addCookies([{ name: "dt_lang", value: "it", url: "http://localhost" }]);
+    await login(page, `pc-${run}@test.donkeytap.local`, await newInviteCode());
+    await expect(page).toHaveURL(/\/app\/benvenuto/);
+    await page.getByTestId("welcome-name").fill(`Comune ${run}`);
+    await page.getByTestId("welcome-contract").check();
+    await page.getByTestId("welcome-form").locator("button[type=submit]").click();
+    await expect(page).toHaveURL(/\/app\/nuova/);
+    await page.getByTestId("template-restaurant").check();
+    await page.getByTestId("page-name").fill(`Trattoria ${run}`);
+    await page.getByTestId("page-slug").fill(`pc-${run}`);
+    await page.getByTestId("new-page-form").locator("button[type=submit]").click();
+    await expect(page).toHaveURL(/\/app\/p\/[0-9a-f-]{36}$/);
+    const profileUrl = new URL(page.url()).pathname;
+
+    const phone = page.getByTestId("live-phone");
+    await expect(phone).toBeVisible();
+    await expect(phone.getByTestId("profile-name")).toHaveText(`Trattoria ${run}`);
+    await noHorizontalScroll(page);
+
+    // Dati: il nome cambia nel telefono a ogni lettera, senza salvare.
+    await page.goto(`${profileUrl}/dati`);
+    await page.getByTestId("details-name").fill(`Osteria ${run}`);
+    await expect(phone.getByTestId("profile-name")).toHaveText(`Osteria ${run}`);
+
+    // Aspetto: lo sfondo scelto appare subito.
+    await page.goto(`${profileUrl}/aspetto`);
+    const choice = page.locator("[data-testid^=bg-]:not(:checked)").first();
+    const key = (await choice.getAttribute("data-testid"))!.slice(3);
+    await choice.locator("..").click();
+    await expect(phone.getByTestId("wall").locator("img")).toHaveAttribute("src", new RegExp(`/sfondi/${key}\\.`));
+
+    // Icona nuova: compare nel telefono mentre si scrive il nome.
+    await page.goto(`${profileUrl}/icone/nuova/phone`);
+    await page.getByTestId("tile-label").fill("Centralino");
+    await page.getByTestId("tile-value").fill("+39 030 123 4567");
+    await expect(phone.getByRole("link", { name: "Centralino" })).toBeVisible();
+
+    // Scheda: il telefono la mostra aperta, con i pulsanti.
+    await page.goto(`${profileUrl}/icone/nuova/panel`);
+    await page.getByTestId("tile-label").fill("Numeri utili");
+    await page.getByTestId("tile-body").fill("Uffici del Comune");
+    await page.locator("input[name=button_label_1]").fill("Emergenze");
+    await page.locator("input[name=button_href_1]").fill("tel:112");
+    await expect(phone.getByTestId("panel-buttons").getByRole("link", { name: "Emergenze" })).toHaveAttribute("href", "tel:112");
+    await noHorizontalScroll(page);
+
+    // Nell'anteprima a tutta pagina il telefono laterale non c'è.
+    await page.goto(`${profileUrl}/anteprima`);
+    await expect(page.getByTestId("preview-banner")).toBeVisible();
+    await expect(page.getByTestId("live-phone")).toHaveCount(0);
+  });
+});
+
+test.describe("schermata pubblica da PC (versione A)", () => {
+  test("sfondo sfocato, telefono al centro e QR per aprirla sul telefono", async ({ page }) => {
+    await page.goto("/p/trattoria-del-molo?lang=it");
+    await expect(page.getByTestId("profile-name")).toBeVisible();
+    await expect(page.getByTestId("desktop-backdrop")).toBeVisible();
+    const card = page.getByTestId("desktop-qr");
+    await expect(card).toBeVisible();
+    await expect(card).toContainText("Aprila sul telefono");
+    await expect(card.locator("svg")).toBeVisible();
+    await expect(card).toContainText("/p/trattoria-del-molo");
+    await noHorizontalScroll(page);
+
+    // Il riquadro sta accanto al telefono, senza coprirlo.
+    const phone = await page.locator(".dt-phone").boundingBox();
+    const qr = await card.boundingBox();
+    expect(qr!.x).toBeGreaterThan(phone!.x + phone!.width);
+
+    // Su un telefono il riquadro non c'è.
+    await page.setViewportSize({ width: 360, height: 740 });
+    await expect(card).toBeHidden();
+    await expect(page.getByTestId("desktop-backdrop")).toBeHidden();
+  });
+});

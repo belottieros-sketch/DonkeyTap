@@ -31,7 +31,9 @@
     "savePhoneHint": "Just the contact, no account",
     "saveApp": "Save everything in DonkeyTap",
     "saveAppHint": "In your address book, to find it later · free sign-up",
-    "saveAppSoon": "Coming soon"
+    "saveAppSoon": "Coming soon",
+    "openOnPhone": "Open it on your phone",
+    "openOnPhoneHint": "Scan the code with your phone camera."
   },
   "status": {
     "loading": "Loading…",
@@ -283,6 +285,10 @@
     },
     "contract": {
       "version": "Version {version}"
+    },
+    "live": {
+      "title": "Live preview",
+      "hint": "Changes show here as you type. Save to keep them."
     }
   }
 }

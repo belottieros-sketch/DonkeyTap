@@ -17,8 +17,12 @@ const loaders: Record<Locale, () => Promise<{ default: Messages }>> = {
  * Traduttore dei testi dell'interfaccia per una lingua. I testi stanno in
  * messages/{lingua}.json; lo spagnolo è il riferimento per le chiavi.
  */
+export async function loadMessages(locale: Locale): Promise<Messages> {
+  return (await loaders[locale]()).default;
+}
+
 export async function getTranslator(locale: Locale) {
-  const messages = (await loaders[locale]()).default;
+  const messages = await loadMessages(locale);
   return createTranslator({ locale, messages });
 }
 

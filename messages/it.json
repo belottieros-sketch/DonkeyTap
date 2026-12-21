@@ -31,7 +31,9 @@
     "savePhoneHint": "Solo il contatto, senza account",
     "saveApp": "Salva tutto in DonkeyTap",
     "saveAppHint": "Nella tua rubrica, per ritrovarlo più tardi · registrazione gratuita",
-    "saveAppSoon": "In arrivo"
+    "saveAppSoon": "In arrivo",
+    "openOnPhone": "Aprila sul telefono",
+    "openOnPhoneHint": "Inquadra il codice con la fotocamera del telefono."
   },
   "status": {
     "loading": "Caricamento…",
@@ -283,6 +285,10 @@
     },
     "contract": {
       "version": "Versione {version}"
+    },
+    "live": {
+      "title": "Anteprima dal vivo",
+      "hint": "Le modifiche si vedono qui mentre scrivi. Salva per tenerle."
     }
   }
 }

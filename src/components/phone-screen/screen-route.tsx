@@ -5,8 +5,11 @@ import { permanentRedirect } from "next/navigation";
 import { LOCALE_COOKIE, localized, pickLocale } from "@/lib/i18n/config";
 import { getTranslator } from "@/lib/i18n/translator";
 import { getPublicScreen, type PublicScreen } from "@/lib/public-screen";
+import { publicEnv } from "@/lib/env";
+import QRCode from "qrcode";
 
-import { PanelScreen, PhoneScreen, type PanelTile } from "./phone-screen";
+import { renderOpening } from "./opening-status";
+import { DesktopAside, PanelScreen, PhoneScreen, type PanelTile } from "./phone-screen";
 import { StatusScreen } from "./status-screens";
 
 type RouteParams = { slug: string; tile?: string };
@@ -61,6 +64,7 @@ export async function renderScreen(
     t,
     basePath,
     query: query.lang === locale ? `?lang=${locale}` : "",
+    renderOpening,
   };
 
   if (tileId) {
@@ -72,6 +76,17 @@ export async function renderScreen(
     return <PanelScreen {...ctx} tile={tile} />;
   }
 
+  // Schermata pubblica (non l'anteprima dell'editor): QR per aprirla sul telefono da un computer.
+  if (basePath.startsWith("/p/")) {
+    // Lo stesso indirizzo che il visitatore sta guardando (fino al dominio definitivo, T3).
+    const host = headerList.get("host");
+    const origin = host && /^[a-z0-9.-]+(:\d+)?$/i.test(host)
+      ? `${headerList.get("x-forwarded-proto") === "http" || host.startsWith("localhost") ? "http" : "https"}://${host}`
+      : publicEnv().NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+    const url = `${origin}/p/${data.profile.slug}`;
+    const qrSvg = await QRCode.toString(url, { type: "svg", margin: 1, errorCorrectionLevel: "M" });
+    return <PhoneScreen {...ctx} aside={<DesktopAside ctx={ctx} qrSvg={qrSvg} url={url} />} />;
+  }
   return <PhoneScreen {...ctx} />;
 }
 

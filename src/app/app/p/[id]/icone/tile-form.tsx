@@ -1,4 +1,5 @@
 import { ActionForm } from "@/components/editor/action-form";
+import { DraftSourceArea } from "@/components/editor/live/live-context";
 import { TILE_ICONS, TileGradients, TileIcon } from "@/components/phone-screen/tile-icon";
 import type { EditorProfile } from "@/lib/editor/context";
 import type { TileKind } from "@/lib/editor/tiles";
@@ -44,6 +45,7 @@ export function TileForm({
   const showIconPicker = kind !== "service" && kind !== "whatsapp";
 
   return (
+    <DraftSourceArea source={{ mode: "tile", kind, tileId }}>
     <ActionForm
       action={saveTile.bind(null, profile.id, tileId, kind)}
       submitLabel={t("editor.save")}
@@ -188,5 +190,6 @@ export function TileForm({
         </label>
       ) : null}
     </ActionForm>
+    </DraftSourceArea>
   );
 }

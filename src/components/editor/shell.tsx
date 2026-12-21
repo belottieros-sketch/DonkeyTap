@@ -6,7 +6,7 @@ export function EditorShell({ children, nav }: { children: ReactNode; nav?: Reac
   return (
     <div className="min-h-dvh bg-surface">
       <header className="sticky top-0 z-10 border-b border-line bg-background/95 backdrop-blur">
-        <div className="mx-auto flex min-h-14 w-full max-w-[34rem] items-center justify-between gap-3 px-4">
+        <div className="mx-auto flex min-h-14 w-full max-w-[34rem] items-center justify-between gap-3 px-4 lg:max-w-[70rem] lg:px-6">
           <Link href="/app" className="flex min-h-11 items-center" aria-label="DonkeyTap">
             {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG statico */}
             <img src="/brand/donkeytap.svg" alt="DonkeyTap" className="h-7 w-auto dark:hidden" />

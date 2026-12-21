@@ -1005,3 +1005,130 @@ textarea.ed-input {
 .ed-button-row:has(> input:first-child:placeholder-shown) ~ .ed-button-row:has(> input:first-child:placeholder-shown) {
   display: none;
 }
+
+/* ---------------------------------------------------------------------------
+ * Editor su schermi larghi (docs/PIANO-WEB.md). Da 1024 px: pagine un po' più
+ * larghe e, nelle pagine di un profilo, il telefono dell'anteprima dal vivo a
+ * destra. Sotto i 1024 px il telefono non c'è: resta il link Anteprima.
+ * ------------------------------------------------------------------------- */
+
+.ed-live-aside {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .ed-page {
+    max-width: 40rem;
+  }
+
+  .ed-live:has(.ed-live-aside) {
+    display: grid;
+    grid-template-columns: minmax(0, 40rem) 24rem;
+    justify-content: center;
+    gap: 2.5rem;
+    padding-inline: 1.5rem;
+  }
+
+  .ed-live:has(.ed-live-aside) .ed-page {
+    margin-inline: 0;
+  }
+
+  .ed-live-aside {
+    position: sticky;
+    top: 4.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-self: start;
+    padding-top: 1rem;
+  }
+
+  /* Cornice neutra (niente cornici di marca): rettangolo arrotondato scuro. */
+  .ed-live-frame {
+    position: relative;
+    /* Contenitore delle parti "fixed" della schermata (sfondo, barra, avvisi). */
+    transform: translateZ(0);
+    overflow: hidden;
+    width: 24rem;
+    height: min(48rem, calc(100dvh - 9rem));
+    margin-top: 0.5rem;
+    border: 0.5rem solid #1b1d21;
+    border-radius: 2.25rem;
+    background: #1b1d21;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.18);
+  }
+
+  .ed-live-scroll {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .ed-live-scroll .dt-screen {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .ed-live-scroll .dt-phone {
+    flex: 1 0 auto;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .ed-live-scroll .dt-phone {
+    box-shadow: none;
+  }
+}
+
+/* Schermata pubblica su un computer, versione A (docs/PIANO-WEB.md). */
+.dt-backdrop,
+.dt-desktop-card {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .dt-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    display: block;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--dt-accent), color-mix(in srgb, var(--dt-accent) 45%, #000));
+  }
+
+  .dt-backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(28px) saturate(1.1) brightness(0.85);
+    transform: scale(1.12);
+  }
+
+  .dt-desktop-card {
+    position: fixed;
+    top: 50%;
+    left: calc(50% + 14rem + 2.5rem);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 15rem;
+    padding: 1.25rem;
+    border-radius: 1.5rem;
+    background: #ffffff;
+    color: #16181d;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.25);
+    transform: translateY(-50%);
+  }
+
+  .dt-desktop-qr svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}

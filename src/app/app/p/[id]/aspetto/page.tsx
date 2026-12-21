@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { ActionForm } from "@/components/editor/action-form";
+import { DraftSourceArea } from "@/components/editor/live/live-context";
 import { editorTranslator, requireProfile, textIn } from "@/lib/editor/context";
 
 import { saveLook } from "../../../actions";
@@ -31,6 +32,7 @@ async function Look({ params }: { params: PageProps<"/app/p/[id]/aspetto">["para
         ← {textIn(profile.name, profile.defaultLanguage)}
       </Link>
       <h1 className="text-2xl font-bold">{t("editor.hub.look")}</h1>
+      <DraftSourceArea source={{ mode: "look" }}>
       <ActionForm action={saveLook.bind(null, profile.id)} submitLabel={t("editor.save")} pendingLabel={t("editor.saving")} testId="look-form">
         <fieldset className="ed-card">
           <legend className="sr-only">{t("editor.look.background")}</legend>
@@ -82,6 +84,7 @@ async function Look({ params }: { params: PageProps<"/app/p/[id]/aspetto">["para
           </label>
         </fieldset>
       </ActionForm>
+      </DraftSourceArea>
     </div>
   );
 }

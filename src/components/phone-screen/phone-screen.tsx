@@ -1,12 +1,11 @@
 import { ArrowLeft, BadgeCheck, Clock, Copy, Megaphone } from "lucide-react";
-import { io } from "next/cache";
 import Link from "next/link";
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { openingState } from "@/lib/hours";
 import { localized, type Locale, type LocalizedText } from "@/lib/i18n/config";
 import type { Translator } from "@/lib/i18n/translator";
-import { logoUrl, type PublicProfile, type PublicScreen, type PublicTile } from "@/lib/public-screen";
+import { logoUrl, type PublicProfile, type PublicScreen, type PublicTile } from "@/lib/screen-data";
 import { paginate } from "@/lib/screen/pages";
 import { screenThemeCss } from "@/lib/theme/screen-theme";
 
@@ -20,9 +19,16 @@ import { TileGradients, TileIcon } from "./tile-icon";
  * sono a colori su piastrella bianca; di notte piastrelle e vetro sono scuri.
  */
 
-type OkScreen = Extract<PublicScreen, { status: "ok" }>;
+/*
+ * Componente "isomorfo": nessuna API solo server, così l'anteprima dal vivo
+ * dell'editor lo usa anche nel browser (live-phone.tsx). Le parti che
+ * dipendono dal server arrivano da fuori: `renderOpening` (ora corrente letta
+ * a ogni richiesta) e `aside` (QR della pagina da PC).
+ */
 
-type Ctx = {
+export type OkScreen = Extract<PublicScreen, { status: "ok" }>;
+
+export type Ctx = {
   data: OkScreen;
   locale: Locale;
   t: Translator;
@@ -30,6 +36,10 @@ type Ctx = {
   basePath: string;
   /** "?lang=xx" se la lingua è stata scelta nell'indirizzo: resta nei link interni. */
   query: string;
+  /** Stato aperto/chiuso; senza, si calcola subito (anteprima nel browser). */
+  renderOpening?: (ctx: Ctx) => ReactNode;
+  /** Pannello accanto al telefono sugli schermi larghi (schermata pubblica). */
+  aside?: ReactNode;
 };
 
 /** Testo per lingua con l'attributo lang corretto se si ricade su un'altra lingua. */
@@ -102,9 +112,8 @@ function initials(name: string): string {
   return (words.length > 1 ? `${words[0]?.[0] ?? ""}${words[1]?.[0] ?? ""}` : (words[0] ?? "?").slice(0, 2)).toUpperCase();
 }
 
-async function OpeningStatus({ ctx }: { ctx: Ctx }) {
-  // L'ora corrente va letta a ogni richiesta, mai nella parte prerenderizzata.
-  await io();
+/** Stato aperto/chiuso adesso. Sul server va reso dopo io() (opening-status.tsx). */
+export function OpeningStatus({ ctx }: { ctx: Ctx }) {
   const { profile } = ctx.data;
   const state = openingState(profile.openingHours, profile.timezone);
   if (!state) return null;
@@ -166,11 +175,7 @@ function Widget({ ctx }: { ctx: Ctx }) {
             </Link>
           </p>
         ) : null}
-        {profile.openingHours ? (
-          <Suspense fallback={<p className="h-5" />}>
-            <OpeningStatus ctx={ctx} />
-          </Suspense>
-        ) : null}
+        {profile.openingHours ? (ctx.renderOpening ? ctx.renderOpening(ctx) : <OpeningStatus ctx={ctx} />) : null}
       </div>
     </header>
   );
@@ -454,6 +459,33 @@ function TopBar({ ctx }: { ctx: Ctx }) {
   );
 }
 
+/**
+ * Schermata pubblica su un computer (versione A, docs/PIANO-WEB.md): sfondo
+ * sfocato a tutto schermo e, accanto al telefono, il QR per aprirla sul
+ * telefono. Sotto i 1024 px non si vede. Il QR porta a /p/{slug}: non è il
+ * QR permanente da stampare (T3).
+ */
+export function DesktopAside({ ctx, qrSvg, url }: { ctx: Ctx; qrSvg: string; url: string }) {
+  const wall = ctx.data.profile.background;
+  return (
+    <>
+      <div aria-hidden="true" className="dt-backdrop" data-testid="desktop-backdrop">
+        {wall ? (
+          // eslint-disable-next-line @next/next/no-img-element -- stessa immagine dello sfondo, già ridotta
+          <img src={wall.image} alt="" decoding="async" />
+        ) : null}
+      </div>
+      <aside className="dt-desktop-card" data-testid="desktop-qr">
+        <p className="text-lg font-bold leading-tight">{ctx.t("screen.openOnPhone")}</p>
+        {/* SVG generato sul server dalla libreria qrcode, da un indirizzo nostro. */}
+        <div className="dt-desktop-qr" role="img" aria-label={url} dangerouslySetInnerHTML={{ __html: qrSvg }} />
+        <p className="text-sm leading-snug">{ctx.t("screen.openOnPhoneHint")}</p>
+        <p className="text-xs font-semibold opacity-70 [overflow-wrap:anywhere]">{url.replace(/^https?:\/\//, "")}</p>
+      </aside>
+    </>
+  );
+}
+
 export function PhoneScreen(ctx: Ctx) {
   const { profile } = ctx.data;
   return (
@@ -466,6 +498,7 @@ export function PhoneScreen(ctx: Ctx) {
         <Pages ctx={ctx} />
       </main>
       <ActionBar ctx={ctx} />
+      {ctx.aside}
     </ThemedFrame>
   );
 }

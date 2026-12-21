@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { ActionForm } from "@/components/editor/action-form";
+import { DraftSourceArea } from "@/components/editor/live/live-context";
 import { editorTranslator, requireProfile, textIn } from "@/lib/editor/context";
 import { publicEnv } from "@/lib/env";
 import { LOCALE_NAMES } from "@/lib/i18n/config";
@@ -59,6 +60,7 @@ async function Details({ params }: { params: PageProps<"/app/p/[id]/dati">["para
 
       <section className="ed-card">
         <p className="ed-hint">{t("editor.details.languageNote", { language: LOCALE_NAMES[lang] })}</p>
+        <DraftSourceArea source={{ mode: "details" }}>
         <ActionForm action={saveDetails.bind(null, profile.id)} submitLabel={t("editor.save")} pendingLabel={t("editor.saving")} testId="details-form">
           <label className="ed-field">
             {t("editor.details.name")}
@@ -96,6 +98,7 @@ async function Details({ params }: { params: PageProps<"/app/p/[id]/dati">["para
             </label>
           ) : null}
         </ActionForm>
+        </DraftSourceArea>
       </section>
     </div>
   );
