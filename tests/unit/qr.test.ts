@@ -68,7 +68,7 @@ describe("conteggio dei tocchi (R5)", () => {
 
   it("dà il tipo giusto a ogni icona", () => {
     const tile = (t: Partial<PublicTile>) => ({ contactKind: null, ...t }) as PublicTile;
-    expect(eventKindOf(tile({ action: { kind: "panel", body: "", buttons: [] } } as Partial<PublicTile>))).toBe("panel");
+    expect(eventKindOf(tile({ action: { kind: "panel", body: "", blocks: [], buttons: [] } } as Partial<PublicTile>))).toBe("panel");
     expect(eventKindOf(tile({ action: { kind: "wifi" } } as unknown as Partial<PublicTile>))).toBe("panel");
     expect(eventKindOf(tile({ contactKind: "phone", action: { kind: "external", href: "tel:+34" } } as Partial<PublicTile>))).toBe("call");
     expect(eventKindOf(tile({ contactKind: "whatsapp", action: { kind: "external", href: "x" } } as Partial<PublicTile>))).toBe("whatsapp");

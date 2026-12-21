@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Locale, LocalizedText } from "@/lib/i18n/config";
 import { isLocale } from "@/lib/i18n/config";
 import type { OpeningHours } from "@/lib/hours";
+import type { Block } from "@/lib/tiles/blocks";
 import { publicEnv } from "@/lib/env";
 import type { TileShape } from "@/lib/theme/screen-theme";
 import { contactHref, isAllowedHref, isTileType, tileConfigSchemas, type TileConfig } from "@/lib/tiles/links";
@@ -107,7 +108,7 @@ const responseSchema = z.discriminatedUnion("status", [
 /** Azione di un'icona, già risolta in un indirizzo ammesso. */
 export type TileAction =
   | { kind: "external"; href: string }
-  | { kind: "panel"; body: LocalizedText; buttons: PanelButton[] }
+  | { kind: "panel"; body: LocalizedText; blocks: Block[]; buttons: PanelButton[] }
   | { kind: "wifi"; ssid: string; password: string; security: "WPA" | "WEP" | "nopass" }
   | { kind: "file"; href: string }
   /** T4: menù con sezioni, piatti e allergeni; i dati li legge la scheda. */
@@ -212,9 +213,10 @@ export function toPublicTile(raw: z.infer<typeof rawTile>): PublicTile | null {
     case "panel": {
       const config = tileConfigSchemas.panel.safeParse(raw.config);
       if (!config.success) return null;
-      const body = localizedText.parse(config.data.body);
+      const body = localizedText.parse(config.data.body ?? {});
+      const blocks = config.data.blocks ?? [];
       const buttons = (config.data.buttons ?? []).map((b) => ({ label: localizedText.parse(b.label), href: b.href }));
-      return { ...base, type: "panel", contactKind: null, inActionBar: false, action: { kind: "panel", body, buttons } };
+      return { ...base, type: "panel", contactKind: null, inActionBar: false, action: { kind: "panel", body, blocks, buttons } };
     }
     case "wifi": {
       const config = tileConfigSchemas.wifi.safeParse(raw.config);
