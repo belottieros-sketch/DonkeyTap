@@ -56,3 +56,7 @@ Piano approvato da Eros il 2026-12-21. Ramo `t3-qr`, in `main` solo dopo la sua 
 4. Inquadra il QR mostrato nella pagina con un altro telefono: si apre la schermata. Ricarica la pagina QR: "1 scansione".
 5. **Cambia destinazione** → una scheda (es. Orari) → Salva. Inquadra di nuovo lo stesso QR: ora si apre la scheda.
 6. Crea un QR "Volantino prova", spegnilo e inquadralo: apre la schermata.
+
+## Chiusura
+
+Chiusa il 2026-12-21: Eros ha inquadrato dal telefono il QR principale (`donkeytap.vercel.app/q/…`), ha cambiato la destinazione e lo stesso QR ha aperto quella nuova.
