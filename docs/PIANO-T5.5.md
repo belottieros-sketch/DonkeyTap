@@ -7,7 +7,7 @@
 - **W1 e W2 subito** (nella specifica erano in Fase 2): tasto Installa su Android, passaggi illustrati su iPhone. Le notifiche (W3) restano in Fase 2.
 - **Senza connessione:** rubrica e pagine già viste (service worker scritto a mano), mai codici, password o PIN.
 - **Email:** si spediscono da **donkeylab.es** finché il dominio definitivo non è collegato. Il passaggio richiede solo i DNS del dominio nuovo su Resend e il mittente in Supabase.
-- **Icona dell'app:** per ora la testa dell'asino del logo (segnaposto). Eros manda la sua icona quadrata "tap"; si sostituisce con `npm run app:icons`.
+- **Icona dell'app:** l'icona "Digital Tap" di Eros (D e L con l'asino), scelta il 2026-12-21 tra le due che ha mandato; originali in `assets/brand-originals/icona-*.svg`, PNG con `npm run app:icons`.
 
 ## Cosa c'è
 

@@ -272,7 +272,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Accesso | `/entra`: codice via email senza invito (`guest=1` nelle azioni di `/accedi`); Google e Apple solo se elencati in `AUTH_PROVIDERS` (facoltativa, oggi vuota), ritorno da `/auth/callback`. Per creare pagine resta obbligatorio il codice d'invito |
 | Rubrica | `/rubrica` (`saved_profiles`, `get_address_book`; dati in `src/lib/address-book.ts`); il Salva della schermata porta a `/rubrica?salva={slug}`, che chiede conferma |
 | Account | `/account`: dati in JSON (`/account/dati`, `export_my_data`), cancellazione (`delete_my_account`, non per chi è in un'organizzazione), uscita |
-| Web app | `src/app/manifest.ts` (apre `/rubrica`), icone in `public/icons/` da `npm run app:icons` (segnaposto finché non arriva l'icona di Eros), `src/components/guest/` (`AppRuntime` nel layout, `InstallPrompt`) |
+| Web app | `src/app/manifest.ts` (apre `/rubrica`), icone in `public/icons/` da `npm run app:icons` (icona "Digital Tap" di Eros, `assets/brand-originals/icona-digital-tap.svg`), `src/components/guest/` (`AppRuntime` nel layout, `InstallPrompt`) |
 | Senza rete | `public/sw.js` scritto a mano: rubrica e schermate `/p/…` viste (prima la rete), file statici; mai editor, accesso, account, API e `/q`. Pagina `/offline` |
 | Numeri (W4) | `events.kind = save_account` per pagina; installazioni in `app_stats` (`/api/app`) |
 
