@@ -48,6 +48,7 @@ npm run e2e          # Playwright su telefono 360 px e su PC 1280 px (compila e 
 npm run check        # tutto quanto sopra in sequenza
 npm run db:reset     # ricrea il database locale dalle migrazioni
 npm run brand:icons  # rigenera i loghi dei servizi in public/brand/
+npm run app:icons    # rigenera le icone della web app in public/icons/
 ```
 
 - Migrazioni in `supabase/migrations/`, una per modifica, mai riscritte dopo il push.
@@ -179,7 +180,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Indirizzo pubblico | https://donkeytap.vercel.app (`/api/health` per il monitoraggio) |
 | Vercel | team DonkeyLab, progetto `donkeytap`, piano Hobby, pubblica il ramo `main`; Vercel Authentication attiva sulle anteprime |
 | Supabase | organizzazione DonkeyLab, progetto `donkeytap-prova`, Central EU (Frankfurt), piano Free |
-| Variabili su Vercel | le 4 di `.env.example`, tipo Config, per Production e Preview |
+| Variabili su Vercel | le 4 obbligatorie di `.env.example`, tipo Config, per Production e Preview; `AUTH_PROVIDERS` facoltativa (T5.5) |
 
 - Migrazioni e dati di esempio arrivano sul Supabase di prova con `.github/workflows/db-deploy.yml`: parte quando la CI di `main` è verde ed esegue `supabase db push`, poi ricarica sempre `supabase/seed.sql` con `psql` (la CLI non riesegue un seed modificato; il seed cancella e ricrea solo l'organizzazione degli esempi) (si avvia anche a mano da Actions → Migrazioni Supabase → Run workflow). I server di GitHub non hanno IPv6, quindi si passa dal pooler di sessione IPv4 (`aws-0-eu-central-1.pooler.supabase.com:5432`) con utente `postgres.{ref}` e la password del database. Segreti: `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF` e `SUPABASE_ACCESS_TOKEN` (oggi non usato dai comandi). La migrazione di T0, eseguita a mano, viene registrata come applicata. Il token `GitHub DonkeyTap` vale solo per il progetto `donkeytap-prova` (Database in scrittura; Database config e Project settings in lettura) e **scade il 2027-12-17**: prima di allora va creato un token nuovo con gli stessi permessi e sostituito su GitHub.
 - `NEXT_PUBLIC_SITE_URL` e `QR_BASE_URL` puntano dal 2026-12-21 a `https://donkeytap.vercel.app` (Production e Preview); quando il dominio definitivo è collegato vanno cambiate di nuovo, seguite da una nuova pubblicazione (le variabili valgono solo dal deploy successivo).
@@ -264,6 +265,20 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 - Le schede con password o codici hanno sempre `noindex` e non entrano mai nel file contatto.
 
+### Ospite: accesso, rubrica e web app (T5.5, U1, W1, W2, `docs/PIANO-T5.5.md`, ramo `t55-rubrica`)
+
+| Cosa | Dove |
+| --- | --- |
+| Accesso | `/entra`: codice via email senza invito (`guest=1` nelle azioni di `/accedi`); Google e Apple solo se elencati in `AUTH_PROVIDERS` (facoltativa, oggi vuota), ritorno da `/auth/callback`. Per creare pagine resta obbligatorio il codice d'invito |
+| Rubrica | `/rubrica` (`saved_profiles`, `get_address_book`; dati in `src/lib/address-book.ts`); il Salva della schermata porta a `/rubrica?salva={slug}`, che chiede conferma |
+| Account | `/account`: dati in JSON (`/account/dati`, `export_my_data`), cancellazione (`delete_my_account`, non per chi è in un'organizzazione), uscita |
+| Web app | `src/app/manifest.ts` (apre `/rubrica`), icone in `public/icons/` da `npm run app:icons` (segnaposto finché non arriva l'icona di Eros), `src/components/guest/` (`AppRuntime` nel layout, `InstallPrompt`) |
+| Senza rete | `public/sw.js` scritto a mano: rubrica e schermate `/p/…` viste (prima la rete), file statici; mai editor, accesso, account, API e `/q`. Pagina `/offline` |
+| Numeri (W4) | `events.kind = save_account` per pagina; installazioni in `app_stats` (`/api/app`) |
+
+- Le pagine dell'ospite usano la lingua del visitatore (`src/lib/guest.ts`), non quella dell'editor.
+- `safeNext` in `src/lib/guest.ts` decide dove si può tornare dopo l'accesso: solo `/app…`, `/rubrica`, `/account`.
+
 ### Schermata pubblica (T1)
 
 | Cosa | Dove |
@@ -281,7 +296,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - Lingua del visitatore: `?lang=xx`, poi cookie tecnico `dt_lang`, poi browser, poi lingua predefinita del profilo.
 - Lingua dell'editor: cookie `dt_ui` (scelta in Organizzazione), poi lingua del telefono; non segue mai `dt_lang` delle pagine pubbliche (dal 2026-12-21).
 - La barra in basso la sceglie il titolare: al massimo 4 azioni tra i contatti segnati (`tiles.in_action_bar`), Salva e Condividi (`profiles.bar_save`, `bar_share`, di partenza accesi); il limite lo controlla il database.
-- Salva (anticipo di T5): scheda con "Salva nel telefono" (file contatto da `/p/{slug}/contatto`, `src/lib/vcard.ts`, mai codici Wi-Fi o testi delle schede) e "Salva tutto in DonkeyTap" (in arrivo con T5.5).
+- Salva (anticipo di T5): scheda con "Salva nel telefono" (file contatto da `/p/{slug}/contatto`, `src/lib/vcard.ts`, mai codici Wi-Fi o testi delle schede) e "Salva tutto in DonkeyTap" (rubrica, T5.5).
 - Icona Wi-Fi (C4, tipo `wifi`): rete, password e protezione; la scheda ha "Copia la password" e i passaggi. Le schede (`panel`) possono avere fino a 12 pulsanti (https, tel, mailto o `/p/{slug}`; `tel` anche con numeri brevi come 112; dal 2026-12-21, per i Comuni: un pulsante per ufficio). Un'icona `link` può aprire una schermata DonkeyTap (`/p/{slug}`, stessa finestra): così la vetrina apre le pagine delle case.
 - Vetrina (G1, primo pezzo): `profiles.showcase_profile_id` (stessa organizzazione); il riquadro della casa mostra "di {vetrina}" e porta lì.
 - Icone nostre: elenco e gradienti in `src/components/phone-screen/tile-icon.tsx`. Un'icona con `tiles.service` mostra il logo del servizio.

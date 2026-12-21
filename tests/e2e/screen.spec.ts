@@ -401,7 +401,7 @@ test.describe("T1.5: Wi-Fi (C4), Salva e barra scelta dal titolare", () => {
     await bar.getByTestId("action-save").click();
     const sheet = page.getByTestId("save-sheet");
     await expect(sheet.getByRole("heading")).toContainText("Salva");
-    await expect(sheet.getByTestId("save-app")).toContainText("In arrivo");
+    await expect(sheet.getByTestId("save-app")).toHaveAttribute("href", "/rubrica?salva=trattoria-del-molo");
     const [download] = await Promise.all([page.waitForEvent("download"), sheet.getByTestId("save-phone").click()]);
     expect(download.suggestedFilename()).toBe("trattoria-del-molo.vcf");
     const card = await (await page.request.get("/p/casa-atlantico/contatto")).text();

@@ -96,14 +96,14 @@ In Fase 1 e 2 chi vuole salvare non scarica un'app dagli store: usa la rubrica d
 
 I Comuni hanno un percorso commerciale più lungo. Se un Comune accetta prima, la sua pagina si può anticipare perché usa gli stessi blocchi.
 
-### Web app installabile (da valutare durante lo sviluppo)
+### Web app installabile (W1 e W2 anticipati in T5.5, decisione di Eros del 2026-12-21)
 
 Si aggiunge dal sito alla schermata Home con la propria icona, senza passare dagli store.
 
 | Codice | Fase | Requisito |
 | --- | --- | --- |
-| W1 | 2 | Android: tasto **Installa** nella pagina, dove il browser lo consente |
-| W2 | 2 | iPhone: un tasto non può installare da solo; mostrare i passaggi Condividi, poi Aggiungi alla schermata Home |
+| W1 | 1 | Android: tasto **Installa** nella pagina, dove il browser lo consente |
+| W2 | 1 | iPhone: un tasto non può installare da solo; mostrare i passaggi Condividi, poi Aggiungi alla schermata Home |
 | W3 | 2 | Notifiche web facoltative, chieste solo dopo un tocco dell'utente |
 | W4 | 2 | Misurare quanti salvano, quanti installano e quanti attivano avvisi |
 
