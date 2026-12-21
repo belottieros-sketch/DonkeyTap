@@ -225,6 +225,18 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - Finché `QR_BASE_URL` non è il dominio definitivo (`isFinalQrBase`), ogni file porta "PROVA – non stampare" e il nome inizia con `PROVA-`.
 - I QR degli esempi e delle demo cambiano a ogni ricarica del seed: non stamparli.
 
+### Menù con allergeni (T4, `docs/PIANO-T4.md`, in corso sul ramo `t4-menu`)
+
+| Cosa | Dove |
+| --- | --- |
+| Tabelle | `allergens` (14, nomi in 5 lingue), `menus`, `menu_sections`, `menu_items` (migrazione `…_t4_menus.sql`); icona di tipo `menu` con configurazione vuota |
+| Foglio | `src/lib/menu/sheet.ts` (lettura pura), modelli `public/modelli/menu-{lingua}.xlsx/.csv` da `npm run menu:templates`; il file si legge nel browser con `read-excel-file/browser`, il server riceve solo il menù già letto e lo ricontrolla (`isValidMenuInput`, `replace_menu`) |
+| Editor | `/app/p/{id}/menu/{icona}` (+ `sezione/…`, `piatto/…`), azioni in `src/app/app/menu-actions.ts`; foto in `menu-photos/{profilo}/dish-….webp`, PDF in `menu-files/{profilo}/menu-….pdf` |
+| Pubblico | `/p/{slug}/i/{icona}` con `MenuView`; dati da `get_public_menu` (cache `profile:{slug}`), anteprima da `get_preview_menu` |
+
+- I nomi degli allergeni stanno nel database e non si traducono in automatico.
+- Nuove colonne del foglio: aggiungere il titolo in `HEADERS` (5 lingue) e rigenerare i modelli.
+
 ### Schermata pubblica (T1)
 
 | Cosa | Dove |
