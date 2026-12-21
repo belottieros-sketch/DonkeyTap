@@ -25,6 +25,19 @@ const serverSchema = publicSchema.extend({
    * Non va mai scritto nel codice: un QR stampato non può cambiare dominio.
    */
   QR_BASE_URL: httpUrl,
+  /**
+   * Accessi esterni accesi in Supabase (T5.5), separati da virgole: "google",
+   * "apple". Facoltativa: vuota, l'ospite entra solo con il codice via email.
+   */
+  AUTH_PROVIDERS: z
+    .string()
+    .optional()
+    .transform((value) =>
+      (value ?? "")
+        .split(",")
+        .map((item) => item.trim().toLowerCase())
+        .filter((item): item is "google" | "apple" => item === "google" || item === "apple"),
+    ),
 });
 
 export type PublicEnv = z.infer<typeof publicSchema>;
@@ -74,6 +87,7 @@ export function serverEnv(): ServerEnv {
   serverCache ??= parseEnv(serverSchema, {
     ...readPublic(),
     QR_BASE_URL: process.env.QR_BASE_URL,
+    AUTH_PROVIDERS: process.env.AUTH_PROVIDERS,
   });
   return serverCache;
 }

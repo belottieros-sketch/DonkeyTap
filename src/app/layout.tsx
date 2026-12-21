@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 
+import { AppRuntime } from "@/components/guest/app-runtime";
+
 import "./globals.css";
 
 // Inter ospitato da noi: next/font scarica il font in fase di build e lo serve
@@ -16,6 +18,9 @@ export const metadata: Metadata = {
   description: "Inquadra, tocca, apri.",
   // Ambiente di prova: niente indicizzazione finché non c'è il dominio definitivo.
   robots: { index: false, follow: false },
+  // Web app sulla schermata Home (T5.5): icona e nome anche su iPhone.
+  appleWebApp: { capable: true, title: "DonkeyTap", statusBarStyle: "default" },
+  icons: { apple: "/icons/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {
@@ -32,7 +37,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="it" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        {children}
+        <AppRuntime />
+      </body>
     </html>
   );
 }

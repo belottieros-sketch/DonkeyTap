@@ -11,6 +11,18 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Service worker della web app (T5.5): sempre la versione nuova.
+  async headers() {
+    return [
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+        ],
+      },
+    ];
+  },
   // Font dei cartoncini (T3): letti dal disco dalla rotta dei download.
   outputFileTracingIncludes: {
     "/app/p/[id]/qr/[qr]/[file]": ["./assets/fonts/*.ttf"],

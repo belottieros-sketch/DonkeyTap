@@ -303,12 +303,15 @@ export function CopyButton({
 export function SaveButton({
   icon,
   vcardHref,
+  appHref,
   phoneIcon,
   appIcon,
   labels,
 }: {
   icon: ReactNode;
   vcardHref: string;
+  /** Rubrica DonkeyTap (T5.5, U1): chiede l'accesso se serve, poi conferma il salvataggio. */
+  appHref: string;
   phoneIcon: ReactNode;
   appIcon: ReactNode;
   labels: {
@@ -319,7 +322,6 @@ export function SaveButton({
     phoneHint: string;
     app: string;
     appHint: string;
-    soon: string;
   };
 }) {
   const [open, setOpen] = useState(false);
@@ -381,14 +383,13 @@ export function SaveButton({
                 <small>{labels.phoneHint}</small>
               </span>
             </a>
-            <div className="dt-option dt-option-main" aria-disabled="true" data-testid="save-app">
+            <a href={appHref} className="dt-option dt-option-main" data-testid="save-app">
               {appIcon}
               <span>
                 <b>{labels.app}</b>
                 <small>{labels.appHint}</small>
-                <small className="dt-option-soon">{labels.soon}</small>
               </span>
-            </div>
+            </a>
           </div>
         </div>
       ) : null}

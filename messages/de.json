@@ -31,7 +31,6 @@
     "savePhoneHint": "Nur der Kontakt, ohne Konto",
     "saveApp": "Alles in DonkeyTap speichern",
     "saveAppHint": "In deinem Adressbuch, um es später wiederzufinden · kostenlose Anmeldung",
-    "saveAppSoon": "Demnächst",
     "openOnPhone": "Auf dem Handy öffnen",
     "openOnPhoneHint": "Scanne den Code mit der Handykamera.",
     "scanMe": "Scan mich",
@@ -560,6 +559,68 @@
       "removed": "PIN entfernt.",
       "errorFormat": "Die PIN hat 4 bis 6 Ziffern.",
       "note": "Nach 5 falschen PINs aus demselben Netz muss man 15 Minuten warten. Die PIN wird nur verschlüsselt gespeichert."
+    }
+  },
+  "guest": {
+    "signIn": {
+      "title": "Bei DonkeyTap anmelden",
+      "intro": "Speichere die Seiten, die du brauchst, und finde sie auf dem Startbildschirm wieder. Kostenlos, ohne Passwort.",
+      "error": "Anmeldung fehlgeschlagen. Bitte erneut versuchen.",
+      "deleted": "Konto gelöscht. Danke, dass du DonkeyTap genutzt hast.",
+      "google": "Weiter mit Google",
+      "apple": "Weiter mit Apple",
+      "orEmail": "oder mit deiner E-Mail",
+      "email": "Deine E-Mail",
+      "sendCode": "Code senden",
+      "sending": "Wird gesendet…",
+      "code": "6-stelliger Code",
+      "verify": "Anmelden",
+      "verifying": "Wird geprüft…",
+      "otherEmail": "Andere E-Mail verwenden",
+      "haveCode": "Ich habe schon einen Code",
+      "codeSent": "Wir haben einen Code an {email} gesendet. Sieh auch im Spam nach.",
+      "privacy": "Wer die gespeicherten Seiten betreibt, sieht deine Daten nie."
+    },
+    "book": {
+      "title": "Adressbuch",
+      "saved": "{name} ist in deinem Adressbuch.",
+      "full": "Dein Adressbuch ist voll (500 Seiten). Entferne einige, um mehr zu speichern.",
+      "missing": "Diese Seite ist nicht mehr verfügbar.",
+      "emptyTitle": "Dein Adressbuch ist leer",
+      "empty": "Scanne den QR-Code eines Lokals oder einer Unterkunft und tippe auf Speichern: Du findest sie hier, immer aktuell.",
+      "already": "{name} ist schon in deinem Adressbuch.",
+      "confirm": "{name} im Adressbuch speichern?",
+      "save": "Im Adressbuch speichern",
+      "unavailable": "Nicht mehr verfügbar",
+      "places": "Standorte",
+      "remove": "Aus dem Adressbuch entfernen",
+      "removeName": "{name} aus dem Adressbuch entfernen"
+    },
+    "install": {
+      "title": "DonkeyTap auf den Startbildschirm",
+      "hint": "Ein Symbol auf dem Handy, das dein Adressbuch öffnet, auch offline.",
+      "install": "Installieren",
+      "iosTitle": "DonkeyTap auf den Startbildschirm",
+      "iosStep1": "Tippe auf die Teilen-Taste des Browsers (das Quadrat mit dem Pfeil nach oben).",
+      "iosStep2": "Scrolle und wähle „Zum Home-Bildschirm“.",
+      "iosStep3": "Tippe auf „Hinzufügen“: Das DonkeyTap-Symbol öffnet dein Adressbuch.",
+      "show": "Zeig mir wie",
+      "later": "Später"
+    },
+    "account": {
+      "title": "Konto",
+      "email": "E-Mail",
+      "export": "Deine Daten",
+      "exportHint": "Lade eine Datei mit allem herunter, was DonkeyTap über dich speichert.",
+      "exportButton": "Meine Daten herunterladen",
+      "signOut": "Abmelden",
+      "delete": "Konto löschen",
+      "deleteHint": "Wir löschen dein Konto und dein Adressbuch. Das lässt sich nicht rückgängig machen.",
+      "deleteConfirm": "Ja, ich möchte mein Konto löschen",
+      "deleteButton": "Konto löschen",
+      "hasOrganizations": "Du verwaltest DonkeyTap-Seiten: Verlasse zuerst deine Organisationen im Editor.",
+      "confirmMissing": "Hake die Bestätigung an, um das Konto zu löschen.",
+      "error": "Das hat nicht geklappt. Bitte erneut versuchen."
     }
   }
 }

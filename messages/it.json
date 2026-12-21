@@ -31,7 +31,6 @@
     "savePhoneHint": "Solo il contatto, senza account",
     "saveApp": "Salva tutto in DonkeyTap",
     "saveAppHint": "Nella tua rubrica, per ritrovarlo più tardi · registrazione gratuita",
-    "saveAppSoon": "In arrivo",
     "openOnPhone": "Aprila sul telefono",
     "openOnPhoneHint": "Inquadra il codice con la fotocamera del telefono.",
     "scanMe": "Inquadrami",
@@ -560,6 +559,68 @@
       "removed": "PIN tolto.",
       "errorFormat": "Il PIN ha da 4 a 6 cifre.",
       "note": "Dopo 5 PIN sbagliati dalla stessa rete bisogna aspettare 15 minuti. Il PIN si salva solo cifrato."
+    }
+  },
+  "guest": {
+    "signIn": {
+      "title": "Entra in DonkeyTap",
+      "intro": "Salva le pagine che ti servono e ritrovale dalla schermata Home. Gratis, senza password.",
+      "error": "Accesso non riuscito. Riprova.",
+      "deleted": "Account cancellato. Grazie di aver usato DonkeyTap.",
+      "google": "Continua con Google",
+      "apple": "Continua con Apple",
+      "orEmail": "oppure con la tua email",
+      "email": "La tua email",
+      "sendCode": "Mandami il codice",
+      "sending": "Invio…",
+      "code": "Codice di 6 cifre",
+      "verify": "Entra",
+      "verifying": "Controllo…",
+      "otherEmail": "Usa un'altra email",
+      "haveCode": "Ho già un codice",
+      "codeSent": "Ti abbiamo mandato un codice a {email}. Guarda anche nello spam.",
+      "privacy": "Chi gestisce le pagine che salvi non vede mai i tuoi dati."
+    },
+    "book": {
+      "title": "Rubrica",
+      "saved": "{name} è nella tua rubrica.",
+      "full": "La rubrica è piena (500 pagine). Togline qualcuna per salvarne altre.",
+      "missing": "Questa pagina non è più disponibile.",
+      "emptyTitle": "La rubrica è vuota",
+      "empty": "Inquadra il QR di un locale o di una casa e tocca Salva: la ritrovi qui, sempre aggiornata.",
+      "already": "{name} è già nella tua rubrica.",
+      "confirm": "Salvare {name} nella tua rubrica?",
+      "save": "Salva nella rubrica",
+      "unavailable": "Non più disponibile",
+      "places": "Le sue sedi",
+      "remove": "Togli dalla rubrica",
+      "removeName": "Togli {name} dalla rubrica"
+    },
+    "install": {
+      "title": "Metti DonkeyTap sulla schermata Home",
+      "hint": "Un'icona sul telefono che apre la tua rubrica, anche senza connessione.",
+      "install": "Installa",
+      "iosTitle": "Metti DonkeyTap sulla schermata Home",
+      "iosStep1": "Tocca il pulsante Condividi del browser (il quadrato con la freccia in su).",
+      "iosStep2": "Scorri e scegli «Aggiungi alla schermata Home».",
+      "iosStep3": "Tocca «Aggiungi»: l'icona DonkeyTap apre la tua rubrica.",
+      "show": "Mostrami come",
+      "later": "Più tardi"
+    },
+    "account": {
+      "title": "Account",
+      "email": "Email",
+      "export": "I tuoi dati",
+      "exportHint": "Scarica in un file tutto quello che DonkeyTap conserva su di te.",
+      "exportButton": "Scarica i miei dati",
+      "signOut": "Esci",
+      "delete": "Cancella l'account",
+      "deleteHint": "Cancelliamo l'account e la rubrica. Non si può annullare.",
+      "deleteConfirm": "Sì, voglio cancellare il mio account",
+      "deleteButton": "Cancella l'account",
+      "hasOrganizations": "Gestisci delle pagine DonkeyTap: prima esci dalle tue organizzazioni nell'editor.",
+      "confirmMissing": "Spunta la conferma per cancellare l'account.",
+      "error": "Non è stato possibile. Riprova."
     }
   }
 }

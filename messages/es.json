@@ -31,7 +31,6 @@
     "savePhoneHint": "Solo el contacto, sin cuenta",
     "saveApp": "Guardar todo en DonkeyTap",
     "saveAppHint": "En tu agenda, para encontrarlo más tarde · registro gratuito",
-    "saveAppSoon": "Muy pronto",
     "openOnPhone": "Ábrela en el móvil",
     "openOnPhoneHint": "Escanea el código con la cámara del móvil.",
     "scanMe": "Escanéame",
@@ -560,6 +559,68 @@
       "removed": "PIN quitado.",
       "errorFormat": "El PIN tiene de 4 a 6 cifras.",
       "note": "Tras 5 PIN incorrectos desde la misma red hay que esperar 15 minutos. El PIN solo se guarda cifrado."
+    }
+  },
+  "guest": {
+    "signIn": {
+      "title": "Entra en DonkeyTap",
+      "intro": "Guarda las páginas que necesitas y encuéntralas desde la pantalla de inicio. Gratis, sin contraseña.",
+      "error": "No se pudo entrar. Inténtalo de nuevo.",
+      "deleted": "Cuenta eliminada. Gracias por usar DonkeyTap.",
+      "google": "Continuar con Google",
+      "apple": "Continuar con Apple",
+      "orEmail": "o con tu email",
+      "email": "Tu email",
+      "sendCode": "Envíame el código",
+      "sending": "Enviando…",
+      "code": "Código de 6 cifras",
+      "verify": "Entrar",
+      "verifying": "Comprobando…",
+      "otherEmail": "Usar otro email",
+      "haveCode": "Ya tengo un código",
+      "codeSent": "Te hemos enviado un código a {email}. Mira también en spam.",
+      "privacy": "Quien gestiona las páginas que guardas nunca ve tus datos."
+    },
+    "book": {
+      "title": "Agenda",
+      "saved": "{name} está en tu agenda.",
+      "full": "Tu agenda está llena (500 páginas). Quita alguna para guardar más.",
+      "missing": "Esta página ya no está disponible.",
+      "emptyTitle": "Tu agenda está vacía",
+      "empty": "Escanea el QR de un local o de una casa y toca Guardar: la encontrarás aquí, siempre actualizada.",
+      "already": "{name} ya está en tu agenda.",
+      "confirm": "¿Guardar {name} en tu agenda?",
+      "save": "Guardar en la agenda",
+      "unavailable": "Ya no disponible",
+      "places": "Sus sedes",
+      "remove": "Quitar de la agenda",
+      "removeName": "Quitar {name} de la agenda"
+    },
+    "install": {
+      "title": "Pon DonkeyTap en la pantalla de inicio",
+      "hint": "Un icono en el móvil que abre tu agenda, también sin conexión.",
+      "install": "Instalar",
+      "iosTitle": "Pon DonkeyTap en la pantalla de inicio",
+      "iosStep1": "Toca el botón Compartir del navegador (el cuadrado con la flecha hacia arriba).",
+      "iosStep2": "Desliza y elige «Añadir a pantalla de inicio».",
+      "iosStep3": "Toca «Añadir»: el icono de DonkeyTap abre tu agenda.",
+      "show": "Muéstrame cómo",
+      "later": "Más tarde"
+    },
+    "account": {
+      "title": "Cuenta",
+      "email": "Email",
+      "export": "Tus datos",
+      "exportHint": "Descarga en un archivo todo lo que DonkeyTap guarda sobre ti.",
+      "exportButton": "Descargar mis datos",
+      "signOut": "Salir",
+      "delete": "Eliminar la cuenta",
+      "deleteHint": "Eliminamos la cuenta y la agenda. No se puede deshacer.",
+      "deleteConfirm": "Sí, quiero eliminar mi cuenta",
+      "deleteButton": "Eliminar la cuenta",
+      "hasOrganizations": "Gestionas páginas de DonkeyTap: primero sal de tus organizaciones en el editor.",
+      "confirmMissing": "Marca la confirmación para eliminar la cuenta.",
+      "error": "No ha sido posible. Inténtalo de nuevo."
     }
   }
 }

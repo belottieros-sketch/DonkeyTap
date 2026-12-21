@@ -31,7 +31,6 @@
     "savePhoneHint": "Just the contact, no account",
     "saveApp": "Save everything in DonkeyTap",
     "saveAppHint": "In your address book, to find it later · free sign-up",
-    "saveAppSoon": "Coming soon",
     "openOnPhone": "Open it on your phone",
     "openOnPhoneHint": "Scan the code with your phone camera.",
     "scanMe": "Scan me",
@@ -560,6 +559,68 @@
       "removed": "PIN removed.",
       "errorFormat": "The PIN has 4 to 6 digits.",
       "note": "After 5 wrong PINs from the same network there is a 15-minute wait. The PIN is only stored encrypted."
+    }
+  },
+  "guest": {
+    "signIn": {
+      "title": "Sign in to DonkeyTap",
+      "intro": "Save the pages you need and find them again from your home screen. Free, no password.",
+      "error": "Sign-in failed. Please try again.",
+      "deleted": "Account deleted. Thank you for using DonkeyTap.",
+      "google": "Continue with Google",
+      "apple": "Continue with Apple",
+      "orEmail": "or with your email",
+      "email": "Your email",
+      "sendCode": "Send me the code",
+      "sending": "Sending…",
+      "code": "6-digit code",
+      "verify": "Sign in",
+      "verifying": "Checking…",
+      "otherEmail": "Use another email",
+      "haveCode": "I already have a code",
+      "codeSent": "We sent a code to {email}. Check your spam folder too.",
+      "privacy": "The people who run the pages you save never see your data."
+    },
+    "book": {
+      "title": "Address book",
+      "saved": "{name} is in your address book.",
+      "full": "Your address book is full (500 pages). Remove some to save more.",
+      "missing": "This page is no longer available.",
+      "emptyTitle": "Your address book is empty",
+      "empty": "Scan the QR code of a restaurant or a home and tap Save: you'll find it here, always up to date.",
+      "already": "{name} is already in your address book.",
+      "confirm": "Save {name} to your address book?",
+      "save": "Save to address book",
+      "unavailable": "No longer available",
+      "places": "Its places",
+      "remove": "Remove from address book",
+      "removeName": "Remove {name} from address book"
+    },
+    "install": {
+      "title": "Add DonkeyTap to your home screen",
+      "hint": "An icon on your phone that opens your address book, even offline.",
+      "install": "Install",
+      "iosTitle": "Add DonkeyTap to your home screen",
+      "iosStep1": "Tap the browser's Share button (the square with the arrow pointing up).",
+      "iosStep2": "Scroll down and choose “Add to Home Screen”.",
+      "iosStep3": "Tap “Add”: the DonkeyTap icon opens your address book.",
+      "show": "Show me how",
+      "later": "Later"
+    },
+    "account": {
+      "title": "Account",
+      "email": "Email",
+      "export": "Your data",
+      "exportHint": "Download a file with everything DonkeyTap keeps about you.",
+      "exportButton": "Download my data",
+      "signOut": "Sign out",
+      "delete": "Delete account",
+      "deleteHint": "We delete your account and address book. This cannot be undone.",
+      "deleteConfirm": "Yes, I want to delete my account",
+      "deleteButton": "Delete account",
+      "hasOrganizations": "You manage DonkeyTap pages: first leave your organisations in the editor.",
+      "confirmMissing": "Tick the confirmation to delete your account.",
+      "error": "That didn't work. Please try again."
     }
   }
 }

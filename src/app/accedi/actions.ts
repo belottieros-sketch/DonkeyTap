@@ -6,6 +6,8 @@ import { z } from "zod";
 
 import { INVITE_COOKIE } from "@/lib/editor/constants";
 import { editorTranslator } from "@/lib/editor/context";
+import { serverEnv } from "@/lib/env";
+import { guestTranslator, safeNext } from "@/lib/guest";
 import { createSessionClient } from "@/lib/supabase/server-client";
 
 
@@ -16,22 +18,26 @@ export type AuthState =
 
 const emailSchema = z.email().max(254);
 
-/** Solo percorsi dell'editor: niente reindirizzamenti verso altri siti. */
-function safeNext(value: FormDataEntryValue | null): string {
-  const next = typeof value === "string" ? value : "";
-  return /^\/app(\/[A-Za-z0-9/_-]*)?$/.test(next) ? next : "/app";
+
+/** Testi nella lingua giusta: ospite (pagine pubbliche) o editor. */
+async function translatorFor(form: FormData) {
+  return form.get("guest") === "1" ? guestTranslator() : editorTranslator();
 }
 
 export async function sendCode(_prev: AuthState, form: FormData): Promise<AuthState> {
-  const { t } = await editorTranslator();
+  const { t } = await translatorFor(form);
+  const guest = form.get("guest") === "1";
+  const fallback = guest ? "/rubrica" : "/app";
   const email = String(form.get("email") ?? "").trim().toLowerCase();
   const invite = String(form.get("invite") ?? "").trim().toUpperCase();
   const team = String(form.get("team") ?? "").trim();
-  const next = safeNext(form.get("next"));
+  const next = safeNext(form.get("next"), fallback);
   if (!emailSchema.safeParse(email).success) return { step: "email", error: t("auth.errorEmail") };
 
   const supabase = await createSessionClient();
-  let createUser = false;
+  // L'ospite (T5.5, U1) si registra senza invito: l'account serve solo per la
+  // rubrica. Per creare pagine resta obbligatorio il codice d'invito (benvenuto).
+  let createUser = guest;
 
   if (invite) {
     const { data } = await supabase.rpc("invite_code_valid", { p_code: invite });
@@ -64,10 +70,11 @@ export async function sendCode(_prev: AuthState, form: FormData): Promise<AuthSt
 }
 
 export async function verifyCode(prev: AuthState, form: FormData): Promise<AuthState> {
-  const { t } = await editorTranslator();
+  const { t } = await translatorFor(form);
   const email = String(form.get("email") ?? "").trim().toLowerCase();
+  const fallback = form.get("guest") === "1" ? "/rubrica" : "/app";
   const token = String(form.get("code") ?? "").replace(/\s+/g, "");
-  const next = safeNext(form.get("next"));
+  const next = safeNext(form.get("next"), fallback);
   if (!emailSchema.safeParse(email).success) return { step: "email", error: t("auth.errorEmail") };
   if (!/^\d{6}$/.test(token)) return { step: "code", email, next, error: t("auth.errorCode") };
 
@@ -84,4 +91,33 @@ export async function signOut() {
   const supabase = await createSessionClient();
   await supabase.auth.signOut();
   redirect("/accedi");
+}
+
+/** Uscita dell'ospite: torna alla pagina per entrare. */
+export async function guestSignOut() {
+  const supabase = await createSessionClient();
+  await supabase.auth.signOut();
+  redirect("/entra");
+}
+
+/**
+ * Accesso con Google o Apple (T5.5): solo i servizi accesi in AUTH_PROVIDERS
+ * e impostati nel pannello di Supabase. Al ritorno passa da /auth/callback.
+ */
+export async function signInWithProvider(form: FormData) {
+  const provider = String(form.get("provider") ?? "");
+  const next = safeNext(form.get("next"), "/rubrica");
+  const env = serverEnv();
+  if (provider !== "google" && provider !== "apple") redirect("/entra");
+  if (!env.AUTH_PROVIDERS.includes(provider)) redirect("/entra");
+  const supabase = await createSessionClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider,
+    options: { redirectTo: `${env.NEXT_PUBLIC_SITE_URL}/auth/callback?next=${encodeURIComponent(next)}` },
+  });
+  if (error || !data.url) {
+    console.error("Accesso esterno non riuscito", provider, error?.message);
+    redirect(`/entra?errore=1&next=${encodeURIComponent(next)}`);
+  }
+  redirect(data.url);
 }

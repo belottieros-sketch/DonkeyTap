@@ -39,12 +39,15 @@ export function AuthForm({
   team,
   presetEmail,
   presetInvite,
+  guest = false,
 }: {
   labels: AuthLabels;
   next: string;
   team: string;
   presetEmail: string;
   presetInvite: string;
+  /** Ospite (T5.5): si registra senza invito, testi nella lingua del visitatore. */
+  guest?: boolean;
 }) {
   const [sendState, send, sending] = useActionState(sendCode, null);
   const [verifyState, verify, verifying] = useActionState(verifyCode, null);
@@ -84,6 +87,7 @@ export function AuthForm({
         </p>
         <input type="hidden" name="email" value={codeStep.email} />
         <input type="hidden" name="next" value={codeStep.next} />
+        {guest ? <input type="hidden" name="guest" value="1" /> : null}
         <label className="ed-field">
           {labels.code}
           <input
@@ -136,6 +140,7 @@ export function AuthForm({
     >
       <input type="hidden" name="next" value={next} />
       <input type="hidden" name="team" value={team} />
+      {guest ? <input type="hidden" name="guest" value="1" /> : null}
       <label className="ed-field">
         {labels.email}
         <input
@@ -149,13 +154,13 @@ export function AuthForm({
           data-testid="email-input"
         />
       </label>
-      {team ? null : (
+      {team || guest ? null : (
         <label className="ed-check">
           <input type="checkbox" checked={showInvite} onChange={(e) => setShowInvite(e.target.checked)} data-testid="new-here" />
           {labels.newHere}
         </label>
       )}
-      {showInvite && !team ? (
+      {showInvite && !team && !guest ? (
         <label className="ed-field">
           {labels.inviteCode}
           <input
