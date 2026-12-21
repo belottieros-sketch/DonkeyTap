@@ -81,7 +81,19 @@ test("T5.5: l'ospite salva una pagina dalla schermata e la ritrova nella rubrica
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await page.goto("/p/trattoria-del-molo");
   await expect(page.getByTestId("profile-name")).toBeVisible();
-  await page.goto("/rubrica");
+  // Senza rete: la rubrica e le pagine salvate restano leggibili anche se
+  // l'ospite ci è arrivato navigando dentro l'app (niente ricarica, W1).
+  await page.goto("/account");
+  await page.evaluate(async () => {
+    for (const name of await caches.keys()) {
+      const cache = await caches.open(name);
+      for (const key of await cache.keys()) if (/\/(rubrica|p\/)/.test(new URL(key.url).pathname)) await cache.delete(key);
+    }
+  });
+  await page.getByTestId("book-link").click();
+  await expect(page).toHaveURL(/\/rubrica$/);
+  await expect.poll(() => page.evaluate(async () => Boolean(await caches.match("/p/trattoria-del-molo")))).toBe(true);
+  await expect.poll(() => page.evaluate(async () => Boolean(await caches.match("/rubrica")))).toBe(true);
   await context.setOffline(true);
   await page.goto("/rubrica");
   await expect(page.getByTestId("book-entry")).toHaveCount(1);

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { Suspense, useEffect } from "react";
 
 /*
  * Web app installabile (T5.5, W1): registra il service worker e conserva la
@@ -25,6 +26,39 @@ export function countAppEvent(kind: "install" | "ios_guide") {
       void fetch("/api/app", { method: "POST", body, keepalive: true });
     }
   } catch {}
+}
+
+/**
+ * Chiede al service worker di tenere per quando manca la rete la pagina
+ * aperta e, nella rubrica, le pagine salvate (W1): dentro l'app si naviga
+ * senza ricaricare, quindi il service worker non le vedrebbe passare.
+ */
+function warmOffline(pathname: string) {
+  if (!("serviceWorker" in navigator) || !window.isSecureContext || pathname === "/entra") return;
+  void navigator.serviceWorker.ready
+    .then((registration) => {
+      const pages = [pathname];
+      if (pathname === "/rubrica") {
+        document.querySelectorAll<HTMLAnchorElement>('a[href^="/p/"]').forEach((a) => pages.push(new URL(a.href).pathname));
+      }
+      const assets = performance
+        .getEntriesByType("resource")
+        .map((entry) => new URL(entry.name))
+        .filter((url) => url.origin === window.location.origin)
+        .map((url) => url.pathname);
+      registration.active?.postMessage({ type: "dt-warm", pages, assets });
+    })
+    .catch(() => {});
+}
+
+function OfflineWarm() {
+  const pathname = usePathname();
+  useEffect(() => {
+    // Dopo il disegno della pagina, così i suoi collegamenti ci sono già.
+    const timer = window.setTimeout(() => warmOffline(pathname), 800);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
+  return null;
 }
 
 export function AppRuntime() {
@@ -55,5 +89,10 @@ export function AppRuntime() {
       window.removeEventListener("appinstalled", onInstalled);
     };
   }, []);
-  return null;
+  // usePathname va dentro Suspense (cacheComponents).
+  return (
+    <Suspense fallback={null}>
+      <OfflineWarm />
+    </Suspense>
+  );
 }

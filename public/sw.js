@@ -6,8 +6,11 @@
  *   password Wi-Fi né codici (arrivano solo da /api/pin, che non si salva).
  * - File statici (script, stili, loghi, sfondi, icone): dalla memoria.
  * - Editor, accesso, account, API e QR (/q): solo rete, mai in memoria.
+ * - Dentro l'app si naviga senza ricaricare (Next.js), quindi il browser non
+ *   chiede le pagine intere: la pagina manda «dt-warm» con quelle da tenere
+ *   (quella aperta e, nella rubrica, le pagine salvate) e i suoi file.
  */
-const VERSION = "dt-v1";
+const VERSION = "dt-v2";
 const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
 const OFFLINE = "/offline";
@@ -25,6 +28,48 @@ self.addEventListener("activate", (event) => {
       .keys()
       .then((keys) => Promise.all(keys.filter((key) => !key.startsWith(VERSION)).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
+  );
+});
+
+const MAX_WARM = 30;
+
+/** Mette in memoria una pagina e i file statici che cita (stili, script, sfondi). */
+async function warmPage(path) {
+  try {
+    const response = await fetch(path, { credentials: "same-origin" });
+    if (!response.ok || response.redirected || response.type !== "basic") return;
+    const cache = await caches.open(PAGES);
+    await cache.put(path, response.clone());
+    const html = await response.text();
+    const assets = new Set(html.match(/\/(?:_next\/static|sfondi|brand|icons)\/[^"'()\s\\]+/g) || []);
+    await warmAssets([...assets]);
+  } catch {}
+}
+
+async function warmAssets(paths) {
+  const cache = await caches.open(STATIC);
+  await Promise.all(
+    paths.filter(isStatic).slice(0, 120).map(async (path) => {
+      try {
+        if (await cache.match(path)) return;
+        const response = await fetch(path);
+        if (response.ok && response.type === "basic") await cache.put(path, response);
+      } catch {}
+    }),
+  );
+}
+
+self.addEventListener("message", (event) => {
+  const data = event.data;
+  if (!data || data.type !== "dt-warm") return;
+  const pages = (Array.isArray(data.pages) ? data.pages : []).filter((p) => typeof p === "string" && isPage(p));
+  const assets = (Array.isArray(data.assets) ? data.assets : []).filter((p) => typeof p === "string");
+  event.waitUntil(
+    (async () => {
+      await warmAssets(assets);
+      for (const path of [...new Set(pages)].slice(0, MAX_WARM)) await warmPage(path);
+      await trim(await caches.open(PAGES));
+    })(),
   );
 });
 
@@ -49,11 +94,12 @@ async function trim(cache) {
   }
 }
 
-async function networkFirst(request, path) {
+async function networkFirst(request, path, plain) {
   const cache = await caches.open(PAGES);
   try {
     const response = await fetch(request);
-    if (response.ok && !response.redirected && response.type === "basic") {
+    // Si conserva solo l'indirizzo senza parametri (es. non /rubrica?salva=…).
+    if (plain && response.ok && !response.redirected && response.type === "basic") {
       await cache.put(path, response.clone());
       void trim(cache);
     }
@@ -86,7 +132,7 @@ self.addEventListener("fetch", (event) => {
   // Solo la pagina intera (non i dati RSC della navigazione interna).
   if (request.mode === "navigate") {
     if (isPage(path)) {
-      event.respondWith(networkFirst(request, path));
+      event.respondWith(networkFirst(request, path, url.search === ""));
     } else {
       event.respondWith(
         fetch(request).catch(async () => (await caches.match(OFFLINE)) || Response.error()),
