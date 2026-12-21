@@ -58,6 +58,7 @@ async function SignIn({ searchParams }: { searchParams: PageProps<"/accedi">["se
           verify: t("auth.verify"),
           verifying: t("auth.verifying"),
           otherEmail: t("auth.otherEmail"),
+          haveCode: t("auth.haveCode"),
           codeSent: t.raw("auth.codeSent") as string,
         }}
       />

@@ -58,6 +58,9 @@ async function login(page: Page, email: string, invite?: string) {
   }
   await page.getByTestId("email-form").locator("button[type=submit]").click();
   await expect(page.getByTestId("code-form")).toBeVisible();
+  // Il telefono può ricaricare la pagina mentre si legge l'email: il passo del codice resta.
+  await page.reload();
+  await expect(page.getByTestId("code-form")).toBeVisible();
   await page.getByTestId("code-input").fill(await otpFor(email));
   await page.getByTestId("code-form").locator("button[type=submit]").click();
 }

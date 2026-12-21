@@ -83,7 +83,8 @@
     "errorGeneric": "Something went wrong. Please try again.",
     "teamInvite": "{organization} invites you to collaborate. Sign in with {email}.",
     "signOut": "Sign out",
-    "errorSend": "We can't send the email right now. Please try again in a few minutes."
+    "errorSend": "We can't send the email right now. Please try again in a few minutes.",
+    "haveCode": "I already have a code"
   },
   "editor": {
     "myPages": "My pages",

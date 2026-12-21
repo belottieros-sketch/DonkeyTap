@@ -1,13 +1,36 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 
 import { sendCode, verifyCode } from "./actions";
 
 export type AuthLabels = Record<
-  | "email" | "sendCode" | "sending" | "newHere" | "inviteCode" | "inviteHint" | "code" | "verify" | "verifying" | "otherEmail",
+  | "email" | "sendCode" | "sending" | "newHere" | "inviteCode" | "inviteHint" | "code" | "verify" | "verifying" | "otherEmail" | "haveCode",
   string
 > & { codeSent: string };
+
+/**
+ * Il passo "codice" resta in sessionStorage per un'ora: se il telefono ricarica
+ * la pagina mentre si legge l'email, si riprende da lì senza chiedere un altro codice.
+ */
+const PENDING_KEY = "dt_pending_code";
+type Pending = { email: string; next: string; at: number };
+
+function readPending(): Pending | null {
+  try {
+    const value = JSON.parse(sessionStorage.getItem(PENDING_KEY) ?? "null") as Pending | null;
+    return value && Date.now() - value.at < 60 * 60 * 1000 ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function writePending(value: Pending | null) {
+  try {
+    if (value) sessionStorage.setItem(PENDING_KEY, JSON.stringify(value));
+    else sessionStorage.removeItem(PENDING_KEY);
+  } catch {}
+}
 
 /** Accesso in due passi: email, poi codice di 6 cifre (niente password). */
 export function AuthForm({
@@ -27,8 +50,19 @@ export function AuthForm({
   const [verifyState, verify, verifying] = useActionState(verifyCode, null);
   const [restart, setRestart] = useState(0);
   const [showInvite, setShowInvite] = useState(Boolean(presetInvite));
+  const [pending, setPending] = useState<{ email: string; next: string } | null>(null);
+  const emailInput = useRef<HTMLInputElement>(null);
 
-  const codeStep = sendState?.step === "code" ? sendState : null;
+  useEffect(() => {
+    const saved = readPending();
+    if (saved) startTransition(() => setPending({ email: saved.email, next: saved.next }));
+  }, []);
+
+  useEffect(() => {
+    if (sendState?.step === "code") writePending({ email: sendState.email, next: sendState.next, at: Date.now() });
+  }, [sendState]);
+
+  const codeStep = sendState?.step === "code" ? sendState : pending;
   const codeError =
     verifyState?.step === "code" && codeStep && verifyState.email === codeStep.email ? verifyState.error : undefined;
   const onCode = codeStep !== null && restart === 0;
@@ -72,7 +106,16 @@ export function AuthForm({
         <button type="submit" className="ed-button" disabled={verifying} aria-busy={verifying}>
           {verifying ? labels.verifying : labels.verify}
         </button>
-        <button type="button" className="ed-button" data-variant="soft" onClick={() => setRestart((n) => n + 1)}>
+        <button
+          type="button"
+          className="ed-button"
+          data-variant="soft"
+          onClick={() => {
+            writePending(null);
+            setPending(null);
+            setRestart((n) => n + 1);
+          }}
+        >
           {labels.otherEmail}
         </button>
       </form>
@@ -102,6 +145,7 @@ export function AuthForm({
           autoComplete="email"
           required
           defaultValue={sendState?.step === "code" ? sendState.email : presetEmail}
+          ref={emailInput}
           data-testid="email-input"
         />
       </label>
@@ -133,6 +177,24 @@ export function AuthForm({
       ) : null}
       <button type="submit" className="ed-button" disabled={sending} aria-busy={sending}>
         {sending ? labels.sending : labels.sendCode}
+      </button>
+      <button
+        type="button"
+        className="ed-link justify-center text-sm font-semibold"
+        data-testid="have-code"
+        onClick={() => {
+          const input = emailInput.current;
+          if (!input || !input.checkValidity()) {
+            input?.reportValidity();
+            return;
+          }
+          const email = input.value.trim().toLowerCase();
+          setRestart(0);
+          setPending({ email, next });
+          writePending({ email, next, at: Date.now() });
+        }}
+      >
+        {labels.haveCode}
       </button>
     </form>
   );

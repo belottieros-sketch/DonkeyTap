@@ -83,7 +83,8 @@
     "errorGeneric": "Algo no ha funcionado. Inténtalo de nuevo.",
     "teamInvite": "{organization} te invita a colaborar. Entra con {email}.",
     "signOut": "Salir",
-    "errorSend": "Ahora no podemos enviar el correo. Inténtalo de nuevo en unos minutos."
+    "errorSend": "Ahora no podemos enviar el correo. Inténtalo de nuevo en unos minutos.",
+    "haveCode": "Ya he recibido un código"
   },
   "editor": {
     "myPages": "Mis páginas",
