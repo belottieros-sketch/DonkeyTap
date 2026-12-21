@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Font dei cartoncini (T3): letti dal disco dalla rotta dei download.
+  outputFileTracingIncludes: {
+    "/app/p/[id]/qr/[qr]/[file]": ["./assets/fonts/*.ttf"],
+  },
   turbopack: {
     rules: {
       "*.css": {

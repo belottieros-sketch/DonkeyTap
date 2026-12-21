@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 
 import { expect, test } from "@playwright/test";
+import { PDFDocument } from "pdf-lib";
 
 import { admin, login, newInviteCode, noHorizontalScroll } from "./editor-helpers";
 
@@ -57,11 +58,13 @@ test("T3: QR principale, download, cambio destinazione e campagna", async ({ pag
   await expect(primary.getByTestId("qr-address")).toContainText(`/q/${code}`);
   await noHorizontalScroll(page);
 
-  // Download: PNG, SVG e cartoncini, con la scritta di prova.
+  // Download: PNG, SVG e cartoncini (SVG e PDF), con la scritta di prova.
   for (const [file, type] of [
     ["qr.png", "image/png"],
     ["qr.svg", "image/svg+xml"],
+    ["a6.pdf", "application/pdf"],
     ["a6.svg", "image/svg+xml"],
+    ["sticker.pdf", "application/pdf"],
     ["sticker.svg", "image/svg+xml"],
   ]) {
     const href = await primary.getByTestId(`qr-file-${file}`).getAttribute("href");
@@ -69,13 +72,13 @@ test("T3: QR principale, download, cambio destinazione e campagna", async ({ pag
     expect(res.status(), file).toBe(200);
     expect(res.headers()["content-type"]).toContain(type);
     expect(res.headers()["content-disposition"]).toContain("PROVA-");
-    if (type === "image/svg+xml") expect(await res.text()).toContain("PROVA – non stampare");
+    expect((await res.body()).length, file).toBeGreaterThan(1000);
+    // Testi in tracciati: nessun <text>, nessun font da installare in tipografia.
+    if (type === "image/svg+xml") expect(await res.text()).not.toContain("<text");
   }
-  const card = await page.request.get(`${profileUrl}/qr/${await qrId(code)}/a6.svg`);
-  const svg = await card.text();
-  expect(svg).toContain(`Bar ${run}`);
-  expect(svg).toContain("Inquadrami");
-  expect(svg).toContain(`/q/${code}`);
+  const pdf = await PDFDocument.load(await (await page.request.get(`${profileUrl}/qr/${await qrId(code)}/a6.pdf`)).body());
+  expect(pdf.getTitle()).toMatch(new RegExp(`^Bar ${run} · .+/q/${code}$`));
+  expect(Math.round((pdf.getPage(0).getSize().width * 25.4) / 72)).toBe(105);
 
   // Il QR apre la schermata e conta la scansione.
   const first = await page.request.get(`/q/${code}`, { maxRedirects: 0 });

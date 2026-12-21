@@ -132,7 +132,9 @@ async function QrList({ params }: { params: PageProps<"/app/p/[id]/qr">["params"
                 {[
                   ["qr.png", t("editor.qr.filePng")],
                   ["qr.svg", t("editor.qr.fileSvg")],
+                  ["a6.pdf", t("editor.qr.fileCardPdf")],
                   ["a6.svg", t("editor.qr.fileCard")],
+                  ["sticker.pdf", t("editor.qr.fileStickerPdf")],
                   ["sticker.svg", t("editor.qr.fileSticker")],
                 ].map(([file, label]) => (
                   <a key={file} href={`${files}/${file}`} download className="ed-button" data-variant="soft" data-testid={`qr-file-${file}`}>

@@ -2,13 +2,15 @@ import QRCode from "qrcode";
 
 /*
  * File da scaricare per un QR (T3): QR da solo e cartoncini pronti
- * (A6 da tavolo, adesivo quadrato). Le misure sono in millimetri, così lo
- * stesso disegno serve all'SVG per la tipografia e al PDF.
+ * (A6 da tavolo, adesivo quadrato). Le misure sono in millimetri e la
+ * disposizione (cardLayout) è la stessa per l'SVG della tipografia e per
+ * il PDF. I testi negli SVG sono tracciati (nessun font da installare).
  * Finché QR_BASE_URL non è il dominio definitivo, ogni file porta la
  * scritta "PROVA – non stampare".
  */
 
 export type CardFormat = "a6" | "sticker";
+export type Weight = "medium" | "bold";
 
 export const CARD_SIZE: Record<CardFormat, { w: number; h: number }> = {
   a6: { w: 105, h: 148 },
@@ -26,9 +28,21 @@ export type CardText = {
   proof: string | null;
 };
 
-const INK = "#111111";
-const PROOF = "#c81e1e";
-const FONT = "Inter, Arial, Helvetica, sans-serif";
+/** Misura e disegna i testi (src/lib/qr-fonts.ts, font Inter). */
+export type TextRenderer = {
+  /** Larghezza in mm di `text` alla dimensione `size` (mm). */
+  measure(text: string, size: number, weight: Weight): number;
+  /** Tracciato SVG del testo che parte da x, sulla linea di base. */
+  outline(text: string, size: number, weight: Weight, x: number, baseline: number): string;
+};
+
+/** Logo già pronto (PNG quadrato) per SVG e PDF. */
+export type CardLogo = { png: Uint8Array };
+
+export const INK = "#111111";
+export const MUTED = "#666666";
+export const PROOF = "#c81e1e";
+export const PROOF_ANGLE = 35;
 
 /** Moduli del QR (true = quadratino scuro), correzione d'errore M. */
 export function qrMatrix(url: string): boolean[][] {
@@ -64,109 +78,131 @@ export function qrPath(matrix: boolean[][], x: number, y: number, size: number):
   return parts.join("");
 }
 
-/** QR da solo, con margine di 4 moduli (zona di rispetto). */
-export function qrSvg(url: string, proof: string | null): string {
+/** QR da solo, con margine di 4 moduli (zona di rispetto); misure in moduli. */
+export function qrSvg(url: string, proof: string | null, render: TextRenderer): string {
   const matrix = qrMatrix(url);
   const quiet = 4;
   const side = matrix.length + quiet * 2;
   const extra = proof ? 6 : 0;
-  const body = [
+  const parts = [
     `<rect width="${side}" height="${side + extra}" fill="#fff"/>`,
     `<path fill="${proof ? PROOF : INK}" d="${qrPath(matrix, quiet, quiet, matrix.length)}"/>`,
-    proof
-      ? `<text x="${side / 2}" y="${side + 2}" font-family="${FONT}" font-size="3" font-weight="700" fill="${PROOF}" text-anchor="middle">${esc(proof)}</text>`
-      : "",
-  ].join("");
-  return svg(`0 0 ${side} ${side + extra}`, `${side * 4}`, `${(side + extra) * 4}`, body);
+  ];
+  if (proof) parts.push(centered(render, { text: proof, y: side + 2, size: 3, weight: "bold", color: PROOF }, side / 2));
+  return svg(`0 0 ${side} ${side + extra}`, `${side * 4}`, `${(side + extra) * 4}`, parts.join(""));
 }
 
-/** Cartoncino pronto per la tipografia: nome, invito a inquadrare, QR, indirizzo. */
-export function cardSvg(format: CardFormat, url: string, text: CardText): string {
+/** Cartoncino pronto per la tipografia: logo, nome, invito a inquadrare, QR, indirizzo. */
+export function cardSvg(format: CardFormat, url: string, text: CardText, render: TextRenderer, logo?: CardLogo | null): string {
   const { w, h } = CARD_SIZE[format];
-  const layout = cardLayout(format, text);
-  const matrix = qrMatrix(url);
+  const layout = cardLayout(format, text, render, Boolean(logo));
   const parts: string[] = [`<rect width="${w}" height="${h}" fill="#fff"/>`];
 
-  for (const line of layout.lines) {
-    parts.push(
-      `<text x="${n(w / 2)}" y="${n(line.y)}" font-family="${FONT}" font-size="${line.size}" font-weight="${line.weight}" fill="${line.color ?? INK}" text-anchor="middle">${esc(line.text)}</text>`,
-    );
+  if (logo && layout.logo) {
+    const { x, y, size } = layout.logo;
+    const data = Buffer.from(logo.png).toString("base64");
+    parts.push(`<image x="${n(x)}" y="${n(y)}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,${data}"/>`);
   }
-  parts.push(`<path fill="${INK}" d="${qrPath(matrix, layout.qr.x, layout.qr.y, layout.qr.size)}"/>`);
+  for (const line of layout.lines) parts.push(centered(render, line, w / 2));
+  parts.push(`<path fill="${INK}" d="${qrPath(qrMatrix(url), layout.qr.x, layout.qr.y, layout.qr.size)}"/>`);
 
-  if (text.proof) {
+  if (layout.proof) {
+    const { text: proofText, size } = layout.proof;
+    const width = render.measure(proofText, size, "bold");
     parts.push(
-      `<g transform="rotate(-35 ${n(w / 2)} ${n(h / 2)})" opacity="0.85"><text x="${n(w / 2)}" y="${n(h / 2)}" font-family="${FONT}" font-size="${format === "a6" ? 7 : 5}" font-weight="800" fill="${PROOF}" text-anchor="middle">${esc(text.proof)}</text></g>`,
+      `<g transform="rotate(${-PROOF_ANGLE} ${n(w / 2)} ${n(h / 2)})" opacity="0.85"><path fill="${PROOF}" d="${render.outline(proofText, size, "bold", w / 2 - width / 2, h / 2 + size * 0.35)}"/></g>`,
       `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" fill="none" stroke="${PROOF}" stroke-width="1" stroke-dasharray="3 2"/>`,
     );
   }
   return svg(`0 0 ${w} ${h}`, `${w}mm`, `${h}mm`, parts.join(""));
 }
 
-export type CardLine = { text: string; y: number; size: number; weight: number; color?: string };
-export type CardLayout = { lines: CardLine[]; qr: { x: number; y: number; size: number } };
+export type CardLine = { text: string; y: number; size: number; weight: Weight; color?: string };
+export type CardLayout = {
+  lines: CardLine[];
+  qr: { x: number; y: number; size: number };
+  logo: { x: number; y: number; size: number } | null;
+  proof: { text: string; size: number } | null;
+};
 
 /**
- * Posizioni del cartoncino (mm, linea di base dei testi). Condiviso da SVG
- * e PDF perché i due file risultino uguali.
+ * Posizioni del cartoncino (mm; y dei testi = linea di base). Condiviso da
+ * SVG e PDF perché i due file risultino uguali. I testi lunghi vanno a capo
+ * (nome, max 2 righe) o si rimpiccioliscono fino al 70% prima di accorciarsi.
  */
-export function cardLayout(format: CardFormat, text: CardText): CardLayout {
+export function cardLayout(format: CardFormat, text: CardText, render: TextRenderer, hasLogo = false): CardLayout {
   const { w, h } = CARD_SIZE[format];
+  const measure = render.measure;
+  const proof = text.proof ? { text: text.proof, size: fitSize(measure, text.proof, format === "a6" ? 7 : 5, "bold", w * 0.95) } : null;
+
   if (format === "sticker") {
     const size = 54;
+    const max = w - 12;
     return {
       qr: { x: (w - size) / 2, y: 13, size },
-      lines: [
-        { text: fit(text.cta, 26), y: 10, size: 5.5, weight: 800 },
-        { text: fit(text.address, 40), y: 74, size: 3.2, weight: 500 },
-      ],
+      logo: null,
+      proof,
+      lines: [fitLine(measure, { text: text.cta, y: 10, size: 5.5, weight: "bold" }, max), fitLine(measure, { text: text.address, y: 74, size: 3.2, weight: "medium" }, max)],
     };
   }
-  const size = 70;
-  const names = wrap(text.name, 22, 2);
-  const lines: CardLine[] = names.map((line, i) => ({ text: line, y: 20 + i * 8, size: 7, weight: 800 }));
-  const ctaY = 20 + names.length * 8 + 6;
-  lines.push({ text: fit(text.cta, 26), y: ctaY, size: 5.5, weight: 700 });
+
+  const max = w - 20;
+  const logo = hasLogo ? { x: (w - 18) / 2, y: 9, size: 18 } : null;
+  const names = wrap(text.name, (line) => measure(line, 7, "bold"), max, 2);
+  const first = logo ? 36 : 20;
+  const lines: CardLine[] = names.map((line, i) => ({ text: line, y: first + i * 8, size: 7, weight: "bold" }));
+  const ctaY = first + Math.max(names.length - 1, 0) * 8 + (names.length ? 14 : 0);
+  lines.push(fitLine(measure, { text: text.cta, y: ctaY, size: 5.5, weight: "bold" }, max));
+  const qrSize = logo ? 62 : 70;
   const qrY = ctaY + 5;
-  lines.push({ text: fit(text.address, 40), y: qrY + size + 8, size: 3.6, weight: 500 });
-  lines.push({ text: "DONKEY LAB · Digital Tap", y: h - 8, size: 2.8, weight: 600, color: "#666666" });
-  return { qr: { x: (w - size) / 2, y: qrY, size }, lines };
+  lines.push(fitLine(measure, { text: text.address, y: qrY + qrSize + 8, size: 3.6, weight: "medium" }, max));
+  lines.push({ text: "DONKEY LAB · Digital Tap", y: h - 8, size: 2.8, weight: "medium", color: MUTED });
+  return { qr: { x: (w - qrSize) / 2, y: qrY, size: qrSize }, logo, proof, lines };
 }
 
-/** Va a capo sulle parole, al massimo `max` righe; l'ultima si accorcia con "…". */
-export function wrap(value: string, width: number, max: number): string[] {
+/** Va a capo sulle parole entro `max` mm; al massimo `rows` righe, l'ultima si accorcia con "…". */
+export function wrap(value: string, width: (line: string) => number, max: number, rows: number): string[] {
   const words = value.trim().split(/\s+/).filter(Boolean);
   const lines: string[] = [];
   let current = "";
   for (const word of words) {
     const next = current ? `${current} ${word}` : word;
-    if (next.length <= width || !current) {
-      current = next;
-    } else {
+    if (!current || width(next) <= max) current = next;
+    else {
       lines.push(current);
       current = word;
     }
   }
   if (current) lines.push(current);
-  if (lines.length > max) {
-    const kept = lines.slice(0, max);
-    kept[max - 1] = fit(`${kept[max - 1]} ${lines[max]}`, width - 1).replace(/…?$/, "…");
-    return kept.map((line) => fit(line, width));
-  }
-  return lines.map((line) => fit(line, width));
+  const kept = lines.slice(0, rows);
+  if (lines.length > rows) kept[rows - 1] = `${kept[rows - 1]} ${lines.slice(rows).join(" ")}`;
+  return kept.map((line, i) => (width(line) <= max && !(i === rows - 1 && lines.length > rows) ? line : ellipsis(line, width, max)));
 }
 
-function fit(value: string, width: number): string {
+function fitSize(measure: TextRenderer["measure"], text: string, size: number, weight: Weight, max: number): number {
+  const width = measure(text, size, weight);
+  return width <= max ? size : Math.max(size * 0.7, (size * max) / width);
+}
+
+function fitLine(measure: TextRenderer["measure"], line: CardLine, max: number): CardLine {
+  const size = fitSize(measure, line.text, line.size, line.weight, max);
+  const text = measure(line.text, size, line.weight) <= max ? line.text : ellipsis(line.text, (t) => measure(t, size, line.weight), max);
+  return { ...line, size, text };
+}
+
+function ellipsis(value: string, width: (line: string) => number, max: number): string {
   const chars = Array.from(value);
-  return chars.length <= width ? value : `${chars.slice(0, width - 1).join("").trimEnd()}…`;
+  while (chars.length > 1 && width(`${chars.join("").trimEnd()}…`) > max) chars.pop();
+  return `${chars.join("").trimEnd()}…`;
+}
+
+function centered(render: TextRenderer, line: CardLine, cx: number): string {
+  const width = render.measure(line.text, line.size, line.weight);
+  return `<path fill="${line.color ?? INK}" d="${render.outline(line.text, line.size, line.weight, cx - width / 2, line.y)}"/>`;
 }
 
 function svg(viewBox: string, width: string, height: string, body: string): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="${width}" height="${height}">${body}</svg>\n`;
-}
-
-function esc(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 /** Numeri corti nei tracciati (3 decimali). */

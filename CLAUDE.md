@@ -219,8 +219,8 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Tabelle | `qr_codes` (codice casuale di 8 caratteri, immutabile; un principale per profilo creato con il profilo e sempre acceso; altri per le campagne) e `events` (contatori giornalieri per tipo, senza dati del visitatore); migrazioni `…_t3_*` |
 | `/q/{codice}` | `src/app/q/[code]/route.ts`: `public.scan_qr` conta (non i robot) e reindirizza con 302 senza cache alla schermata o alla scheda scelta |
 | Tocchi | attributi `data-ev` in `phone-screen.tsx`, `EventBeacon` in `client-parts.tsx` → `POST /api/e` → `public.record_event`; solo sulle pagine `/p/…` |
-| Editor | `/app/p/{id}/qr` (elenco, scansioni 30 giorni, destinazione, campagne) e download in `/app/p/{id}/qr/{qr}/{file}` (`qr.png`, `qr.svg`, `a6.svg`, `sticker.svg`) |
-| Logica | `src/lib/qr.ts` (codici, robot, tipi di tocco), `src/lib/qr-card.ts` (QR e cartoncini in mm, condivisi con il futuro PDF) |
+| Editor | `/app/p/{id}/qr` (elenco, scansioni 30 giorni, destinazione, campagne) e download in `/app/p/{id}/qr/{qr}/{file}` (`qr.png`, `qr.svg`, `a6.pdf`, `a6.svg`, `sticker.pdf`, `sticker.svg`) |
+| Logica | `src/lib/qr.ts` (codici, robot, tipi di tocco), `src/lib/qr-card.ts` (QR e cartoncini in mm, comuni a SVG e PDF), `src/lib/qr-fonts.ts` (Inter da `assets/fonts/`, testi in tracciati), `src/lib/qr-pdf.ts` (`pdf-lib`); `sharp` per logo e PNG |
 
 - Finché `QR_BASE_URL` non è il dominio definitivo (`isFinalQrBase`), ogni file porta "PROVA – non stampare" e il nome inizia con `PROVA-`.
 - I QR degli esempi e delle demo cambiano a ogni ricarica del seed: non stamparli.
