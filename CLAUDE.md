@@ -182,7 +182,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Variabili su Vercel | le 4 di `.env.example`, tipo Config, per Production e Preview |
 
 - Migrazioni e dati di esempio arrivano sul Supabase di prova con `.github/workflows/db-deploy.yml`: parte quando la CI di `main` è verde ed esegue `supabase db push`, poi ricarica sempre `supabase/seed.sql` con `psql` (la CLI non riesegue un seed modificato; il seed cancella e ricrea solo l'organizzazione degli esempi) (si avvia anche a mano da Actions → Migrazioni Supabase → Run workflow). I server di GitHub non hanno IPv6, quindi si passa dal pooler di sessione IPv4 (`aws-0-eu-central-1.pooler.supabase.com:5432`) con utente `postgres.{ref}` e la password del database. Segreti: `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF` e `SUPABASE_ACCESS_TOKEN` (oggi non usato dai comandi). La migrazione di T0, eseguita a mano, viene registrata come applicata. Il token `GitHub DonkeyTap` vale solo per il progetto `donkeytap-prova` (Database in scrittura; Database config e Project settings in lettura) e **scade il 2027-12-17**: prima di allora va creato un token nuovo con gli stessi permessi e sostituito su GitHub.
-- `NEXT_PUBLIC_SITE_URL` e `QR_BASE_URL` puntano oggi a `donkeytap-git-main-donkey-lab1.vercel.app`: in T3, prima di generare QR, vanno portate all'indirizzo pubblico definitivo.
+- `NEXT_PUBLIC_SITE_URL` e `QR_BASE_URL` puntano oggi a `donkeytap-git-main-donkey-lab1.vercel.app` (protetto da Vercel Authentication): per provare i QR dal telefono vanno messe a `https://donkeytap.vercel.app`, poi al dominio definitivo quando è collegato.
 - Prova sull'indirizzo pubblicato: `E2E_BASE_URL=https://donkeytap.vercel.app npm run e2e`.
 
 ### Accesso ed editor (T2)
@@ -211,6 +211,19 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Schermata isomorfa | `phone-screen.tsx` non usa API solo server: lo stato aperto/chiuso sul server passa da `opening-status.tsx` (`renderOpening`), i dati puri da `src/lib/screen-data.ts` (`public-screen.ts` aggiunge solo la lettura in cache) |
 | Pagina pubblica da PC (versione A) | Da 1024 px: sfondo sfocato (`.dt-backdrop`) e riquadro con il QR (`DesktopAside`, libreria `qrcode`, SVG sul server). Il QR porta a `/p/{slug}` dell'indirizzo visitato: non è il QR da stampare (T3) |
 | Test | progetto Playwright `pc-1280` (`tests/e2e/desktop.spec.ts`); aiuti dell'editor in `tests/e2e/editor-helpers.ts` |
+
+### QR permanente e conteggi (T3, `docs/PIANO-T3.md`, in corso sul ramo `t3-qr`)
+
+| Cosa | Dove |
+| --- | --- |
+| Tabelle | `qr_codes` (codice casuale di 8 caratteri, immutabile; un principale per profilo creato con il profilo e sempre acceso; altri per le campagne) e `events` (contatori giornalieri per tipo, senza dati del visitatore); migrazioni `…_t3_*` |
+| `/q/{codice}` | `src/app/q/[code]/route.ts`: `public.scan_qr` conta (non i robot) e reindirizza con 302 senza cache alla schermata o alla scheda scelta |
+| Tocchi | attributi `data-ev` in `phone-screen.tsx`, `EventBeacon` in `client-parts.tsx` → `POST /api/e` → `public.record_event`; solo sulle pagine `/p/…` |
+| Editor | `/app/p/{id}/qr` (elenco, scansioni 30 giorni, destinazione, campagne) e download in `/app/p/{id}/qr/{qr}/{file}` (`qr.png`, `qr.svg`, `a6.svg`, `sticker.svg`) |
+| Logica | `src/lib/qr.ts` (codici, robot, tipi di tocco), `src/lib/qr-card.ts` (QR e cartoncini in mm, condivisi con il futuro PDF) |
+
+- Finché `QR_BASE_URL` non è il dominio definitivo (`isFinalQrBase`), ogni file porta "PROVA – non stampare" e il nome inizia con `PROVA-`.
+- I QR degli esempi e delle demo cambiano a ogni ricarica del seed: non stamparli.
 
 ### Schermata pubblica (T1)
 

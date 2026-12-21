@@ -1,6 +1,6 @@
 "use server";
 
-import { updateTag } from "next/cache";
+import { refresh as refreshRoute, updateTag } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -370,4 +370,46 @@ export async function createInviteCode(_prev: CodeState, form: FormData): Promis
   });
   if (error || !data) return failed(t("editor.errorGeneric"), error?.message);
   return { code: data as string };
+}
+
+// ---------------------------------------------------------------------------
+// QR permanenti (T3): il codice non cambia mai, cambia solo dove porta
+// ---------------------------------------------------------------------------
+
+/** Destinazione dal modulo: vuoto = schermata, altrimenti una scheda (panel o Wi-Fi). */
+function qrTarget(form: FormData): string | null {
+  const tile = text(form, "tile");
+  return /^[0-9a-f-]{36}$/.test(tile) ? tile : null;
+}
+
+export async function createQr(profileId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}/qr`);
+  const name = text(form, "name");
+  if (name.length < 1 || name.length > 60) return { error: t("editor.qr.errorName") };
+  const { error } = await supabase.from("qr_codes").insert({ profile_id: profile.id, name, tile_id: qrTarget(form) });
+  if (error) return failed(t("editor.qr.errorSave"), error.message);
+  refreshRoute();
+  return { ok: t("editor.qr.created") };
+}
+
+export async function saveQr(profileId: string, qrId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}/qr`);
+  const change: { tile_id: string | null; name?: string } = { tile_id: qrTarget(form) };
+  if (form.has("name")) {
+    const name = text(form, "name");
+    if (name.length < 1 || name.length > 60) return { error: t("editor.qr.errorName") };
+    change.name = name;
+  }
+  const { data, error } = await supabase.from("qr_codes").update(change).eq("id", qrId).eq("profile_id", profile.id).select("id");
+  if (error || !data?.length) return failed(t("editor.qr.errorSave"), error?.message);
+  refreshRoute();
+  return { ok: t("editor.saved") };
+}
+
+export async function toggleQr(profileId: string, qrId: string, active: boolean) {
+  const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}/qr`);
+  await supabase.from("qr_codes").update({ active }).eq("id", qrId).eq("profile_id", profile.id).eq("is_primary", false);
+  refreshRoute();
 }

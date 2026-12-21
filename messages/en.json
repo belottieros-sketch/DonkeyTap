@@ -33,7 +33,8 @@
     "saveAppHint": "In your address book, to find it later · free sign-up",
     "saveAppSoon": "Coming soon",
     "openOnPhone": "Open it on your phone",
-    "openOnPhoneHint": "Scan the code with your phone camera."
+    "openOnPhoneHint": "Scan the code with your phone camera.",
+    "scanMe": "Scan me"
   },
   "status": {
     "loading": "Loading…",
@@ -141,6 +142,7 @@
       "details": "Name, description and logo",
       "tiles": "Icons",
       "look": "Background, colours and bar",
+      "qr": "QR codes to print",
       "deletePage": "Delete the page",
       "deleteConfirm": "Yes, delete it forever",
       "deleteHint": "This deletes the page and its icons. It can't be undone.",
@@ -289,6 +291,37 @@
     "live": {
       "title": "Live preview",
       "hint": "Changes show here as you type. Save to keep them."
+    },
+    "qr": {
+      "intro": "The printed code never changes: here you choose where it leads.",
+      "primary": "Main QR",
+      "off": "Off",
+      "opens": "Opens",
+      "toScreen": "The screen",
+      "toTile": "The “{name}” card",
+      "scans": "{count, plural, =0 {No scans in the last 30 days} one {# scan in the last 30 days} other {# scans in the last 30 days}}",
+      "download": "Download",
+      "filePng": "QR · PNG",
+      "fileSvg": "QR · SVG",
+      "fileCard": "A6 card · SVG",
+      "fileSticker": "8×8 sticker · SVG",
+      "filesHint": "For the print shop use the SVGs: they stay sharp at any size.",
+      "edit": "Change destination",
+      "name": "Campaign name",
+      "namePlaceholder": "E.g. Summer flyer",
+      "sameCode": "The QR already printed will open the new destination.",
+      "turnOff": "Turn this QR off",
+      "turnOn": "Turn this QR back on",
+      "turnOffHint": "When off, it opens the main screen and no longer counts for the campaign.",
+      "newTitle": "New QR for a campaign",
+      "newHint": "One QR per flyer, table or event: see how many scans each one brings.",
+      "create": "Create the QR",
+      "created": "QR created.",
+      "errorName": "Enter a name of 1 to 60 characters.",
+      "errorSave": "The QR could not be saved.",
+      "proofHint": "Test address: the files carry “TEST – do not print”. Real QR codes come once the final domain is connected.",
+      "proofMark": "TEST – do not print",
+      "draftHint": "The page is a draft: people who scan the QR will see it once it is published."
     }
   }
 }

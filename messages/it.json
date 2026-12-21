@@ -33,7 +33,8 @@
     "saveAppHint": "Nella tua rubrica, per ritrovarlo più tardi · registrazione gratuita",
     "saveAppSoon": "In arrivo",
     "openOnPhone": "Aprila sul telefono",
-    "openOnPhoneHint": "Inquadra il codice con la fotocamera del telefono."
+    "openOnPhoneHint": "Inquadra il codice con la fotocamera del telefono.",
+    "scanMe": "Inquadrami"
   },
   "status": {
     "loading": "Caricamento…",
@@ -141,6 +142,7 @@
       "details": "Nome, descrizione e logo",
       "tiles": "Icone",
       "look": "Sfondo, colori e barra",
+      "qr": "QR da stampare",
       "deletePage": "Elimina la pagina",
       "deleteConfirm": "Sì, voglio eliminarla per sempre",
       "deleteHint": "Elimini la pagina e le sue icone. Non si può annullare.",
@@ -289,6 +291,37 @@
     "live": {
       "title": "Anteprima dal vivo",
       "hint": "Le modifiche si vedono qui mentre scrivi. Salva per tenerle."
+    },
+    "qr": {
+      "intro": "Il codice stampato non cambia mai: qui scegli dove porta.",
+      "primary": "QR principale",
+      "off": "Spento",
+      "opens": "Apre",
+      "toScreen": "La schermata",
+      "toTile": "La scheda «{name}»",
+      "scans": "{count, plural, =0 {Nessuna scansione negli ultimi 30 giorni} one {# scansione negli ultimi 30 giorni} other {# scansioni negli ultimi 30 giorni}}",
+      "download": "Scarica",
+      "filePng": "QR · PNG",
+      "fileSvg": "QR · SVG",
+      "fileCard": "Cartoncino A6 · SVG",
+      "fileSticker": "Adesivo 8×8 · SVG",
+      "filesHint": "Per la tipografia usa gli SVG: restano nitidi a ogni misura.",
+      "edit": "Cambia destinazione",
+      "name": "Nome della campagna",
+      "namePlaceholder": "Es. Volantino estate",
+      "sameCode": "Il QR già stampato aprirà la nuova destinazione.",
+      "turnOff": "Spegni questo QR",
+      "turnOn": "Riaccendi questo QR",
+      "turnOffHint": "Spento, apre la schermata principale e non conta più per la campagna.",
+      "newTitle": "Nuovo QR per una campagna",
+      "newHint": "Un QR per volantino, tavolo o evento: vedi quante scansioni porta ognuno.",
+      "create": "Crea il QR",
+      "created": "QR creato.",
+      "errorName": "Scrivi un nome da 1 a 60 caratteri.",
+      "errorSave": "Non è stato possibile salvare il QR.",
+      "proofHint": "Indirizzo di prova: i file portano la scritta «PROVA – non stampare». I QR veri arrivano quando il dominio definitivo è collegato.",
+      "proofMark": "PROVA – non stampare",
+      "draftHint": "La pagina è in bozza: chi inquadra il QR la vede solo dopo la pubblicazione."
     }
   }
 }

@@ -33,7 +33,8 @@
     "saveAppHint": "In deinem Adressbuch, um es später wiederzufinden · kostenlose Anmeldung",
     "saveAppSoon": "Demnächst",
     "openOnPhone": "Auf dem Handy öffnen",
-    "openOnPhoneHint": "Scanne den Code mit der Handykamera."
+    "openOnPhoneHint": "Scanne den Code mit der Handykamera.",
+    "scanMe": "Scan mich"
   },
   "status": {
     "loading": "Wird geladen…",
@@ -141,6 +142,7 @@
       "details": "Name, Beschreibung und Logo",
       "tiles": "Symbole",
       "look": "Hintergrund, Farben und Leiste",
+      "qr": "QR-Codes zum Drucken",
       "deletePage": "Seite löschen",
       "deleteConfirm": "Ja, endgültig löschen",
       "deleteHint": "Die Seite und ihre Symbole werden gelöscht. Das lässt sich nicht rückgängig machen.",
@@ -289,6 +291,37 @@
     "live": {
       "title": "Live-Vorschau",
       "hint": "Änderungen erscheinen hier beim Tippen. Speichern, um sie zu behalten."
+    },
+    "qr": {
+      "intro": "Der gedruckte Code ändert sich nie: Hier wählst du, wohin er führt.",
+      "primary": "Haupt-QR",
+      "off": "Aus",
+      "opens": "Öffnet",
+      "toScreen": "Den Bildschirm",
+      "toTile": "Die Karte „{name}“",
+      "scans": "{count, plural, =0 {Keine Scans in den letzten 30 Tagen} one {# Scan in den letzten 30 Tagen} other {# Scans in den letzten 30 Tagen}}",
+      "download": "Herunterladen",
+      "filePng": "QR · PNG",
+      "fileSvg": "QR · SVG",
+      "fileCard": "Karte A6 · SVG",
+      "fileSticker": "Aufkleber 8×8 · SVG",
+      "filesHint": "Für die Druckerei die SVG-Dateien verwenden: Sie bleiben in jeder Größe scharf.",
+      "edit": "Ziel ändern",
+      "name": "Name der Kampagne",
+      "namePlaceholder": "z. B. Sommer-Flyer",
+      "sameCode": "Der bereits gedruckte QR öffnet das neue Ziel.",
+      "turnOff": "Diesen QR ausschalten",
+      "turnOn": "Diesen QR wieder einschalten",
+      "turnOffHint": "Ausgeschaltet öffnet er den Hauptbildschirm und zählt nicht mehr für die Kampagne.",
+      "newTitle": "Neuer QR für eine Kampagne",
+      "newHint": "Ein QR pro Flyer, Tisch oder Event: Du siehst, wie viele Scans jeder bringt.",
+      "create": "QR erstellen",
+      "created": "QR erstellt.",
+      "errorName": "Gib einen Namen mit 1 bis 60 Zeichen ein.",
+      "errorSave": "Der QR konnte nicht gespeichert werden.",
+      "proofHint": "Testadresse: Die Dateien tragen „TEST – nicht drucken“. Echte QR-Codes gibt es, sobald die endgültige Domain verbunden ist.",
+      "proofMark": "TEST – nicht drucken",
+      "draftHint": "Die Seite ist ein Entwurf: Wer den QR scannt, sieht sie erst nach der Veröffentlichung."
     }
   }
 }

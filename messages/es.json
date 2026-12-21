@@ -33,7 +33,8 @@
     "saveAppHint": "En tu agenda, para encontrarlo más tarde · registro gratuito",
     "saveAppSoon": "Muy pronto",
     "openOnPhone": "Ábrela en el móvil",
-    "openOnPhoneHint": "Escanea el código con la cámara del móvil."
+    "openOnPhoneHint": "Escanea el código con la cámara del móvil.",
+    "scanMe": "Escanéame"
   },
   "status": {
     "loading": "Cargando…",
@@ -141,6 +142,7 @@
       "details": "Nombre, descripción y logo",
       "tiles": "Iconos",
       "look": "Fondo, colores y barra",
+      "qr": "QR para imprimir",
       "deletePage": "Eliminar la página",
       "deleteConfirm": "Sí, quiero eliminarla para siempre",
       "deleteHint": "Eliminas la página y sus iconos. No se puede deshacer.",
@@ -289,6 +291,37 @@
     "live": {
       "title": "Vista previa en vivo",
       "hint": "Los cambios se ven aquí mientras escribes. Guarda para conservarlos."
+    },
+    "qr": {
+      "intro": "El código impreso nunca cambia: aquí eliges adónde lleva.",
+      "primary": "QR principal",
+      "off": "Apagado",
+      "opens": "Abre",
+      "toScreen": "La pantalla",
+      "toTile": "La ficha «{name}»",
+      "scans": "{count, plural, =0 {Ningún escaneo en los últimos 30 días} one {# escaneo en los últimos 30 días} other {# escaneos en los últimos 30 días}}",
+      "download": "Descargar",
+      "filePng": "QR · PNG",
+      "fileSvg": "QR · SVG",
+      "fileCard": "Tarjeta A6 · SVG",
+      "fileSticker": "Pegatina 8×8 · SVG",
+      "filesHint": "Para la imprenta usa los SVG: quedan nítidos a cualquier tamaño.",
+      "edit": "Cambiar destino",
+      "name": "Nombre de la campaña",
+      "namePlaceholder": "Ej. Folleto de verano",
+      "sameCode": "El QR ya impreso abrirá el nuevo destino.",
+      "turnOff": "Apagar este QR",
+      "turnOn": "Volver a encender este QR",
+      "turnOffHint": "Apagado, abre la pantalla principal y ya no cuenta para la campaña.",
+      "newTitle": "Nuevo QR para una campaña",
+      "newHint": "Un QR por folleto, mesa o evento: ves cuántos escaneos trae cada uno.",
+      "create": "Crear el QR",
+      "created": "QR creado.",
+      "errorName": "Escribe un nombre de 1 a 60 caracteres.",
+      "errorSave": "No se ha podido guardar el QR.",
+      "proofHint": "Dirección de prueba: los archivos llevan «PRUEBA – no imprimir». Los QR reales llegan cuando el dominio definitivo esté conectado.",
+      "proofMark": "PRUEBA – no imprimir",
+      "draftHint": "La página es un borrador: quien escanee el QR la verá después de publicarla."
     }
   }
 }
