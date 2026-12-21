@@ -55,6 +55,10 @@ test("T5: guida pronta, codici col PIN e QR Wi-Fi", async ({ page }) => {
   await noHorizontalScroll(page);
   await form().locator("button[type=submit]").click();
   await expect(page).toHaveURL(new RegExp(`/scheda/${arrivalId}$`));
+  // «Vedi la scheda» funziona anche finché l'icona è nascosta, con l'avviso.
+  await visible("panel-preview").click();
+  await expect(visible("preview-hidden")).toBeVisible();
+  await expect(visible("code-value").first()).toHaveText(CODE);
   await page.goto(`${profileUrl}/icone`);
   await visible("tile-row").filter({ hasText: "Arrivo" }).getByTestId("tile-toggle").click();
   await expect(page.locator("[data-testid=tile-row][data-visible=true]").filter({ visible: true })).toHaveCount(1);

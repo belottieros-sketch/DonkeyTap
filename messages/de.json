@@ -322,7 +322,8 @@
     },
     "preview": {
       "banner": "Vorschau",
-      "backToEditor": "Zurück zum Editor"
+      "backToEditor": "Zurück zum Editor",
+      "hiddenTile": "Dieses Symbol ist ausgeblendet: Besucher sehen es nicht. Zum Anzeigen in Symbole einschalten."
     },
     "contract": {
       "version": "Version {version}"

@@ -17,6 +17,10 @@ export async function Preview({
 }) {
   const [{ supabase, profile }, { t }] = await Promise.all([requireProfile(id, `/app/p/${id}/anteprima`), editorTranslator()]);
   const { data } = await supabase.rpc("get_preview_screen", { p_profile: profile.id });
+  // Una scheda nascosta (es. quelle pronte della guida, C1) non è nella
+  // schermata, ma il titolare deve poterla vedere prima di mostrarla.
+  const hiddenTile = tileId ? await loadHiddenTile(supabase, data, tileId) : null;
+  if (hiddenTile) (data as { tiles: unknown[] }).tiles.push(hiddenTile);
   const screen = parsePublicScreen(data);
   const status = profile.status === "published" ? t("editor.statusPublished") : t("editor.statusDraft");
   return (
@@ -29,6 +33,11 @@ export async function Preview({
           {t("editor.preview.backToEditor")}
         </Link>
       </div>
+      {hiddenTile ? (
+        <p className="bg-amber-100 px-4 py-2 text-sm text-amber-950" data-testid="preview-hidden">
+          {t("editor.preview.hiddenTile")}
+        </p>
+      ) : null}
       {await renderScreen(screen, {
         tileId,
         query,
@@ -38,4 +47,22 @@ export async function Preview({
       })}
     </>
   );
+}
+
+type Client = Awaited<ReturnType<typeof requireProfile>>["supabase"];
+
+/** La scheda nascosta della stessa schermata, nella forma di get_preview_screen. */
+async function loadHiddenTile(supabase: Client, data: unknown, tileId: string) {
+  const payload = data as { screen?: { id?: string }; tiles?: { id: string }[] } | null;
+  const screenId = payload?.screen?.id;
+  if (!screenId || !Array.isArray(payload?.tiles) || payload.tiles.some((tile) => tile.id === tileId)) return null;
+  if (!/^[0-9a-f-]{36}$/.test(tileId)) return null;
+  const { data: tile } = await supabase
+    .from("tiles")
+    .select("id, type, label, icon, color, config, in_action_bar")
+    .eq("id", tileId)
+    .eq("screen_id", screenId)
+    .eq("visible", false)
+    .maybeSingle();
+  return tile ? { ...tile, service: null } : null;
 }

@@ -322,7 +322,8 @@
     },
     "preview": {
       "banner": "Preview",
-      "backToEditor": "Back to the editor"
+      "backToEditor": "Back to the editor",
+      "hiddenTile": "This icon is hidden: visitors can't see it. To show it, turn it on in Icons."
     },
     "contract": {
       "version": "Version {version}"

@@ -322,7 +322,8 @@
     },
     "preview": {
       "banner": "Anteprima",
-      "backToEditor": "Torna all'editor"
+      "backToEditor": "Torna all'editor",
+      "hiddenTile": "Questa icona è nascosta: i visitatori non la vedono. Per mostrarla accendila in Icone."
     },
     "contract": {
       "version": "Versione {version}"
