@@ -89,7 +89,8 @@
   "editor": {
     "myPages": "Mis páginas",
     "organization": "Organización",
-    "admin": "Administración",
+    "admin": "Admin",
+    "adminButton": "Admin · Códigos de invitación",
     "back": "Atrás",
     "save": "Guardar",
     "saving": "Guardando…",

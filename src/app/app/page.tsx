@@ -76,7 +76,7 @@ async function MyPages() {
       })}
       {admin ? (
         <Link href="/app/admin" className="ed-button" data-variant="soft" data-testid="admin-link">
-          {t("editor.adminPage.title")}
+          {t("editor.adminButton")}
         </Link>
       ) : null}
     </div>

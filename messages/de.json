@@ -89,7 +89,8 @@
   "editor": {
     "myPages": "Meine Seiten",
     "organization": "Organisation",
-    "admin": "Verwaltung",
+    "admin": "Admin",
+    "adminButton": "Admin · Einladungscodes",
     "back": "Zurück",
     "save": "Speichern",
     "saving": "Wird gespeichert…",
