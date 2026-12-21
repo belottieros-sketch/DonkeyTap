@@ -2,6 +2,9 @@ import type { Locale } from "@/lib/i18n/config";
 import { rawTile, toPublicTile, type PublicTile, type PublicScreen } from "@/lib/screen-data";
 import type { TileShape } from "@/lib/theme/screen-theme";
 
+import type { BlockType } from "@/lib/tiles/blocks";
+
+import { blockFromForm, putBlock } from "./blocks";
 import { tileFromForm, type ServiceOption, type TileKind } from "./tiles";
 
 /*
@@ -34,7 +37,8 @@ export type LookOptions = {
 export type DraftSource =
   | { mode: "details" }
   | { mode: "look" }
-  | { mode: "tile"; kind: TileKind; tileId: string | null };
+  | { mode: "tile"; kind: TileKind; tileId: string | null }
+  | { mode: "block"; tileId: string; index: number | null; type: BlockType };
 
 /** Segnaposto per un'icona nuova, non ancora salvata. */
 export const NEW_TILE_ID = "00000000-0000-4000-8000-000000000000";
@@ -56,6 +60,8 @@ export function applyDraft(
       return { screen: applyLook(base, form, options.look), panelTile: null };
     case "tile":
       return applyTile(base, source, form, options.lang, options.services);
+    case "block":
+      return applyBlock(base, source, form, options.lang);
   }
 }
 
@@ -121,7 +127,11 @@ export function applyTile(
     label: { ...(existing?.label ?? {}), [lang]: draft.label },
     icon: draft.icon,
     color: null,
-    config: draft.config,
+    // I blocchi di una scheda (T5) non sono nel modulo dell'icona: restano quelli salvati.
+    config:
+      draft.type === "panel" && existing?.action.kind === "panel" && existing.action.blocks.length
+        ? { ...draft.config, blocks: existing.action.blocks }
+        : draft.config,
     in_action_bar: draft.inActionBar,
     service: service
       ? {
@@ -141,4 +151,20 @@ export function applyTile(
   const tiles = existing ? base.tiles.map((t) => (t.id === id ? tile : t)) : [...base.tiles, tile];
   const panelTile = isOpenable(tile) ? tile : null;
   return { screen: { ...base, tiles }, panelTile };
+}
+
+/** Il blocco che si sta scrivendo (T5), dentro la sua scheda aperta. */
+export function applyBlock(
+  base: OkScreen,
+  source: Extract<DraftSource, { mode: "block" }>,
+  form: FormData,
+  lang: Locale,
+): DraftResult {
+  const tile = base.tiles.find((t) => t.id === source.tileId) ?? null;
+  if (!tile || tile.action.kind !== "panel") return { screen: base, panelTile: null };
+  const result = blockFromForm(source.type, form, lang);
+  const blocks = result.ok ? putBlock(tile.action.blocks, source.index, result.block, lang) : null;
+  if (!blocks) return { screen: base, panelTile: tile };
+  const panelTile: PublicTile = { ...tile, action: { ...tile.action, blocks } };
+  return { screen: { ...base, tiles: base.tiles.map((t) => (t.id === tile.id ? panelTile : t)) }, panelTile };
 }

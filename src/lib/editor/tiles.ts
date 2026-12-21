@@ -132,8 +132,9 @@ export function tileFromForm(
       return { ok: true, tile: { ...base, type: "contact", config, inActionBar } };
     }
     case "panel": {
+      // Testo facoltativo (T5): la scheda può avere solo blocchi, aggiunti dopo.
       const body = String(form.get("body") ?? "").replace(/\r\n/g, "\n").trim();
-      if (body.length < 1 || body.length > 5000) return { ok: false, error: "errBody" };
+      if (body.length > 5000) return { ok: false, error: "errBody" };
       const buttons: { label: Record<string, string>; href: string }[] = [];
       for (let n = 1; n <= MAX_PANEL_BUTTONS; n++) {
         const text = get(form, `button_label_${n}`);
@@ -142,7 +143,8 @@ export function tileFromForm(
         if (!text || text.length > 30 || !isAllowedButtonHref(href)) return { ok: false, error: "errButton" };
         buttons.push({ label: { [lang]: text }, href });
       }
-      const config = buttons.length ? { body: { [lang]: body }, buttons } : { body: { [lang]: body } };
+      const config: Record<string, unknown> = body ? { body: { [lang]: body } } : {};
+      if (buttons.length) config.buttons = buttons;
       return { ok: true, tile: { ...base, type: "panel", config } };
     }
     case "wifi": {
@@ -170,7 +172,10 @@ export function mergeLocalized(
   return next;
 }
 
-/** Testi per lingua di una scheda, uniti a quelli salvati (le altre lingue restano). */
+/**
+ * Testi per lingua di una scheda, uniti a quelli salvati (le altre lingue
+ * restano). I blocchi (T5) si modificano dalle loro pagine: qui restano.
+ */
 export function mergeTileConfig(
   draft: TileDraft,
   previous: Record<string, unknown> | null,
@@ -179,7 +184,12 @@ export function mergeTileConfig(
   if (draft.type !== "panel" || !previous) return draft.config;
   const oldBody = (previous.body ?? {}) as Record<string, string>;
   const newBody = (draft.config.body ?? {}) as Record<string, string>;
-  return { ...draft.config, body: mergeLocalized(oldBody, lang, newBody[lang] ?? "") };
+  const body = mergeLocalized(oldBody, lang, newBody[lang] ?? "");
+  const next: Record<string, unknown> = { ...draft.config };
+  if (Object.keys(body).length) next.body = body;
+  else delete next.body;
+  if (Array.isArray(previous.blocks) && previous.blocks.length) next.blocks = previous.blocks;
+  return next;
 }
 
 /** Nuovo ordine dopo "sposta su/giù": posizioni 10, 20, 30… */

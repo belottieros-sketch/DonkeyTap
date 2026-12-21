@@ -117,7 +117,7 @@ export function TileForm({
         <>
           <label className="ed-field">
             {t("editor.tiles.body")}
-            <textarea className="ed-input" name="body" required maxLength={5000} defaultValue={body[lang] ?? ""} lang={lang} data-testid="tile-body" />
+            <textarea className="ed-input" name="body" maxLength={5000} defaultValue={body[lang] ?? ""} lang={lang} data-testid="tile-body" />
           </label>
           <fieldset className="flex flex-col gap-2">
             <legend className="mb-1 font-semibold">{t("editor.tiles.buttons")}</legend>

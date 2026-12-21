@@ -1346,3 +1346,8 @@ textarea.ed-input {
   border-color: color-mix(in srgb, #e0a100 55%, transparent);
   background: color-mix(in srgb, #f2c419 18%, var(--dt-surface));
 }
+
+/* Righe ripetute dei blocchi (T5): tutte le compilate più una sola vuota. */
+.ed-repeat:has(> input[data-key]:placeholder-shown) ~ .ed-repeat:has(> input[data-key]:placeholder-shown) {
+  display: none;
+}

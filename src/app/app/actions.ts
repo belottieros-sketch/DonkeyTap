@@ -251,6 +251,8 @@ export async function saveTile(
   refresh(profile.slug);
   // Un menù nuovo (T4) si riempie subito: dal foglio o piatto per piatto.
   if (draft.type === "menu" && createdId) redirect(`/app/p/${profile.id}/menu/${createdId}`);
+  // Una scheda nuova (T5) prosegue con i blocchi: contatti, orari, calendario…
+  if (draft.type === "panel" && createdId) redirect(`/app/p/${profile.id}/scheda/${createdId}`);
   redirect(`/app/p/${profile.id}/icone`);
 }
 

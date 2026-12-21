@@ -68,10 +68,8 @@ export const tileConfigSchemas = {
     z.object({ kind: z.literal("email"), value: z.string().max(254).regex(EMAIL) }),
     z.object({ kind: z.literal("map"), value: z.string().min(1).max(300), url: httpsUrl.optional() }),
   ]),
-  // Testo unico (T1) oppure blocchi (T5: contatti, orari, calendario, elenco, avviso, testo).
-  panel: z
-    .object({ body: localized.optional(), blocks: blocksSchema.optional(), buttons: z.array(panelButton).max(MAX_PANEL_BUTTONS).optional() })
-    .refine((p) => p.blocks !== undefined || (p.body !== undefined && Object.keys(p.body).length > 0), "Scheda vuota"),
+  // Testo (T1) e blocchi (T5: contatti, orari, calendario, elenco, avviso, testo), entrambi facoltativi.
+  panel: z.object({ body: localized.optional(), blocks: blocksSchema.optional(), buttons: z.array(panelButton).max(MAX_PANEL_BUTTONS).optional() }),
   wifi,
   // T4: il contenuto del menù sta nelle sue tabelle (menus, menu_sections, menu_items).
   menu: z.object({}).strict(),

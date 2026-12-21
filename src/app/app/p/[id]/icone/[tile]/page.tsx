@@ -45,6 +45,11 @@ async function EditTile({ params }: { params: PageProps<"/app/p/[id]/icone/[tile
           {t("editor.menu.openMenu")}
         </Link>
       ) : null}
+      {kind === "panel" ? (
+        <Link href={`/app/p/${profile.id}/scheda/${tile.id}`} className="ed-button" data-testid="open-blocks">
+          {t("editor.blocks.openBlocks")}
+        </Link>
+      ) : null}
       <section className="ed-card">
         <TileForm
           profile={profile}

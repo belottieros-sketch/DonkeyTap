@@ -74,6 +74,9 @@ test("T2: invito, contratto, nuova pagina, icona, logo, pubblica", async ({ page
   await expect(page.getByTestId("button-row-2")).toBeVisible();
   await expect(page.getByTestId("button-row-3")).toBeHidden();
   await page.getByRole("button", { name: "Salva" }).click();
+  // T5: una scheda nuova prosegue con i suoi blocchi.
+  await expect(page).toHaveURL(/\/scheda\/[0-9a-f-]{36}$/);
+  await page.goto(`${profileUrl}/icone`);
   await expect(page.getByTestId("tile-row")).toHaveCount(2);
 
   // Logo: rimpicciolito nel browser e caricato nello spazio del profilo.

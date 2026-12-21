@@ -40,8 +40,10 @@ describe("blocchi: validazione", () => {
   it("una scheda ha il testo o i blocchi", () => {
     expect(tileConfigSchemas.panel.safeParse({ body: { it: "ciao" } }).success).toBe(true);
     expect(tileConfigSchemas.panel.safeParse({ blocks: [{ type: "text", body: { it: "x" } }] }).success).toBe(true);
-    expect(tileConfigSchemas.panel.safeParse({ body: {} }).success).toBe(false);
-    expect(tileConfigSchemas.panel.safeParse({}).success).toBe(false);
+    // Una scheda appena creata può essere vuota (migrazione …_t5_panel_optional_content).
+    expect(tileConfigSchemas.panel.safeParse({ body: {} }).success).toBe(true);
+    expect(tileConfigSchemas.panel.safeParse({}).success).toBe(true);
+    expect(tileConfigSchemas.panel.safeParse({ blocks: [] }).success).toBe(false);
   });
 
   it("link dei contatti", () => {
