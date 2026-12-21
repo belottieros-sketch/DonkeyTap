@@ -1,6 +1,6 @@
 # Editor largo e schermata pubblica da PC
 
-Piccola tappa tra T2 e T3, approvata da Eros il 2026-12-21. Fatta sul ramo `web-wide` il 2026-12-21, in prova da Eros dal computer.
+Piccola tappa tra T2 e T3, approvata da Eros il 2026-12-21. Chiusa il 2026-12-21: in `main` e provata da Eros dal computer.
 
 ## Decisioni
 

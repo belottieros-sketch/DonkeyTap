@@ -1,6 +1,6 @@
 # T2 — Accesso, organizzazioni, editor dal telefono, permessi
 
-Piano approvato da Eros il 2026-12-18 ("Approvo il T2"). Criterio di chiusura (CLAUDE.md): **un secondo account non legge bozze né modifica dati del primo**.
+Piano approvato da Eros il 2026-12-18 ("Approvo il T2"). **Chiusa il 2026-12-21** dopo la prova di Eros dal telefono e dal computer; aggiunte durante la prova: link Admin in alto, icona farmacia, icone a colori nella scelta, numeri brevi (112) e fino a 12 pulsanti per scheda. Criterio di chiusura (CLAUDE.md): **un secondo account non legge bozze né modifica dati del primo**.
 
 ## Scelte confermate
 

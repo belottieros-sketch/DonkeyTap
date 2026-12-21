@@ -170,7 +170,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
 | T7 | Passaggio da Linktree (L1–L7, L12 se confermata; `docs/SPEC.md`, "Passaggio da Linktree") | Una pagina Linktree reale si rifà in DonkeyTap con le stesse funzioni |
 
-**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) chiusa il 2026-12-18** (decisioni in `docs/PIANO-GRAFICA.md`; in `main` con 10 migrazioni `…_t15_*`/`…_g1_*`, 86 test Vitest e 67 Playwright verdi, provata da Eros dal telefono insieme alla demo Borza). **T2 (accesso ed editor) in `main` e online dal 2026-12-21**, in prova da Eros (piano e prova dal telefono in `docs/PIANO-T2.md`; 6 migrazioni `…_t2_*`, 111 test Vitest e 69 Playwright verdi, 66 verdi anche sull'indirizzo pubblico): si chiude dopo la prova.
+**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) chiusa il 2026-12-18** (decisioni in `docs/PIANO-GRAFICA.md`; in `main` con 10 migrazioni `…_t15_*`/`…_g1_*`, 86 test Vitest e 67 Playwright verdi, provata da Eros dal telefono insieme alla demo Borza). **T2 (accesso ed editor) chiusa il 2026-12-21** (piano e prova dal telefono in `docs/PIANO-T2.md`; 8 migrazioni `…_t2_*`, provata da Eros dal telefono e dal computer). **Editor largo e schermata da PC chiusi il 2026-12-21** (`docs/PIANO-WEB.md`; 119 test Vitest e 71 Playwright verdi, compreso il progetto `pc-1280`).
 
 ### Ambiente di prova (T0)
 
@@ -201,6 +201,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 - Admin della piattaforma: `update user_settings set platform_role = 'admin' where user_id = (select id from auth.users where email = '…');` dall'editor SQL di Supabase.
 - Il Supabase locale manda le email a Mailpit (http://127.0.0.1:54324); i test e2e leggono lì il codice. `db:start` ora avvia anche lo Storage.
+- Email vere: il servizio email predefinito di Supabase scrive solo agli indirizzi del team del progetto; per i titolari serve un SMTP (es. Resend) impostato nel pannello di Supabase.
 
 ### Editor largo e schermata da PC (`docs/PIANO-WEB.md`)
 
@@ -210,7 +211,6 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Schermata isomorfa | `phone-screen.tsx` non usa API solo server: lo stato aperto/chiuso sul server passa da `opening-status.tsx` (`renderOpening`), i dati puri da `src/lib/screen-data.ts` (`public-screen.ts` aggiunge solo la lettura in cache) |
 | Pagina pubblica da PC (versione A) | Da 1024 px: sfondo sfocato (`.dt-backdrop`) e riquadro con il QR (`DesktopAside`, libreria `qrcode`, SVG sul server). Il QR porta a `/p/{slug}` dell'indirizzo visitato: non è il QR da stampare (T3) |
 | Test | progetto Playwright `pc-1280` (`tests/e2e/desktop.spec.ts`); aiuti dell'editor in `tests/e2e/editor-helpers.ts` |
-- Email vere: il servizio email predefinito di Supabase scrive solo agli indirizzi del team del progetto; per i titolari serve un SMTP (es. Resend) impostato nel pannello di Supabase.
 
 ### Schermata pubblica (T1)
 
