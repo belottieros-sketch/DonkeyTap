@@ -170,7 +170,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
 | T7 | Passaggio da Linktree (L1–L7, L12 se confermata; `docs/SPEC.md`, "Passaggio da Linktree") | Una pagina Linktree reale si rifà in DonkeyTap con le stesse funzioni |
 
-**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) chiusa il 2026-12-18** (decisioni in `docs/PIANO-GRAFICA.md`; in `main` con 10 migrazioni `…_t15_*`/`…_g1_*`, 86 test Vitest e 67 Playwright verdi, provata da Eros dal telefono insieme alla demo Borza). **T2 (accesso ed editor) chiusa il 2026-12-21** (piano e prova dal telefono in `docs/PIANO-T2.md`; 8 migrazioni `…_t2_*`, provata da Eros dal telefono e dal computer). **Editor largo e schermata da PC chiusi il 2026-12-21** (`docs/PIANO-WEB.md`; 119 test Vitest e 71 Playwright verdi, compreso il progetto `pc-1280`). **T3 (QR) chiusa il 2026-12-21** (provata da Eros dal telefono: cambiata la destinazione, lo stesso QR apre quella nuova).
+**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) chiusa il 2026-12-18** (decisioni in `docs/PIANO-GRAFICA.md`; in `main` con 10 migrazioni `…_t15_*`/`…_g1_*`, 86 test Vitest e 67 Playwright verdi, provata da Eros dal telefono insieme alla demo Borza). **T2 (accesso ed editor) chiusa il 2026-12-21** (piano e prova dal telefono in `docs/PIANO-T2.md`; 8 migrazioni `…_t2_*`, provata da Eros dal telefono e dal computer). **Editor largo e schermata da PC chiusi il 2026-12-21** (`docs/PIANO-WEB.md`; 119 test Vitest e 71 Playwright verdi, compreso il progetto `pc-1280`). **T3 (QR) chiusa il 2026-12-21** (provata da Eros dal telefono: cambiata la destinazione, lo stesso QR apre quella nuova). **T5 (casa, guida, codici col PIN, QR Wi-Fi, vetrina) chiusa il 2026-12-21** (`docs/PIANO-T5.md`; provata da Eros dal telefono su una casa di prova). Il T4 resta aperto finché un locale reale non prova il menù.
 
 ### Ambiente di prova (T0)
 
@@ -217,7 +217,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Cosa | Dove |
 | --- | --- |
 | Tabelle | `qr_codes` (codice casuale di 8 caratteri, immutabile; un principale per profilo creato con il profilo e sempre acceso; altri per le campagne) e `events` (contatori giornalieri per tipo, senza dati del visitatore); migrazioni `…_t3_*` |
-| `/q/{codice}` | `src/app/q/[code]/route.ts`: `public.scan_qr` conta (non i robot) e reindirizza con 302 senza cache alla schermata o alla scheda scelta |
+| `/q/{codice}` | `src/app/q/[code]/route.ts`: `public.scan_qr` conta (non i robot) e reindirizza con 302 senza cache alla schermata o alla scheda scelta; se la scheda è spenta o tolta apre la schermata |
 | Tocchi | attributi `data-ev` in `phone-screen.tsx`, `EventBeacon` in `client-parts.tsx` → `POST /api/e` → `public.record_event`; solo sulle pagine `/p/…` |
 | Editor | `/app/p/{id}/qr` (elenco, scansioni 30 giorni, destinazione, campagne) e download in `/app/p/{id}/qr/{qr}/{file}` (`qr.png`, `qr.svg`, `a6.pdf`, `a6.svg`, `sticker.pdf`, `sticker.svg`) |
 | Logica | `src/lib/qr.ts` (codici, robot, tipi di tocco), `src/lib/qr-card.ts` (QR e cartoncini in mm, comuni a SVG e PDF), `src/lib/qr-fonts.ts` (Inter da `assets/fonts/`, testi in tracciati), `src/lib/qr-pdf.ts` (`pdf-lib`); `sharp` per logo e PNG |
@@ -248,12 +248,13 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - Testo e blocchi di una scheda sono facoltativi; il testo vecchio resta valido.
 - `docs/conversioni/*.sql` sono conversioni da eseguire a mano, mai dal CI, e solo con l'ok di Eros.
 
-### Casa: codici, PIN, QR Wi-Fi e guida (T5, C1, C2, C4, G1, `docs/PIANO-T5.md`, ramo `t5-casa`)
+### Casa: codici, PIN, QR Wi-Fi e guida (T5, C1, C2, C4, G1, `docs/PIANO-T5.md`, chiusa)
 
 | Cosa | Dove |
 | --- | --- |
 | Blocco Codici | tipo `code` nei blocchi (nome e codice, fino a 10); `CodeBlock` in `blocks-view.tsx`, campi `k{n}_label/_value` nell'editor |
 | PIN della casa | `screen_pins` (solo hash bcrypt, nessun client lo legge), `public.set_profile_pin` e `profile_has_pin`; editor `/app/p/{id}/pin` |
+| Anteprima | `/app/p/{id}/anteprima/i/{icona}` apre anche una scheda nascosta, con l'avviso (`preview-hidden`) |
 | Pagina con il PIN | `screen_payload(profilo, reveal)`: per i visitatori (`get_public_screen`) toglie password Wi-Fi e codici (`hide_codes`) e segna `screen.locked`; l'anteprima dell'editor mostra tutto |
 | Sblocco | `src/components/phone-screen/codes.tsx` (`CodesProvider`, `PinGate`, `SecretText`, `SecretCopy`; PIN ricordato in `localStorage`) → `POST /api/pin` → `public.reveal_codes(slug, pin, rete)` |
 | Tentativi | `pin_attempts`: codice di rete = sha256(indirizzo, giorno, `pin_salt`), mai l'indirizzo; 5 errori in 15 minuti per rete, 30 all'ora per casa; righe cancellate dopo un'ora |

@@ -1,4 +1,5 @@
 import { isBot, isQrCode, qrDestination } from "@/lib/qr";
+import { getPublicScreen } from "@/lib/public-screen";
 import { createPublicClient } from "@/lib/supabase/public-client";
 
 /**
@@ -19,7 +20,13 @@ export async function GET(request: Request, ctx: RouteContext<"/q/[code]">) {
   const result = data as { status: string; slug?: string; tile?: string | null };
   if (result.status !== "ok" || !result.slug) return notFound();
 
-  const target = new URL(qrDestination(result.slug, result.tile ?? null), request.url);
+  // Una scheda spenta o tolta non dà mai «non trovata»: si apre la pagina (T3, C2).
+  let tile = result.tile ?? null;
+  if (tile) {
+    const screen = await getPublicScreen(result.slug);
+    if (screen.status !== "ok" || !screen.tiles.some((candidate) => candidate.id === tile)) tile = null;
+  }
+  const target = new URL(qrDestination(result.slug, tile), request.url);
   return new Response(null, {
     status: 302,
     headers: {

@@ -130,6 +130,14 @@ test("T5: guida pronta, codici col PIN e QR Wi-Fi", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 }).filter({ visible: true })).toHaveText("Icone");
   await expect(visible("tile-row").filter({ hasText: "Arrivo" }).getByTestId("tile-edit")).toHaveAttribute("href", new RegExp(`/scheda/${arrivalId}$`));
 
+  // Con l'icona Wi-Fi spenta il QR Wi-Fi apre la pagina della casa, mai «non trovata».
+  await visible("tile-row").filter({ hasText: "Wi-Fi" }).getByTestId("tile-toggle").click();
+  await expect(visible("tile-row").filter({ hasText: "Wi-Fi" })).toHaveAttribute("data-visible", "false");
+  await page.goto(`/q/${code}?lang=it`);
+  await expect(page).toHaveURL(new RegExp(`/p/${slug}(\\?|$)`));
+  await expect(visible("profile-name")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Arrivo" }).filter({ visible: true })).toBeVisible();
+
   // Il file contatto non contiene mai rete, password o codici.
   const vcard = await (await page.request.get(`/p/${slug}/contatto`)).text();
   expect(vcard).toContain("BEGIN:VCARD");

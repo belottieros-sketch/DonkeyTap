@@ -68,3 +68,8 @@ Migrazioni: `…_t5_codes_pin.sql`, `…_t5_wifi_qr.sql`, `…_t5_rental_guide.s
 5. **Pubblica**, poi **QR**: c'è il **QR Wi-Fi** con il suo cartoncino (in prova porta la scritta «PROVA»).
 6. Inquadra il QR Wi-Fi con un altro telefono: si apre il pannello Wi-Fi con la password nascosta e il riquadro del PIN. Un PIN sbagliato dice «PIN sbagliato»; quello giusto mostra password e codici. Riaprendo la scheda Arrivo il codice si vede subito.
 7. Tocca **Salva** nella barra: il contatto scaricato non contiene né la password né i codici.
+
+### Esito della prova
+
+- 2026-12-21: provata da Eros dal telefono su Casa Pinco (guida, codice, Wi-Fi, PIN, QR Wi-Fi da un altro telefono): «funziona tutto». **T5 chiusa.**
+- Correzioni nate dalla prova: «Vedi la scheda» apre anche le schede ancora nascoste, con l'avviso giallo; un QR che punta a una scheda spenta o tolta apre la pagina della casa invece di «non trovata».
