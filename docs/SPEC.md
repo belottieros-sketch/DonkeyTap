@@ -121,12 +121,12 @@ Ogni requisito ha un codice e la fase, così Claude Code può citarlo nel lavoro
 | R2 | 1 | Per ogni piatto, i 14 allergeni del Reg. UE 1169/2011; in alternativa caricamento del menù in PDF |
 | R3 | 1 | Prenota e Asporto aprono la telefonata o WhatsApp; nessun pagamento, nessun rider |
 | R4 | 1 | Instagram accanto al menù, come link |
-| R5 | 1 | Contatore per giorno di scansioni, aperture del menù, tocchi su Chiama, WhatsApp e prenotazione; dalla Fase 2 anche le richieste ricevute |
+| R5 | 1 | Contatore per giorno di scansioni, aperture del menù, tocchi su Chiama, WhatsApp e prenotazione; dalla Fase 2 anche le richieste ricevute. Il conteggio parte con il T3, insieme ai primi QR stampati; la dashboard arriva con il T6 (decisione di Eros del 2026-12-21) |
 | R6 | 2 | Menù del giorno modificabile in un minuto, con scadenza automatica (plugin) |
 | R7 | 2 | Richiesta di prenotazione con data, ora, persone; il locale accetta o rifiuta (plugin) |
 | R8 | 2 | Concorso foto: caricamento nella pagina, consenso all'uso, moderazione, regolamento, vincitore e buono con codice monouso |
 
-Un tocco su Chiama non prova che la telefonata sia avvenuta: il contatore lo deve chiamare "tocchi". Mostrare le foto di Instagram dentro la pagina richiede l'accesso alle API di Meta: non è in programma nelle Fasi 1 e 2.
+Un tocco su Chiama non prova che la telefonata sia avvenuta: il contatore lo deve chiamare "tocchi". Mostrare le foto di Instagram dentro la pagina richiede l'accesso alle API di Meta: non è in programma nella Fase 1; in Fase 2 solo se i clienti lo chiedono (L11).
 
 ### Case vacanza
 
@@ -193,6 +193,27 @@ Il QR stampato su un autobus, un manifesto o un volantino resta lo stesso: il lo
 | E5 | 2 | File di stampa con indirizzo breve leggibile; la dimensione del QR va provata alla distanza reale prima di stampare |
 
 Già in Fase 1 il locale può caricare un volantino come icona File e sostituirlo a mano. Se la funzione sia inclusa o a pagamento è da decidere.
+
+### Passaggio da Linktree
+
+Decisione di Eros del 2026-12-21: chi usa Linktree (per esempio un influencer che scopre DonkeyTap in un ristorante) deve trovare le stesse funzioni e poter cambiare senza perdere niente. Le funzioni base sono gratuite, quelle avanzate nel Pro; quali siano gratuite resta un dato modificabile dall'admin (`modules`). Prima di iniziare T7 si ricontrolla l'elenco delle funzioni di Linktree sul suo sito.
+
+Già coperte: link e icone dei servizi, temi e sfondi, togliere il marchio (`no_branding`), QR (T3), collaboratori (T2), statistiche (R5), modulo contatti e iscrizione (icona Modulo), pagina protetta (PIN).
+
+| Codice | Fase | Piano | Requisito |
+| --- | --- | --- | --- |
+| L1 | 1 (T7) | Gratis | Cartelle e titoli: gruppi di icone che si aprono come le cartelle del telefono |
+| L2 | 1 (T7) | Gratis | Icone in evidenza (più grandi o con un'animazione, ferma se l'utente chiede meno movimento) |
+| L3 | 1 (T7) | Gratis | Contenuti incorporati: video e musica (YouTube, Spotify, SoundCloud, TikTok) e prenotazioni (Calendly e simili); si caricano solo al tocco, così la pagina resta veloce e nessun servizio esterno mette cookie prima |
+| L4 | 1 (T7) | Gratis | Avviso per contenuti sensibili o età minima prima di aprire la pagina o un'icona |
+| L5 | 1 (T7) | Pro | Icone programmate: si accendono e si spengono da sole a una data e ora (fuso dell'organizzazione) |
+| L6 | 1 (T7) | Pro | Dominio personale (es. `link.nome.com`) che apre la schermata del profilo |
+| L7 | 1 (T7) | Pro | Pixel di Meta e Google Analytics: solo se il titolare li attiva, con il banner del consenso sulla sua pagina; le statistiche DonkeyTap restano senza cookie |
+| L8 | 2 | Pro | Vendite: prodotti digitali, mance e richieste di pagamento (Stripe) |
+| L9 | 2 | Pro | Negozio: prodotti propri, collegamento a Shopify, prodotti affiliati |
+| L10 | 2 | Pro | Collegamento del modulo iscrizione a servizi newsletter (Mailchimp, Klaviyo e simili) |
+| L11 | 2 | Pro | Foto di Instagram e TikTok dentro la pagina, solo se i clienti le chiedono (API di Meta) |
+| L12 | 1 (T7) | Gratis | *(proposta)* Importa da Linktree: dal link pubblico della pagina Linktree si creano le icone in automatico |
 
 ## Piani, plugin e referral
 
@@ -290,7 +311,7 @@ Questi requisiti valgono in ogni tappa; i testi legali vanno rivisti da un profe
 - **Segreti:** chiavi solo in variabili d'ambiente, mai nel repository o nel browser.
 - **Abusi:** limite di richieste su accesso, PIN, moduli e caricamenti; controllo di tipo e peso dei file; ammessi solo link `https`, `tel`, `mailto` e simili.
 - **Imitazioni:** Comuni e marchi richiedono verifica; ogni pagina ha un tasto per segnalare.
-- **Statistiche:** aggregate e senza cookie di profilazione; nessun indirizzo IP conservato in `events`.
+- **Statistiche:** aggregate e senza cookie di profilazione; nessun indirizzo IP conservato in `events`. Unica eccezione: i pixel di terzi (L7), solo sulla pagina del titolare che li attiva e dopo il consenso del visitatore.
 - **Chi salva un profilo:** il titolare vede nome o contatto solo se l'utente lo autorizza in modo esplicito, con revoca possibile.
 - **Comunicazioni commerciali:** consenso separato, non preselezionato, disiscrizione in ogni messaggio.
 - **Diritti sui dati:** esportazione e cancellazione dell'account dall'interno del prodotto; cancellazione programmata di richieste e partecipazioni vecchie.
@@ -302,7 +323,7 @@ Questi requisiti valgono in ogni tappa; i testi legali vanno rivisti da un profe
 
 ## Piano di lavoro per Claude Code
 
-La Fase 1 è divisa in otto tappe; si passa alla successiva solo quando i test della precedente sono verdi ed Eros l'ha provata dal telefono.
+La Fase 1 è divisa in nove tappe; si passa alla successiva solo quando i test della precedente sono verdi ed Eros l'ha provata dal telefono.
 
 | Tappa | Contenuto | Fatta quando |
 | --- | --- | --- |
@@ -314,6 +335,7 @@ La Fase 1 è divisa in otto tappe; si passa alla successiva solo quando i test d
 | T5 | Guida casa (C1–C4), vetrina (G1), QR Wi-Fi e salva contatto | Il QR Wi-Fi apre la casa giusta sul pannello Wi-Fi; il file contatto non contiene codici |
 | T5.5 | Account utente, rubrica (U1) e web app installabile *(posizione proposta)* | Un ospite si registra dal browser, salva la vetrina e la ritrova dalla schermata Home |
 | T6 | Statistiche (R5), bozze regalo, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
+| T7 | Passaggio da Linktree (L1–L7, L12 se confermata) | Una pagina Linktree reale si rifà in DonkeyTap con le stesse funzioni, a 360 px e da computer |
 
 **Collaudo sul campo:** dopo T6, 5 ristoranti e 5 case usano il servizio per due settimane prima della campagna *(proposta)*. Si misurano minuti di attivazione, scansioni e richieste di aiuto.
 
@@ -449,7 +471,9 @@ Nome e dominio vanno chiusi prima di stampare i QR; le altre entro la scadenza i
 | Nome e dominio | **Deciso:** logo Donkey Lab / Digital Tap; donkeytap.com e donkeytap.ch subito, poi .it, .es, .uk reindirizzati al .com; tutto dopo verifica di disponibilità e marchio | Prima stampa |
 | Lingue al lancio | **Deciso:** spagnolo, inglese, italiano, tedesco, russo | T4 |
 | Cosa ricevono i primi 1.000 | **Deciso:** livello Aperto gratis per sempre; versione Pro a pagamento; più sedi a consuntivo | T6 |
-| Prezzo della versione Pro e cosa include | Da decidere (un solo prezzo al mese) | T6 |
+| Prezzo della versione Pro e cosa include | Da decidere (un solo prezzo al mese); funzioni "da Linktree": base gratis, avanzate nel Pro (deciso il 2026-12-21) | T6 |
+| Foto di Instagram e TikTok nella pagina | **Deciso:** non in Fase 1; in Fase 2 solo se i clienti le chiedono (L11) | Fase 2 |
+| Pixel di Meta e Google Analytics | **Deciso:** modulo Pro che il titolare attiva, con consenso del visitatore sulla sua pagina (L7) | T7 |
 | Compenso del segnalatore | **Deciso:** 10% dei pagamenti dei primi 12 mesi, in un'unica soluzione | Fase 2 |
 | Durata del 10% dell'agente | **Deciso:** finché il cliente paga e il contratto d'agenzia è attivo; contratto da far rivedere a un legale | Fase 2 |
 | Conservazione dei dati | **Deciso:** 24 mesi le statistiche, 90 giorni i moduli chiusi | T6 |

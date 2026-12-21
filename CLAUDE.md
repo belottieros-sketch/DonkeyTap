@@ -138,7 +138,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 - Le chiavi stanno solo nelle variabili d'ambiente, mai nel repository né nel browser. Nel repository c'è solo `.env.example`.
 - Limite di richieste su accesso, PIN, moduli e caricamenti; controllo di tipo e peso dei file caricati.
-- Le statistiche sono aggregate e senza cookie di profilazione.
+- Le statistiche sono aggregate e senza cookie di profilazione. Il conteggio (`events`, R5) parte con il T3, la dashboard arriva con il T6. Unica eccezione ai cookie: i pixel di terzi (L7, modulo Pro) sulla pagina del titolare che li attiva, dopo il consenso del visitatore.
 - Account cancellabile ed esportabile dall'interno del prodotto.
 - Conservazione: 24 mesi per le statistiche, 90 giorni per i moduli chiusi.
 - I testi legali li scrive un professionista: tu prepara solo le pagine con segnaposto evidenti.
@@ -168,6 +168,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | T5 | Guida casa (C1–C4), vetrina (G1), QR Wi-Fi e Salva contatto (vCard) | Il QR Wi-Fi apre la casa giusta sul pannello Wi-Fi; il file contatto non contiene codici |
 | T5.5 | Account utente, rubrica (U1) e web app installabile *(posizione proposta)* | Un ospite si registra dal browser, salva la vetrina e la ritrova dalla schermata Home |
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
+| T7 | Passaggio da Linktree (L1–L7, L12 se confermata; `docs/SPEC.md`, "Passaggio da Linktree") | Una pagina Linktree reale si rifà in DonkeyTap con le stesse funzioni |
 
 **T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) chiusa il 2026-12-18** (decisioni in `docs/PIANO-GRAFICA.md`; in `main` con 10 migrazioni `…_t15_*`/`…_g1_*`, 86 test Vitest e 67 Playwright verdi, provata da Eros dal telefono insieme alla demo Borza). **T2 (accesso ed editor) pronta per la prova di Eros** sul ramo `t2-editor` (piano e prova dal telefono in `docs/PIANO-T2.md`): si chiude dopo la prova e il passaggio in `main`.
 
@@ -231,6 +232,8 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 ## Decisioni già prese
 
+- **Linktree (2026-12-21):** chi arriva da Linktree deve trovare le stesse funzioni (requisiti L1–L12 in `docs/SPEC.md`, tappa T7 dopo il T6); funzioni base gratis, avanzate nel Pro.
+
 - **Domini:** donkeytap.com e donkeytap.ch. Più avanti .it, .es e .uk reindirizzati al .com e mai stampati nei QR.
 - **Primi 1.000 clienti** (ristoranti e case di Tenerife Sud): livello base gratis per sempre.
 - **Prezzi (2026-12-18):** una versione **Pro** a prezzo unico mensile (da definire) con tutti i moduli; chi ha più sedi paga **a consuntivo**, cliente per cliente (l'admin accende i moduli come regalo o a prezzo concordato). I prezzi in `modules.monthly_price_cents` sono segnaposto e non si mostrano ai clienti.
@@ -241,4 +244,4 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 ## Fuori perimetro
 
-Pagamenti degli ordini, consegne e rider; carte NFC; app negli store nella Fase 1; foto di Instagram dentro la pagina tramite API di Meta.
+Pagamenti degli ordini, consegne e rider; carte NFC; app negli store nella Fase 1; foto di Instagram e TikTok dentro la pagina tramite API di Meta nella Fase 1 (in Fase 2 solo se i clienti le chiedono, L11).
