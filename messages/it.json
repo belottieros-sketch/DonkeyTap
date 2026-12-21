@@ -597,14 +597,14 @@
       "removeName": "Togli {name} dalla rubrica"
     },
     "install": {
-      "title": "Installa DonkeyTap sul telefono",
+      "title": "Installa l'app",
       "hint": "La trovi tra le tue app e si apre sulla tua rubrica, anche senza connessione.",
       "install": "Installa",
-      "iosTitle": "Installa DonkeyTap sul telefono",
+      "iosTitle": "Installa l'app",
       "iosStep1": "Tocca il pulsante Condividi del browser (il quadrato con la freccia in su).",
       "iosStep2": "Scorri e scegli «Aggiungi alla schermata Home».",
       "iosStep3": "Tocca «Aggiungi»: DonkeyTap compare tra le tue app e apre la tua rubrica.",
-      "show": "Mostrami come",
+      "show": "Come fare",
       "later": "Più tardi"
     },
     "account": {

@@ -597,14 +597,14 @@
       "removeName": "Remove {name} from address book"
     },
     "install": {
-      "title": "Install DonkeyTap on your phone",
+      "title": "Install the app",
       "hint": "You'll find it with your apps, and it opens your address book, even offline.",
       "install": "Install",
-      "iosTitle": "Install DonkeyTap on your phone",
+      "iosTitle": "Install the app",
       "iosStep1": "Tap the browser's Share button (the square with the arrow pointing up).",
       "iosStep2": "Scroll down and choose “Add to Home Screen”.",
       "iosStep3": "Tap “Add”: DonkeyTap appears with your apps and opens your address book.",
-      "show": "Show me how",
+      "show": "How to",
       "later": "Later"
     },
     "account": {

@@ -597,14 +597,14 @@
       "removeName": "{name} aus dem Adressbuch entfernen"
     },
     "install": {
-      "title": "DonkeyTap auf dem Handy installieren",
+      "title": "App installieren",
       "hint": "Du findest sie bei deinen Apps, und sie öffnet dein Adressbuch, auch offline.",
       "install": "Installieren",
-      "iosTitle": "DonkeyTap auf dem Handy installieren",
+      "iosTitle": "App installieren",
       "iosStep1": "Tippe auf die Teilen-Taste des Browsers (das Quadrat mit dem Pfeil nach oben).",
       "iosStep2": "Scrolle und wähle „Zum Home-Bildschirm“.",
       "iosStep3": "Tippe auf „Hinzufügen“: DonkeyTap erscheint bei deinen Apps und öffnet dein Adressbuch.",
-      "show": "Zeig mir wie",
+      "show": "So geht’s",
       "later": "Später"
     },
     "account": {

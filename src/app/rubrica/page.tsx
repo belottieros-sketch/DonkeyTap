@@ -70,6 +70,19 @@ async function Book({ searchParams }: { searchParams: PageProps<"/rubrica">["sea
             {t(error === "full" ? "guest.book.full" : "guest.book.missing")}
           </p>
         ) : null}
+        {entries.length === 0 ? (
+          <div className="ed-card text-center" data-testid="book-empty">
+            <BookmarkPlus aria-hidden="true" className="mx-auto size-8 text-muted" />
+            <p className="font-semibold">{t("guest.book.emptyTitle")}</p>
+            <p className="text-muted">{t("guest.book.empty")}</p>
+          </div>
+        ) : (
+          <ul className="flex flex-col gap-3" data-testid="book-list">
+            {entries.map((entry) => (
+              <Entry key={entry.slug} entry={entry} t={t} locale={locale} />
+            ))}
+          </ul>
+        )}
         <InstallPrompt
           highlight={Boolean(justSaved)}
           labels={{
@@ -84,19 +97,6 @@ async function Book({ searchParams }: { searchParams: PageProps<"/rubrica">["sea
             later: t("guest.install.later"),
           }}
         />
-        {entries.length === 0 ? (
-          <div className="ed-card text-center" data-testid="book-empty">
-            <BookmarkPlus aria-hidden="true" className="mx-auto size-8 text-muted" />
-            <p className="font-semibold">{t("guest.book.emptyTitle")}</p>
-            <p className="text-muted">{t("guest.book.empty")}</p>
-          </div>
-        ) : (
-          <ul className="flex flex-col gap-3" data-testid="book-list">
-            {entries.map((entry) => (
-              <Entry key={entry.slug} entry={entry} t={t} locale={locale} />
-            ))}
-          </ul>
-        )}
       </div>
     </GuestShell>
   );

@@ -117,7 +117,8 @@ test("T5.5: un secondo ospite non vede la rubrica del primo e può cancellare l'
   await expect(pageA.getByTestId("book-entry")).toHaveCount(1);
   await a.close();
 
-  // iPhone: un tasto non può installare, quindi i passaggi illustrati (W2).
+  // iPhone: nessun sito può avviare l'installazione; invito in una riga,
+  // i passaggi solo se l'ospite li chiede (W2).
   const b = await browser.newContext({
     ...test.info().project.use,
     userAgent:
@@ -131,6 +132,8 @@ test("T5.5: un secondo ospite non vede la rubrica del primo e può cancellare l'
   await expect(pageB.getByTestId("book-entry")).toHaveCount(0);
   const prompt = pageB.getByTestId("install-prompt");
   await expect(prompt).toHaveAttribute("data-mode", "ios");
+  await expect(pageB.getByTestId("ios-steps")).toHaveCount(0);
+  await expect(pageB.getByTestId("ios-show")).toHaveAttribute("aria-expanded", "false");
   await pageB.getByTestId("ios-show").click();
   await expect(pageB.getByTestId("ios-steps").locator("li")).toHaveCount(3);
   await noHorizontalScroll(pageB);
