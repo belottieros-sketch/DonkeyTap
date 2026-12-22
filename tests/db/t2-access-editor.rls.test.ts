@@ -10,6 +10,7 @@ import {
   createOrganization,
   createTestUser,
   deleteTestUser,
+  promoteToAdmin,
   type TestUser,
 } from "./helpers";
 
@@ -110,13 +111,16 @@ describe("RLS T2: inviti e contratto", () => {
     expect(res.error?.message).toMatch(/Troppi tentativi/);
   });
 
-  it("solo l'admin crea codici d'invito", async () => {
+  it("solo l'admin, con il doppio fattore (T6), crea codici d'invito", async () => {
     const denied = await a.client.rpc("create_invite_code", { p_note: "no" });
     expect(denied.error).not.toBeNull();
 
     const admin = await createTestUser("admin");
     try {
-      await adminClient().from("user_settings").update({ platform_role: "admin" }).eq("user_id", admin.id);
+      await promoteToAdmin(admin, false);
+      const single = await admin.client.rpc("create_invite_code", { p_note: "senza 2FA" });
+      expect(single.error).not.toBeNull();
+      await promoteToAdmin(admin);
       const ok = await admin.client.rpc("create_invite_code", { p_note: "Agente Sud", p_max_uses: 3 });
       expect(ok.error).toBeNull();
       expect(ok.data).toMatch(/^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
