@@ -182,7 +182,8 @@
       "deleteConfirm": "Ja, endgültig löschen",
       "deleteHint": "Die Seite und ihre Symbole werden gelöscht. Das lässt sich nicht rückgängig machen.",
       "errorConfirm": "Setze das Häkchen zur Bestätigung.",
-      "pin": "PIN für die Codes"
+      "pin": "PIN für die Codes",
+      "stats": "Statistik"
     },
     "details": {
       "name": "Name",
@@ -559,6 +560,39 @@
       "removed": "PIN entfernt.",
       "errorFormat": "Die PIN hat 4 bis 6 Ziffern.",
       "note": "Nach 5 falschen PINs aus demselben Netz muss man 15 Minuten warten. Die PIN wird nur verschlüsselt gespeichert."
+    },
+    "stats": {
+      "title": "Statistik",
+      "intro": "Wie oft die Seite geöffnet wurde und was Besucher antippen.",
+      "privacy": "Wir zählen nur wie oft, nie wer: keine persönlichen Daten. Die Zahlen bleiben 24 Monate gespeichert.",
+      "period": "Zeitraum",
+      "days": "{days} Tage",
+      "kind": {
+        "scan": "QR-Scans",
+        "panel": "Geöffnete Karten",
+        "call": "Anrufe",
+        "whatsapp": "WhatsApp",
+        "email": "E-Mail",
+        "map": "Karten",
+        "link": "Geöffnete Links",
+        "save": "Kontakt gespeichert",
+        "share": "Geteilt",
+        "save_account": "Im Adressbuch gespeichert"
+      },
+      "savedNow": "Jetzt in Adressbüchern",
+      "chartTitle": "Tag für Tag",
+      "scan": "Scans",
+      "taps": "Tipps",
+      "chartSummary": "{scan} Scans und {taps} Tipps vom {from} bis {to}",
+      "table": "Zahlen Tag für Tag ansehen",
+      "day": "Tag",
+      "top": "Meistgetippte Symbole",
+      "topEmpty": "In diesem Zeitraum noch keine Tipps.",
+      "empty": "In diesem Zeitraum noch keine Daten: Die Zahlen kommen mit den ersten Besuchen.",
+      "removedTile": "Entferntes Symbol",
+      "orgTitle": "Alle Standorte",
+      "orgLink": "Statistik aller Standorte",
+      "pages": "Seite für Seite"
     }
   },
   "guest": {

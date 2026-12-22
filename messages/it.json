@@ -182,7 +182,8 @@
       "deleteConfirm": "Sì, voglio eliminarla per sempre",
       "deleteHint": "Elimini la pagina e le sue icone. Non si può annullare.",
       "errorConfirm": "Spunta la conferma per eliminare.",
-      "pin": "PIN dei codici"
+      "pin": "PIN dei codici",
+      "stats": "Statistiche"
     },
     "details": {
       "name": "Nome",
@@ -559,6 +560,39 @@
       "removed": "PIN tolto.",
       "errorFormat": "Il PIN ha da 4 a 6 cifre.",
       "note": "Dopo 5 PIN sbagliati dalla stessa rete bisogna aspettare 15 minuti. Il PIN si salva solo cifrato."
+    },
+    "stats": {
+      "title": "Statistiche",
+      "intro": "Quante volte la pagina è stata aperta e cosa toccano i visitatori.",
+      "privacy": "Contiamo solo quante volte, mai chi: niente dati delle persone. I numeri restano 24 mesi.",
+      "period": "Periodo",
+      "days": "{days} giorni",
+      "kind": {
+        "scan": "Scansioni del QR",
+        "panel": "Schede aperte",
+        "call": "Chiamate",
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "map": "Mappe",
+        "link": "Link aperti",
+        "save": "Contatto salvato",
+        "share": "Condivisioni",
+        "save_account": "Salvata in rubrica"
+      },
+      "savedNow": "In rubrica adesso",
+      "chartTitle": "Giorno per giorno",
+      "scan": "Scansioni",
+      "taps": "Tocchi",
+      "chartSummary": "{scan} scansioni e {taps} tocchi dal {from} al {to}",
+      "table": "Vedi i numeri giorno per giorno",
+      "day": "Giorno",
+      "top": "Icone più toccate",
+      "topEmpty": "Ancora nessun tocco in questo periodo.",
+      "empty": "Ancora nessun dato in questo periodo: i numeri arrivano con le prime visite.",
+      "removedTile": "Icona tolta",
+      "orgTitle": "Tutte le sedi",
+      "orgLink": "Statistiche di tutte le sedi",
+      "pages": "Pagina per pagina"
     }
   },
   "guest": {

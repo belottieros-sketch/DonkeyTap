@@ -71,6 +71,12 @@ async function MyPages() {
                 ))}
               </ul>
             )}
+            {own.length > 1 ? (
+              <Link href={`/app/statistiche/${m.organizationId}`} className="ed-link text-sm font-semibold" data-testid="org-stats">
+                {t("editor.stats.orgLink")}
+                <ChevronRight aria-hidden="true" className="size-4 text-muted" />
+              </Link>
+            ) : null}
           </section>
         );
       })}

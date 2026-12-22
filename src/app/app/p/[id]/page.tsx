@@ -80,6 +80,7 @@ async function Hub({ params }: { params: PageProps<"/app/p/[id]">["params"] }) {
       <nav className="ed-card" aria-label={t("editor.myPages")}>
         <ul className="divide-y divide-line">
           {[
+            [`${base}/statistiche`, t("editor.hub.stats"), "hub-stats"],
             [`${base}/dati`, t("editor.hub.details"), "hub-details"],
             [`${base}/icone`, t("editor.hub.tiles"), "hub-tiles"],
             [`${base}/aspetto`, t("editor.hub.look"), "hub-look"],

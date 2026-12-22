@@ -182,7 +182,8 @@
       "deleteConfirm": "Sí, quiero eliminarla para siempre",
       "deleteHint": "Eliminas la página y sus iconos. No se puede deshacer.",
       "errorConfirm": "Marca la confirmación para eliminar.",
-      "pin": "PIN de los códigos"
+      "pin": "PIN de los códigos",
+      "stats": "Estadísticas"
     },
     "details": {
       "name": "Nombre",
@@ -559,6 +560,39 @@
       "removed": "PIN quitado.",
       "errorFormat": "El PIN tiene de 4 a 6 cifras.",
       "note": "Tras 5 PIN incorrectos desde la misma red hay que esperar 15 minutos. El PIN solo se guarda cifrado."
+    },
+    "stats": {
+      "title": "Estadísticas",
+      "intro": "Cuántas veces se abrió la página y qué tocan los visitantes.",
+      "privacy": "Solo contamos cuántas veces, nunca quién: sin datos personales. Los números se guardan 24 meses.",
+      "period": "Periodo",
+      "days": "{days} días",
+      "kind": {
+        "scan": "Escaneos del QR",
+        "panel": "Fichas abiertas",
+        "call": "Llamadas",
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "map": "Mapas",
+        "link": "Enlaces abiertos",
+        "save": "Contacto guardado",
+        "share": "Veces compartida",
+        "save_account": "Guardada en la agenda"
+      },
+      "savedNow": "En agendas ahora",
+      "chartTitle": "Día a día",
+      "scan": "Escaneos",
+      "taps": "Toques",
+      "chartSummary": "{scan} escaneos y {taps} toques del {from} al {to}",
+      "table": "Ver los números día a día",
+      "day": "Día",
+      "top": "Iconos más tocados",
+      "topEmpty": "Todavía ningún toque en este periodo.",
+      "empty": "Todavía no hay datos en este periodo: llegan con las primeras visitas.",
+      "removedTile": "Icono eliminado",
+      "orgTitle": "Todos los locales",
+      "orgLink": "Estadísticas de todos los locales",
+      "pages": "Página por página"
     }
   },
   "guest": {

@@ -182,7 +182,8 @@
       "deleteConfirm": "Yes, delete it forever",
       "deleteHint": "This deletes the page and its icons. It can't be undone.",
       "errorConfirm": "Tick the confirmation to delete.",
-      "pin": "Codes PIN"
+      "pin": "Codes PIN",
+      "stats": "Statistics"
     },
     "details": {
       "name": "Name",
@@ -559,6 +560,39 @@
       "removed": "PIN removed.",
       "errorFormat": "The PIN has 4 to 6 digits.",
       "note": "After 5 wrong PINs from the same network there is a 15-minute wait. The PIN is only stored encrypted."
+    },
+    "stats": {
+      "title": "Statistics",
+      "intro": "How often the page was opened and what visitors tap.",
+      "privacy": "We only count how often, never who: no personal data. Numbers are kept for 24 months.",
+      "period": "Period",
+      "days": "{days} days",
+      "kind": {
+        "scan": "QR scans",
+        "panel": "Cards opened",
+        "call": "Calls",
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "map": "Maps",
+        "link": "Links opened",
+        "save": "Contact saved",
+        "share": "Shares",
+        "save_account": "Saved to address book"
+      },
+      "savedNow": "In address books now",
+      "chartTitle": "Day by day",
+      "scan": "Scans",
+      "taps": "Taps",
+      "chartSummary": "{scan} scans and {taps} taps from {from} to {to}",
+      "table": "See the numbers day by day",
+      "day": "Day",
+      "top": "Most tapped icons",
+      "topEmpty": "No taps yet in this period.",
+      "empty": "No data yet in this period: numbers arrive with the first visits.",
+      "removedTile": "Removed icon",
+      "orgTitle": "All locations",
+      "orgLink": "Statistics for all locations",
+      "pages": "Page by page"
     }
   },
   "guest": {
