@@ -1,4 +1,4 @@
-import { createHmac, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { inject } from "vitest";
@@ -72,18 +72,9 @@ export async function createOrganization(user: TestUser, name: string): Promise<
   return data as string;
 }
 
-/** Codice TOTP di 6 cifre (RFC 6238) dal segreto in base32: come l'app di autenticazione. */
-export function totp(secret: string, time = Date.now()): string {
-  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-  let bits = "";
-  for (const char of secret.replace(/=+$/, "").toUpperCase()) bits += alphabet.indexOf(char).toString(2).padStart(5, "0");
-  const key = Buffer.from(bits.match(/.{8}/g)!.map((byte) => parseInt(byte, 2)));
-  const counter = Buffer.alloc(8);
-  counter.writeBigUInt64BE(BigInt(Math.floor(time / 30000)));
-  const hmac = createHmac("sha1", key).update(counter).digest();
-  const offset = hmac[hmac.length - 1] & 0xf;
-  return ((hmac.readUInt32BE(offset) & 0x7fffffff) % 1_000_000).toString().padStart(6, "0");
-}
+import { totp } from "../totp";
+
+export { totp };
 
 /** Rende `user` admin della piattaforma; con `secondFactor` la sessione passa al doppio fattore (T6). */
 export async function promoteToAdmin(user: TestUser, secondFactor = true) {

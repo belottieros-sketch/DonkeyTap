@@ -186,6 +186,20 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - `NEXT_PUBLIC_SITE_URL` e `QR_BASE_URL` puntano dal 2026-12-21 a `https://donkeytap.vercel.app` (Production e Preview); quando il dominio definitivo è collegato vanno cambiate di nuovo, seguite da una nuova pubblicazione (le variabili valgono solo dal deploy successivo).
 - Prova sull'indirizzo pubblicato: `E2E_BASE_URL=https://donkeytap.vercel.app npm run e2e`.
 
+### Statistiche, partner, bozze regalo, admin e privacy (T6, R5, `docs/PIANO-T6.md`, sul ramo `t6-statistiche-partner`, da provare dal telefono)
+
+| Cosa | Dove |
+| --- | --- |
+| Statistiche (R5) | `/app/p/{id}/statistiche` e `/app/statistiche/{org}` (tutte le sedi), periodo `?giorni=7/30/90`; `get_profile_stats`, `get_organization_stats` (migrazione `…_t6_stats.sql`); lettura in `src/lib/stats.ts`, vista `src/components/editor/stats-view.tsx` (grafico SVG dal server, con tabella equivalente) |
+| Partner | `partner_kinds` (percentuali nel database), `partners` (codice di 8 caratteri immutabile), `referrals` (una per organizzazione, la prima vince, niente auto-attribuzione); `/app/partner` (codice, link, clienti). Link `/crea?ref=CODICE`: il `proxy` salva il cookie `dt_ref` per 30 giorni, `start_organization(p_ref)` attribuisce `link`; il codice del partner vale anche come invito (`code`) |
+| Bozze regalo | `gift_drafts` (codice salvato come hash, 60 giorni); le preparano agenti e admin (`create_gift_draft`), chi le prepara è `editor` dell'organizzazione; non si pubblicano prima del riscatto (trigger). `/riscatta/{codice}`: anteprima, accesso (il codice regalo vale come invito), contratto, `redeem_gift_draft` → titolare, attribuzione `gift`, gli altri membri escono |
+| Admin | `is_platform_admin()` vale solo con sessione `aal2` (TOTP di Supabase Auth, `supabase/config.jsonc`); `requireAdmin` in `src/lib/editor/admin.ts` manda a `/app/admin/sicurezza`. Sezioni: codici d'invito, pagine (verifica, fondatore, sospensione, moduli), partner e attribuzioni (`/app/admin/partner/csv`), bozze, segnalazioni, registro (`audit_log`) |
+| Segnalazioni | «Segnala questa pagina» in fondo al pannello Salva → `/p/{slug}/segnala` → `report_profile` (client = hash giornaliero, 3 al giorno) |
+| Privacy (P7) | `retired_qr_codes`: il codice di un QR eliminato non si riassegna mai e `/q/{codice}` risponde 410 «non più attivo»; `run_retention()` ogni notte con `pg_cron` (24 mesi statistiche, 90 giorni segnalazioni chiuse); elimina organizzazione in `/app/organizzazione` (solo titolare, prima i file con `src/lib/editor/files.ts`); `/privacy` e `/cookie` con testi segnaposto in `legal_documents` |
+
+- Admin in locale: dopo `update user_settings set platform_role = 'admin' …`, il primo accesso a `/app/admin` chiede di attivare il doppio fattore (QR da inquadrare con un'app di autenticazione).
+- I test e2e calcolano il codice TOTP con `tests/totp.ts` (comune ai test `db`).
+
 ### Accesso ed editor (T2)
 
 | Cosa | Dove |
