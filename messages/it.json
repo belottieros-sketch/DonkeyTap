@@ -80,7 +80,11 @@
     "errorTitle": "Qualcosa non ha funzionato",
     "errorBody": "Non siamo riusciti a caricare la pagina. Controlla la connessione e riprova.",
     "retry": "Riprova",
-    "madeWith": "Fatto con DonkeyTap"
+    "madeWith": "Fatto con DonkeyTap",
+    "retired": {
+      "title": "Questo QR non è più attivo",
+      "text": "La pagina collegata è stata tolta dal titolare."
+    }
   },
   "create": {
     "title": "Crea la tua pagina",
@@ -301,7 +305,11 @@
       "withdraw": "Ritira",
       "onlyOwner": "Solo il titolare cambia questi dati.",
       "uiLanguage": "Lingua dell'editor",
-      "errorOrg": "Controlla i dati: paese di 2 lettere, valuta di 3 e un fuso orario valido (es. Atlantic/Canary)."
+      "errorOrg": "Controlla i dati: paese di 2 lettere, valuta di 3 e un fuso orario valido (es. Atlantic/Canary).",
+      "deleteTitle": "Elimina l'organizzazione",
+      "deleteHint": "Cancella l'organizzazione con tutte le sue pagine, i QR e i file. I QR già stampati non apriranno più nulla. Non si può annullare.",
+      "deleteConfirm": "Sì, elimina «{name}» e tutte le sue pagine",
+      "deleteError": "Spunta la conferma per eliminare."
     },
     "invitation": {
       "title": "Invito a collaborare",
@@ -646,6 +654,67 @@
     "gift": {
       "badge": "Bozza regalo",
       "hubHint": "È una bozza regalo: si pubblica dopo che il titolare l'ha riscattata con il codice."
+    },
+    "adm": {
+      "nav": {
+        "home": "Admin",
+        "invites": "Codici d'invito",
+        "pages": "Pagine",
+        "partners": "Partner",
+        "gifts": "Bozze regalo",
+        "reports": "Segnalazioni",
+        "log": "Registro"
+      },
+      "security": {
+        "title": "Doppio fattore",
+        "intro": "Per l'area admin serve anche un codice da un'app di autenticazione (per esempio Google Authenticator, Microsoft Authenticator o 1Password).",
+        "start": "Attiva il doppio fattore",
+        "scan": "Inquadra il QR con l'app di autenticazione, oppure scrivi questa chiave:",
+        "enterCode": "Scrivi il codice che vedi adesso nell'app di autenticazione.",
+        "code": "Codice di 6 cifre",
+        "verify": "Conferma",
+        "error": "Codice non valido o scaduto: riprova."
+      },
+      "pages": {
+        "search": "Nome, indirizzo o organizzazione",
+        "searchGo": "Cerca",
+        "empty": "Nessuna pagina trovata.",
+        "verified": "Verificata",
+        "founder": "Fondatore",
+        "suspended": "Sospesa",
+        "save": "Salva",
+        "saved": "Salvato.",
+        "modules": "Moduli",
+        "until": "Fino al (facoltativo)",
+        "open": "Apri la pagina"
+      },
+      "partners": {
+        "email": "Email dell'account",
+        "kind": "Tipo",
+        "active": "Attivo",
+        "save": "Salva il partner",
+        "notFound": "Nessun account con questa email: deve prima entrare una volta in DonkeyTap.",
+        "saved": "Partner salvato, codice {code}.",
+        "list": "Tutti i partner",
+        "clients": "{count, plural, one {# cliente} other {# clienti}}",
+        "empty": "Nessun partner.",
+        "referrals": "Attribuzioni",
+        "csv": "Scarica il CSV",
+        "inactive": "sospeso"
+      },
+      "gifts": {
+        "partner": "Attribuisci al partner (facoltativo)",
+        "noPartner": "Nessuno",
+        "list": "Tutte le bozze",
+        "by": "Preparata da {email}"
+      },
+      "reports": {
+        "empty": "Nessuna segnalazione aperta.",
+        "close": "Chiudi la segnalazione"
+      },
+      "log": {
+        "empty": "Nessuna azione registrata."
+      }
     }
   },
   "guest": {
@@ -726,5 +795,22 @@
     "haveCode": "Hai un codice regalo?",
     "codeLabel": "Codice regalo",
     "codeGo": "Apri"
+  },
+  "report": {
+    "title": "Segnala questa pagina",
+    "intro": "Se questa pagina finge di essere qualcun altro o contiene dati falsi, offensivi o truffe, avvisa DonkeyTap. Non serve l'account.",
+    "reason": "Motivo",
+    "reasons": {
+      "impersonation": "Finge di essere qualcun altro",
+      "wrong_info": "Informazioni sbagliate",
+      "offensive": "Contenuti offensivi",
+      "scam": "Truffa",
+      "other": "Altro"
+    },
+    "note": "Dettagli (facoltativo)",
+    "send": "Invia la segnalazione",
+    "sent": "Grazie: la segnalazione è arrivata a DonkeyTap.",
+    "wait": "Hai già inviato varie segnalazioni oggi: riprova domani.",
+    "error": "Invio non riuscito: riprova."
   }
 }

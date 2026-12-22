@@ -1,3 +1,5 @@
+import { pickLocale } from "@/lib/i18n/config";
+import { getTranslator } from "@/lib/i18n/translator";
 import { isBot, isQrCode, qrDestination } from "@/lib/qr";
 import { getPublicScreen } from "@/lib/public-screen";
 import { createPublicClient } from "@/lib/supabase/public-client";
@@ -18,6 +20,7 @@ export async function GET(request: Request, ctx: RouteContext<"/q/[code]">) {
   });
   if (error) throw new Error(`Lettura del QR non riuscita: ${error.message}`);
   const result = data as { status: string; slug?: string; tile?: string | null };
+  if (result.status === "retired") return retired(request);
   if (result.status !== "ok" || !result.slug) return notFound();
 
   // Una scheda spenta o tolta non dà mai «non trovata»: si apre la pagina (T3, C2).
@@ -36,6 +39,18 @@ export async function GET(request: Request, ctx: RouteContext<"/q/[code]">) {
       "Referrer-Policy": "no-referrer",
     },
   });
+}
+
+const escape = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** QR di una pagina o campagna eliminata (T6, P7): il codice non viene mai riassegnato. */
+async function retired(request: Request) {
+  const locale = pickLocale({ acceptLanguage: request.headers.get("accept-language") });
+  const t = await getTranslator(locale);
+  return new Response(
+    `<!doctype html><html lang="${locale}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>DonkeyTap</title><body style="font-family:system-ui,sans-serif;padding:2rem;text-align:center;max-width:28rem;margin:auto"><h1 data-testid="qr-retired">${escape(t("status.retired.title"))}</h1><p>${escape(t("status.retired.text"))}</p><p><a href="/">DonkeyTap</a></p></body></html>`,
+    { status: 410, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
+  );
 }
 
 function notFound() {

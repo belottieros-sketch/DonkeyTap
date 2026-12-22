@@ -80,7 +80,11 @@
     "errorTitle": "Something went wrong",
     "errorBody": "We couldn't load the page. Check your connection and try again.",
     "retry": "Try again",
-    "madeWith": "Made with DonkeyTap"
+    "madeWith": "Made with DonkeyTap",
+    "retired": {
+      "title": "This QR code is no longer active",
+      "text": "The owner has removed the page it linked to."
+    }
   },
   "create": {
     "title": "Create your page",
@@ -301,7 +305,11 @@
       "withdraw": "Withdraw",
       "onlyOwner": "Only the owner can change these details.",
       "uiLanguage": "Editor language",
-      "errorOrg": "Check the details: 2-letter country, 3-letter currency and a valid time zone (e.g. Atlantic/Canary)."
+      "errorOrg": "Check the details: 2-letter country, 3-letter currency and a valid time zone (e.g. Atlantic/Canary).",
+      "deleteTitle": "Delete the organization",
+      "deleteHint": "Deletes the organization with all its pages, QR codes and files. Printed QR codes will no longer open anything. This cannot be undone.",
+      "deleteConfirm": "Yes, delete “{name}” and all its pages",
+      "deleteError": "Tick the confirmation to delete."
     },
     "invitation": {
       "title": "Invitation to collaborate",
@@ -646,6 +654,67 @@
     "gift": {
       "badge": "Gift draft",
       "hubHint": "This is a gift draft: it can be published once the owner has claimed it with the code."
+    },
+    "adm": {
+      "nav": {
+        "home": "Admin",
+        "invites": "Invitation codes",
+        "pages": "Pages",
+        "partners": "Partners",
+        "gifts": "Gift drafts",
+        "reports": "Reports",
+        "log": "Log"
+      },
+      "security": {
+        "title": "Two-factor",
+        "intro": "The admin area also needs a code from an authenticator app (for example Google Authenticator, Microsoft Authenticator or 1Password).",
+        "start": "Turn on two-factor",
+        "scan": "Scan the QR code with the authenticator app, or type this key:",
+        "enterCode": "Enter the code you see now in the authenticator app.",
+        "code": "6-digit code",
+        "verify": "Confirm",
+        "error": "Invalid or expired code: try again."
+      },
+      "pages": {
+        "search": "Name, address or organization",
+        "searchGo": "Search",
+        "empty": "No pages found.",
+        "verified": "Verified",
+        "founder": "Founder",
+        "suspended": "Suspended",
+        "save": "Save",
+        "saved": "Saved.",
+        "modules": "Modules",
+        "until": "Until (optional)",
+        "open": "Open the page"
+      },
+      "partners": {
+        "email": "Account email",
+        "kind": "Type",
+        "active": "Active",
+        "save": "Save partner",
+        "notFound": "No account with this email: they must sign in to DonkeyTap once first.",
+        "saved": "Partner saved, code {code}.",
+        "list": "All partners",
+        "clients": "{count, plural, one {# customer} other {# customers}}",
+        "empty": "No partners.",
+        "referrals": "Attributions",
+        "csv": "Download CSV",
+        "inactive": "suspended"
+      },
+      "gifts": {
+        "partner": "Attribute to partner (optional)",
+        "noPartner": "None",
+        "list": "All drafts",
+        "by": "Prepared by {email}"
+      },
+      "reports": {
+        "empty": "No open reports.",
+        "close": "Close report"
+      },
+      "log": {
+        "empty": "No actions logged."
+      }
     }
   },
   "guest": {
@@ -726,5 +795,22 @@
     "haveCode": "Have a gift code?",
     "codeLabel": "Gift code",
     "codeGo": "Open"
+  },
+  "report": {
+    "title": "Report this page",
+    "intro": "If this page pretends to be someone else or contains false, offensive or fraudulent content, let DonkeyTap know. No account needed.",
+    "reason": "Reason",
+    "reasons": {
+      "impersonation": "Pretends to be someone else",
+      "wrong_info": "Wrong information",
+      "offensive": "Offensive content",
+      "scam": "Scam",
+      "other": "Other"
+    },
+    "note": "Details (optional)",
+    "send": "Send report",
+    "sent": "Thank you: DonkeyTap has received the report.",
+    "wait": "You have already sent several reports today: try again tomorrow.",
+    "error": "Sending failed: try again."
   }
 }

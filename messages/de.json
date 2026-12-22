@@ -80,7 +80,11 @@
     "errorTitle": "Etwas ist schiefgelaufen",
     "errorBody": "Die Seite konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
     "retry": "Erneut versuchen",
-    "madeWith": "Erstellt mit DonkeyTap"
+    "madeWith": "Erstellt mit DonkeyTap",
+    "retired": {
+      "title": "Dieser QR-Code ist nicht mehr aktiv",
+      "text": "Der Inhaber hat die verknüpfte Seite entfernt."
+    }
   },
   "create": {
     "title": "Erstelle deine Seite",
@@ -301,7 +305,11 @@
       "withdraw": "Zurückziehen",
       "onlyOwner": "Nur der Inhaber kann diese Angaben ändern.",
       "uiLanguage": "Sprache des Editors",
-      "errorOrg": "Prüfe die Angaben: Land mit 2 Buchstaben, Währung mit 3 und eine gültige Zeitzone (z. B. Atlantic/Canary)."
+      "errorOrg": "Prüfe die Angaben: Land mit 2 Buchstaben, Währung mit 3 und eine gültige Zeitzone (z. B. Atlantic/Canary).",
+      "deleteTitle": "Organisation löschen",
+      "deleteHint": "Löscht die Organisation mit allen Seiten, QR-Codes und Dateien. Gedruckte QR-Codes öffnen dann nichts mehr. Das kann nicht rückgängig gemacht werden.",
+      "deleteConfirm": "Ja, „{name}“ und alle Seiten löschen",
+      "deleteError": "Bestätige das Löschen mit dem Häkchen."
     },
     "invitation": {
       "title": "Einladung zur Mitarbeit",
@@ -646,6 +654,67 @@
     "gift": {
       "badge": "Geschenkentwurf",
       "hubHint": "Das ist ein Geschenkentwurf: Er wird veröffentlicht, sobald der Inhaber ihn mit dem Code eingelöst hat."
+    },
+    "adm": {
+      "nav": {
+        "home": "Admin",
+        "invites": "Einladungscodes",
+        "pages": "Seiten",
+        "partners": "Partner",
+        "gifts": "Geschenkentwürfe",
+        "reports": "Meldungen",
+        "log": "Protokoll"
+      },
+      "security": {
+        "title": "Zwei-Faktor",
+        "intro": "Der Adminbereich braucht zusätzlich einen Code aus einer Authenticator-App (zum Beispiel Google Authenticator, Microsoft Authenticator oder 1Password).",
+        "start": "Zwei-Faktor einschalten",
+        "scan": "Scanne den QR-Code mit der Authenticator-App oder gib diesen Schlüssel ein:",
+        "enterCode": "Gib den Code ein, den du jetzt in der Authenticator-App siehst.",
+        "code": "6-stelliger Code",
+        "verify": "Bestätigen",
+        "error": "Ungültiger oder abgelaufener Code: versuche es erneut."
+      },
+      "pages": {
+        "search": "Name, Adresse oder Organisation",
+        "searchGo": "Suchen",
+        "empty": "Keine Seiten gefunden.",
+        "verified": "Verifiziert",
+        "founder": "Gründer",
+        "suspended": "Gesperrt",
+        "save": "Speichern",
+        "saved": "Gespeichert.",
+        "modules": "Module",
+        "until": "Bis (optional)",
+        "open": "Seite öffnen"
+      },
+      "partners": {
+        "email": "E-Mail des Kontos",
+        "kind": "Art",
+        "active": "Aktiv",
+        "save": "Partner speichern",
+        "notFound": "Kein Konto mit dieser E-Mail: Die Person muss sich zuerst einmal bei DonkeyTap anmelden.",
+        "saved": "Partner gespeichert, Code {code}.",
+        "list": "Alle Partner",
+        "clients": "{count, plural, one {# Kunde} other {# Kunden}}",
+        "empty": "Keine Partner.",
+        "referrals": "Zuordnungen",
+        "csv": "CSV herunterladen",
+        "inactive": "gesperrt"
+      },
+      "gifts": {
+        "partner": "Partner zuordnen (optional)",
+        "noPartner": "Keiner",
+        "list": "Alle Entwürfe",
+        "by": "Vorbereitet von {email}"
+      },
+      "reports": {
+        "empty": "Keine offenen Meldungen.",
+        "close": "Meldung schließen"
+      },
+      "log": {
+        "empty": "Keine Aktionen protokolliert."
+      }
     }
   },
   "guest": {
@@ -726,5 +795,22 @@
     "haveCode": "Hast du einen Geschenkcode?",
     "codeLabel": "Geschenkcode",
     "codeGo": "Öffnen"
+  },
+  "report": {
+    "title": "Diese Seite melden",
+    "intro": "Wenn diese Seite vorgibt, jemand anderes zu sein, oder falsche, beleidigende oder betrügerische Inhalte hat, gib DonkeyTap Bescheid. Kein Konto nötig.",
+    "reason": "Grund",
+    "reasons": {
+      "impersonation": "Gibt sich als jemand anderes aus",
+      "wrong_info": "Falsche Angaben",
+      "offensive": "Beleidigende Inhalte",
+      "scam": "Betrug",
+      "other": "Anderes"
+    },
+    "note": "Details (optional)",
+    "send": "Meldung senden",
+    "sent": "Danke: Die Meldung ist bei DonkeyTap angekommen.",
+    "wait": "Du hast heute schon mehrere Meldungen gesendet: versuche es morgen wieder.",
+    "error": "Senden fehlgeschlagen: versuche es erneut."
   }
 }

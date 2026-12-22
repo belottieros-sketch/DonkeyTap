@@ -409,6 +409,7 @@ function ActionBar({ ctx }: { ctx: Ctx }) {
               appIcon={<OwnGlyph name="star" />}
               vcardHref={`/p/${ctx.data.profile.slug}/contatto?lang=${ctx.locale}`}
               appHref={`/rubrica?salva=${ctx.data.profile.slug}`}
+              reportHref={`/p/${ctx.data.profile.slug}/segnala?lang=${ctx.locale}`}
               labels={{
                 save: ctx.t("screen.save"),
                 title: ctx.t("screen.saveTitle", { name: plain(ctx.data.profile.name, ctx) }),
@@ -417,6 +418,7 @@ function ActionBar({ ctx }: { ctx: Ctx }) {
                 phoneHint: ctx.t("screen.savePhoneHint"),
                 app: ctx.t("screen.saveApp"),
                 appHint: ctx.t("screen.saveAppHint"),
+                report: ctx.t("report.title"),
               }}
             />
           </li>

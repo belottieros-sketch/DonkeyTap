@@ -31,6 +31,15 @@ export function GuestShell({
       </header>
       <main>{children}</main>
       {language ? <GuestLanguage current={language.current} label={language.label} /> : null}
+      <footer className="mx-auto flex w-full max-w-[34rem] justify-center gap-4 px-4 pb-6 text-sm text-muted">
+        {/* Testi legali (T6): nomi uguali in tutte le lingue. */}
+        <Link href="/privacy" className="flex min-h-11 items-center underline">
+          Privacy
+        </Link>
+        <Link href="/cookie" className="flex min-h-11 items-center underline">
+          Cookie
+        </Link>
+      </footer>
     </div>
   );
 }

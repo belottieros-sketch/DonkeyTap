@@ -7,6 +7,7 @@ import { LOCALES, LOCALE_NAMES } from "@/lib/i18n/config";
 
 import { inviteMember, removeMember, saveOrganization, setUiLanguage, withdrawInvitation } from "../actions";
 import { LoadingBlock } from "../loading-block";
+import { deleteOrganization } from "../partner-actions";
 import { InviteForm } from "./invite-form";
 
 export default function Page() {
@@ -156,6 +157,24 @@ async function Organizations() {
                     </>
                   ) : null}
                 </div>
+              ) : null}
+
+              {owner ? (
+                <details className="ed-card" data-testid="org-delete">
+                  <summary className="min-h-11 cursor-pointer content-center font-semibold text-error">{t("editor.org.deleteTitle")}</summary>
+                  <p className="ed-hint">{t("editor.org.deleteHint")}</p>
+                  <ActionForm
+                    action={deleteOrganization.bind(null, org.id)}
+                    submitLabel={t("editor.org.deleteTitle")}
+                    pendingLabel={t("editor.saving")}
+                    variant="danger"
+                  >
+                    <label className="ed-check">
+                      <input type="checkbox" name="confirm" data-testid="org-delete-confirm" />
+                      {t("editor.org.deleteConfirm", { name: org.name })}
+                    </label>
+                  </ActionForm>
+                </details>
               ) : null}
             </section>
           );

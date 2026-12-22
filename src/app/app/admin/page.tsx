@@ -1,10 +1,11 @@
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { editorTranslator, isPlatformAdmin, requireUser } from "@/lib/editor/context";
+import { requireAdmin } from "@/lib/editor/admin";
+import { editorTranslator } from "@/lib/editor/context";
 
 import { createInviteCode } from "../actions";
 import { LoadingBlock } from "../loading-block";
+import { AdminNav } from "./admin-nav";
 import { CodeForm } from "./code-form";
 
 export default function Page() {
@@ -16,8 +17,7 @@ export default function Page() {
 }
 
 async function Admin() {
-  const { supabase, user } = await requireUser("/app/admin");
-  if (!(await isPlatformAdmin(supabase, user.id))) notFound();
+  const { supabase } = await requireAdmin("/app/admin");
   const { t, locale } = await editorTranslator();
   const { data: codes } = await supabase
     .from("invite_codes")
@@ -28,6 +28,7 @@ async function Admin() {
   return (
     <div className="ed-page">
       <h1 className="text-2xl font-bold">{t("editor.adminPage.title")}</h1>
+      <AdminNav t={t} current="/app/admin" />
       <section className="ed-card">
         <CodeForm
           action={createInviteCode}

@@ -80,7 +80,11 @@
     "errorTitle": "Algo no ha funcionado",
     "errorBody": "No hemos podido cargar la página. Comprueba la conexión y vuelve a intentarlo.",
     "retry": "Reintentar",
-    "madeWith": "Hecho con DonkeyTap"
+    "madeWith": "Hecho con DonkeyTap",
+    "retired": {
+      "title": "Este QR ya no está activo",
+      "text": "El titular ha retirado la página enlazada."
+    }
   },
   "create": {
     "title": "Crea tu página",
@@ -301,7 +305,11 @@
       "withdraw": "Retirar",
       "onlyOwner": "Solo el titular cambia estos datos.",
       "uiLanguage": "Idioma del editor",
-      "errorOrg": "Revisa los datos: país de 2 letras, moneda de 3 y una zona horaria válida (p. ej. Atlantic/Canary)."
+      "errorOrg": "Revisa los datos: país de 2 letras, moneda de 3 y una zona horaria válida (p. ej. Atlantic/Canary).",
+      "deleteTitle": "Eliminar la organización",
+      "deleteHint": "Borra la organización con todas sus páginas, QR y archivos. Los QR ya impresos dejarán de abrir nada. No se puede deshacer.",
+      "deleteConfirm": "Sí, eliminar «{name}» y todas sus páginas",
+      "deleteError": "Marca la confirmación para eliminar."
     },
     "invitation": {
       "title": "Invitación para colaborar",
@@ -646,6 +654,67 @@
     "gift": {
       "badge": "Borrador regalo",
       "hubHint": "Es un borrador regalo: se publica cuando el titular lo haya canjeado con el código."
+    },
+    "adm": {
+      "nav": {
+        "home": "Admin",
+        "invites": "Códigos de invitación",
+        "pages": "Páginas",
+        "partners": "Colaboradores",
+        "gifts": "Borradores regalo",
+        "reports": "Denuncias",
+        "log": "Registro"
+      },
+      "security": {
+        "title": "Doble factor",
+        "intro": "El área de administración también necesita un código de una app de autenticación (por ejemplo Google Authenticator, Microsoft Authenticator o 1Password).",
+        "start": "Activar el doble factor",
+        "scan": "Escanea el QR con la app de autenticación o escribe esta clave:",
+        "enterCode": "Escribe el código que ves ahora en la app de autenticación.",
+        "code": "Código de 6 cifras",
+        "verify": "Confirmar",
+        "error": "Código no válido o caducado: inténtalo de nuevo."
+      },
+      "pages": {
+        "search": "Nombre, dirección u organización",
+        "searchGo": "Buscar",
+        "empty": "No se ha encontrado ninguna página.",
+        "verified": "Verificada",
+        "founder": "Fundador",
+        "suspended": "Suspendida",
+        "save": "Guardar",
+        "saved": "Guardado.",
+        "modules": "Módulos",
+        "until": "Hasta el (opcional)",
+        "open": "Abrir la página"
+      },
+      "partners": {
+        "email": "Email de la cuenta",
+        "kind": "Tipo",
+        "active": "Activo",
+        "save": "Guardar colaborador",
+        "notFound": "No hay ninguna cuenta con este email: primero debe entrar una vez en DonkeyTap.",
+        "saved": "Colaborador guardado, código {code}.",
+        "list": "Todos los colaboradores",
+        "clients": "{count, plural, one {# cliente} other {# clientes}}",
+        "empty": "Ningún colaborador.",
+        "referrals": "Atribuciones",
+        "csv": "Descargar CSV",
+        "inactive": "suspendido"
+      },
+      "gifts": {
+        "partner": "Atribuir al colaborador (opcional)",
+        "noPartner": "Ninguno",
+        "list": "Todos los borradores",
+        "by": "Preparado por {email}"
+      },
+      "reports": {
+        "empty": "Ninguna denuncia abierta.",
+        "close": "Cerrar la denuncia"
+      },
+      "log": {
+        "empty": "Ninguna acción registrada."
+      }
     }
   },
   "guest": {
@@ -726,5 +795,22 @@
     "haveCode": "¿Tienes un código regalo?",
     "codeLabel": "Código regalo",
     "codeGo": "Abrir"
+  },
+  "report": {
+    "title": "Denunciar esta página",
+    "intro": "Si esta página se hace pasar por otra persona o contiene datos falsos, ofensivos o fraudulentos, avisa a DonkeyTap. No hace falta cuenta.",
+    "reason": "Motivo",
+    "reasons": {
+      "impersonation": "Se hace pasar por otra persona",
+      "wrong_info": "Información incorrecta",
+      "offensive": "Contenido ofensivo",
+      "scam": "Estafa",
+      "other": "Otro"
+    },
+    "note": "Detalles (opcional)",
+    "send": "Enviar la denuncia",
+    "sent": "Gracias: la denuncia ha llegado a DonkeyTap.",
+    "wait": "Ya has enviado varias denuncias hoy: vuelve a probar mañana.",
+    "error": "No se ha podido enviar: inténtalo de nuevo."
   }
 }

@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh as refreshRoute } from "next/cache";
+import { refresh as refreshRoute, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
 import type { ActionState } from "@/components/editor/action-form";
@@ -60,4 +60,25 @@ export async function deleteGift(organizationId: string, back: string, _prev: Ac
     return { error: t("editor.errorGeneric") };
   }
   redirect(back);
+}
+
+/**
+ * Elimina un'organizzazione con le sue pagine (T6, P7), solo per il titolare:
+ * prima i file nello Storage, poi il database (delete_my_organization).
+ */
+export async function deleteOrganization(organizationId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase } = await requireUser("/app/organizzazione");
+  if (form.get("confirm") !== "on") return { error: t("editor.org.deleteError") };
+  const { data: profiles } = await supabase.from("profiles").select("id, slug").eq("organization_id", organizationId);
+  const { data: member } = await supabase.rpc("is_org_owner", { org: organizationId });
+  if (member !== true) return { error: t("editor.org.onlyOwner") };
+  await removeProfileFiles(supabase, (profiles ?? []).map((p) => p.id));
+  const { data, error } = await supabase.rpc("delete_my_organization", { p_org: organizationId });
+  if (error || (data as { status?: string } | null)?.status !== "ok") {
+    console.error("Organizzazione non eliminata", error?.message);
+    return { error: t("editor.errorGeneric") };
+  }
+  for (const profile of profiles ?? []) updateTag(`profile:${profile.slug}`);
+  redirect("/app");
 }

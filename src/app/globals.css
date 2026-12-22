@@ -719,6 +719,17 @@ html[data-dt-splash="on"] .dt-splash {
   font-weight: 600;
 }
 
+/* Segnala la pagina (T6): discreto, in fondo al pannello Salva. */
+.dt-report-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  opacity: 0.75;
+}
+
 .dt-option {
   display: flex;
   align-items: center;

@@ -304,12 +304,15 @@ export function SaveButton({
   icon,
   vcardHref,
   appHref,
+  reportHref,
   phoneIcon,
   appIcon,
   labels,
 }: {
   icon: ReactNode;
   vcardHref: string;
+  /** Segnalazione della pagina (T6): senza account. */
+  reportHref: string;
   /** Rubrica DonkeyTap (T5.5, U1): chiede l'accesso se serve, poi conferma il salvataggio. */
   appHref: string;
   phoneIcon: ReactNode;
@@ -322,6 +325,7 @@ export function SaveButton({
     phoneHint: string;
     app: string;
     appHint: string;
+    report: string;
   };
 }) {
   const [open, setOpen] = useState(false);
@@ -389,6 +393,9 @@ export function SaveButton({
                 <b>{labels.app}</b>
                 <small>{labels.appHint}</small>
               </span>
+            </a>
+            <a href={reportHref} className="dt-report-link" data-testid="report-link" rel="nofollow">
+              {labels.report}
             </a>
           </div>
         </div>
