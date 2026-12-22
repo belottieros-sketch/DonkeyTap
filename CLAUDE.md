@@ -171,7 +171,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
 | T7 | Passaggio da Linktree (L1–L7, L12 se confermata; `docs/SPEC.md`, "Passaggio da Linktree") | Una pagina Linktree reale si rifà in DonkeyTap con le stesse funzioni |
 
-**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) chiusa il 2026-12-18** (decisioni in `docs/PIANO-GRAFICA.md`; in `main` con 10 migrazioni `…_t15_*`/`…_g1_*`, 86 test Vitest e 67 Playwright verdi, provata da Eros dal telefono insieme alla demo Borza). **T2 (accesso ed editor) chiusa il 2026-12-21** (piano e prova dal telefono in `docs/PIANO-T2.md`; 8 migrazioni `…_t2_*`, provata da Eros dal telefono e dal computer). **Editor largo e schermata da PC chiusi il 2026-12-21** (`docs/PIANO-WEB.md`; 119 test Vitest e 71 Playwright verdi, compreso il progetto `pc-1280`). **T3 (QR) chiusa il 2026-12-21** (provata da Eros dal telefono: cambiata la destinazione, lo stesso QR apre quella nuova). **T5 (casa, guida, codici col PIN, QR Wi-Fi, vetrina) chiusa il 2026-12-21** (`docs/PIANO-T5.md`; provata da Eros dal telefono su una casa di prova). Il T4 resta aperto finché un locale reale non prova il menù.
+**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) chiusa il 2026-12-18** (decisioni in `docs/PIANO-GRAFICA.md`; in `main` con 10 migrazioni `…_t15_*`/`…_g1_*`, 86 test Vitest e 67 Playwright verdi, provata da Eros dal telefono insieme alla demo Borza). **T2 (accesso ed editor) chiusa il 2026-12-21** (piano e prova dal telefono in `docs/PIANO-T2.md`; 8 migrazioni `…_t2_*`, provata da Eros dal telefono e dal computer). **Editor largo e schermata da PC chiusi il 2026-12-21** (`docs/PIANO-WEB.md`; 119 test Vitest e 71 Playwright verdi, compreso il progetto `pc-1280`). **T3 (QR) chiusa il 2026-12-21** (provata da Eros dal telefono: cambiata la destinazione, lo stesso QR apre quella nuova). **T5 (casa, guida, codici col PIN, QR Wi-Fi, vetrina) chiusa il 2026-12-21** (`docs/PIANO-T5.md`; provata da Eros dal telefono su una casa di prova). **T5.5 (rubrica dell'ospite e web app) chiusa il 2026-12-22** (`docs/PIANO-T5.5.md`; provata da Eros dal telefono: accesso, Salva, lingua, rubrica e schede senza rete; email da donkeylab.es, Google e Apple ancora da impostare online). Il T4 resta aperto finché un locale reale non prova il menù.
 
 ### Ambiente di prova (T0)
 
@@ -265,15 +265,16 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 - Le schede con password o codici hanno sempre `noindex` e non entrano mai nel file contatto.
 
-### Ospite: accesso, rubrica e web app (T5.5, U1, W1, W2, `docs/PIANO-T5.5.md`, ramo `t55-rubrica`)
+### Ospite: accesso, rubrica e web app (T5.5, U1, W1, W2, `docs/PIANO-T5.5.md`, chiusa)
 
 | Cosa | Dove |
 | --- | --- |
 | Accesso | `/entra`: codice via email senza invito (`guest=1` nelle azioni di `/accedi`); Google e Apple solo se elencati in `AUTH_PROVIDERS` (facoltativa, oggi vuota), ritorno da `/auth/callback`. Per creare pagine resta obbligatorio il codice d'invito |
 | Rubrica | `/rubrica` (`saved_profiles`, `get_address_book`; dati in `src/lib/address-book.ts`); il Salva della schermata porta a `/rubrica?salva={slug}`, che chiede conferma |
 | Account | `/account`: dati in JSON (`/account/dati`, `export_my_data`), cancellazione (`delete_my_account`, non per chi è in un'organizzazione), uscita |
-| Web app | `src/app/manifest.ts` (apre `/rubrica`), icone in `public/icons/` da `npm run app:icons` (icona "Digital Tap" di Eros, `assets/brand-originals/icona-digital-tap.svg`), `src/components/guest/` (`AppRuntime` nel layout, `InstallPrompt`) |
-| Senza rete | `public/sw.js` scritto a mano: rubrica e schermate `/p/…` viste (prima la rete), file statici; mai editor, accesso, account, API e `/q`. Pagina `/offline` |
+| Web app | `src/app/manifest.ts` (apre `/rubrica`); invito a installare in una riga sotto la rubrica: su Android apre l'installazione vera, su iPhone (dove nessun sito può avviarla) i passaggi solo toccando «Come fare», icone in `public/icons/` da `npm run app:icons` (icona "Digital Tap" di Eros, `assets/brand-originals/icona-digital-tap.svg`), `src/components/guest/` (`AppRuntime` nel layout, `InstallPrompt`) |
+| Senza rete | `public/sw.js` scritto a mano: rubrica e schermate `/p/…` con le loro schede (prima la rete), file statici; mai editor, accesso, account, API e `/q`. Pagina `/offline`. Dentro l'app si naviga senza ricaricare, quindi `AppRuntime` manda al service worker `dt-warm` con le pagine da tenere (quella aperta e, nella rubrica, le salvate). La memoria `dt-pages` non cambia nome tra le versioni (`VERSION` vale solo per i file statici) |
+| Lingua | in fondo a Entra, Rubrica e Account (`src/components/guest/language.tsx`, cookie `dt_lang`): il browser può dichiarare una lingua diversa da quella del telefono |
 | Numeri (W4) | `events.kind = save_account` per pagina; installazioni in `app_stats` (`/api/app`) |
 
 - Le pagine dell'ospite usano la lingua del visitatore (`src/lib/guest.ts`), non quella dell'editor.

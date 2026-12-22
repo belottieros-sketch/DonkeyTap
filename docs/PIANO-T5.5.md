@@ -1,5 +1,13 @@
 # T5.5 – Account dell'ospite, rubrica (U1) e web app installabile (W1, W2)
 
+**Chiusa il 2026-12-22**, provata da Eros dal telefono (iPhone): accesso con il codice via email, Salva nella rubrica, scelta della lingua, invito a installare, rubrica e schede di Pontoglio senza rete. Restano da impostare online le email da donkeylab.es, Google e Apple (sotto, «Da impostare online»).
+
+## Correzioni dopo la prima prova (2026-12-22)
+
+- **Lingua:** il browser di Eros dichiarava l'inglese pur con il telefono in italiano; in fondo a Entra, Rubrica e Account ora si sceglie la lingua.
+- **Installa:** su iPhone nessun sito può avviare l'installazione e l'App Store resta in Fase 2; l'invito è una riga sotto la rubrica, i passaggi compaiono solo toccando «Come fare».
+- **Senza rete:** le pagine aperte navigando dentro l'app non passavano dal service worker; ora la pagina gli manda quelle da tenere (`dt-warm`), schede comprese, e un aggiornamento non svuota più la memoria.
+
 ## Decisioni di Eros del 2026-12-21
 
 - **Accesso:** codice via email (senza password e senza invito) più Google e Apple. Google e Apple si accendono con la variabile `AUTH_PROVIDERS` quando sono impostati in Supabase. Apple aspetta l'Apple Developer Program (99 USD l'anno), che Eros attiverà a lavoro finito.
@@ -29,7 +37,7 @@ Test: `tests/db/t55-address-book.rls.test.ts` (due ospiti e il titolare), `tests
 - Il titolare non vede mai chi ha salvato: solo il numero, nella dashboard del T6.
 - Il pulsante "Continua con Apple" va rifatto secondo le linee guida di Apple quando si accende. Il logo di Google è quello ufficiale.
 - Nella guida per iPhone le icone sono di lucide, non di Apple.
-- La rubrica conserva al massimo 500 pagine per ospite; il service worker ne tiene 60.
+- La rubrica conserva al massimo 500 pagine per ospite; il service worker ne tiene 300 (schede comprese).
 
 ## Da impostare online (Eros, passo passo)
 
@@ -43,7 +51,7 @@ Test: `tests/db/t55-address-book.rls.test.ts` (due ospiti e il titolare), `tests
 1. Apri https://donkeytap.vercel.app/p/borza-holidays → **Salva** → **Salva tutto in DonkeyTap**.
 2. Scrivi la tua email, poi il codice che arriva → **Salva nella rubrica**.
 3. Nella rubrica c'è Borza Holidays con l'elenco delle case: toccane una, si apre la sua pagina.
-4. Riquadro **Installa DonkeyTap sul telefono**: su iPhone tocca **Mostrami come** e segui i tre passaggi; su Android tocca **Installa**. DonkeyTap compare tra le app (e sulla Home, se la tieni lì).
+4. Riga **Installa l'app** sotto la rubrica: su iPhone tocca **Come fare** e segui i tre passaggi; su Android tocca **Installa**. DonkeyTap compare tra le app (e sulla Home, se la tieni lì).
 5. Chiudi il browser e apri **DonkeyTap** tra le app: si apre la rubrica.
 6. Metti il telefono in modalità aereo e riapri DonkeyTap: la rubrica e le pagine già viste si aprono lo stesso.
 7. **Account** → **Scarica i miei dati**; poi, se vuoi, prova **Cancella l'account** con un indirizzo di prova.
