@@ -44,7 +44,7 @@ async function AdminPages({ searchParams }: Pick<PageProps<"/app/admin/pagine">,
 
   return (
     <div className="ed-page">
-      <h1 className="text-2xl font-bold">{t("editor.adminPage.title")}</h1>
+      <h1 className="text-2xl font-bold">{t("editor.adm.nav.home")}</h1>
       <AdminNav t={t} current="/app/admin/pagine" />
       <form className="flex gap-2" role="search">
         <input

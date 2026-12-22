@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, type ReactNode } from "react";
+import { startTransition, useActionState, useEffect, useRef, type ReactNode } from "react";
 
 import { CopyText } from "@/components/editor/copy-text";
 
@@ -24,9 +24,15 @@ export function GiftCodeForm({
   testId?: string;
 }) {
   const [state, dispatch, pending] = useActionState(action, null);
+  const formRef = useRef<HTMLFormElement>(null);
+  // Bozza creata: il nome si svuota, così un secondo tocco non ne crea un'altra uguale.
+  useEffect(() => {
+    if (state?.code) formRef.current?.reset();
+  }, [state]);
   const link = state?.code ? `${window.location.origin}/riscatta/${state.code}` : null;
   return (
     <form
+      ref={formRef}
       className="flex flex-col gap-3"
       data-testid={testId}
       onSubmit={(event) => {

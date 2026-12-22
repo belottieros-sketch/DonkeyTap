@@ -39,7 +39,7 @@ async function AdminReports() {
 
   return (
     <div className="ed-page">
-      <h1 className="text-2xl font-bold">{t("editor.adminPage.title")}</h1>
+      <h1 className="text-2xl font-bold">{t("editor.adm.nav.home")}</h1>
       <AdminNav t={t} current="/app/admin/segnalazioni" />
       {reports.length === 0 ? <p className="text-muted">{t("editor.adm.reports.empty")}</p> : null}
       <ul className="flex flex-col gap-3" data-testid="admin-reports">

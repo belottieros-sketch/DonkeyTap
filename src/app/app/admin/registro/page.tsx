@@ -26,7 +26,7 @@ async function AdminLog() {
 
   return (
     <div className="ed-page">
-      <h1 className="text-2xl font-bold">{t("editor.adminPage.title")}</h1>
+      <h1 className="text-2xl font-bold">{t("editor.adm.nav.home")}</h1>
       <AdminNav t={t} current="/app/admin/registro" />
       {!data?.length ? <p className="text-muted">{t("editor.adm.log.empty")}</p> : null}
       <ul className="ed-card divide-y divide-line" data-testid="admin-log">

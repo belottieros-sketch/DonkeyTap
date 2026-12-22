@@ -27,7 +27,7 @@ async function Admin() {
 
   return (
     <div className="ed-page">
-      <h1 className="text-2xl font-bold">{t("editor.adminPage.title")}</h1>
+      <h1 className="text-2xl font-bold">{t("editor.adm.nav.home")}</h1>
       <AdminNav t={t} current="/app/admin" />
       <section className="ed-card">
         <CodeForm

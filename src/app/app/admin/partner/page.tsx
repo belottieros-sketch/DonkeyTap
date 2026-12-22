@@ -36,7 +36,7 @@ async function AdminPartners() {
 
   return (
     <div className="ed-page">
-      <h1 className="text-2xl font-bold">{t("editor.adminPage.title")}</h1>
+      <h1 className="text-2xl font-bold">{t("editor.adm.nav.home")}</h1>
       <AdminNav t={t} current="/app/admin/partner" />
       <section className="ed-card">
         <ActionForm action={adminSetPartner} submitLabel={t("editor.adm.partners.save")} pendingLabel={t("editor.saving")} testId="admin-partner-form">
