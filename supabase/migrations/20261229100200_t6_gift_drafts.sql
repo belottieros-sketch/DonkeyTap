@@ -355,3 +355,25 @@ grant select on public.gift_drafts to authenticated;
 create policy "gift_drafts: chi l'ha creata o admin" on public.gift_drafts
   for select to authenticated
   using (created_by = (select auth.uid()) or (select public.is_platform_admin()));
+
+-- Il codice di una bozza regalo valida permette anche di creare l'account
+-- (chi riscatta di solito non ne ha uno). Non crea organizzazioni: per quello
+-- c'è solo redeem_gift_draft.
+create or replace function public.invite_code_valid(p_code text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.invite_codes
+    where code = upper(btrim(coalesce(p_code, '')))
+      and (expires_at is null or expires_at > now())
+      and used_count < max_uses
+  ) or (public.active_partner(p_code)).id is not null
+    or exists (
+      select 1 from public.gift_drafts
+      where code_hash = public.gift_code_hash(p_code) and redeemed_at is null and expires_at > now()
+    )
+$$;

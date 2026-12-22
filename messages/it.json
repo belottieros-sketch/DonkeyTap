@@ -85,7 +85,10 @@
   "create": {
     "title": "Crea la tua pagina",
     "lead": "La tua schermata a icone, sul telefono dei tuoi clienti con un QR. Senza app da scaricare.",
-    "soon": "La registrazione arriva presto."
+    "soon": "Per iniziare serve un codice d'invito o il link di un partner DonkeyTap.",
+    "start": "Crea la tua pagina",
+    "partnerNote": "Ti ha invitato un partner DonkeyTap: il suo codice vale come invito.",
+    "haveAccount": "Hai già un account? Entra"
   },
   "wifi": {
     "network": "Rete",
@@ -593,6 +596,56 @@
       "orgTitle": "Tutte le sedi",
       "orgLink": "Statistiche di tutte le sedi",
       "pages": "Pagina per pagina"
+    },
+    "partner": {
+      "nav": "Partner",
+      "title": "Area partner",
+      "intro": "Il tuo codice e i clienti che hai portato. I compensi arriveranno con i pagamenti.",
+      "kind": {
+        "referrer": "Segnalatore",
+        "agent": "Agente"
+      },
+      "code": "Il tuo codice",
+      "codeHint": "Chi crea la sua pagina con questo codice o con il tuo link resta collegato a te. Il codice vale anche come codice d'invito.",
+      "link": "Il tuo link",
+      "copy": "Copia",
+      "copied": "Copiato",
+      "share": "Condividi",
+      "inactive": "Il tuo codice è sospeso: scrivi a DonkeyTap.",
+      "clients": "Clienti portati",
+      "clientsEmpty": "Ancora nessun cliente.",
+      "source": {
+        "code": "con il codice",
+        "link": "dal link",
+        "gift": "bozza regalo"
+      },
+      "gifts": "Bozze regalo",
+      "giftsIntro": "Prepara la pagina di un locale e lascia al titolare il codice per riscattarla. Finché non la riscatta resta privata e non si pubblica.",
+      "giftName": "Nome del locale",
+      "giftCreate": "Prepara la bozza",
+      "giftCreated": "Bozza pronta: ora crea le sue pagine da «Le mie pagine».",
+      "giftCode": "Codice da lasciare al titolare",
+      "giftCodeOnce": "Annotalo o fotografalo: dopo non si vede più. Se lo perdi, crea un codice nuovo.",
+      "giftLink": "Link per il titolare",
+      "giftsEmpty": "Nessuna bozza.",
+      "giftStatus": {
+        "pending": "In attesa",
+        "expired": "Scaduta",
+        "redeemed": "Riscattata"
+      },
+      "giftExpires": "Il codice scade il {date}",
+      "giftRedeemedOn": "Riscattata il {date}",
+      "giftPages": "{count, plural, =0 {nessuna pagina} one {# pagina} other {# pagine}}",
+      "giftEdit": "Modifica le pagine",
+      "giftRenew": "Nuovo codice",
+      "giftDelete": "Elimina la bozza",
+      "giftDeleteConfirm": "Sì, elimina la bozza e le sue pagine",
+      "giftErrorName": "Scrivi il nome del locale (massimo 120 caratteri).",
+      "giftErrorConfirm": "Spunta la conferma per eliminare."
+    },
+    "gift": {
+      "badge": "Bozza regalo",
+      "hubHint": "È una bozza regalo: si pubblica dopo che il titolare l'ha riscattata con il codice."
     }
   },
   "guest": {
@@ -656,5 +709,22 @@
       "confirmMissing": "Spunta la conferma per cancellare l'account.",
       "error": "Non è stato possibile. Riprova."
     }
+  },
+  "redeem": {
+    "title": "Una pagina preparata per te",
+    "intro": "«{organization}» su DonkeyTap: guardala, riscattala e da quel momento è tua. Il servizio base è gratuito.",
+    "pages": "Pagine incluse",
+    "signIn": "Entra o registrati per riscattarla",
+    "signedAs": "Sei entrato come {email}.",
+    "redeem": "Riscatta la pagina",
+    "notFound": "Codice non valido. Controlla di averlo scritto bene.",
+    "expired": "Questo codice è scaduto: chiedi un codice nuovo a chi ha preparato la pagina.",
+    "redeemed": "Questa bozza è già stata riscattata.",
+    "own": "Hai preparato tu questa bozza: deve riscattarla il titolare, con il suo account.",
+    "wait": "Troppi tentativi: riprova tra un'ora.",
+    "errorContract": "Accetta le condizioni per continuare.",
+    "haveCode": "Hai un codice regalo?",
+    "codeLabel": "Codice regalo",
+    "codeGo": "Apri"
   }
 }

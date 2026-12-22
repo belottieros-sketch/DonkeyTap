@@ -81,6 +81,8 @@ export type EditorProfile = {
   barShare: boolean;
   screenId: string;
   role: Membership["role"];
+  /** Bozza regalo non ancora riscattata (T6): non si pubblica. */
+  pendingGift: boolean;
 };
 
 /** Profilo che l'utente può modificare, con la sua schermata; altrimenti 404. */
@@ -96,12 +98,10 @@ export async function requireProfile(id: string, nextPath: string) {
     .maybeSingle();
   if (!data) notFound();
   const screens = (data.screens ?? []) as { id: string }[];
-  const { data: member } = await supabase
-    .from("organization_members")
-    .select("role")
-    .eq("organization_id", data.organization_id)
-    .eq("user_id", user.id)
-    .maybeSingle();
+  const [{ data: member }, { data: pendingGift }] = await Promise.all([
+    supabase.from("organization_members").select("role").eq("organization_id", data.organization_id).eq("user_id", user.id).maybeSingle(),
+    supabase.rpc("is_pending_gift", { p_org: data.organization_id }),
+  ]);
   const profile: EditorProfile = {
     id: data.id,
     organizationId: data.organization_id,
@@ -120,6 +120,7 @@ export async function requireProfile(id: string, nextPath: string) {
     barShare: data.bar_share,
     screenId: screens[0]?.id ?? "",
     role: (member?.role as Membership["role"]) ?? "editor",
+    pendingGift: pendingGift === true,
   };
   return { supabase, user, profile };
 }

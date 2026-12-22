@@ -28,12 +28,19 @@ async function Nav() {
   const supabase = await createSessionClient();
   const [{ t }, { data }] = await Promise.all([editorTranslator(), supabase.auth.getUser()]);
   // Admin della piattaforma: link visibile solo a chi ha platform_role = admin.
-  const admin = data.user ? await isPlatformAdmin(supabase, data.user.id) : false;
+  const [admin, partner] = data.user
+    ? await Promise.all([isPlatformAdmin(supabase, data.user.id), supabase.rpc("my_partner").then((r) => Boolean(r.data))])
+    : [false, false];
   return (
     <nav className="flex items-center gap-1 text-sm font-semibold">
       {admin ? (
         <Link href="/app/admin" className="flex min-h-11 items-center px-2" data-testid="nav-admin">
           {t("editor.admin")}
+        </Link>
+      ) : null}
+      {partner ? (
+        <Link href="/app/partner" className="flex min-h-11 items-center px-2" data-testid="nav-partner">
+          {t("editor.partner.nav")}
         </Link>
       ) : null}
       <Link href="/app/organizzazione" className="flex min-h-11 items-center px-2" data-testid="nav-organization">

@@ -33,6 +33,7 @@ export function safeNext(value: unknown, fallback = "/app"): string {
   const next = typeof value === "string" ? value : "";
   if (/^\/app(\/[A-Za-z0-9/_-]*)?$/.test(next)) return next;
   if (next === "/rubrica" || next === "/account") return next;
+  if (/^\/riscatta\/[A-Z0-9-]{4,20}$/.test(next)) return next;
   const save = /^\/rubrica\?salva=([a-z0-9-]{1,40})$/.exec(next);
   if (save && SLUG.test(save[1])) return next;
   return fallback;

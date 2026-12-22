@@ -50,12 +50,17 @@ async function Hub({ params }: { params: PageProps<"/app/p/[id]">["params"] }) {
 
       <section className="ed-card">
         <p className="text-sm">{hint}</p>
+        {profile.pendingGift ? (
+          <p className="ed-message" role="note" data-testid="hub-gift">
+            {t("editor.gift.hubHint")}
+          </p>
+        ) : null}
         <div className="grid grid-cols-2 gap-2">
           <Link href={`${base}/anteprima`} className="ed-button" data-variant="soft" data-testid="hub-preview">
             <Eye aria-hidden="true" className="size-4" />
             {t("editor.hub.preview")}
           </Link>
-          {profile.status === "draft" ? (
+          {profile.status === "draft" && !profile.pendingGift ? (
             <form action={setStatus.bind(null, profile.id, "published")}>
               <button type="submit" className="ed-button w-full" data-testid="hub-publish">
                 {t("editor.hub.publish")}

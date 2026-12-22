@@ -85,7 +85,10 @@
   "create": {
     "title": "Erstelle deine Seite",
     "lead": "Dein eigener Icon-Bildschirm, per QR-Code auf dem Handy deiner Kunden. Ohne App-Download.",
-    "soon": "Die Anmeldung kommt bald."
+    "soon": "Zum Start brauchst du einen Einladungscode oder den Link eines DonkeyTap-Partners.",
+    "start": "Erstelle deine Seite",
+    "partnerNote": "Ein DonkeyTap-Partner hat dich eingeladen: Sein Code gilt als Einladung.",
+    "haveAccount": "Schon ein Konto? Anmelden"
   },
   "wifi": {
     "network": "Netzwerk",
@@ -593,6 +596,56 @@
       "orgTitle": "Alle Standorte",
       "orgLink": "Statistik aller Standorte",
       "pages": "Seite für Seite"
+    },
+    "partner": {
+      "nav": "Partner",
+      "title": "Partnerbereich",
+      "intro": "Dein Code und die Kunden, die du gebracht hast. Provisionen kommen mit den Zahlungen.",
+      "kind": {
+        "referrer": "Empfehlungsgeber",
+        "agent": "Agent"
+      },
+      "code": "Dein Code",
+      "codeHint": "Wer seine Seite mit diesem Code oder deinem Link erstellt, bleibt mit dir verbunden. Der Code gilt auch als Einladungscode.",
+      "link": "Dein Link",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "share": "Teilen",
+      "inactive": "Dein Code ist gesperrt: schreib an DonkeyTap.",
+      "clients": "Gebrachte Kunden",
+      "clientsEmpty": "Noch keine Kunden.",
+      "source": {
+        "code": "mit dem Code",
+        "link": "über den Link",
+        "gift": "Geschenkentwurf"
+      },
+      "gifts": "Geschenkentwürfe",
+      "giftsIntro": "Bereite die Seite eines Betriebs vor und gib dem Inhaber den Code zum Einlösen. Bis dahin bleibt sie privat und wird nicht veröffentlicht.",
+      "giftName": "Name des Betriebs",
+      "giftCreate": "Entwurf vorbereiten",
+      "giftCreated": "Entwurf bereit: Erstelle jetzt seine Seiten unter „Meine Seiten“.",
+      "giftCode": "Code für den Inhaber",
+      "giftCodeOnce": "Notiere oder fotografiere ihn: Er wird nicht mehr angezeigt. Wenn er verloren geht, erstelle einen neuen Code.",
+      "giftLink": "Link für den Inhaber",
+      "giftsEmpty": "Keine Entwürfe.",
+      "giftStatus": {
+        "pending": "Offen",
+        "expired": "Abgelaufen",
+        "redeemed": "Eingelöst"
+      },
+      "giftExpires": "Der Code läuft am {date} ab",
+      "giftRedeemedOn": "Eingelöst am {date}",
+      "giftPages": "{count, plural, =0 {keine Seite} one {# Seite} other {# Seiten}}",
+      "giftEdit": "Seiten bearbeiten",
+      "giftRenew": "Neuer Code",
+      "giftDelete": "Entwurf löschen",
+      "giftDeleteConfirm": "Ja, Entwurf und Seiten löschen",
+      "giftErrorName": "Gib den Namen des Betriebs ein (höchstens 120 Zeichen).",
+      "giftErrorConfirm": "Bestätige das Löschen mit dem Häkchen."
+    },
+    "gift": {
+      "badge": "Geschenkentwurf",
+      "hubHint": "Das ist ein Geschenkentwurf: Er wird veröffentlicht, sobald der Inhaber ihn mit dem Code eingelöst hat."
     }
   },
   "guest": {
@@ -656,5 +709,22 @@
       "confirmMissing": "Hake die Bestätigung an, um das Konto zu löschen.",
       "error": "Das hat nicht geklappt. Bitte erneut versuchen."
     }
+  },
+  "redeem": {
+    "title": "Eine Seite, für dich vorbereitet",
+    "intro": "„{organization}“ auf DonkeyTap: Sieh sie dir an, löse sie ein, und ab dann gehört sie dir. Der Basisdienst ist kostenlos.",
+    "pages": "Enthaltene Seiten",
+    "signIn": "Anmelden oder registrieren, um sie einzulösen",
+    "signedAs": "Du bist angemeldet als {email}.",
+    "redeem": "Seite einlösen",
+    "notFound": "Ungültiger Code. Prüfe, ob du ihn richtig eingegeben hast.",
+    "expired": "Dieser Code ist abgelaufen: Bitte die Person, die die Seite vorbereitet hat, um einen neuen.",
+    "redeemed": "Dieser Entwurf wurde bereits eingelöst.",
+    "own": "Du hast diesen Entwurf vorbereitet: Der Inhaber muss ihn mit seinem eigenen Konto einlösen.",
+    "wait": "Zu viele Versuche: Versuche es in einer Stunde erneut.",
+    "errorContract": "Akzeptiere die Bedingungen, um fortzufahren.",
+    "haveCode": "Hast du einen Geschenkcode?",
+    "codeLabel": "Geschenkcode",
+    "codeGo": "Öffnen"
   }
 }

@@ -22,13 +22,19 @@ async function MyPages() {
     isPlatformAdmin(supabase, user.id),
     editorTranslator(),
   ]);
-  if (memberships.length === 0) redirect("/app/benvenuto");
+  if (memberships.length === 0) {
+    // Un partner senza pagine proprie (T6) va alla sua area, non al benvenuto.
+    const { data: partner } = await supabase.rpc("my_partner");
+    redirect(partner ? "/app/partner" : "/app/benvenuto");
+  }
 
-  const { data: profiles } = await supabase
-    .from("profiles")
-    .select("id, organization_id, slug, status, name, default_language")
-    .in("organization_id", memberships.map((m) => m.organizationId))
-    .order("created_at");
+  const orgIds = memberships.map((m) => m.organizationId);
+  const [{ data: profiles }, { data: gifts }] = await Promise.all([
+    supabase.from("profiles").select("id, organization_id, slug, status, name, default_language").in("organization_id", orgIds).order("created_at"),
+    // Bozze regalo non ancora riscattate (le vede chi le ha preparate).
+    supabase.from("gift_drafts").select("organization_id").in("organization_id", orgIds).is("redeemed_at", null),
+  ]);
+  const pendingGifts = new Set((gifts ?? []).map((g) => g.organization_id));
 
   const status = { draft: t("editor.statusDraft"), published: t("editor.statusPublished"), suspended: t("editor.statusSuspended") };
 
@@ -47,7 +53,13 @@ async function MyPages() {
           <section key={m.organizationId} className="ed-card" aria-label={m.organization.name}>
             <h2 className="flex flex-wrap items-center gap-2 font-semibold">
               {m.organization.name}
-              <span className="ed-badge">{m.role === "owner" ? t("editor.roleOwner") : t("editor.roleEditor")}</span>
+              {pendingGifts.has(m.organizationId) ? (
+                <span className="ed-badge" data-testid="gift-badge">
+                  {t("editor.gift.badge")}
+                </span>
+              ) : (
+                <span className="ed-badge">{m.role === "owner" ? t("editor.roleOwner") : t("editor.roleEditor")}</span>
+              )}
             </h2>
             {own.length === 0 ? (
               <p className="text-muted">{t("editor.noPages")}</p>

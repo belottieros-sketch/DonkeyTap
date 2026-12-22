@@ -85,7 +85,10 @@
   "create": {
     "title": "Crea tu página",
     "lead": "Tu pantalla con iconas, en el móvil de tus clientes con un QR. Sin apps que descargar.",
-    "soon": "El registro llega pronto."
+    "soon": "Para empezar necesitas un código de invitación o el enlace de un colaborador de DonkeyTap.",
+    "start": "Crea tu página",
+    "partnerNote": "Te ha invitado un colaborador de DonkeyTap: su código vale como invitación.",
+    "haveAccount": "¿Ya tienes cuenta? Entra"
   },
   "wifi": {
     "network": "Red",
@@ -593,6 +596,56 @@
       "orgTitle": "Todos los locales",
       "orgLink": "Estadísticas de todos los locales",
       "pages": "Página por página"
+    },
+    "partner": {
+      "nav": "Colaborador",
+      "title": "Área de colaboradores",
+      "intro": "Tu código y los clientes que has traído. Las comisiones llegarán con los pagos.",
+      "kind": {
+        "referrer": "Colaborador",
+        "agent": "Agente"
+      },
+      "code": "Tu código",
+      "codeHint": "Quien crea su página con este código o con tu enlace queda vinculado a ti. El código también vale como código de invitación.",
+      "link": "Tu enlace",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "share": "Compartir",
+      "inactive": "Tu código está suspendido: escribe a DonkeyTap.",
+      "clients": "Clientes traídos",
+      "clientsEmpty": "Todavía ningún cliente.",
+      "source": {
+        "code": "con el código",
+        "link": "desde el enlace",
+        "gift": "borrador regalo"
+      },
+      "gifts": "Borradores regalo",
+      "giftsIntro": "Prepara la página de un local y deja al titular el código para canjearla. Hasta que la canjee es privada y no se publica.",
+      "giftName": "Nombre del local",
+      "giftCreate": "Preparar el borrador",
+      "giftCreated": "Borrador listo: ahora crea sus páginas desde «Mis páginas».",
+      "giftCode": "Código para dejar al titular",
+      "giftCodeOnce": "Apúntalo o hazle una foto: después no se vuelve a ver. Si lo pierdes, crea un código nuevo.",
+      "giftLink": "Enlace para el titular",
+      "giftsEmpty": "Ningún borrador.",
+      "giftStatus": {
+        "pending": "Pendiente",
+        "expired": "Caducado",
+        "redeemed": "Canjeado"
+      },
+      "giftExpires": "El código caduca el {date}",
+      "giftRedeemedOn": "Canjeado el {date}",
+      "giftPages": "{count, plural, =0 {ninguna página} one {# página} other {# páginas}}",
+      "giftEdit": "Editar las páginas",
+      "giftRenew": "Código nuevo",
+      "giftDelete": "Eliminar el borrador",
+      "giftDeleteConfirm": "Sí, eliminar el borrador y sus páginas",
+      "giftErrorName": "Escribe el nombre del local (máximo 120 caracteres).",
+      "giftErrorConfirm": "Marca la confirmación para eliminar."
+    },
+    "gift": {
+      "badge": "Borrador regalo",
+      "hubHint": "Es un borrador regalo: se publica cuando el titular lo haya canjeado con el código."
     }
   },
   "guest": {
@@ -656,5 +709,22 @@
       "confirmMissing": "Marca la confirmación para eliminar la cuenta.",
       "error": "No ha sido posible. Inténtalo de nuevo."
     }
+  },
+  "redeem": {
+    "title": "Una página preparada para ti",
+    "intro": "«{organization}» en DonkeyTap: mírala, canjéala y desde ese momento es tuya. El servicio básico es gratuito.",
+    "pages": "Páginas incluidas",
+    "signIn": "Entra o regístrate para canjearla",
+    "signedAs": "Has entrado como {email}.",
+    "redeem": "Canjear la página",
+    "notFound": "Código no válido. Comprueba que lo has escrito bien.",
+    "expired": "Este código ha caducado: pide uno nuevo a quien preparó la página.",
+    "redeemed": "Este borrador ya se ha canjeado.",
+    "own": "Has preparado tú este borrador: debe canjearlo el titular con su cuenta.",
+    "wait": "Demasiados intentos: vuelve a probar dentro de una hora.",
+    "errorContract": "Acepta las condiciones para continuar.",
+    "haveCode": "¿Tienes un código regalo?",
+    "codeLabel": "Código regalo",
+    "codeGo": "Abrir"
   }
 }

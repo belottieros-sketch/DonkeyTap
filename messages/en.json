@@ -85,7 +85,10 @@
   "create": {
     "title": "Create your page",
     "lead": "Your own icon screen, on your customers’ phones with a QR code. No app to download.",
-    "soon": "Sign-up is coming soon."
+    "soon": "To start you need an invitation code or a DonkeyTap partner's link.",
+    "start": "Create your page",
+    "partnerNote": "A DonkeyTap partner invited you: their code works as an invitation.",
+    "haveAccount": "Already have an account? Sign in"
   },
   "wifi": {
     "network": "Network",
@@ -593,6 +596,56 @@
       "orgTitle": "All locations",
       "orgLink": "Statistics for all locations",
       "pages": "Page by page"
+    },
+    "partner": {
+      "nav": "Partner",
+      "title": "Partner area",
+      "intro": "Your code and the customers you brought. Commissions will come with payments.",
+      "kind": {
+        "referrer": "Referrer",
+        "agent": "Agent"
+      },
+      "code": "Your code",
+      "codeHint": "Anyone who creates their page with this code or your link stays linked to you. The code also works as an invitation code.",
+      "link": "Your link",
+      "copy": "Copy",
+      "copied": "Copied",
+      "share": "Share",
+      "inactive": "Your code is suspended: write to DonkeyTap.",
+      "clients": "Customers brought",
+      "clientsEmpty": "No customers yet.",
+      "source": {
+        "code": "with the code",
+        "link": "from the link",
+        "gift": "gift draft"
+      },
+      "gifts": "Gift drafts",
+      "giftsIntro": "Prepare a business's page and leave the owner the code to claim it. Until they claim it, it stays private and cannot be published.",
+      "giftName": "Business name",
+      "giftCreate": "Prepare the draft",
+      "giftCreated": "Draft ready: now create its pages from “My pages”.",
+      "giftCode": "Code to leave with the owner",
+      "giftCodeOnce": "Write it down or take a photo: it won't be shown again. If you lose it, create a new code.",
+      "giftLink": "Link for the owner",
+      "giftsEmpty": "No drafts.",
+      "giftStatus": {
+        "pending": "Waiting",
+        "expired": "Expired",
+        "redeemed": "Claimed"
+      },
+      "giftExpires": "The code expires on {date}",
+      "giftRedeemedOn": "Claimed on {date}",
+      "giftPages": "{count, plural, =0 {no pages} one {# page} other {# pages}}",
+      "giftEdit": "Edit the pages",
+      "giftRenew": "New code",
+      "giftDelete": "Delete the draft",
+      "giftDeleteConfirm": "Yes, delete the draft and its pages",
+      "giftErrorName": "Enter the business name (up to 120 characters).",
+      "giftErrorConfirm": "Tick the confirmation to delete."
+    },
+    "gift": {
+      "badge": "Gift draft",
+      "hubHint": "This is a gift draft: it can be published once the owner has claimed it with the code."
     }
   },
   "guest": {
@@ -656,5 +709,22 @@
       "confirmMissing": "Tick the confirmation to delete your account.",
       "error": "That didn't work. Please try again."
     }
+  },
+  "redeem": {
+    "title": "A page prepared for you",
+    "intro": "“{organization}” on DonkeyTap: have a look, claim it and from then on it's yours. The basic service is free.",
+    "pages": "Pages included",
+    "signIn": "Sign in or sign up to claim it",
+    "signedAs": "You are signed in as {email}.",
+    "redeem": "Claim the page",
+    "notFound": "Invalid code. Check that you typed it correctly.",
+    "expired": "This code has expired: ask whoever prepared the page for a new one.",
+    "redeemed": "This draft has already been claimed.",
+    "own": "You prepared this draft: the owner must claim it with their own account.",
+    "wait": "Too many attempts: try again in an hour.",
+    "errorContract": "Accept the terms to continue.",
+    "haveCode": "Have a gift code?",
+    "codeLabel": "Gift code",
+    "codeGo": "Open"
   }
 }

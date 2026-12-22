@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import type { ActionState } from "@/components/editor/action-form";
-import { INVITE_COOKIE } from "@/lib/editor/constants";
+import { INVITE_COOKIE, REF_COOKIE } from "@/lib/editor/constants";
 import { editorTranslator, requireProfile, requireUser } from "@/lib/editor/context";
 import {
   isTileKind,
@@ -47,18 +47,22 @@ export async function startOrganization(_prev: ActionState, form: FormData): Pro
   if (name.length < 1 || name.length > 120) return { error: t("editor.welcome.errorName") };
   if (form.get("contract") !== "on") return { error: t("editor.welcome.errorContract") };
 
+  const cookieStore = await cookies();
   const { data: version } = await supabase.rpc("current_legal_version", { p_key: "owner_contract" });
   const { data, error } = await supabase.rpc("start_organization", {
     p_invite: text(form, "invite"),
     p_name: name,
     p_contract_version: version,
+    // Partner del link /crea?ref=… (T6): attribuzione "link" se l'invito è un altro.
+    p_ref: cookieStore.get(REF_COOKIE)?.value,
   });
   if (error) {
     if (/Troppi tentativi/.test(error.message)) return { error: t("editor.welcome.errorTooMany") };
     return failed(t("auth.errorGeneric"), error.message);
   }
   if (!data) return { error: t("auth.errorInvite") };
-  (await cookies()).delete({ name: INVITE_COOKIE, path: "/app" });
+  cookieStore.delete({ name: INVITE_COOKIE, path: "/app" });
+  cookieStore.delete({ name: REF_COOKIE, path: "/" });
   redirect("/app/nuova");
 }
 

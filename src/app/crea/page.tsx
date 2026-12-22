@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { cookies, headers } from "next/headers";
+
+import { PARTNER_CODE, REF_COOKIE } from "@/lib/editor/constants";
 import { Suspense } from "react";
 
 import { LOCALE_COOKIE, pickLocale } from "@/lib/i18n/config";
@@ -11,8 +14,9 @@ export const metadata: Metadata = {
 };
 
 /**
- * "Crea la tua pagina": ci porta il marchio DonkeyTap della versione gratuita.
- * Segnaposto finché in T2 non arriva la registrazione dei titolari.
+ * "Crea la tua pagina": ci porta il marchio DonkeyTap della versione gratuita
+ * e il link di un partner (/crea?ref=CODICE, T6). Il codice del partner vale
+ * come invito; un codice regalo apre /riscatta/{codice}.
  */
 export default function CreatePage({ searchParams }: PageProps<"/crea">) {
   return (
@@ -37,13 +41,40 @@ async function CreateText({ searchParams }: Pick<PageProps<"/crea">, "searchPara
     acceptLanguage: headerList.get("accept-language"),
   });
   const t = await getTranslator(locale);
+  const fromQuery = String(Array.isArray(query.ref) ? query.ref[0] : (query.ref ?? "")).trim().toUpperCase();
+  const ref = PARTNER_CODE.test(fromQuery) ? fromQuery : (cookieStore.get(REF_COOKIE)?.value ?? "");
+  const start = PARTNER_CODE.test(ref) ? `/accedi?invito=${ref}` : "/accedi";
   return (
-    <div lang={locale} className="flex flex-col gap-3">
+    <div lang={locale} className="flex w-full flex-col gap-4">
       <h1 className="text-3xl font-bold" data-testid="create-title">
         {t("create.title")}
       </h1>
       <p className="text-lg">{t("create.lead")}</p>
-      <p className="text-muted">{t("create.soon")}</p>
+      <p className="text-muted" data-testid="create-note">
+        {PARTNER_CODE.test(ref) ? t("create.partnerNote") : t("create.soon")}
+      </p>
+      <Link href={start} className="ed-button" data-testid="create-start">
+        {t("create.start")}
+      </Link>
+      <form action="/riscatta" method="get" className="flex flex-col gap-2 text-left">
+        <label className="ed-field">
+          {t("redeem.haveCode")}
+          <span className="flex gap-2">
+            <input
+              className="ed-input flex-1 uppercase"
+              name="codice"
+              required
+              autoComplete="off"
+              aria-label={t("redeem.codeLabel")}
+              placeholder={t("redeem.codeLabel")}
+              data-testid="create-gift-code"
+            />
+            <button type="submit" className="ed-button" data-variant="soft">
+              {t("redeem.codeGo")}
+            </button>
+          </span>
+        </label>
+      </form>
     </div>
   );
 }
