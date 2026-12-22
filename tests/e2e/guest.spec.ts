@@ -94,11 +94,24 @@ test("T5.5: l'ospite salva una pagina dalla schermata e la ritrova nella rubrica
   await expect(page).toHaveURL(/\/rubrica$/);
   await expect.poll(() => page.evaluate(async () => Boolean(await caches.match("/p/trattoria-del-molo")))).toBe(true);
   await expect.poll(() => page.evaluate(async () => Boolean(await caches.match("/rubrica")))).toBe(true);
+  // Anche le schede della pagina salvata (orari, menù…), non solo la schermata.
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const cache = await caches.open("dt-pages");
+        return (await cache.keys()).some((key) => /\/p\/trattoria-del-molo\/i\//.test(key.url));
+      }),
+    )
+    .toBe(true);
   await context.setOffline(true);
   await page.goto("/rubrica");
   await expect(page.getByTestId("book-entry")).toHaveCount(1);
   await page.goto("/p/trattoria-del-molo");
   await expect(page.getByTestId("profile-name")).toBeVisible();
+  await page.locator('a[href*="/p/trattoria-del-molo/i/"]').first().click();
+  await expect(page).toHaveURL(/\/p\/trattoria-del-molo\/i\//);
+  await expect(page.locator("h1").first()).toBeVisible();
+  await expect(page.getByTestId("offline")).toHaveCount(0);
   await page.goto("/p/casa-atlantico");
   await expect(page.getByTestId("offline")).toBeVisible();
   await context.setOffline(false);

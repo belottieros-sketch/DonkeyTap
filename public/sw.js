@@ -1,8 +1,8 @@
 /*
  * DonkeyTap: service worker della web app (T5.5). Scritto a mano, senza librerie.
  *
- * - Rubrica e schermate pubbliche (/rubrica, /p/...): prima la rete; senza
- *   connessione l'ultima versione vista. Le schermate non contengono mai
+ * - Rubrica e schermate pubbliche (/rubrica, /p/... con le loro schede): prima
+ *   la rete; senza connessione l'ultima versione vista. Le schermate non contengono mai
  *   password Wi-Fi né codici (arrivano solo da /api/pin, che non si salva).
  * - File statici (script, stili, loghi, sfondi, icone): dalla memoria.
  * - Editor, accesso, account, API e QR (/q): solo rete, mai in memoria.
@@ -10,13 +10,13 @@
  *   chiede le pagine intere: la pagina manda «dt-warm» con quelle da tenere
  *   (quella aperta e, nella rubrica, le pagine salvate) e i suoi file.
  */
-const VERSION = "dt-v3";
+const VERSION = "dt-v4";
 // Le pagine non cambiano nome a ogni versione: un aggiornamento non deve
 // svuotare la rubrica tenuta per quando manca la rete.
 const PAGES = "dt-pages";
 const STATIC = `${VERSION}-static`;
 const OFFLINE = "/offline";
-const MAX_PAGES = 60;
+const MAX_PAGES = 300;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -50,7 +50,7 @@ self.addEventListener("activate", (event) => {
 const MAX_WARM = 30;
 
 /** Mette in memoria una pagina e i file statici che cita (stili, script, sfondi). */
-async function warmPage(path) {
+async function warmPage(path, withPanels = true) {
   try {
     const response = await fetch(path, { credentials: "same-origin" });
     if (!response.ok || response.redirected || response.type !== "basic") return;
@@ -59,6 +59,11 @@ async function warmPage(path) {
     const html = await response.text();
     const assets = new Set(html.match(/\/(?:_next\/static|sfondi|brand|icons)\/[^"'()\s\\]+/g) || []);
     await warmAssets([...assets]);
+    // Dalla schermata, anche le sue schede (orari, uffici, menù…): sono altre pagine.
+    if (withPanels && /^\/p\/[a-z0-9-]+$/.test(path)) {
+      const panels = new Set(html.match(new RegExp(`${path}/i/[0-9a-f-]{36}`, "g")) || []);
+      for (const panel of [...panels].slice(0, 40)) await warmPage(panel, false);
+    }
   } catch {}
 }
 
