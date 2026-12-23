@@ -173,6 +173,21 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 **T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) chiusa il 2026-12-18** (decisioni in `docs/PIANO-GRAFICA.md`; in `main` con 10 migrazioni `…_t15_*`/`…_g1_*`, 86 test Vitest e 67 Playwright verdi, provata da Eros dal telefono insieme alla demo Borza). **T2 (accesso ed editor) chiusa il 2026-12-21** (piano e prova dal telefono in `docs/PIANO-T2.md`; 8 migrazioni `…_t2_*`, provata da Eros dal telefono e dal computer). **Editor largo e schermata da PC chiusi il 2026-12-21** (`docs/PIANO-WEB.md`; 119 test Vitest e 71 Playwright verdi, compreso il progetto `pc-1280`). **T3 (QR) chiusa il 2026-12-21** (provata da Eros dal telefono: cambiata la destinazione, lo stesso QR apre quella nuova). **T5 (casa, guida, codici col PIN, QR Wi-Fi, vetrina) chiusa il 2026-12-21** (`docs/PIANO-T5.md`; provata da Eros dal telefono su una casa di prova). **T5.5 (rubrica dell'ospite e web app) chiusa il 2026-12-22** (`docs/PIANO-T5.5.md`; provata da Eros dal telefono: accesso, Salva, lingua, rubrica e schede senza rete; email ora da `accesso@donkeytap.com`, Google e Apple ancora da impostare online). **T6 (statistiche, partner, bozze regalo, admin, privacy) chiusa il 2026-12-23** (`docs/PIANO-T6.md`; provata da Eros dal telefono: bozza regalo riscattata da un secondo account, attribuzione «bozza regalo» registrata all'agente), con la Modalità titolare (T6.1, `docs/PIANO-T6.1.md`). Il T4 resta aperto finché un locale reale non prova il menù.
 
+### Produzione (dal 2026-12-23, `docs/PIANO-DOMINIO.md`)
+
+| Cosa | Dove |
+| --- | --- |
+| Indirizzo dei clienti | https://donkeytap.com (`www` reindirizza qui); Vercel Production dal ramo `main` |
+| Supabase | progetto `donkeytap` (ref `wnsifmdbxlnvxqasszxr`), Central EU (Frankfurt), piano Free (Pro prima di stampare QR per i clienti); vuoto: niente seed né demo |
+| Migrazioni | `.github/workflows/db-deploy-prod.yml` dopo la CI verde di `main`: solo `supabase db push`, mai seed o demo. Segreti `SUPABASE_PROD_PROJECT_REF`, `SUPABASE_PROD_DB_PASSWORD` |
+| Sito di prova | https://prova.donkeytap.com: ramo `prova` (Vercel Preview, dietro accesso Vercel), allineato a `main` da `.github/workflows/sync-prova.yml`; database `donkeytap-prova` con esempi e demo |
+| Variabili su Vercel | separate per ambiente: Production → Supabase `donkeytap`, `NEXT_PUBLIC_SITE_URL` e `QR_BASE_URL` = `https://donkeytap.com`; Preview → Supabase `donkeytap-prova` e `https://prova.donkeytap.com` (`isFinalQrBase` è falso per `prova.`: i QR portano "PROVA") |
+| Auth | come prova: codice di 6 cifre, SMTP Resend (`accesso@donkeytap.com`), TOTP, Site URL `https://donkeytap.com` |
+| DNS | Aruba: `A @` 216.198.79.1, `CNAME www` e `prova` verso Vercel; posta e record Resend invariati |
+
+- Admin in produzione: stessa riga SQL dell'admin, nell'editor SQL del progetto `donkeytap`.
+- "Porta in main" = pubblica per i clienti veri: sempre con l'ok esplicito di Eros.
+
 ### Ambiente di prova (T0)
 
 | Cosa | Dove |
@@ -184,7 +199,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 - Migrazioni e dati di esempio arrivano sul Supabase di prova con `.github/workflows/db-deploy.yml`: parte quando la CI di `main` è verde ed esegue `supabase db push`, poi ricarica sempre `supabase/seed.sql` con `psql` (la CLI non riesegue un seed modificato; il seed cancella e ricrea solo l'organizzazione degli esempi) (si avvia anche a mano da Actions → Migrazioni Supabase → Run workflow). I server di GitHub non hanno IPv6, quindi si passa dal pooler di sessione IPv4 (`aws-0-eu-central-1.pooler.supabase.com:5432`) con utente `postgres.{ref}` e la password del database. Segreti: `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF` e `SUPABASE_ACCESS_TOKEN` (oggi non usato dai comandi). La migrazione di T0, eseguita a mano, viene registrata come applicata. Il token `GitHub DonkeyTap` vale solo per il progetto `donkeytap-prova` (Database in scrittura; Database config e Project settings in lettura) e **scade il 2027-12-17**: prima di allora va creato un token nuovo con gli stessi permessi e sostituito su GitHub.
 - `NEXT_PUBLIC_SITE_URL` e `QR_BASE_URL` puntano dal 2026-12-21 a `https://donkeytap.vercel.app` (Production e Preview); quando il dominio definitivo è collegato vanno cambiate di nuovo, seguite da una nuova pubblicazione (le variabili valgono solo dal deploy successivo).
-- Prova sull'indirizzo pubblicato: `E2E_BASE_URL=https://donkeytap.vercel.app npm run e2e`.
+- Prova sull'indirizzo pubblicato: `E2E_BASE_URL=https://donkeytap.vercel.app npm run e2e` (oggi `donkeytap.vercel.app` è la produzione: i test e2e vanno puntati solo sul Supabase di prova).
 
 ### Statistiche, partner, bozze regalo, admin e privacy (T6, R5, `docs/PIANO-T6.md`, chiusa)
 
