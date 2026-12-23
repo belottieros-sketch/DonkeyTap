@@ -2,6 +2,7 @@ import { cookies, headers } from "next/headers";
 
 import { LOCALE_COOKIE, pickLocale, type Locale } from "@/lib/i18n/config";
 import { getTranslator } from "@/lib/i18n/translator";
+import type { createSessionClient } from "@/lib/supabase/server-client";
 
 /*
  * Ospite registrato (T5.5, U1): rubrica, account e accesso. Le sue pagine
@@ -46,4 +47,10 @@ export function saveNext(slug: string): string {
 
 export function isSlug(value: unknown): value is string {
   return typeof value === "string" && SLUG.test(value);
+}
+
+/** L'utente lavora su delle pagine (membro di un'organizzazione)? T6.1: link «Le mie pagine». */
+export async function worksOnPages(supabase: Awaited<ReturnType<typeof createSessionClient>>, userId: string): Promise<boolean> {
+  const { count } = await supabase.from("organization_members").select("organization_id", { count: "exact", head: true }).eq("user_id", userId);
+  return (count ?? 0) > 0;
 }

@@ -528,6 +528,175 @@ body {
   white-space: nowrap;
 }
 
+/* Tasto del titolare (T6.1): cerchio rialzato al centro della barra, solo per i membri. */
+.dt-owner-slot {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: center;
+  width: 4.25rem;
+}
+
+.dt-owner {
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  margin-top: -1.25rem;
+  overflow: hidden;
+  border: 3px solid var(--dt-on);
+  border-radius: 9999px;
+  background: var(--dt-accent);
+  color: #fff;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+}
+
+.dt-owner:focus-visible,
+.dt-owner-option:focus-visible,
+.dt-start-item:focus-visible,
+.dt-start summary:focus-visible {
+  outline: 3px solid var(--dt-focus);
+  outline-offset: 2px;
+}
+
+.dt-owner-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #fff;
+}
+
+.dt-owner-initials {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.dt-owner-sheet {
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+
+.dt-start {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--dt-line);
+  border-radius: 1rem;
+  background: var(--dt-surface);
+}
+
+.dt-start summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 44px;
+  justify-content: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dt-start summary::-webkit-details-marker {
+  display: none;
+}
+
+.dt-start-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--dt-muted);
+  font-weight: 600;
+}
+
+.dt-start[open] .dt-start-chevron {
+  transform: rotate(180deg);
+}
+
+.dt-start-bar {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.dt-start-bar i {
+  flex: 1;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: var(--dt-line);
+}
+
+.dt-start-bar i[data-done] {
+  background: var(--dt-accent);
+}
+
+.dt-start ul {
+  margin-top: 0.5rem;
+}
+
+.dt-start-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+}
+
+.dt-start-item[data-done] {
+  color: var(--dt-muted);
+  text-decoration: line-through;
+}
+
+.dt-start-tick {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--dt-line);
+  border-radius: 9999px;
+}
+
+.dt-start-item[data-done] .dt-start-tick {
+  border-color: var(--dt-accent);
+  background: var(--dt-accent);
+  color: #fff;
+}
+
+.dt-owner-week {
+  color: var(--dt-muted);
+  font-size: 0.875rem;
+}
+
+.dt-owner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.dt-owner-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-height: 4.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--dt-line);
+  border-radius: 1rem;
+  background: var(--dt-surface);
+  color: var(--dt-text);
+  font-weight: 600;
+}
+
+.dt-owner-option svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--dt-accent-text);
+}
+
+.dt-owner-option:last-child {
+  grid-column: 1 / -1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dt-start-chevron {
+    transition: transform 0.15s ease;
+  }
+}
+
 /* Marchio DonkeyTap nella versione gratuita (docs/PIANO-GRAFICA.md). */
 .dt-main[data-branding] {
   padding-bottom: 10.75rem;
@@ -1404,4 +1573,53 @@ textarea.ed-input {
 }
 .dt-button:disabled {
   opacity: 0.55;
+}
+
+/* Interruttore dell'editor (T6.1): icona visibile o nascosta. Area toccabile 44 px. */
+.ed-switch {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 3.25rem;
+  height: 2.75rem;
+}
+
+.ed-switch > span {
+  position: relative;
+  width: 2.75rem;
+  height: 1.625rem;
+  border-radius: 9999px;
+  background: var(--line);
+}
+
+.ed-switch > span::after {
+  content: "";
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}
+
+.ed-switch[aria-checked="true"] > span {
+  background: var(--ed-accent);
+}
+
+.ed-switch[aria-checked="true"] > span::after {
+  left: 1.3125rem;
+}
+
+.ed-switch:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ed-switch > span::after {
+    transition: left 0.15s ease;
+  }
 }

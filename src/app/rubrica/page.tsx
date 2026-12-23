@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { BookmarkPlus, Check, Clock, UserRound } from "lucide-react";
 
 import { GuestShell } from "@/components/guest/shell";
+import { worksOnPages } from "@/lib/guest";
 import { InstallPrompt } from "@/components/guest/install-prompt";
 import { parseAddressBook, type AddressBookEntry } from "@/lib/address-book";
 import { guestTranslator, isSlug } from "@/lib/guest";
@@ -41,7 +42,11 @@ async function Book({ searchParams }: { searchParams: PageProps<"/rubrica">["sea
   if (!auth.user) {
     redirect(`/entra?next=${encodeURIComponent(isSlug(toSave) ? `/rubrica?salva=${toSave}` : "/rubrica")}`);
   }
-  const [{ t, locale }, { data }] = await Promise.all([guestTranslator(query.lang), supabase.rpc("get_address_book")]);
+  const [{ t, locale }, { data }, pages] = await Promise.all([
+    guestTranslator(query.lang),
+    supabase.rpc("get_address_book"),
+    worksOnPages(supabase, auth.user.id),
+  ]);
   const entries = parseAddressBook(data);
   const savedSlug = one(query.salvato);
   const justSaved = entries.find((e) => e.slug === savedSlug);
@@ -50,6 +55,7 @@ async function Book({ searchParams }: { searchParams: PageProps<"/rubrica">["sea
   return (
     <GuestShell
       language={{ current: locale, label: t("screen.language") }}
+      myPages={pages ? t("owner.myPages") : undefined}
       nav={
         <Link href="/account" className="ed-button" data-variant="soft" data-testid="account-link">
           <UserRound aria-hidden="true" className="size-4" />

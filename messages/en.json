@@ -812,5 +812,29 @@
     "sent": "Thank you: DonkeyTap has received the report.",
     "wait": "You have already sent several reports today: try again tomorrow.",
     "error": "Sending failed: try again."
+  },
+  "owner": {
+    "open": "Your page: edit and statistics",
+    "title": "Your page",
+    "start": "Getting started",
+    "week": "Last 7 days: {scan} scans · {taps} taps",
+    "edit": "Edit the page",
+    "tiles": "Icons",
+    "stats": "Statistics",
+    "qr": "QR to print",
+    "pages": "My pages",
+    "checks": {
+      "logo": "Upload your logo or a photo",
+      "tagline": "Write a one-line description",
+      "tiles": "Show at least 4 icons",
+      "bar": "Put a contact in the bar",
+      "wifi": "Add the Wi-Fi",
+      "links": "Add your links",
+      "hours": "Add your opening hours",
+      "published": "Publish the page",
+      "qr": "Download the QR to print",
+      "scan": "Get your first scan"
+    },
+    "myPages": "My pages"
   }
 }

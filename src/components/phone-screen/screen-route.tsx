@@ -86,6 +86,8 @@ export async function renderScreen(
     query: query.lang === locale ? `?lang=${locale}` : "",
     renderOpening,
     renderNow,
+    // Tasto del titolare (T6.1): solo sulla schermata pubblica, mai nell'anteprima.
+    owner: basePath.startsWith("/p/"),
   };
 
   if (tileId) {

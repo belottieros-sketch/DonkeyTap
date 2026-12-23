@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { openingState } from "@/lib/hours";
 import { localized, type Locale, type LocalizedText } from "@/lib/i18n/config";
 import type { Translator } from "@/lib/i18n/translator";
+import { CHECK_KEYS, type OwnerLabels } from "@/lib/owner";
 import { logoUrl, type PublicProfile, type PublicScreen, type PublicTile } from "@/lib/screen-data";
 import { eventKindOf } from "@/lib/qr";
 import { paginate } from "@/lib/screen/pages";
@@ -14,6 +15,7 @@ import { hasCodeBlocks } from "@/lib/tiles/blocks";
 import { BlocksView, openingDetail } from "./blocks-view";
 import { CodesProvider, PinGate, SecretCopy, SecretText } from "./codes";
 import { BrandSplash, EventBeacon, LanguageSwitcher, OfflineBanner, PageScroller, SaveButton, ShareButton } from "./client-parts";
+import { OwnerSlot } from "./owner-slot";
 import { TileGradients, TileIcon } from "./tile-icon";
 
 /*
@@ -46,6 +48,8 @@ export type Ctx = {
   renderNow?: (render: () => ReactNode, fallback: ReactNode) => ReactNode;
   /** Pannello accanto al telefono sugli schermi larghi (schermata pubblica). */
   aside?: ReactNode;
+  /** Schermata pubblica: il titolare collegato vede il suo tasto nella barra (T6.1). */
+  owner?: boolean;
 };
 
 /** Testo per lingua con l'attributo lang corretto se si ricade su un'altra lingua. */
@@ -380,6 +384,9 @@ function ActionBar({ ctx }: { ctx: Ctx }) {
   const { bar } = ctx.data.profile;
   const slots = 4 - (bar.save ? 1 : 0) - (bar.share ? 1 : 0);
   const actions = ctx.data.tiles.filter((tile) => tile.inActionBar && tile.action.kind === "external").slice(0, slots);
+  // Ordine dei posti: il tasto del titolare (T6.1) va in mezzo, tra i posti pari.
+  const count = actions.length + (bar.save ? 1 : 0) + (bar.share ? 1 : 0);
+  const slot = (index: number) => ({ order: index * 2 });
   return (
     <nav aria-label={ctx.t("screen.actions")} className="dt-action-bar" data-testid="action-bar">
       {ctx.data.branding ? <BrandStrip ctx={ctx} /> : null}
@@ -387,7 +394,7 @@ function ActionBar({ ctx }: { ctx: Ctx }) {
         {actions.map((tile) => {
           const { href, external } = tileHref(tile, ctx);
           return (
-            <li key={tile.id} className="min-w-0 flex-1">
+            <li key={tile.id} className="min-w-0 flex-1" style={slot(actions.indexOf(tile))}>
               <a
                 href={href}
                 className="dt-action"
@@ -402,7 +409,7 @@ function ActionBar({ ctx }: { ctx: Ctx }) {
           );
         })}
         {bar.save ? (
-          <li className="min-w-0 flex-1">
+          <li className="min-w-0 flex-1" style={slot(actions.length)}>
             <SaveButton
               icon={<OwnGlyph name="user-plus" />}
               phoneIcon={<OwnGlyph name="contact" />}
@@ -424,7 +431,7 @@ function ActionBar({ ctx }: { ctx: Ctx }) {
           </li>
         ) : null}
         {bar.share ? (
-          <li className="relative min-w-0 flex-1">
+          <li className="relative min-w-0 flex-1" style={slot(count - 1)}>
             <ShareButton
               title={plain(ctx.data.profile.name, ctx)}
               icon={<OwnGlyph name="share-2" />}
@@ -436,9 +443,27 @@ function ActionBar({ ctx }: { ctx: Ctx }) {
             />
           </li>
         ) : null}
+        {ctx.owner ? <OwnerSlot slug={ctx.data.profile.slug} order={Math.floor(count / 2) * 2 - 1} labels={ownerLabels(ctx)} /> : null}
       </ul>
     </nav>
   );
+}
+
+function ownerLabels(ctx: Ctx): OwnerLabels {
+  const checks = Object.fromEntries(CHECK_KEYS.map((key) => [key, ctx.t(`owner.checks.${key}`)])) as OwnerLabels["checks"];
+  return {
+    open: ctx.t("owner.open"),
+    title: ctx.t("owner.title"),
+    close: ctx.t("screen.close"),
+    start: ctx.t("owner.start"),
+    week: ctx.t("owner.week", { scan: "{scan}", taps: "{taps}" }),
+    edit: ctx.t("owner.edit"),
+    tiles: ctx.t("owner.tiles"),
+    stats: ctx.t("owner.stats"),
+    qr: ctx.t("owner.qr"),
+    pages: ctx.t("owner.pages"),
+    checks,
+  };
 }
 
 /* ------------------------------------------------------------------------ */

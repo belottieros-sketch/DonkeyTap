@@ -194,6 +194,10 @@ Il QR stampato su un autobus, un manifesto o un volantino resta lo stesso: il lo
 
 Già in Fase 1 il locale può caricare un volantino come icona File e sostituirlo a mano. Se la funzione sia inclusa o a pagamento è da decidere.
 
+### Modalità titolare (T6.1)
+
+Decisione di Eros del 2026-12-22: chi apre la propria schermata pubblica da collegato (titolare o collaboratore dell'organizzazione) vede al centro della barra un tasto in più con il logo della pagina. Il tasto apre il pannello con «Per iniziare» (cose da completare, con la barra a segmenti), i numeri degli ultimi 7 giorni e le scorciatoie Modifica, Icone, Statistiche, QR e Le mie pagine. I visitatori vedono la barra di sempre, con al massimo 4 azioni. Nell'editor ogni icona ha l'interruttore per mostrarla o nasconderla. La scelta dei link da un catalogo a griglia con ricerca resta nel T7.
+
 ### Passaggio da Linktree
 
 Decisione di Eros del 2026-12-21: chi usa Linktree (per esempio un influencer che scopre DonkeyTap in un ristorante) deve trovare le stesse funzioni e poter cambiare senza perdere niente. Le funzioni base sono gratuite, quelle avanzate nel Pro; quali siano gratuite resta un dato modificabile dall'admin (`modules`). Prima di iniziare T7 si ricontrolla l'elenco delle funzioni di Linktree sul suo sito.

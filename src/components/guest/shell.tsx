@@ -10,8 +10,11 @@ export function GuestShell({
   children,
   nav,
   language,
+  myPages,
 }: {
   children: ReactNode;
+  /** Chi lavora su delle pagine (T6.1): link all'editor, con questo testo. */
+  myPages?: string;
   nav?: ReactNode;
   /** Scelta della lingua in fondo alla pagina. */
   language?: { current: Locale; label: string };
@@ -29,6 +32,13 @@ export function GuestShell({
           {nav}
         </div>
       </header>
+      {myPages ? (
+        <div className="mx-auto w-full max-w-[34rem] px-4 pt-4">
+          <Link href="/app" className="ed-button w-full" data-variant="soft" data-testid="my-pages-link">
+            {myPages} →
+          </Link>
+        </div>
+      ) : null}
       <main>{children}</main>
       {language ? <GuestLanguage current={language.current} label={language.label} /> : null}
       <footer className="mx-auto flex w-full max-w-[34rem] justify-center gap-4 px-4 pb-6 text-sm text-muted">

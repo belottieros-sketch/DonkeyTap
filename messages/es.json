@@ -812,5 +812,29 @@
     "sent": "Gracias: la denuncia ha llegado a DonkeyTap.",
     "wait": "Ya has enviado varias denuncias hoy: vuelve a probar mañana.",
     "error": "No se ha podido enviar: inténtalo de nuevo."
+  },
+  "owner": {
+    "open": "Tu página: editar y estadísticas",
+    "title": "Tu página",
+    "start": "Para empezar",
+    "week": "Últimos 7 días: {scan} escaneos · {taps} toques",
+    "edit": "Editar la página",
+    "tiles": "Iconos",
+    "stats": "Estadísticas",
+    "qr": "QR para imprimir",
+    "pages": "Mis páginas",
+    "checks": {
+      "logo": "Sube tu logo o una foto",
+      "tagline": "Escribe una línea de descripción",
+      "tiles": "Muestra al menos 4 iconos",
+      "bar": "Pon un contacto en la barra",
+      "wifi": "Añade el wifi",
+      "links": "Añade tus enlaces",
+      "hours": "Añade el horario",
+      "published": "Publica la página",
+      "qr": "Descarga el QR para imprimir",
+      "scan": "Recibe el primer escaneo"
+    },
+    "myPages": "Mis páginas"
   }
 }

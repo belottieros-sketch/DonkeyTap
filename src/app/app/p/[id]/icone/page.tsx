@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowDown, ArrowUp, Eye, EyeOff, Pencil, Plus } from "lucide-react";
+import { ArrowDown, ArrowUp, Pencil, Plus } from "lucide-react";
 
 import { TileIcon } from "@/components/phone-screen/tile-icon";
 import { editorTranslator, requireProfile, textIn } from "@/lib/editor/context";
@@ -99,8 +99,16 @@ async function Tiles({ params }: { params: PageProps<"/app/p/[id]/icone">["param
                     </button>
                   </form>
                   <form action={toggleTile.bind(null, profile.id, tile.id)}>
-                    <button type="submit" className="grid size-11 place-items-center rounded-lg" aria-label={tile.visible ? t("editor.tiles.hide") : t("editor.tiles.show")} data-testid="tile-toggle">
-                      {tile.visible ? <Eye aria-hidden="true" className="size-4" /> : <EyeOff aria-hidden="true" className="size-4" />}
+                    {/* Interruttore (T6.1): acceso = icona visibile sulla schermata. */}
+                    <button
+                      type="submit"
+                      role="switch"
+                      aria-checked={tile.visible}
+                      className="ed-switch"
+                      aria-label={tile.visible ? t("editor.tiles.hide") : t("editor.tiles.show")}
+                      data-testid="tile-toggle"
+                    >
+                      <span aria-hidden="true" />
                     </button>
                   </form>
                   {editable ? (

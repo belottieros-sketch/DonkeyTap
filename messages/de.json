@@ -812,5 +812,29 @@
     "sent": "Danke: Die Meldung ist bei DonkeyTap angekommen.",
     "wait": "Du hast heute schon mehrere Meldungen gesendet: versuche es morgen wieder.",
     "error": "Senden fehlgeschlagen: versuche es erneut."
+  },
+  "owner": {
+    "open": "Deine Seite: bearbeiten und Statistik",
+    "title": "Deine Seite",
+    "start": "Erste Schritte",
+    "week": "Letzte 7 Tage: {scan} Scans · {taps} Tipps",
+    "edit": "Seite bearbeiten",
+    "tiles": "Symbole",
+    "stats": "Statistik",
+    "qr": "QR zum Drucken",
+    "pages": "Meine Seiten",
+    "checks": {
+      "logo": "Logo oder Foto hochladen",
+      "tagline": "Eine Zeile Beschreibung schreiben",
+      "tiles": "Mindestens 4 Symbole zeigen",
+      "bar": "Einen Kontakt in die Leiste setzen",
+      "wifi": "WLAN hinzufügen",
+      "links": "Deine Links hinzufügen",
+      "hours": "Öffnungszeiten hinzufügen",
+      "published": "Seite veröffentlichen",
+      "qr": "QR zum Drucken herunterladen",
+      "scan": "Ersten Scan erhalten"
+    },
+    "myPages": "Meine Seiten"
   }
 }

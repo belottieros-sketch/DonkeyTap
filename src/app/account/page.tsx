@@ -6,6 +6,7 @@ import { BookUser, Download, LogOut, Trash2 } from "lucide-react";
 
 import { guestSignOut } from "@/app/accedi/actions";
 import { GuestShell } from "@/components/guest/shell";
+import { worksOnPages } from "@/lib/guest";
 import { guestTranslator } from "@/lib/guest";
 import { createSessionClient } from "@/lib/supabase/server-client";
 
@@ -27,12 +28,13 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
   const supabase = await createSessionClient();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) redirect("/entra?next=%2Faccount");
-  const { t, locale } = await guestTranslator(query.lang);
+  const [{ t, locale }, pages] = await Promise.all([guestTranslator(query.lang), worksOnPages(supabase, auth.user.id)]);
   const error = Array.isArray(query.errore) ? query.errore[0] : query.errore;
 
   return (
     <GuestShell
       language={{ current: locale, label: t("screen.language") }}
+      myPages={pages ? t("owner.myPages") : undefined}
       nav={
         <Link href="/rubrica" className="ed-button" data-variant="soft" data-testid="book-link">
           <BookUser aria-hidden="true" className="size-4" />

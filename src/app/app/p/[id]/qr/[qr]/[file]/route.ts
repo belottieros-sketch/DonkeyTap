@@ -34,6 +34,8 @@ export async function GET(_request: Request, ctx: RouteContext<"/app/p/[id]/qr/[
     supabase.from("profiles").select("slug, name, default_language, logo_path").eq("id", id).maybeSingle(),
   ]);
   if (!code || !profile) return missing();
+  // «Per iniziare» (T6.1): il primo download spunta la voce «QR scaricato».
+  await supabase.rpc("mark_qr_downloaded", { p_qr: qr });
 
   const base = serverEnv().QR_BASE_URL;
   const url = qrUrl(base, code.code);

@@ -200,6 +200,16 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - Admin in locale: dopo `update user_settings set platform_role = 'admin' …`, il primo accesso a `/app/admin` chiede di attivare il doppio fattore (QR da inquadrare con un'app di autenticazione).
 - I test e2e calcolano il codice TOTP con `tests/totp.ts` (comune ai test `db`).
 
+### Modalità titolare (T6.1, `docs/PIANO-T6.1.md`)
+
+| Cosa | Dove |
+| --- | --- |
+| Tasto nella barra | Solo per i membri: `OwnerSlot` (`src/components/phone-screen/owner-slot.tsx`) chiede `/api/owner?s={slug}` se c'è una sessione; al centro della barra (ordine dei posti in `ActionBar`); mai nell'anteprima (`ctx.owner`) |
+| Per iniziare | `public.owner_panel(slug)` (null a chi non è membro), voci e link in `src/lib/owner.ts`; QR scaricato: `qr_codes.downloaded_at` con `mark_qr_downloaded` nel download |
+| Editor | interruttore `.ed-switch` in Icone; «Le mie pagine» in Rubrica e Account (`worksOnPages` in `src/lib/guest.ts`) |
+
+- Valori non server-only usati dal server (come `CHECK_KEYS`) non vanno esportati da un file `"use client"`: stanno in `src/lib/`.
+
 ### Accesso ed editor (T2)
 
 | Cosa | Dove |
