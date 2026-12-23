@@ -1,6 +1,6 @@
 # Piano: dominio donkeytap.com e ambiente dei clienti veri
 
-Proposta del 2026-12-23, **da approvare**. Decisioni di Eros dello stesso giorno:
+Approvato da Eros il 2026-12-23. Decisioni di Eros dello stesso giorno:
 
 - nuovo progetto Supabase solo per i clienti veri;
 - per ora tutto su un dominio (`donkeytap.com/q/…`, `/p/…`, `/app`), sottodomini più avanti;
@@ -95,3 +95,39 @@ Non vanno toccati:
 - I test girano come oggi sul Supabase locale.
 - La prova continua a ricaricare esempi e demo.
 - Nessuna chiave segreta entra nell'app: solo chiavi pubbliche e RLS.
+
+## Il sito del brief (`docs/BRIEF-SITO.md`): decisioni del 2026-12-23
+
+Il brief del sito è arrivato dopo questo piano. Eros ha deciso così:
+
+1. **Prima il dominio, poi il sito.** Si collega subito `donkeytap.com` con il database dei clienti e una home semplice, così si possono stampare i QR dei primi clienti. Il sito completo del brief si costruisce a fasi su un ramo a parte, con anteprima, e sostituisce la home quando Eros lo approva.
+2. **Pagine su `donkeytap.com/{nome}`**, non più su `/p/{nome}`:
+   - elenco di nomi riservati che nessuno può scegliere (lingue, prezzi, accedi, app, api, blog, pagine legali…), con il controllo dei nomi già usati;
+   - `/p/{nome}` continua a funzionare e rimanda al nuovo indirizzo;
+   - un nome lasciato da un cliente che lo cambia non va riassegnato;
+   - i QR stampati (`/q/{codice}`) non cambiano.
+   Questo supera la riga di `CLAUDE.md` su `{slug}.donkeytap.com`: va aggiornata quando si fa.
+3. **Registrazione libera, con protezioni.** Chi arriva da Google crea la pagina da solo, partendo dal nome con il controllo della disponibilità. Limiti contro lo spam, contratto prima di pubblicare, sospensione dall'admin. Codici d'invito, link dei partner e bozze regalo restano per l'attribuzione. Lo schema del database va proposto prima di scrivere la migrazione.
+4. **Piani e prezzi si decidono alla fine.** Fino ad allora il sito non mostra prezzi.
+
+Restano aperte, dal brief:
+- società che fattura;
+- servizio di pagamento;
+- prezzi dei plugin;
+- colore principale (oggi l'azzurro `#0e7490`/`#22b8cf` dell'editor);
+- `donkeytap.ch` come sito proprio o rimando.
+
+Già risolto:
+- nome: logo **DONKEY LAB** sopra e **Digital Tap** sotto, prodotto DonkeyTap;
+- file del marchio in `assets/brand-originals/`.
+
+Da ricordare prima del lancio commerciale:
+- il piano Hobby di Vercel è solo per uso non commerciale e va passato a Pro;
+- Supabase va passato a Pro prima della prima stampa.
+
+## Ordine del lavoro
+
+1. **Dominio** (questo piano, passi 1–5) con una home semplice: presentazione e «Crea la tua pagina».
+2. **Registrazione libera**: prima lo schema da approvare, poi il codice e i test.
+3. **Indirizzi `donkeytap.com/{nome}`**: nomi riservati, rimandi da `/p/…`, test.
+4. **Sito del brief**, fasi 2–5 (home con telefono interattivo, pagine del lancio, cinque lingue e SEO, consenso e conversioni), ognuna in anteprima.
