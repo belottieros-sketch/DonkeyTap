@@ -2,12 +2,16 @@ import { randomUUID } from "node:crypto";
 
 import { expect, test } from "@playwright/test";
 
-import { admin, noHorizontalScroll, otpFor } from "./editor-helpers";
+import { totp } from "../totp";
+import { admin, login, noHorizontalScroll, otpFor } from "./editor-helpers";
 
 // Registrazione libera (docs/PIANO-REGISTRAZIONE.md): dalla home al nome,
 // email con Turnstile (chiavi di prova di Cloudflare), codice, contratto e
 // editor con la pagina già creata; una sola pagina.
 test.describe("Registrazione libera", () => {
+  test.describe.configure({ mode: "serial" });
+  let openSlug = "";
+
   test.beforeAll(async () => {
     // In locale e in CI tutte le prove arrivano dalla stessa rete.
     await admin().from("open_signups").delete().gte("id", 0);
@@ -33,7 +37,8 @@ test.describe("Registrazione libera", () => {
     await page.getByTestId("open-slug").fill("admin");
     await expect(page.getByTestId("open-slug-status")).toHaveAttribute("data-status", "taken");
 
-    await page.getByTestId("open-slug").fill(`prova-libera-${run}`);
+    openSlug = `prova-libera-${run}`;
+    await page.getByTestId("open-slug").fill(openSlug);
     await page.getByTestId("open-name").fill(name);
     await expect(page.getByTestId("open-slug-status")).toHaveText("Indirizzo libero");
     await noHorizontalScroll(page);
@@ -68,6 +73,44 @@ test.describe("Registrazione libera", () => {
     await page.getByTestId("page-name").fill(`Seconda ${run}`);
     await page.getByTestId("new-page-form").locator("button[type=submit]").click();
     await expect(page.getByTestId("form-error")).toContainText("numero di pagine");
+  });
+
+  test("admin: pagine da verificare e interruttore della registrazione", async ({ page, browser }) => {
+    test.setTimeout(90_000);
+    const email = `admin-libera-${randomUUID().slice(0, 8)}@test.donkeytap.local`;
+    const { data, error } = await admin().auth.admin.createUser({ email, email_confirm: true });
+    if (error || !data.user) throw error ?? new Error("utente non creato");
+    await admin().from("user_settings").update({ platform_role: "admin" }).eq("user_id", data.user.id);
+    await page.context().addCookies([{ name: "dt_ui", value: "it", url: "http://localhost" }]);
+    await login(page, email);
+    await expect(page).toHaveURL(/\/app\/benvenuto$/);
+    await page.goto("/app/admin/pagine?verifica=1");
+    await page.getByTestId("mfa-start").click();
+    const secret = (await page.getByTestId("mfa-secret").textContent())?.trim() ?? "";
+    await page.getByTestId("mfa-code").fill(totp(secret));
+    await page.getByTestId("mfa-form").locator("button[type=submit]").click();
+    await expect(page).toHaveURL(/\/app\/admin\/pagine$/);
+    await page.getByTestId("admin-to-verify").click();
+    await expect(page).toHaveURL(/\/app\/admin\/pagine\?verifica=1$/);
+    const row = page.locator(`[data-slug="${openSlug}"]`);
+    await expect(row.getByTestId("admin-open-badge")).toContainText("fuori da Google");
+    await noHorizontalScroll(page);
+
+    await page.goto("/app/admin/impostazioni");
+    await page.getByTestId("setting-open_signup").uncheck();
+    await page.getByTestId("settings-form").locator("button[type=submit]").click();
+    await expect(page.getByTestId("form-ok")).toBeVisible();
+    try {
+      const visitor = await browser.newPage();
+      await visitor.goto("/crea?lang=it");
+      await expect(visitor.getByTestId("create-note")).toBeVisible();
+      await expect(visitor.getByTestId("open-form")).toHaveCount(0);
+      await visitor.close();
+    } finally {
+      await page.getByTestId("setting-open_signup").check();
+      await page.getByTestId("settings-form").locator("button[type=submit]").click();
+      await expect(page.getByTestId("form-ok")).toBeVisible();
+    }
   });
 
   test("in russo senza scorrimento orizzontale", async ({ page }) => {

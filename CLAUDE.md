@@ -201,6 +201,18 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - `NEXT_PUBLIC_SITE_URL` e `QR_BASE_URL` puntano dal 2026-12-21 a `https://donkeytap.vercel.app` (Production e Preview); quando il dominio definitivo è collegato vanno cambiate di nuovo, seguite da una nuova pubblicazione (le variabili valgono solo dal deploy successivo).
 - Prova sull'indirizzo pubblicato: `E2E_BASE_URL=https://donkeytap.vercel.app npm run e2e` (oggi `donkeytap.vercel.app` è la produzione: i test e2e vanno puntati solo sul Supabase di prova).
 
+### Registrazione libera (`docs/PIANO-REGISTRAZIONE.md`, in sviluppo sul ramo di lavoro)
+
+| Cosa | Dove |
+| --- | --- |
+| Percorso | `/crea` (tipo, nome, indirizzo con `slug_check` anonimo) → cookie `dt_signup` di 30 minuti (`src/lib/signup.ts`) → `/crea/email` (email con Turnstile, poi codice) → `/app/benvenuto` (contratto) → `start_organization(p_open, p_client)` e `create_profile` → editor. Con il link di un partner `/crea` resta com'era |
+| Database | migrazione `…_open_signup.sql`: `organizations.signup_source` (`invite`, `partner`, `gift`, `open`) e `profile_limit` (null = nessun limite, `open` parte da 1, lo cambia solo l'admin); `platform_settings` (interruttore e limiti); `open_signups` (hash giornaliero della rete, 2 giorni); `reserved_slugs`; trigger `guard_profile_insert` (limite e indirizzi riservati); `noindex` per le pagine `open` non verificate |
+| Turnstile | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY`, facoltative: fuori dalla produzione valgono le chiavi di prova di Cloudflare; in produzione senza chiavi la registrazione libera resta chiusa. Componente `src/components/turnstile.tsx`, verifica in `sendCode` (`src/app/accedi/actions.ts`) |
+| Admin | `/app/admin/impostazioni` (interruttore e limiti), in Pagine il filtro «da verificare» e le pagine consentite per organizzazione |
+
+- Errori del database: `DT001` registrazione chiusa, `DT002` seconda organizzazione `open`, `DT003` limite di pagine, `P0429` troppi tentativi.
+- Il limite per rete si basa sull'indirizzo che il server passa al database: chi chiama direttamente le API può falsarlo. Il freno vero sono il limite orario complessivo, l'email da confermare e l'interruttore.
+
 ### Statistiche, partner, bozze regalo, admin e privacy (T6, R5, `docs/PIANO-T6.md`, chiusa)
 
 | Cosa | Dove |
@@ -229,7 +241,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 | Cosa | Dove |
 | --- | --- |
-| Accesso | `/accedi`: codice di 6 cifre via email (Supabase Auth OTP, modello in `supabase/templates/codice-accesso.html`). Si registra solo chi ha un codice d'invito (`invite_codes`) o il link di un collaboratore |
+| Accesso | `/accedi`: codice di 6 cifre via email (Supabase Auth OTP, modello in `supabase/templates/codice-accesso.html`). Si registra chi ha un codice d'invito (`invite_codes`), il link di un collaboratore o, dal sito, con la registrazione libera (sezione sotto) |
 | Sessione | `src/lib/supabase/server-client.ts` (cookie, solo chiave pubblica) e `src/proxy.ts` (rinnova la sessione su `/app` e `/accedi`) |
 | Prima volta | `/app/benvenuto`: codice d'invito, nome dell'organizzazione e contratto (C3) → `public.start_organization`, che registra il consenso in `consents` con la versione di `legal_documents`. Testo del contratto: segnaposto in `/contratto` |
 | Editor | `src/app/app/`: pagine (`/app`), nuova da modello (`/nuova`, `public.create_profile`), profilo (`/p/{id}`: dati e logo, icone, aspetto, anteprima, pubblica), organizzazione e collaboratori (`/organizzazione`), codici d'invito (`/admin`, solo `platform_role = admin`) |

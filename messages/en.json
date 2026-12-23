@@ -687,7 +687,8 @@
         "partners": "Partners",
         "gifts": "Gift drafts",
         "reports": "Reports",
-        "log": "Log"
+        "log": "Log",
+        "settings": "Settings"
       },
       "security": {
         "title": "Two-factor",
@@ -710,7 +711,12 @@
         "saved": "Saved.",
         "modules": "Modules",
         "until": "Until (optional)",
-        "open": "Open the page"
+        "open": "Open the page",
+        "toVerify": "Self-registered, to verify",
+        "openNoindex": "Self-registered · kept out of Google until you verify it",
+        "openVerified": "Self-registered · verified",
+        "limit": "Pages allowed for the organization",
+        "noLimit": "No limit"
       },
       "partners": {
         "email": "Account email",
@@ -738,6 +744,18 @@
       },
       "log": {
         "empty": "No actions logged."
+      },
+      "settings": {
+        "title": "Open sign-up",
+        "intro": "People arriving from the website without an invitation create their page on their own. If spam arrives, turn the switch off: pages already created stay.",
+        "open": "Open sign-up enabled",
+        "pages": "Pages for self-registered users",
+        "pagesHint": "Applies to new sign-ups; for a single organization change it in Pages.",
+        "network": "Sign-ups per day from the same network",
+        "networkHint": "Counted with a code that changes every day, without storing the address.",
+        "hour": "Sign-ups per hour in total",
+        "hourHint": "Overall brake against waves of spam.",
+        "invalid": "Enter a whole number from 0 to 1000."
       }
     }
   },

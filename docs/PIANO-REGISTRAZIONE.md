@@ -1,4 +1,4 @@
-# Registrazione libera dal sito — piano (proposta, da approvare)
+# Registrazione libera dal sito — piano (approvato da Eros il 2026-12-23)
 
 Decisioni di Eros del 2026-12-23 (`docs/PIANO-DOMINIO.md`, punto 3, e risposte di oggi):
 
@@ -63,7 +63,14 @@ Tutti i testi nuovi nelle 5 lingue (`create.*`, `auth.*`), con il controllo a 36
 1. Ok a questo piano e allo schema.
 2. Più avanti, per la produzione: un account Cloudflare (gratuito) e un widget Turnstile per `donkeytap.com`; ti preparo il prompt per Claude in Chrome. La chiave segreta la incolli tu su Vercel.
 
+## Stato
+
+- Fatto sul ramo di lavoro: migrazioni `…_open_signup.sql` e `…_open_signup_cookie_text.sql`, percorso `/crea` → `/crea/email` → benvenuto, admin (Impostazioni, filtro «da verificare», pagine consentite), testi in 5 lingue, test `db` (`tests/db/open-signup.rls.test.ts`), unit e Playwright (`tests/e2e/open-signup.spec.ts`).
+- Prima della produzione: account Cloudflare e widget Turnstile per `donkeytap.com`, poi le due variabili su Vercel (solo Production). Senza, su donkeytap.com `/crea` resta come prima.
+
 ## Rischi e note
+
+- Il limite per rete usa l'indirizzo che il nostro server passa al database: chi chiama direttamente le API di Supabase può falsarlo. Restano il limite orario complessivo, l'email da confermare, una sola organizzazione libera per account e l'interruttore dell'admin. Più avanti si può attivare Turnstile anche dentro Supabase Auth.
 
 - Il limite per rete conta chi si iscrive dalla stessa rete (un albergo, un ufficio): 5 al giorno è prudente ma non blocca un'agenzia; l'admin può alzarlo.
 - La registrazione libera conta tra i «primi 1.000 clienti» gratis per sempre? Oggi la regola parla di ristoranti e case di Tenerife Sud: **decisione aperta**, non cambia il codice di questa tappa.

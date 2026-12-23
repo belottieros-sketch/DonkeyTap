@@ -687,7 +687,8 @@
         "partners": "Partner",
         "gifts": "Geschenkentwürfe",
         "reports": "Meldungen",
-        "log": "Protokoll"
+        "log": "Protokoll",
+        "settings": "Einstellungen"
       },
       "security": {
         "title": "Zwei-Faktor",
@@ -710,7 +711,12 @@
         "saved": "Gespeichert.",
         "modules": "Module",
         "until": "Bis (optional)",
-        "open": "Seite öffnen"
+        "open": "Seite öffnen",
+        "toVerify": "Selbst registriert, zu prüfen",
+        "openNoindex": "Selbst registriert · nicht bei Google, bis Sie sie prüfen",
+        "openVerified": "Selbst registriert · geprüft",
+        "limit": "Erlaubte Seiten der Organisation",
+        "noLimit": "Keine Begrenzung"
       },
       "partners": {
         "email": "E-Mail des Kontos",
@@ -738,6 +744,18 @@
       },
       "log": {
         "empty": "Keine Aktionen protokolliert."
+      },
+      "settings": {
+        "title": "Freie Registrierung",
+        "intro": "Wer ohne Einladung über die Website kommt, erstellt seine Seite selbst. Bei Spam den Schalter ausschalten: bereits erstellte Seiten bleiben.",
+        "open": "Freie Registrierung offen",
+        "pages": "Seiten für Selbstregistrierte",
+        "pagesHint": "Gilt für neue Registrierungen; für eine einzelne Organisation unter Seiten ändern.",
+        "network": "Registrierungen pro Tag aus demselben Netzwerk",
+        "networkHint": "Gezählt mit einem täglich wechselnden Code, ohne die Adresse zu speichern.",
+        "hour": "Registrierungen pro Stunde insgesamt",
+        "hourHint": "Allgemeine Bremse gegen Spamwellen.",
+        "invalid": "Geben Sie eine ganze Zahl von 0 bis 1000 ein."
       }
     }
   },

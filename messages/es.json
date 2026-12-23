@@ -687,7 +687,8 @@
         "partners": "Colaboradores",
         "gifts": "Borradores regalo",
         "reports": "Denuncias",
-        "log": "Registro"
+        "log": "Registro",
+        "settings": "Ajustes"
       },
       "security": {
         "title": "Doble factor",
@@ -710,7 +711,12 @@
         "saved": "Guardado.",
         "modules": "Módulos",
         "until": "Hasta el (opcional)",
-        "open": "Abrir la página"
+        "open": "Abrir la página",
+        "toVerify": "Registradas por su cuenta, por verificar",
+        "openNoindex": "Registrada por su cuenta · fuera de Google hasta que la verifiques",
+        "openVerified": "Registrada por su cuenta · verificada",
+        "limit": "Páginas permitidas a la organización",
+        "noLimit": "Sin límite"
       },
       "partners": {
         "email": "Email de la cuenta",
@@ -738,6 +744,18 @@
       },
       "log": {
         "empty": "Ninguna acción registrada."
+      },
+      "settings": {
+        "title": "Registro libre",
+        "intro": "Quien llega desde la web sin invitación crea su página por su cuenta. Si llega spam, apaga el interruptor: las páginas ya creadas se quedan.",
+        "open": "Registro libre abierto",
+        "pages": "Páginas para quien se registra por su cuenta",
+        "pagesHint": "Vale para los nuevos registros; para una sola organización se cambia en Páginas.",
+        "network": "Registros al día desde la misma red",
+        "networkHint": "Contados con un código que cambia cada día, sin guardar la dirección.",
+        "hour": "Registros por hora en total",
+        "hourHint": "Freno general contra oleadas de spam.",
+        "invalid": "Escribe un número entero de 0 a 1000."
       }
     }
   },

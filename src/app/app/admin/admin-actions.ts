@@ -68,3 +68,34 @@ export async function adminCloseReport(id: number): Promise<ActionState> {
   const { error } = await supabase.rpc("admin_close_report", { p_id: id });
   return done(error);
 }
+
+/** Pagine consentite a un'organizzazione (registrazione libera): vuoto = nessun limite. */
+export async function adminSetProfileLimit(organizationId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { supabase } = await requireAdmin("/app/admin/pagine");
+  const raw = text(form, "limit");
+  const limit = raw === "" ? null : Number(raw);
+  if (limit !== null && (!Number.isInteger(limit) || limit < 0 || limit > 1000)) {
+    const { t } = await editorTranslator();
+    return { error: t("editor.adm.settings.invalid") };
+  }
+  const { error } = await supabase.rpc("admin_set_profile_limit", { p_org: organizationId, p_limit: limit });
+  return done(error);
+}
+
+/** Interruttore e limiti della registrazione libera (platform_settings). */
+export async function adminSaveSettings(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { supabase } = await requireAdmin("/app/admin/impostazioni");
+  const { t } = await editorTranslator();
+  const numbers = ["open_profile_limit", "open_signups_per_network_day", "open_signups_per_hour"] as const;
+  const values: [string, boolean | number][] = [["open_signup", form.get("open_signup") === "on"]];
+  for (const key of numbers) {
+    const value = Number(text(form, key));
+    if (!Number.isInteger(value) || value < 0 || value > 1000) return { error: t("editor.adm.settings.invalid") };
+    values.push([key, value]);
+  }
+  for (const [key, value] of values) {
+    const { error } = await supabase.rpc("admin_set_setting", { p_key: key, p_value: value });
+    if (error) return done(error);
+  }
+  return { ok: t("editor.adm.pages.saved") };
+}

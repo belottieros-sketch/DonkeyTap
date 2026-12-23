@@ -9,6 +9,7 @@ const ITEMS = [
   ["/app/admin/bozze", "gifts"],
   ["/app/admin/segnalazioni", "reports"],
   ["/app/admin/registro", "log"],
+  ["/app/admin/impostazioni", "settings"],
 ] as const;
 
 /** Menù dell'area admin (T6): una riga che scorre di lato sul telefono. */
