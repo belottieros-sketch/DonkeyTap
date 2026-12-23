@@ -4,10 +4,12 @@ import { redirect } from "next/navigation";
 
 import type { ActionState } from "@/components/editor/action-form";
 import { guestTranslator } from "@/lib/guest";
+import { normalizeGiftCode } from "@/lib/partners";
 import { createSessionClient } from "@/lib/supabase/server-client";
 
 /** Riscatto di una bozza regalo (T6): chi ha il codice diventa titolare. */
-export async function redeemGift(code: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+export async function redeemGift(raw: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const code = normalizeGiftCode(raw);
   const { t } = await guestTranslator();
   if (form.get("contract") !== "on") return { error: t("redeem.errorContract") };
   const supabase = await createSessionClient();

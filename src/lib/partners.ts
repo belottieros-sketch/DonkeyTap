@@ -53,3 +53,23 @@ export function parseGiftDrafts(raw: unknown): GiftDraft[] {
     };
   });
 }
+
+/**
+ * Codice regalo ripulito (T6): il link arriva spesso in un messaggio che finisce
+ * con un punto o tra virgolette. Toglie spazi e punteggiatura ai bordi, porta in
+ * maiuscolo e tiene solo lettere, cifre e trattini; al massimo 20 caratteri.
+ */
+export function normalizeGiftCode(raw: string): string {
+  let text = raw;
+  try {
+    text = decodeURIComponent(raw);
+  } catch {
+    // Codifica non valida: si usa il testo così com'è.
+  }
+  return text
+    .trim()
+    .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9-]/g, "")
+    .slice(0, 20);
+}

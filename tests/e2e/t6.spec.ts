@@ -69,7 +69,9 @@ test("T6: l'agente prepara una bozza regalo e il titolare la riscatta", async ({
   const ownerContext = await browser.newContext({ viewport: { width: 360, height: 740 } });
   const owner = await ownerContext.newPage();
   await italian(owner);
-  await owner.goto(`/riscatta/${giftCode}`);
+  // Link copiato da un messaggio: punto finale e minuscole portano all'indirizzo pulito.
+  await owner.goto(`/riscatta/${giftCode.toLowerCase()}.`);
+  await expect(owner).toHaveURL(new RegExp(`/riscatta/${giftCode}$`));
   await expect(owner.getByTestId("redeem-intro")).toContainText(giftName);
   await expect(owner.getByTestId("redeem-pages")).toContainText(`Bar ${run}`);
   await noHorizontalScroll(owner);

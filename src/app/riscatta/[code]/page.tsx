@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Gift } from "lucide-react";
 
@@ -7,6 +8,7 @@ import { ActionForm } from "@/components/editor/action-form";
 import { GuestLanguage } from "@/components/guest/language";
 import { GuestShell } from "@/components/guest/shell";
 import { guestTranslator } from "@/lib/guest";
+import { normalizeGiftCode } from "@/lib/partners";
 import { logoUrl } from "@/lib/screen-data";
 import { createSessionClient } from "@/lib/supabase/server-client";
 
@@ -38,7 +40,9 @@ export default function Page({ params, searchParams }: PageProps<"/riscatta/[cod
 
 async function Redeem({ params, searchParams }: Pick<PageProps<"/riscatta/[code]">, "params" | "searchParams">) {
   const [{ code: raw }, query] = await Promise.all([params, searchParams]);
-  const code = decodeURIComponent(raw).toUpperCase().slice(0, 20);
+  const code = normalizeGiftCode(raw);
+  // Link con il punto finale o in minuscolo: si passa all'indirizzo pulito.
+  if (code !== raw && code.length >= 4) redirect(`/riscatta/${code}`);
   const supabase = await createSessionClient();
   const [{ t, locale }, { data: draftData }, { data: userData }] = await Promise.all([
     guestTranslator(query.lang),
