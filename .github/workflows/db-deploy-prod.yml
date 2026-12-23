@@ -1,0 +1,88 @@
+name: Migrazioni produzione
+
+# Applica le migrazioni al Supabase dei clienti veri (progetto `donkeytap`,
+# docs/PIANO-DOMINIO.md) quando una modifica entra in `main`, solo dopo che i
+# test sono verdi. MAI il seed né le demo: qui ci sono solo dati dei clienti.
+#
+# Segreti del repository (Settings → Secrets and variables → Actions):
+#   SUPABASE_PROD_PROJECT_REF   riferimento del progetto (la parte prima di .supabase.co)
+#   SUPABASE_PROD_DB_PASSWORD   password del database del progetto donkeytap
+# Finché mancano, il workflow non fa nulla.
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: db-deploy-prod
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  push:
+    name: supabase db push (produzione)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_PROD_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROD_PROJECT_REF }}
+    steps:
+      - name: Controlla i segreti
+        id: secrets
+        run: |
+          if [ -z "$SUPABASE_PROJECT_REF" ] || [ -z "$SUPABASE_DB_PASSWORD" ]; then
+            echo "Segreti della produzione non ancora impostati: niente da fare."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-node@v5
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - if: steps.secrets.outputs.ready == 'true'
+        run: npm ci
+
+      # Stesso motivo del workflow della prova: GitHub non ha IPv6, si passa
+      # dal pooler di sessione IPv4.
+      - name: Trova la connessione al database (pooler IPv4)
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          SUPABASE_REGION: eu-central-1
+        run: |
+          password=$(node -e 'process.stdout.write(encodeURIComponent(process.env.SUPABASE_DB_PASSWORD))')
+          for prefix in aws-1 aws-0; do
+            url="postgresql://postgres.${SUPABASE_PROJECT_REF}:${password}@${prefix}-${SUPABASE_REGION}.pooler.supabase.com:5432/postgres"
+            echo "::add-mask::${url}"
+            if npx supabase migration list --remote="${url}" > /dev/null 2>&1; then
+              echo "Pooler raggiungibile: ${prefix}-${SUPABASE_REGION}"
+              echo "DB_URL=${url}" >> "$GITHUB_ENV"
+              exit 0
+            fi
+          done
+          echo "Nessun pooler raggiungibile: controlla SUPABASE_PROD_DB_PASSWORD e SUPABASE_PROD_PROJECT_REF." >&2
+          exit 1
+
+      - name: Migrazioni in sospeso
+        if: steps.secrets.outputs.ready == 'true'
+        run: npx supabase migration list --remote="$DB_URL"
+
+      - name: Applica le migrazioni (senza dati di esempio)
+        if: steps.secrets.outputs.ready == 'true'
+        run: npx supabase db push --remote="$DB_URL" --yes
