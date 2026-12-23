@@ -1,16 +1,18 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("T0: pagina di prova", () => {
-  test("si apre, raggiunge il database e mostra la versione", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1, name: "DonkeyTap" })).toBeVisible();
-    await expect(page.getByTestId("db-status")).toHaveAttribute("data-ok", "true");
-    await expect(page.getByTestId("app-version")).toHaveText(/^\d+\.\d+\.\d+/);
+// Home di donkeytap.com (piano dominio): presentazione e «Crea la tua pagina».
+test.describe("Home", () => {
+  test("presenta DonkeyTap e porta a Crea la tua pagina", async ({ page }) => {
+    await page.goto("/?lang=it");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Il telefono del tuo locale, in un QR");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await page.getByTestId("home-start").click();
+    await expect(page).toHaveURL(/\/crea$/);
   });
 
-  test("a 360 px la pagina non scorre in orizzontale", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByTestId("db-status")).toHaveAttribute("data-ok", /true|false/);
+  test("a 360 px non scorre in orizzontale, anche in russo", async ({ page }) => {
+    await page.goto("/?lang=ru");
+    await expect(page.getByTestId("home-title")).toBeVisible();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );

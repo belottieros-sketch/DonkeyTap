@@ -836,5 +836,51 @@
       "scan": "Ersten Scan erhalten"
     },
     "myPages": "Meine Seiten"
+  },
+  "home": {
+    "metaTitle": "DonkeyTap · Das Telefon deines Betriebs in einem QR-Code",
+    "metaDescription": "Wer deinen QR-Code scannt, öffnet einen Bildschirm mit Symbolen: Speisekarte, WLAN, WhatsApp, Karte und Bewertungen. Im Browser, ohne Download.",
+    "title": "Das Telefon deines Betriebs, in einem QR-Code",
+    "lead": "Wer deinen QR-Code scannt, öffnet einen Bildschirm mit Symbolen: Speisekarte, WLAN, WhatsApp, Karte, Bewertungen. Im Browser, ohne Download.",
+    "start": "Erstelle deine Seite",
+    "signIn": "Du hast schon eine Seite? Anmelden",
+    "freeNote": "Du startest kostenlos. Der gedruckte QR-Code ändert sich nie und wird nie abgeschaltet, auch nicht im kostenlosen Tarif.",
+    "phoneAlt": "Beispiel eines DonkeyTap-Bildschirms mit den Symbolen eines Restaurants",
+    "phoneName": "Dein Betrieb",
+    "phoneLine": "Jetzt geöffnet",
+    "icons": {
+      "menu": "Speisekarte",
+      "wifi": "WLAN",
+      "whatsapp": "WhatsApp",
+      "map": "Karte",
+      "reviews": "Bewertungen",
+      "hours": "Zeiten",
+      "photos": "Fotos",
+      "book": "Buchen"
+    },
+    "howTitle": "So funktioniert's",
+    "how": {
+      "one": "Du erstellst die Seite in wenigen Minuten auf dem Handy, ausgehend von einer Vorlage.",
+      "two": "Du lädst den QR-Code herunter und druckst ihn: auf den Tisch, an die Tür, ins Zimmer.",
+      "three": "Du änderst Symbole und Inhalte, wann du willst: der gedruckte QR-Code öffnet immer die neue Version."
+    },
+    "forTitle": "Für wen",
+    "for": {
+      "restaurant": "Restaurants und Bars: Speisekarte mit Allergenen in 5 Sprachen, Reservierungen, Bewertungen.",
+      "rental": "Ferienhäuser: Hausführer, WLAN mit einem Tipp, Codes mit PIN geschützt.",
+      "town": "Gemeinden: Ämter, Öffnungszeiten, wichtige Nummern und Termine auf einem Bildschirm.",
+      "person": "Personen und Firmen: alle Kontakte und Links, wie eine Visitenkarte."
+    },
+    "whyTitle": "Warum DonkeyTap",
+    "why": {
+      "noApp": "Deine Kunden müssen keine App herunterladen.",
+      "stats": "Du siehst, wie viele den QR-Code scannen und was sie antippen, ohne Tracking-Cookies.",
+      "languages": "Spanisch, Englisch, Italienisch, Deutsch und Russisch.",
+      "you": "Du entscheidest, was zu sehen ist: Symbole jederzeit ein- und ausschalten."
+    },
+    "guest": "Seiten gespeichert? Öffne dein Adressbuch",
+    "privacy": "Datenschutz",
+    "cookie": "Cookies",
+    "contract": "Bedingungen"
   }
 }

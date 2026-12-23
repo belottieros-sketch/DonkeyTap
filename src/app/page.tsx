@@ -1,108 +1,162 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { cookies, headers } from "next/headers";
 import { Suspense } from "react";
 
-import { checkHealth } from "@/lib/health";
+import { GuestLanguage } from "@/components/guest/language";
+import { TileGradients, TileIcon } from "@/components/phone-screen/tile-icon";
+import { publicEnv } from "@/lib/env";
+import { LOCALE_COOKIE, pickLocale } from "@/lib/i18n/config";
+import { getTranslator } from "@/lib/i18n/translator";
+import { isFinalQrBase } from "@/lib/qr";
 
-export default function Home() {
+/**
+ * Home di donkeytap.com (piano dominio, 2026-12-23): presentazione semplice e
+ * «Crea la tua pagina». Chi arriva da un QR va direttamente alla sua pagina.
+ * Il sito completo del brief (docs/BRIEF-SITO.md) la sostituirà.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslator("es");
+  // Indicizzata solo sul dominio definitivo, mai sul sito di prova.
+  const index = isFinalQrBase(publicEnv().NEXT_PUBLIC_SITE_URL);
+  return {
+    title: t("home.metaTitle"),
+    description: t("home.metaDescription"),
+    robots: { index, follow: index },
+  };
+}
+
+export default function Home({ searchParams }: PageProps<"/">) {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col gap-6 px-4 py-10">
-      <header className="flex flex-col gap-1">
-        <p className="text-xs font-semibold tracking-[0.2em] text-muted uppercase">
-          Donkey Lab
-        </p>
-        <h1 className="text-3xl font-bold">DonkeyTap</h1>
-        <p className="text-muted">Ambiente di prova · tappa T2</p>
+    <main className="mx-auto flex min-h-dvh w-full max-w-[34rem] flex-col">
+      <Suspense fallback={<div className="min-h-dvh" />}>
+        <HomeContent searchParams={searchParams} />
+      </Suspense>
+    </main>
+  );
+}
+
+const ICONS = [
+  ["utensils", "menu"],
+  ["wifi", "wifi"],
+  ["message-circle", "whatsapp"],
+  ["map-pin", "map"],
+  ["star", "reviews"],
+  ["clock", "hours"],
+  ["images", "photos"],
+  ["calendar-check", "book"],
+] as const;
+
+async function HomeContent({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
+  const [query, cookieStore, headerList] = await Promise.all([searchParams, cookies(), headers()]);
+  const locale = pickLocale({
+    query: query.lang,
+    cookie: cookieStore.get(LOCALE_COOKIE)?.value,
+    acceptLanguage: headerList.get("accept-language"),
+  });
+  const t = await getTranslator(locale);
+  const how = [t("home.how.one"), t("home.how.two"), t("home.how.three")];
+  const audiences = [
+    ["utensils", t("home.for.restaurant")],
+    ["house", t("home.for.rental")],
+    ["landmark", t("home.for.town")],
+    ["contact", t("home.for.person")],
+  ] as const;
+  const why = [t("home.why.noApp"), t("home.why.you"), t("home.why.stats"), t("home.why.languages")];
+
+  return (
+    <div lang={locale} className="flex flex-col gap-10 px-5 pt-8 pb-4">
+      <TileGradients />
+      <header className="flex flex-col items-center gap-5 text-center">
+        {/* SVG statici del marchio: niente next/image. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/donkeytap.svg" alt="DONKEY LAB · Digital Tap" width={208} height={52} className="h-auto w-52 dark:hidden" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/donkeytap-negativo.svg" alt="DONKEY LAB · Digital Tap" width={208} height={52} className="hidden h-auto w-52 dark:block" />
+        <h1 className="text-[2rem] leading-tight font-bold text-balance" data-testid="home-title">
+          {t("home.title")}
+        </h1>
+        <p className="text-lg text-pretty text-muted">{t("home.lead")}</p>
+        <Link href="/crea" className="ed-button w-full" data-testid="home-start">
+          {t("home.start")}
+        </Link>
+        <Link href="/app" className="min-h-11 content-center text-sm font-semibold underline underline-offset-4" data-testid="home-sign-in">
+          {t("home.signIn")}
+        </Link>
       </header>
 
-      <section
-        aria-labelledby="status-title"
-        className="rounded-2xl border border-line bg-surface p-4"
-      >
-        <h2 id="status-title" className="mb-3 text-base font-semibold">
-          Stato del servizio
-        </h2>
-        <Suspense fallback={<StatusRows database="…" version="…" pending />}>
-          <LiveStatus />
-        </Suspense>
+      <figure className="mx-auto w-full max-w-[19rem]" aria-label={t("home.phoneAlt")}>
+        <div className="relative overflow-hidden rounded-[2.2rem] border-[6px] border-foreground/90 bg-[url(/sfondi/mare-scogli.webp)] bg-cover bg-center p-4 shadow-2xl">
+          <div className="mb-4 rounded-2xl bg-white/75 px-4 py-3 text-left text-black backdrop-blur-md">
+            <p className="font-semibold">{t("home.phoneName")}</p>
+            <p className="text-sm text-green-800">● {t("home.phoneLine")}</p>
+          </div>
+          <ul className="grid grid-cols-4 gap-x-2 gap-y-3" aria-hidden="true">
+            {ICONS.map(([icon, key]) => (
+              <li key={key} className="flex min-w-0 flex-col items-center gap-1">
+                <span className="grid size-14 place-items-center rounded-2xl bg-white/85 shadow-sm backdrop-blur-md">
+                  <TileIcon name={icon} colored className="size-7" />
+                </span>
+                <span className="w-full truncate text-center text-[0.7rem] font-medium text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.7)]">
+                  {t(`home.icons.${key}`)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </figure>
+
+      <section aria-labelledby="how" className="flex flex-col gap-3">
+        <h2 id="how" className="text-xl font-bold">{t("home.howTitle")}</h2>
+        <ol className="flex flex-col gap-3">
+          {how.map((text, i) => (
+            <li key={i} className="flex gap-3 rounded-2xl border border-line bg-surface p-4">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-foreground font-bold text-background">{i + 1}</span>
+              <span className="min-w-0 self-center">{text}</span>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section aria-labelledby="examples-title" className="flex flex-col gap-2">
-        <h2 id="examples-title" className="text-base font-semibold">
-          Schermate di esempio (dati inventati)
-        </h2>
-        <ul className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-surface">
-          {EXAMPLES.map(([href, label]) => (
-            <li key={href}>
-              <Link href={href} className="flex min-h-12 items-center justify-between gap-3 px-4 py-2">
-                <span>{label}</span>
-                <span className="font-mono text-xs text-muted break-all">{href}</span>
-              </Link>
+      <section aria-labelledby="for" className="flex flex-col gap-3">
+        <h2 id="for" className="text-xl font-bold">{t("home.forTitle")}</h2>
+        <ul className="flex flex-col gap-3">
+          {audiences.map(([icon, text]) => (
+            <li key={icon} className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-4">
+              <TileIcon name={icon} colored className="size-7 shrink-0" />
+              <span className="min-w-0">{text}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <Link href="/app" className="flex min-h-12 items-center justify-center rounded-2xl bg-foreground px-4 font-semibold text-background" data-testid="editor-link">
-        Entra nell&apos;editor (solo con invito)
-      </Link>
+      <section aria-labelledby="why" className="flex flex-col gap-3">
+        <h2 id="why" className="text-xl font-bold">{t("home.whyTitle")}</h2>
+        <ul className="flex list-disc flex-col gap-2 pl-5">
+          {why.map((text) => (
+            <li key={text}>{text}</li>
+          ))}
+        </ul>
+        <p className="rounded-2xl border border-line bg-surface p-4 font-medium">{t("home.freeNote")}</p>
+      </section>
 
-      <p className="text-sm text-muted">
-        Questa pagina serve solo a verificare pubblicazione, database e
-        schermate di esempio. Non è la pagina pubblica del prodotto.
-      </p>
-    </main>
-  );
-}
+      <div className="flex flex-col items-center gap-3 text-center">
+        <Link href="/crea" className="ed-button w-full">
+          {t("home.start")}
+        </Link>
+        <Link href="/rubrica" className="min-h-11 content-center text-sm underline underline-offset-4">
+          {t("home.guest")}
+        </Link>
+      </div>
 
-const EXAMPLES = [
-  ["/p/trattoria-del-molo", "Ristorante"],
-  ["/p/casa-atlantico", "Casa vacanza"],
-  ["/p/comune-di-esempio", "Comune"],
-  ["/p/laura-esempio", "Persona"],
-  ["/p/solar-esempio", "Azienda"],
-  ["/p/vuoto-esempio", "Stato: profilo vuoto"],
-  ["/p/sospeso-esempio", "Stato: sospeso"],
-  ["/p/non-esiste", "Stato: non trovato"],
-] as const;
-
-async function LiveStatus() {
-  const report = await checkHealth();
-  return (
-    <StatusRows
-      database={report.database === "ok" ? "Raggiungibile" : "Non raggiungibile"}
-      ok={report.database === "ok"}
-      version={report.version}
-    />
-  );
-}
-
-function StatusRows({
-  database,
-  version,
-  ok,
-  pending = false,
-}: {
-  database: string;
-  version: string;
-  ok?: boolean;
-  pending?: boolean;
-}) {
-  const suffix = pending ? "-pending" : "";
-  return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-      <dt className="text-muted">Database</dt>
-      <dd data-testid={`db-status${suffix}`} data-ok={ok === undefined ? undefined : String(ok)}>
-        {ok === undefined ? database : (
-          <span className={ok ? "text-ok" : "text-error"}>
-            <span aria-hidden="true">{ok ? "● " : "○ "}</span>
-            {database}
-          </span>
-        )}
-      </dd>
-      <dt className="text-muted">Versione</dt>
-      <dd className="font-mono break-all" data-testid={`app-version${suffix}`}>
-        {version}
-      </dd>
-    </dl>
+      <footer className="flex flex-col gap-4 border-t border-line pt-6">
+        <nav className="flex flex-wrap justify-center gap-x-5 text-sm text-muted">
+          <Link href="/privacy" className="min-h-11 content-center">{t("home.privacy")}</Link>
+          <Link href="/cookie" className="min-h-11 content-center">{t("home.cookie")}</Link>
+          <Link href="/contratto" className="min-h-11 content-center">{t("home.contract")}</Link>
+        </nav>
+        <GuestLanguage current={locale} label={t("screen.language")} />
+      </footer>
+    </div>
   );
 }

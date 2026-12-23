@@ -836,5 +836,51 @@
       "scan": "Recibe el primer escaneo"
     },
     "myPages": "Mis páginas"
+  },
+  "home": {
+    "metaTitle": "DonkeyTap · El teléfono de tu negocio en un QR",
+    "metaDescription": "Quien escanea tu QR abre una pantalla de iconos: carta, wifi, WhatsApp, mapa y reseñas. En el navegador, sin descargar nada.",
+    "title": "El teléfono de tu negocio, en un QR",
+    "lead": "Quien escanea tu QR abre una pantalla de iconos: carta, wifi, WhatsApp, mapa, reseñas. En el navegador, sin descargar nada.",
+    "start": "Crea tu página",
+    "signIn": "¿Ya tienes una página? Entra",
+    "freeNote": "Empiezas gratis. El QR impreso no cambia ni se apaga, ni siquiera en el plan gratuito.",
+    "phoneAlt": "Ejemplo de pantalla DonkeyTap con los iconos de un restaurante",
+    "phoneName": "Tu negocio",
+    "phoneLine": "Abierto ahora",
+    "icons": {
+      "menu": "Carta",
+      "wifi": "Wifi",
+      "whatsapp": "WhatsApp",
+      "map": "Mapa",
+      "reviews": "Reseñas",
+      "hours": "Horario",
+      "photos": "Fotos",
+      "book": "Reservar"
+    },
+    "howTitle": "Cómo funciona",
+    "how": {
+      "one": "Creas la página desde el móvil en pocos minutos, a partir de una plantilla.",
+      "two": "Descargas el QR y lo imprimes: en una mesa, en la puerta, en la habitación.",
+      "three": "Cambias iconos y contenidos cuando quieras: el QR ya impreso abre siempre la versión nueva."
+    },
+    "forTitle": "Para quién es",
+    "for": {
+      "restaurant": "Restaurantes y bares: carta con alérgenos en 5 idiomas, reservas, reseñas.",
+      "rental": "Casas vacacionales: guía de la casa, wifi con un toque, códigos protegidos con PIN.",
+      "town": "Ayuntamientos: oficinas, horarios, teléfonos útiles y eventos en una sola pantalla.",
+      "person": "Personas y empresas: todos tus contactos y enlaces, como una tarjeta de visita."
+    },
+    "whyTitle": "Por qué DonkeyTap",
+    "why": {
+      "noApp": "Tus clientes no tienen que descargar ninguna app.",
+      "stats": "Ves cuántas personas escanean el QR y qué tocan, sin cookies de perfilado.",
+      "languages": "Español, inglés, italiano, alemán y ruso.",
+      "you": "Tú decides qué mostrar: activa y desactiva los iconos cuando quieras."
+    },
+    "guest": "¿Has guardado páginas? Abre tu agenda",
+    "privacy": "Privacidad",
+    "cookie": "Cookies",
+    "contract": "Condiciones"
   }
 }

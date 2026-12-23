@@ -836,5 +836,51 @@
       "scan": "Get your first scan"
     },
     "myPages": "My pages"
+  },
+  "home": {
+    "metaTitle": "DonkeyTap · Your business's phone in a QR code",
+    "metaDescription": "Whoever scans your QR code opens a screen of icons: menu, Wi-Fi, WhatsApp, map and reviews. In the browser, nothing to download.",
+    "title": "Your business's phone, in a QR code",
+    "lead": "Whoever scans your QR code opens a screen of icons: menu, Wi-Fi, WhatsApp, map, reviews. In the browser, nothing to download.",
+    "start": "Create your page",
+    "signIn": "Already have a page? Sign in",
+    "freeNote": "You start for free. The printed QR code never changes and never switches off, not even on the free plan.",
+    "phoneAlt": "Example of a DonkeyTap screen with a restaurant's icons",
+    "phoneName": "Your business",
+    "phoneLine": "Open now",
+    "icons": {
+      "menu": "Menu",
+      "wifi": "Wi-Fi",
+      "whatsapp": "WhatsApp",
+      "map": "Map",
+      "reviews": "Reviews",
+      "hours": "Hours",
+      "photos": "Photos",
+      "book": "Book"
+    },
+    "howTitle": "How it works",
+    "how": {
+      "one": "Create your page from your phone in a few minutes, starting from a template.",
+      "two": "Download the QR code and print it: on a table, at the door, in the room.",
+      "three": "Change icons and content whenever you like: the printed QR code always opens the new version."
+    },
+    "forTitle": "Who it's for",
+    "for": {
+      "restaurant": "Restaurants and bars: menu with allergens in 5 languages, bookings, reviews.",
+      "rental": "Holiday homes: house guide, one-tap Wi-Fi, codes protected by a PIN.",
+      "town": "Town halls: offices, opening hours, useful numbers and events on one screen.",
+      "person": "People and companies: all your contacts and links, like a business card."
+    },
+    "whyTitle": "Why DonkeyTap",
+    "why": {
+      "noApp": "Your customers don't need to download any app.",
+      "stats": "See how many people scan the QR code and what they tap, with no profiling cookies.",
+      "languages": "Spanish, English, Italian, German and Russian.",
+      "you": "You decide what to show: switch icons on and off whenever you like."
+    },
+    "guest": "Saved some pages? Open your address book",
+    "privacy": "Privacy",
+    "cookie": "Cookies",
+    "contract": "Terms"
   }
 }

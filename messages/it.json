@@ -836,5 +836,51 @@
       "scan": "Ricevi la prima scansione"
     },
     "myPages": "Le mie pagine"
+  },
+  "home": {
+    "metaTitle": "DonkeyTap · Il telefono del tuo locale in un QR",
+    "metaDescription": "Chi inquadra il tuo QR apre una schermata a icone: menù, Wi-Fi, WhatsApp, mappa e recensioni. Nel browser, senza scaricare nulla.",
+    "title": "Il telefono del tuo locale, in un QR",
+    "lead": "Chi inquadra il tuo QR apre una schermata a icone: menù, Wi-Fi, WhatsApp, mappa, recensioni. Nel browser, senza scaricare nulla.",
+    "start": "Crea la tua pagina",
+    "signIn": "Hai già una pagina? Entra",
+    "freeNote": "Si parte gratis. Il QR stampato non cambia e non si spegne, nemmeno nel piano gratuito.",
+    "phoneAlt": "Esempio di schermata DonkeyTap con le icone di un ristorante",
+    "phoneName": "Il tuo locale",
+    "phoneLine": "Aperto ora",
+    "icons": {
+      "menu": "Menù",
+      "wifi": "Wi-Fi",
+      "whatsapp": "WhatsApp",
+      "map": "Mappa",
+      "reviews": "Recensioni",
+      "hours": "Orari",
+      "photos": "Foto",
+      "book": "Prenota"
+    },
+    "howTitle": "Come funziona",
+    "how": {
+      "one": "Crei la pagina dal telefono in pochi minuti, partendo da un modello.",
+      "two": "Scarichi il QR e lo stampi: su un tavolo, alla porta, in camera.",
+      "three": "Cambi icone e contenuti quando vuoi: il QR già stampato apre sempre la versione nuova."
+    },
+    "forTitle": "Per chi è",
+    "for": {
+      "restaurant": "Ristoranti e bar: menù con allergeni in 5 lingue, prenotazioni, recensioni.",
+      "rental": "Case vacanza: guida della casa, Wi-Fi in un tocco, codici protetti da PIN.",
+      "town": "Comuni: uffici, orari, numeri utili ed eventi in un'unica schermata.",
+      "person": "Persone e aziende: tutti i tuoi contatti e link, come un biglietto da visita."
+    },
+    "whyTitle": "Perché DonkeyTap",
+    "why": {
+      "noApp": "Nessuna app da scaricare per i tuoi clienti.",
+      "stats": "Vedi quante persone inquadrano il QR e cosa toccano, senza cookie di profilazione.",
+      "languages": "Spagnolo, inglese, italiano, tedesco e russo.",
+      "you": "Decidi tu cosa mostrare: accendi e spegni le icone quando vuoi."
+    },
+    "guest": "Hai salvato delle pagine? Apri la tua rubrica",
+    "privacy": "Privacy",
+    "cookie": "Cookie",
+    "contract": "Condizioni"
   }
 }

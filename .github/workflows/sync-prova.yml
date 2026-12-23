@@ -1,0 +1,34 @@
+name: Allinea prova
+
+# Il sito di prova (prova.donkeytap.com) pubblica il ramo `prova`, con il
+# Supabase di prova. Dopo ogni CI verde su `main`, `prova` diventa uguale a
+# `main`: la prova ha sempre lo stesso codice della produzione (docs/PIANO-DOMINIO.md).
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: sync-prova
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+      - name: prova = main
+        run: git push --force origin "HEAD:refs/heads/prova"
