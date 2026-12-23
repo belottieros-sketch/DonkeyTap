@@ -92,7 +92,26 @@
     "soon": "To start you need an invitation code or a DonkeyTap partner's link.",
     "start": "Create your page",
     "partnerNote": "A DonkeyTap partner invited you: their code works as an invitation.",
-    "haveAccount": "Already have an account? Sign in"
+    "haveAccount": "Already have an account? Sign in",
+    "kind": "What do you want to present?",
+    "name": "Page name",
+    "slug": "Page address",
+    "slugHint": "Lowercase letters, numbers and hyphens: {url}",
+    "slugFree": "Address available",
+    "slugTaken": "Address already taken: try a variant",
+    "slugInvalid": "3 to 40 characters: lowercase letters, numbers and hyphens",
+    "slugChecking": "Checking…",
+    "next": "Continue",
+    "pending": "One moment…",
+    "errorClosed": "Right now new pages can only be created with an invitation. Please try again later.",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "errorName": "Enter the page name (80 characters at most).",
+    "errorRobot": "We couldn't verify that you're not a robot. Please try again.",
+    "errorWait": "Too many pages were created from this network today. Please try again tomorrow.",
+    "emailTitle": "Your email",
+    "emailFor": "Page: {name}",
+    "emailIntro": "We'll send you a 6-digit code to create your account. No password.",
+    "back": "Change name or address"
   },
   "wifi": {
     "network": "Network",
@@ -160,7 +179,11 @@
       "start": "Get started",
       "errorContract": "Accept the terms to continue.",
       "errorTooMany": "Too many attempts: try again in an hour.",
-      "errorName": "Enter the name (up to 120 characters)."
+      "errorName": "Enter the name (up to 120 characters).",
+      "openPage": "We're creating the page “{name}”. Last step: your business name and the terms.",
+      "errorExpired": "More than 30 minutes have passed: start again from “Create your page”.",
+      "errorClosed": "Right now new pages can only be created with an invitation.",
+      "errorOpenTwice": "You've already created a page on your own. Write to us to add more."
     },
     "newPageForm": {
       "template": "What do you want to present?",
@@ -171,7 +194,8 @@
       "slugInvalid": "3 to 40 characters: lowercase letters, numbers and hyphens.",
       "language": "Language of the texts",
       "create": "Create the page",
-      "errorName": "Enter the page name (up to 80 characters)."
+      "errorName": "Enter the page name (up to 80 characters).",
+      "limit": "You've reached the number of pages in your plan. Write to us to add more."
     },
     "hub": {
       "preview": "Preview",

@@ -2,6 +2,8 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 
+import { Turnstile } from "@/components/turnstile";
+
 import { sendCode, verifyCode } from "./actions";
 
 export type AuthLabels = Record<
@@ -40,6 +42,7 @@ export function AuthForm({
   presetEmail,
   presetInvite,
   guest = false,
+  open,
 }: {
   labels: AuthLabels;
   next: string;
@@ -48,6 +51,8 @@ export function AuthForm({
   presetInvite: string;
   /** Ospite (T5.5): si registra senza invito, testi nella lingua del visitatore. */
   guest?: boolean;
+  /** Registrazione libera: niente invito, ma la verifica di Turnstile (testi nella lingua del visitatore). */
+  open?: { siteKey: string; language: string };
 }) {
   const [sendState, send, sending] = useActionState(sendCode, null);
   const [verifyState, verify, verifying] = useActionState(verifyCode, null);
@@ -88,6 +93,7 @@ export function AuthForm({
         <input type="hidden" name="email" value={codeStep.email} />
         <input type="hidden" name="next" value={codeStep.next} />
         {guest ? <input type="hidden" name="guest" value="1" /> : null}
+        {open ? <input type="hidden" name="open" value="1" /> : null}
         <label className="ed-field">
           {labels.code}
           <input
@@ -141,6 +147,7 @@ export function AuthForm({
       <input type="hidden" name="next" value={next} />
       <input type="hidden" name="team" value={team} />
       {guest ? <input type="hidden" name="guest" value="1" /> : null}
+      {open ? <input type="hidden" name="open" value="1" /> : null}
       <label className="ed-field">
         {labels.email}
         <input
@@ -154,13 +161,13 @@ export function AuthForm({
           data-testid="email-input"
         />
       </label>
-      {team || guest ? null : (
+      {team || guest || open ? null : (
         <label className="ed-check">
           <input type="checkbox" checked={showInvite} onChange={(e) => setShowInvite(e.target.checked)} data-testid="new-here" />
           {labels.newHere}
         </label>
       )}
-      {showInvite && !team && !guest ? (
+      {showInvite && !team && !guest && !open ? (
         <label className="ed-field">
           {labels.inviteCode}
           <input
@@ -174,6 +181,10 @@ export function AuthForm({
           />
           <span className="ed-hint">{labels.inviteHint}</span>
         </label>
+      ) : null}
+      {open ? (
+        // Un gettone nuovo dopo ogni invio: Cloudflare ne accetta uno solo.
+        <Turnstile key={`ts-${restart}-${sendState?.step === "email" ? (sendState.error ?? "") : ""}`} siteKey={open.siteKey} language={open.language} />
       ) : null}
       {sendState?.step === "email" && sendState.error ? (
         <p className="ed-message" data-kind="error" role="alert" data-testid="form-error">

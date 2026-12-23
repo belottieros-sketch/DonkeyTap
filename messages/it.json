@@ -92,7 +92,26 @@
     "soon": "Per iniziare serve un codice d'invito o il link di un partner DonkeyTap.",
     "start": "Crea la tua pagina",
     "partnerNote": "Ti ha invitato un partner DonkeyTap: il suo codice vale come invito.",
-    "haveAccount": "Hai già un account? Entra"
+    "haveAccount": "Hai già un account? Entra",
+    "kind": "Che cosa vuoi presentare?",
+    "name": "Nome della pagina",
+    "slug": "Indirizzo della pagina",
+    "slugHint": "Lettere minuscole, numeri e trattini: {url}",
+    "slugFree": "Indirizzo libero",
+    "slugTaken": "Indirizzo già preso: prova una variante",
+    "slugInvalid": "Da 3 a 40 caratteri: lettere minuscole, numeri e trattini",
+    "slugChecking": "Controllo…",
+    "next": "Continua",
+    "pending": "Un momento…",
+    "errorClosed": "In questo momento le nuove pagine si creano solo con un invito. Riprova più tardi.",
+    "errorGeneric": "Qualcosa non ha funzionato. Riprova.",
+    "errorName": "Scrivi il nome della pagina (massimo 80 caratteri).",
+    "errorRobot": "Non siamo riusciti a verificare che non sei un robot. Riprova.",
+    "errorWait": "Da questa rete sono state create troppe pagine oggi. Riprova domani.",
+    "emailTitle": "La tua email",
+    "emailFor": "Pagina: {name}",
+    "emailIntro": "Ti mandiamo un codice di 6 cifre per creare il tuo account. Niente password.",
+    "back": "Cambia nome o indirizzo"
   },
   "wifi": {
     "network": "Rete",
@@ -160,7 +179,11 @@
       "start": "Inizia",
       "errorContract": "Per continuare accetta le condizioni.",
       "errorTooMany": "Troppi tentativi: riprova tra un'ora.",
-      "errorName": "Scrivi il nome (massimo 120 caratteri)."
+      "errorName": "Scrivi il nome (massimo 120 caratteri).",
+      "openPage": "Stiamo creando la pagina «{name}». Ultimo passo: il nome dell'attività e le condizioni.",
+      "errorExpired": "Sono passati più di 30 minuti: ricomincia da «Crea la tua pagina».",
+      "errorClosed": "In questo momento le nuove pagine si creano solo con un invito.",
+      "errorOpenTwice": "Hai già creato una pagina da solo. Per aggiungerne altre scrivici."
     },
     "newPageForm": {
       "template": "Che cosa vuoi presentare?",
@@ -171,7 +194,8 @@
       "slugInvalid": "Da 3 a 40 caratteri: lettere minuscole, numeri e trattini.",
       "language": "Lingua dei testi",
       "create": "Crea la pagina",
-      "errorName": "Scrivi il nome della pagina (massimo 80 caratteri)."
+      "errorName": "Scrivi il nome della pagina (massimo 80 caratteri).",
+      "limit": "Hai raggiunto il numero di pagine del tuo piano. Scrivici per aggiungerne altre."
     },
     "hub": {
       "preview": "Anteprima",

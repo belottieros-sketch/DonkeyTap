@@ -1,6 +1,6 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -8,6 +8,7 @@ import { INVITE_COOKIE } from "@/lib/editor/constants";
 import { editorTranslator } from "@/lib/editor/context";
 import { serverEnv } from "@/lib/env";
 import { guestTranslator, safeNext } from "@/lib/guest";
+import { clientNetwork, verifyTurnstile } from "@/lib/signup";
 import { createSessionClient } from "@/lib/supabase/server-client";
 
 
@@ -21,12 +22,13 @@ const emailSchema = z.email().max(254);
 
 /** Testi nella lingua giusta: ospite (pagine pubbliche) o editor. */
 async function translatorFor(form: FormData) {
-  return form.get("guest") === "1" ? guestTranslator() : editorTranslator();
+  return form.get("guest") === "1" || form.get("open") === "1" ? guestTranslator() : editorTranslator();
 }
 
 export async function sendCode(_prev: AuthState, form: FormData): Promise<AuthState> {
   const { t } = await translatorFor(form);
   const guest = form.get("guest") === "1";
+  const open = form.get("open") === "1";
   const fallback = guest ? "/rubrica" : "/app";
   const email = String(form.get("email") ?? "").trim().toLowerCase();
   const invite = String(form.get("invite") ?? "").trim().toUpperCase();
@@ -39,7 +41,18 @@ export async function sendCode(_prev: AuthState, form: FormData): Promise<AuthSt
   // rubrica. Per creare pagine resta obbligatorio il codice d'invito (benvenuto).
   let createUser = guest;
 
-  if (invite) {
+  if (open) {
+    // Registrazione libera (docs/PIANO-REGISTRAZIONE.md): prima Turnstile, poi
+    // interruttore e limiti; il database li ricontrolla alla creazione.
+    const network = clientNetwork(await headers());
+    if (!(await verifyTurnstile(String(form.get("turnstile") ?? ""), network))) {
+      return { step: "email", error: t("create.errorRobot") };
+    }
+    const { data: status } = await supabase.rpc("open_signup_status", { p_client: network });
+    if (status === "closed") return { step: "email", error: t("create.errorClosed") };
+    if (status === "wait") return { step: "email", error: t("create.errorWait") };
+    createUser = true;
+  } else if (invite) {
     const { data } = await supabase.rpc("invite_code_valid", { p_code: invite });
     if (data !== true) return { step: "email", error: t("auth.errorInvite") };
     (await cookies()).set(INVITE_COOKIE, invite, {

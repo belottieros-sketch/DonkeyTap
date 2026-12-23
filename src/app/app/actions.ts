@@ -1,7 +1,7 @@
 "use server";
 
 import { refresh as refreshRoute, updateTag } from "next/cache";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import type { ActionState } from "@/components/editor/action-form";
@@ -17,6 +17,7 @@ import {
   type ServiceOption,
 } from "@/lib/editor/tiles";
 import { EDITOR_LOCALE_COOKIE, isLocale } from "@/lib/i18n/config";
+import { clientNetwork, readPendingSignup, SIGNUP_COOKIE, slugVariant } from "@/lib/signup";
 
 /*
  * Azioni dell'editor (T2). Ogni azione usa il client con la sessione
@@ -48,21 +49,50 @@ export async function startOrganization(_prev: ActionState, form: FormData): Pro
   if (form.get("contract") !== "on") return { error: t("editor.welcome.errorContract") };
 
   const cookieStore = await cookies();
+  const pending = form.get("open") === "1" ? readPendingSignup(cookieStore.get(SIGNUP_COOKIE)?.value) : null;
+  if (form.get("open") === "1" && !pending) return { error: t("editor.welcome.errorExpired") };
   const { data: version } = await supabase.rpc("current_legal_version", { p_key: "owner_contract" });
   const { data, error } = await supabase.rpc("start_organization", {
-    p_invite: text(form, "invite"),
+    p_invite: pending ? "" : text(form, "invite"),
     p_name: name,
     p_contract_version: version,
     // Partner del link /crea?ref=… (T6): attribuzione "link" se l'invito è un altro.
     p_ref: cookieStore.get(REF_COOKIE)?.value,
+    // Registrazione libera: il database controlla interruttore e limiti per rete.
+    p_open: Boolean(pending),
+    p_client: pending ? clientNetwork(await headers()) : undefined,
   });
   if (error) {
-    if (/Troppi tentativi/.test(error.message)) return { error: t("editor.welcome.errorTooMany") };
+    if (/Troppi tentativi/.test(error.message) || error.code === "P0429") return { error: t("editor.welcome.errorTooMany") };
+    if (error.code === "DT001") return { error: t("editor.welcome.errorClosed") };
+    if (error.code === "DT002") return { error: t("editor.welcome.errorOpenTwice") };
     return failed(t("auth.errorGeneric"), error.message);
   }
   if (!data) return { error: t("auth.errorInvite") };
   cookieStore.delete({ name: INVITE_COOKIE, path: "/app" });
   cookieStore.delete({ name: REF_COOKIE, path: "/" });
+  if (!pending) redirect("/app/nuova");
+
+  // La pagina scelta in /crea: se nel frattempo l'indirizzo è stato preso, nome-2, nome-3…
+  cookieStore.delete({ name: SIGNUP_COOKIE, path: "/" });
+  // L'editor parla la lingua scelta in /crea, finché il titolare non la cambia.
+  if (!cookieStore.get(EDITOR_LOCALE_COOKIE)) {
+    cookieStore.set(EDITOR_LOCALE_COOKIE, pending.lang, { path: "/", sameSite: "lax", maxAge: 60 * 60 * 24 * 365 });
+  }
+  for (let n = 1; n <= 9; n++) {
+    const slug = n === 1 ? pending.slug : slugVariant(pending.slug, n);
+    const { data: free } = await supabase.rpc("slug_available", { p_slug: slug });
+    if (free !== true) continue;
+    const created = await supabase.rpc("create_profile", {
+      p_org: data,
+      p_template: pending.template,
+      p_name: pending.name,
+      p_slug: slug,
+      p_language: pending.lang,
+    });
+    if (created.data) redirect(`/app/p/${created.data}`);
+    if (created.error?.code !== "23505") break;
+  }
   redirect("/app/nuova");
 }
 
@@ -90,6 +120,7 @@ export async function createProfile(_prev: ActionState, form: FormData): Promise
   });
   if (error || !data) {
     if (error?.code === "23505") return { error: t("editor.newPageForm.slugTaken") };
+    if (error?.code === "DT003") return { error: t("editor.newPageForm.limit") };
     return failed(t("editor.errorGeneric"), error?.message);
   }
   redirect(`/app/p/${data}`);

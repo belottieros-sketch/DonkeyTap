@@ -92,7 +92,26 @@
     "soon": "Zum Start brauchst du einen Einladungscode oder den Link eines DonkeyTap-Partners.",
     "start": "Erstelle deine Seite",
     "partnerNote": "Ein DonkeyTap-Partner hat dich eingeladen: Sein Code gilt als Einladung.",
-    "haveAccount": "Schon ein Konto? Anmelden"
+    "haveAccount": "Schon ein Konto? Anmelden",
+    "kind": "Was möchten Sie vorstellen?",
+    "name": "Name der Seite",
+    "slug": "Adresse der Seite",
+    "slugHint": "Kleinbuchstaben, Zahlen und Bindestriche: {url}",
+    "slugFree": "Adresse verfügbar",
+    "slugTaken": "Adresse bereits vergeben: versuchen Sie eine Variante",
+    "slugInvalid": "3 bis 40 Zeichen: Kleinbuchstaben, Zahlen und Bindestriche",
+    "slugChecking": "Wird geprüft…",
+    "next": "Weiter",
+    "pending": "Einen Moment…",
+    "errorClosed": "Neue Seiten können derzeit nur mit einer Einladung erstellt werden. Bitte später erneut versuchen.",
+    "errorGeneric": "Etwas hat nicht funktioniert. Bitte erneut versuchen.",
+    "errorName": "Geben Sie den Namen der Seite ein (höchstens 80 Zeichen).",
+    "errorRobot": "Wir konnten nicht bestätigen, dass Sie kein Roboter sind. Bitte erneut versuchen.",
+    "errorWait": "Aus diesem Netzwerk wurden heute zu viele Seiten erstellt. Bitte morgen erneut versuchen.",
+    "emailTitle": "Ihre E-Mail",
+    "emailFor": "Seite: {name}",
+    "emailIntro": "Wir senden Ihnen einen 6-stelligen Code, um Ihr Konto zu erstellen. Kein Passwort.",
+    "back": "Name oder Adresse ändern"
   },
   "wifi": {
     "network": "Netzwerk",
@@ -160,7 +179,11 @@
       "start": "Loslegen",
       "errorContract": "Akzeptiere die Bedingungen, um fortzufahren.",
       "errorTooMany": "Zu viele Versuche: versuche es in einer Stunde erneut.",
-      "errorName": "Gib den Namen ein (höchstens 120 Zeichen)."
+      "errorName": "Gib den Namen ein (höchstens 120 Zeichen).",
+      "openPage": "Wir erstellen die Seite „{name}“. Letzter Schritt: Name des Betriebs und Bedingungen.",
+      "errorExpired": "Mehr als 30 Minuten sind vergangen: Beginnen Sie erneut bei „Erstelle deine Seite“.",
+      "errorClosed": "Neue Seiten können derzeit nur mit einer Einladung erstellt werden.",
+      "errorOpenTwice": "Sie haben bereits selbst eine Seite erstellt. Schreiben Sie uns, um weitere hinzuzufügen."
     },
     "newPageForm": {
       "template": "Was möchtest du vorstellen?",
@@ -171,7 +194,8 @@
       "slugInvalid": "3 bis 40 Zeichen: Kleinbuchstaben, Zahlen und Bindestriche.",
       "language": "Sprache der Texte",
       "create": "Seite erstellen",
-      "errorName": "Gib den Namen der Seite ein (höchstens 80 Zeichen)."
+      "errorName": "Gib den Namen der Seite ein (höchstens 80 Zeichen).",
+      "limit": "Sie haben die Anzahl der Seiten Ihres Tarifs erreicht. Schreiben Sie uns, um weitere hinzuzufügen."
     },
     "hub": {
       "preview": "Vorschau",

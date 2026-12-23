@@ -92,7 +92,26 @@
     "soon": "Para empezar necesitas un código de invitación o el enlace de un colaborador de DonkeyTap.",
     "start": "Crea tu página",
     "partnerNote": "Te ha invitado un colaborador de DonkeyTap: su código vale como invitación.",
-    "haveAccount": "¿Ya tienes cuenta? Entra"
+    "haveAccount": "¿Ya tienes cuenta? Entra",
+    "kind": "¿Qué quieres presentar?",
+    "name": "Nombre de la página",
+    "slug": "Dirección de la página",
+    "slugHint": "Minúsculas, números y guiones: {url}",
+    "slugFree": "Dirección libre",
+    "slugTaken": "Dirección ya ocupada: prueba otra variante",
+    "slugInvalid": "De 3 a 40 caracteres: minúsculas, números y guiones",
+    "slugChecking": "Comprobando…",
+    "next": "Continuar",
+    "pending": "Un momento…",
+    "errorClosed": "En este momento las páginas nuevas solo se crean con una invitación. Inténtalo más tarde.",
+    "errorGeneric": "Algo no ha funcionado. Inténtalo de nuevo.",
+    "errorName": "Escribe el nombre de la página (máximo 80 caracteres).",
+    "errorRobot": "No hemos podido comprobar que no eres un robot. Inténtalo de nuevo.",
+    "errorWait": "Hoy se han creado demasiadas páginas desde esta red. Inténtalo mañana.",
+    "emailTitle": "Tu email",
+    "emailFor": "Página: {name}",
+    "emailIntro": "Te enviamos un código de 6 cifras para crear tu cuenta. Sin contraseña.",
+    "back": "Cambiar nombre o dirección"
   },
   "wifi": {
     "network": "Red",
@@ -160,7 +179,11 @@
       "start": "Empezar",
       "errorContract": "Para continuar, acepta las condiciones.",
       "errorTooMany": "Demasiados intentos: inténtalo dentro de una hora.",
-      "errorName": "Escribe el nombre (máximo 120 caracteres)."
+      "errorName": "Escribe el nombre (máximo 120 caracteres).",
+      "openPage": "Estamos creando la página «{name}». Último paso: el nombre del negocio y las condiciones.",
+      "errorExpired": "Han pasado más de 30 minutos: vuelve a empezar desde «Crea tu página».",
+      "errorClosed": "En este momento las páginas nuevas solo se crean con una invitación.",
+      "errorOpenTwice": "Ya has creado una página por tu cuenta. Para añadir más, escríbenos."
     },
     "newPageForm": {
       "template": "¿Qué quieres presentar?",
@@ -171,7 +194,8 @@
       "slugInvalid": "De 3 a 40 caracteres: minúsculas, números y guiones.",
       "language": "Idioma de los textos",
       "create": "Crear la página",
-      "errorName": "Escribe el nombre de la página (máximo 80 caracteres)."
+      "errorName": "Escribe el nombre de la página (máximo 80 caracteres).",
+      "limit": "Has alcanzado el número de páginas de tu plan. Escríbenos para añadir más."
     },
     "hub": {
       "preview": "Vista previa",

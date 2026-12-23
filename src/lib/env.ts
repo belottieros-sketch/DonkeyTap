@@ -17,6 +17,11 @@ const publicSchema = z.object({
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(20),
   /** Indirizzo pubblico dell'app, senza barra finale. */
   NEXT_PUBLIC_SITE_URL: httpUrl,
+  /**
+   * Cloudflare Turnstile (registrazione libera), chiave pubblica. Facoltativa:
+   * fuori dalla produzione si usano le chiavi di prova di Cloudflare.
+   */
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(10).optional(),
 });
 
 const serverSchema = publicSchema.extend({
@@ -38,6 +43,10 @@ const serverSchema = publicSchema.extend({
         .map((item) => item.trim().toLowerCase())
         .filter((item): item is "google" | "apple" => item === "google" || item === "apple"),
     ),
+  /** Cloudflare Turnstile, chiave segreta: solo nelle variabili di Vercel. */
+  TURNSTILE_SECRET_KEY: z.string().min(10).optional(),
+  /** "production" su Vercel Production: lì le chiavi di prova di Turnstile non valgono. */
+  VERCEL_ENV: z.string().optional(),
 });
 
 export type PublicEnv = z.infer<typeof publicSchema>;
@@ -70,6 +79,7 @@ function readPublic(): Record<string, string | undefined> {
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:
       process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || undefined,
   };
 }
 
@@ -88,6 +98,8 @@ export function serverEnv(): ServerEnv {
     ...readPublic(),
     QR_BASE_URL: process.env.QR_BASE_URL,
     AUTH_PROVIDERS: process.env.AUTH_PROVIDERS,
+    TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY || undefined,
+    VERCEL_ENV: process.env.VERCEL_ENV,
   });
   return serverCache;
 }
