@@ -171,7 +171,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
 | T7 | Passaggio da Linktree (L1–L7, L12 se confermata; `docs/SPEC.md`, "Passaggio da Linktree") | Una pagina Linktree reale si rifà in DonkeyTap con le stesse funzioni |
 
-**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) chiusa il 2026-12-18** (decisioni in `docs/PIANO-GRAFICA.md`; in `main` con 10 migrazioni `…_t15_*`/`…_g1_*`, 86 test Vitest e 67 Playwright verdi, provata da Eros dal telefono insieme alla demo Borza). **T2 (accesso ed editor) chiusa il 2026-12-21** (piano e prova dal telefono in `docs/PIANO-T2.md`; 8 migrazioni `…_t2_*`, provata da Eros dal telefono e dal computer). **Editor largo e schermata da PC chiusi il 2026-12-21** (`docs/PIANO-WEB.md`; 119 test Vitest e 71 Playwright verdi, compreso il progetto `pc-1280`). **T3 (QR) chiusa il 2026-12-21** (provata da Eros dal telefono: cambiata la destinazione, lo stesso QR apre quella nuova). **T5 (casa, guida, codici col PIN, QR Wi-Fi, vetrina) chiusa il 2026-12-21** (`docs/PIANO-T5.md`; provata da Eros dal telefono su una casa di prova). **T5.5 (rubrica dell'ospite e web app) chiusa il 2026-12-22** (`docs/PIANO-T5.5.md`; provata da Eros dal telefono: accesso, Salva, lingua, rubrica e schede senza rete; email da donkeylab.es, Google e Apple ancora da impostare online). Il T4 resta aperto finché un locale reale non prova il menù.
+**T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) chiusa il 2026-12-18** (decisioni in `docs/PIANO-GRAFICA.md`; in `main` con 10 migrazioni `…_t15_*`/`…_g1_*`, 86 test Vitest e 67 Playwright verdi, provata da Eros dal telefono insieme alla demo Borza). **T2 (accesso ed editor) chiusa il 2026-12-21** (piano e prova dal telefono in `docs/PIANO-T2.md`; 8 migrazioni `…_t2_*`, provata da Eros dal telefono e dal computer). **Editor largo e schermata da PC chiusi il 2026-12-21** (`docs/PIANO-WEB.md`; 119 test Vitest e 71 Playwright verdi, compreso il progetto `pc-1280`). **T3 (QR) chiusa il 2026-12-21** (provata da Eros dal telefono: cambiata la destinazione, lo stesso QR apre quella nuova). **T5 (casa, guida, codici col PIN, QR Wi-Fi, vetrina) chiusa il 2026-12-21** (`docs/PIANO-T5.md`; provata da Eros dal telefono su una casa di prova). **T5.5 (rubrica dell'ospite e web app) chiusa il 2026-12-22** (`docs/PIANO-T5.5.md`; provata da Eros dal telefono: accesso, Salva, lingua, rubrica e schede senza rete; email ora da `accesso@donkeytap.com`, Google e Apple ancora da impostare online). **T6 (statistiche, partner, bozze regalo, admin, privacy) chiusa il 2026-12-23** (`docs/PIANO-T6.md`; provata da Eros dal telefono: bozza regalo riscattata da un secondo account, attribuzione «bozza regalo» registrata all'agente), con la Modalità titolare (T6.1, `docs/PIANO-T6.1.md`). Il T4 resta aperto finché un locale reale non prova il menù.
 
 ### Ambiente di prova (T0)
 
@@ -186,7 +186,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - `NEXT_PUBLIC_SITE_URL` e `QR_BASE_URL` puntano dal 2026-12-21 a `https://donkeytap.vercel.app` (Production e Preview); quando il dominio definitivo è collegato vanno cambiate di nuovo, seguite da una nuova pubblicazione (le variabili valgono solo dal deploy successivo).
 - Prova sull'indirizzo pubblicato: `E2E_BASE_URL=https://donkeytap.vercel.app npm run e2e`.
 
-### Statistiche, partner, bozze regalo, admin e privacy (T6, R5, `docs/PIANO-T6.md`, sul ramo `t6-statistiche-partner`, da provare dal telefono)
+### Statistiche, partner, bozze regalo, admin e privacy (T6, R5, `docs/PIANO-T6.md`, chiusa)
 
 | Cosa | Dove |
 | --- | --- |
@@ -226,7 +226,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 - Admin della piattaforma: `update user_settings set platform_role = 'admin' where user_id = (select id from auth.users where email = '…');` dall'editor SQL di Supabase.
 - Il Supabase locale manda le email a Mailpit (http://127.0.0.1:54324); i test e2e leggono lì il codice. `db:start` ora avvia anche lo Storage.
-- Email vere: il servizio email predefinito di Supabase scrive solo agli indirizzi del team del progetto; per i titolari serve un SMTP (es. Resend) impostato nel pannello di Supabase.
+- Email vere (dal 2026-12-23): SMTP di Resend impostato nel pannello di Supabase, dominio `donkeytap.com` verificato in regione UE (Irlanda), mittente `accesso@donkeytap.com`, nome «DonkeyTap»; record DNS su Aruba (`resend._domainkey`, `send`, `rsend`, più `_dmarc` con `p=none`). Le chiavi SMTP stanno solo nel pannello di Supabase. Le prime email possono finire nello spam finché il dominio è nuovo.
 
 ### Editor largo e schermata da PC (`docs/PIANO-WEB.md`)
 

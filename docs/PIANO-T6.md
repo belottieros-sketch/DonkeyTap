@@ -119,6 +119,10 @@ Tutti i testi in 5 lingue, a 360 px senza scorrimento orizzontale, anche in russ
 6. Privacy: pulizia, cancellazione ed esportazione estese, pagine legali.
 7. e2e a 360 px e 1280 px, compreso il percorso "agente prepara, titolare riscatta, attribuzione registrata". Poi documenti, CLAUDE.md, ramo `t6-…`, e infine main con il tuo ok.
 
+## Chiusura (2026-12-23)
+
+T6 chiusa: in `main` e provata da Eros dal telefono. Un agente (codice XSWUW547) ha preparato la bozza regalo «Bar Tahiti»; un secondo account (Outlook) l'ha riscattata con il codice; in Admin → Partner l'attribuzione «bozza regalo» è registrata e l'agente ha 1 cliente. Durante la prova: titolo «Admin» nelle pagine dell'admin, niente bozze doppie, codice regalo ripulito da punto finale e minuscole, email di accesso da `accesso@donkeytap.com` (Resend, dominio verificato in UE). Aggiunta la Modalità titolare (`docs/PIANO-T6.1.md`).
+
 ## Stato (2026-12-22)
 
 Fatto sul ramo `t6-statistiche-partner`: 6 migrazioni `…_t6_*`, statistiche, area partner e link `/crea?ref`, bozze regalo e `/riscatta`, admin con doppio fattore, segnalazioni, QR ritirati, elimina organizzazione, `/privacy` e `/cookie`. 208 test Vitest e 85 Playwright verdi (compreso `tests/e2e/t6.spec.ts`: un agente prepara la bozza, il titolare la riscatta, l'attribuzione resta). Manca la prova di Eros dal telefono, poi `main`.
