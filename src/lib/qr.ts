@@ -23,7 +23,7 @@ export function shortQrAddress(base: string, code: string): string {
 
 /**
  * Un QR è definitivo solo se punta al dominio comprato e collegato. Finché
- * QR_BASE_URL è un indirizzo di prova (Vercel, locale), i file portano la
+ * QR_BASE_URL è un indirizzo di prova (Vercel, locale, prova.{dominio}), i file portano la
  * scritta "PROVA – non stampare" (regola di Eros: niente QR stampati prima
  * del dominio definitivo).
  */
@@ -38,7 +38,9 @@ export function isFinalQrBase(base: string): boolean {
     host === "localhost" ||
     /^127\.|^0\.0\.0\.0$|^\[?::1\]?$/.test(host) ||
     host.endsWith(".vercel.app") ||
-    host.endsWith(".local")
+    host.endsWith(".local") ||
+    // Sito di prova sul dominio vero (prova.donkeytap.com): i suoi QR non si stampano.
+    /^(prova|test|staging|preview)\./.test(host)
   );
 }
 

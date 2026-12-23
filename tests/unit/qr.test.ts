@@ -38,6 +38,7 @@ describe("codici QR (T3)", () => {
     expect(isFinalQrBase("https://donkeytap.com")).toBe(true);
     expect(isFinalQrBase("https://donkeytap.ch")).toBe(true);
     expect(isFinalQrBase("https://donkeytap.vercel.app")).toBe(false);
+    expect(isFinalQrBase("https://prova.donkeytap.com")).toBe(false);
     expect(isFinalQrBase("http://localhost:3000")).toBe(false);
     expect(isFinalQrBase("http://127.0.0.1:3100")).toBe(false);
     expect(isFinalQrBase("non un indirizzo")).toBe(false);
