@@ -129,3 +129,12 @@ Sostituisce l'impaginazione alla Tapni. Da donkeylab.es: titoli in **Comfortaa**
 - **Menu in alto** come i siti di prodotto: tendine Prodotto, Per chi, Risorse con titolo e una riga di spiegazione (`mega-nav.tsx`); sul telefono gruppi a fisarmonica nella tendina.
 - **Telefono come vero** (vale anche per le pagine dei clienti): nessuno scorrimento verticale, 6 righe se ci stanno, altrimenti 5 (mai meno di 3), calcolate nel browser (`PageScroller`, `rowsThatFit`); marchio sempre fisso sopra la barra; sul PC si sfoglia anche trascinando col mouse. Nella demo il tasto centrale del titolare apre un pannello d'esempio.
 - **Titolo della home:** «Niente più carte NFC da comprare: basta stampare un QR.», con «Tutta la tua attività in un telefono» nel sottotitolo.
+
+## Licenze gratuite (2026-12-24, sera)
+
+Decisioni di Eros: contatore = pagine «fondatore» su un totale scelto in Admin (1.000 di partenza); dopo l'invio approva lui e manda il codice; avviso in Admin e per email; finestra a ogni visita.
+
+- Finestra all'apertura con il logo, «DIGITAL TAP», il contatore vero e «RICHIEDI la tua licenza gratuita».
+- Pagina `licence` in 5 lingue con il modulo (ragione sociale, indirizzo, paese, P.IVA, tipo di attività, pagine, referente, email, telefono e messaggio facoltativi, consenso, Turnstile).
+- Admin → Licenze: approva con il numero di pagine (codice fondatore) o rifiuta; totale modificabile.
+- Da fare online: chiave Resend e destinatario nelle variabili di Vercel per ricevere l'email.

@@ -157,3 +157,34 @@ export async function adminDeletePlanPrice(key: string, currency: string): Promi
   const { error } = await supabase.rpc("admin_delete_plan_price", { p_key: key, p_currency: currency });
   return plansDone(error);
 }
+
+/** Richiesta di licenza gratuita: approva (con le pagine consentite) o rifiuta. */
+export async function adminReviewLicence(id: string, approve: boolean, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { supabase } = await requireAdmin("/app/admin/licenze");
+  const { t } = await editorTranslator();
+  const raw = text(form, "pages");
+  const pages = raw === "" ? null : Number(raw);
+  if (approve && pages !== null && (!Number.isInteger(pages) || pages < 1 || pages > 1000)) {
+    return { error: t("editor.adm.settings.invalid") };
+  }
+  const { data, error } = await supabase.rpc("admin_review_license_request", { p_id: id, p_approve: approve, p_pages: pages });
+  if (error) {
+    console.error("Admin:", error.message);
+    return { error: t("editor.errorGeneric") };
+  }
+  refreshRoute();
+  return { ok: approve ? `${t("editor.adm.licences.approvedOk")} ${String(data ?? "")}` : t("editor.adm.licences.rejectedOk") };
+}
+
+/** Totale delle licenze gratuite mostrato sul sito. */
+export async function adminSaveLicenceTotal(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { supabase } = await requireAdmin("/app/admin/licenze");
+  const total = Number(text(form, "total"));
+  if (!Number.isInteger(total) || total < 0 || total > 1_000_000) {
+    const { t } = await editorTranslator();
+    return { error: t("editor.adm.licences.invalidTotal") };
+  }
+  const { error } = await supabase.rpc("admin_set_setting", { p_key: "free_licences_total", p_value: total });
+  if (!error) updateTag("licences");
+  return done(error);
+}

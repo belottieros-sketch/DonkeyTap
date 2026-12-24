@@ -45,6 +45,12 @@ const serverSchema = publicSchema.extend({
     ),
   /** Cloudflare Turnstile, chiave segreta: solo nelle variabili di Vercel. */
   TURNSTILE_SECRET_KEY: z.string().min(10).optional(),
+  /**
+   * Avviso per email delle richieste di licenza: chiave API di Resend e
+   * indirizzo dell'admin. Facoltative: senza, le richieste restano nell'admin.
+   */
+  RESEND_API_KEY: z.string().min(10).optional(),
+  LICENCE_NOTIFY_TO: z.string().email().optional(),
   /** "production" su Vercel Production: lì le chiavi di prova di Turnstile non valgono. */
   VERCEL_ENV: z.string().optional(),
 });
@@ -99,6 +105,8 @@ export function serverEnv(): ServerEnv {
     QR_BASE_URL: process.env.QR_BASE_URL,
     AUTH_PROVIDERS: process.env.AUTH_PROVIDERS,
     TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY || undefined,
+    RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
+    LICENCE_NOTIFY_TO: process.env.LICENCE_NOTIFY_TO || undefined,
     VERCEL_ENV: process.env.VERCEL_ENV,
   });
   return serverCache;

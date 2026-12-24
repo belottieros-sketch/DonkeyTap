@@ -100,7 +100,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | `donkeytap.ch/q/{code}` | Lo stesso, per i clienti svizzeri |
 | `{slug}.donkeytap.com` | Schermata pubblica del profilo |
 | `donkeytap.com/{slug}` | Schermata pubblica (indirizzo principale dalla fase A del sito, `docs/PIANO-SITO.md`) |
-| `donkeytap.com/`, `/prices`, `/restaurants`, `/holiday-rentals`, `/qr-code-generator`, `/faq`, `/contact`, `/legal-notice` | Sito in inglese; le altre lingue sotto `/es`, `/it`, `/de`, `/ru` con indirizzi tradotti (`src/lib/site/routes.ts`, fase 4 di `docs/PIANO-SITO.md`, stile in `src/app/site.css`). I vecchi `/prezzi`, `/ristoranti`… portano a `/it/…` |
+| `donkeytap.com/`, `/prices`, `/restaurants`, `/holiday-rentals`, `/qr-code-generator`, `/faq`, `/contact`, `/legal-notice`, `/free-licence` | Sito in inglese; le altre lingue sotto `/es`, `/it`, `/de`, `/ru` con indirizzi tradotti (`src/lib/site/routes.ts`, fase 4 di `docs/PIANO-SITO.md`, stile in `src/app/site.css`). I vecchi `/prezzi`, `/ristoranti`… portano a `/it/…` |
 | `/p/{slug}` | Vecchio indirizzo: il `proxy` lo porta a `/{slug}` (308); resta valido nei link salvati |
 | `app.donkeytap.com` | Editor, admin, area partner |
 
@@ -216,6 +216,17 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 - Errori del database: `DT001` registrazione chiusa, `DT002` seconda organizzazione `open`, `DT003` limite di pagine, `P0429` troppi tentativi.
 - Il limite per rete si basa sull'indirizzo che il server passa al database: chi chiama direttamente le API può falsarlo. Il freno vero sono il limite orario complessivo, l'email da confermare e l'interruttore.
+
+### Licenze gratuite (decisioni di Eros del 2026-12-24)
+
+| Cosa | Dove |
+| --- | --- |
+| Finestra | `LicencePopup` (`src/components/site/licence-popup.tsx`) in `SiteShell`: una volta per visita (`sessionStorage` `dt_licence_seen`), mai sulla pagina del modulo, mai senza numeri veri. I test del sito la saltano con `skipLicencePopup` (`tests/e2e/site-helpers.ts`) |
+| Contatore | `get_free_licences()` → totale (`platform_settings.free_licences_total`, Admin → Licenze) e pagine con `founder`; cache `licences` (`src/lib/site/public-licences.ts`) |
+| Modulo | pagina del sito `licence` (`/free-licence`, `/it/licenza-gratuita`…), `LicenceForm` con Turnstile → `submitLicence` (`src/app/licence-actions.ts`) → `submit_license_request` (3 al giorno per rete, 20 all'ora in tutto); controlli in `src/lib/site/licence.ts`, uguali al database |
+| Admin | `/app/admin/licenze`: elenco, Approva (pagine consentite) → codice d'invito fondatore di 60 giorni da mandare al cliente; Rifiuta. `invite_codes.founder` e `profile_limit`: le pagine create con quel codice sono `founder` (trigger `profiles_mark_founder`) |
+| Avviso email | facoltativo: `RESEND_API_KEY` e `LICENCE_NOTIFY_TO` solo nelle variabili di Vercel (`src/lib/licence-mail.ts`); senza, le richieste restano solo in Admin |
+| Conservazione | richieste chiuse cancellate dopo 90 giorni da `run_retention()` (migrazione `…_free_licences.sql`) |
 
 ### Statistiche, partner, bozze regalo, admin e privacy (T6, R5, `docs/PIANO-T6.md`, chiusa)
 

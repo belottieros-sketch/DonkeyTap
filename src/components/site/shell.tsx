@@ -5,7 +5,9 @@ import type { ReactNode } from "react";
 
 import { TileGradients, TileIcon } from "@/components/phone-screen/tile-icon";
 import { LangHint } from "@/components/site/lang-hint";
+import { LicencePopup } from "@/components/site/licence-popup";
 import { MegaNav, NavLink, type NavGroup, type NavItem } from "@/components/site/mega-nav";
+import { getFreeLicences } from "@/lib/site/public-licences";
 import { publicEnv } from "@/lib/env";
 import { LOCALE_NAMES } from "@/lib/i18n/config";
 import { loadMessages, type Translator } from "@/lib/i18n/translator";
@@ -117,8 +119,8 @@ export function siteHost(): string {
 
 function Logo({ className }: { className: string }) {
   // SVG statico del marchio Donkey Lab · Digital Tap: niente next/image.
-  // eslint-disable-next-line @next/next/no-img-element
   return (
+    // eslint-disable-next-line @next/next/no-img-element
     <img
       src="/brand/donkeytap.svg"
       alt="DONKEY LAB · Digital Tap"
@@ -185,7 +187,10 @@ export async function SiteShell({
     external: true,
   });
   // Testi del suggerimento nella lingua suggerita: servono tutte e cinque.
-  const all = await Promise.all(SITE_LANGS.map((other) => loadMessages(other)));
+  const [all, licences] = await Promise.all([
+    Promise.all(SITE_LANGS.map((other) => loadMessages(other))),
+    getFreeLicences(),
+  ]);
   const links = siteAlternates(page);
   const hints = Object.fromEntries(
     SITE_LANGS.map((other, i) => [other, { href: links[other], ...all[i]!.site.lang }]),
@@ -279,6 +284,25 @@ export async function SiteShell({
       </header>
 
       <main>{children}</main>
+
+      {/* Licenze gratuite: finestra all'apertura, mai sulla pagina del modulo e mai senza numeri veri. */}
+      {page !== "licence" && licences ? (
+        <LicencePopup
+          counter={licences}
+          href={href("licence")}
+          lang={lang}
+          labels={{
+            eyebrow: t("site.licence.eyebrow"),
+            title: t("site.licence.title", { total: new Intl.NumberFormat(lang).format(licences.total) }),
+            text: t("site.licence.text", { total: new Intl.NumberFormat(lang).format(licences.total) }),
+            left: t("site.licence.left", { left: "{left}", total: "{total}" }),
+            given: t("site.licence.given", { given: "{given}" }),
+            cta: t("site.licence.cta"),
+            close: t("site.licence.close"),
+            later: t("site.licence.later"),
+          }}
+        />
+      ) : null}
 
       <footer className="site-footer site-band">
         <div className="site-wrap site-footer-grid">

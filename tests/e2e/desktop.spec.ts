@@ -4,6 +4,10 @@ import { expect, test } from "@playwright/test";
 
 import { login, newInviteCode, noHorizontalScroll } from "./editor-helpers";
 
+import { skipLicencePopup } from "./site-helpers";
+
+test.beforeEach(async ({ page }) => skipLicencePopup(page));
+
 // Editor largo e schermata da PC (docs/PIANO-WEB.md), su uno schermo da 1280 px.
 
 test.describe("editor largo: anteprima dal vivo", () => {

@@ -1,6 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+import { skipLicencePopup } from "./site-helpers";
+
+test.beforeEach(async ({ page }) => skipLicencePopup(page));
+
 // Home del sito (fase 2, docs/PIANO-SITO.md): promessa, campo del nome con la
 // disponibilità, telefono interattivo con esempi inventati, 4 piani con i prezzi
 // della tabella plans (decisione di Eros del 2026-12-24).

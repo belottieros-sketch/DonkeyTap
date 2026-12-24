@@ -23,6 +23,13 @@ export function pageText(messages: Messages, page: SitePage): PageText {
       return pick(site.contactPage);
     case "legal":
       return { ...site.legalPage, title: site.footer.notice };
+    case "licence":
+      return {
+        metaTitle: site.licence.metaTitle,
+        metaDescription: site.licence.metaDescription,
+        title: site.licence.pageTitle,
+        titleEnd: site.licence.pageTitleEnd,
+      };
   }
 }
 

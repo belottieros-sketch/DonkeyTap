@@ -694,7 +694,8 @@
         "gifts": "Geschenkentwürfe",
         "reports": "Meldungen",
         "log": "Protokoll",
-        "settings": "Einstellungen"
+        "settings": "Einstellungen",
+        "licences": "Lizenzen"
       },
       "security": {
         "title": "Zwei-Faktor",
@@ -782,6 +783,23 @@
         "invalidPages": "Geben Sie eine Zahl von 1 bis 1000 ein oder lassen Sie das Feld leer.",
         "invalidCurrency": "Geben Sie einen Währungscode mit 3 Buchstaben ein, zum Beispiel CHF.",
         "invalidPrice": "Schreiben Sie Preise wie 10 oder 12,50."
+      },
+      "licences": {
+        "title": "Lizenzanfragen",
+        "intro": "Anfragen von der Website. Bei Freigabe entsteht ein Gründer-Einladungscode, 60 Tage gültig: kopieren und dem Kunden senden.",
+        "empty": "Keine Anfragen.",
+        "new": "Neu",
+        "approved": "Freigegeben",
+        "rejected": "Abgelehnt",
+        "pages": "Erlaubte Seiten",
+        "approve": "Freigeben und Code erstellen",
+        "reject": "Ablehnen",
+        "code": "Einladungscode: {code}",
+        "total": "Kostenlose Lizenzen insgesamt",
+        "totalHint": "Die Zahl, die Besucher auf der Website sehen. Der Zähler zählt die Gründerseiten.",
+        "invalidTotal": "Geben Sie eine Zahl von 0 bis 1.000.000 ein.",
+        "approvedOk": "Freigegeben: Code kopieren und dem Kunden senden.",
+        "rejectedOk": "Anfrage abgelehnt."
       }
     },
     "kind": {
@@ -1528,6 +1546,61 @@
       }
     },
     "marquee": "Speisekarte · WLAN · Buchungen · Bewertungen · Öffnungszeiten · WhatsApp · Hausanleitung · Karten · Dauerhafter QR-Code",
-    "heroEyebrow": "Das Handy Ihres Geschäfts"
+    "heroEyebrow": "Das Handy Ihres Geschäfts",
+    "licence": {
+      "eyebrow": "Startangebot",
+      "title": "Die ersten {total} Lizenzen sind kostenlos.",
+      "text": "Jetzt zugreifen: Für die ersten {total} Kunden bleibt das Basispaket für immer kostenlos, mit einem QR-Code, der sich nie ändert.",
+      "left": "Noch {left} von {total}",
+      "given": "{given} bereits vergeben",
+      "cta": "JETZT kostenlose Lizenz anfordern",
+      "close": "Schließen",
+      "later": "Später",
+      "metaTitle": "Kostenlose DonkeyTap-Lizenz für Ihr Unternehmen",
+      "metaDescription": "Fordern Sie Ihre kostenlose DonkeyTap-Lizenz für Ihr Restaurant, Ihre Ferienwohnung oder Ihr Unternehmen an: Basispaket für immer kostenlos für die ersten Kunden.",
+      "pageTitle": "Fordern Sie Ihre",
+      "pageTitleEnd": "kostenlose Lizenz an.",
+      "lead": "Geben Sie die Daten Ihres Unternehmens ein: Wir prüfen sie und senden Ihnen den Code, um Ihre Seite als Gründungskunde zu erstellen.",
+      "formTitle": "Unternehmensdaten",
+      "optional": "optional",
+      "fields": {
+        "company": "Firmenname",
+        "address": "Adresse",
+        "country": "Land",
+        "vat": "USt-IdNr.",
+        "business": "Art des Unternehmens",
+        "pages": "Wie viele Seiten Sie brauchen",
+        "contact": "Vor- und Nachname der Ansprechperson",
+        "email": "E-Mail",
+        "phone": "Telefon",
+        "message": "Nachricht"
+      },
+      "types": {
+        "restaurant": "Restaurant oder Bar",
+        "rental": "Ferienwohnung",
+        "town_hall": "Gemeinde oder Behörde",
+        "company": "Unternehmen oder Geschäft",
+        "other": "Sonstiges"
+      },
+      "pagesHint": "Eine Seite pro Standort oder Unterkunft.",
+      "privacy": "Ich habe die {link} gelesen und bin einverstanden, dass Sie diese Daten für Ihre Antwort verwenden.",
+      "privacyLink": "Datenschutzerklärung",
+      "submit": "Anfrage senden",
+      "sending": "Wird gesendet…",
+      "doneTitle": "Anfrage gesendet.",
+      "doneText": "Danke! Wir prüfen Ihre Daten und senden Ihnen den Code für Ihre Seite an die angegebene E-Mail.",
+      "errRequired": "Bitte füllen Sie dieses Feld aus.",
+      "errInvalid": "Bitte prüfen Sie dieses Feld.",
+      "errPrivacy": "Für die Anfrage brauchen wir Ihre Einwilligung.",
+      "errRobot": "Bitte bestätigen Sie, dass Sie kein Roboter sind, und versuchen Sie es erneut.",
+      "errWait": "Sie haben heute schon mehrere Anfragen gesendet: Bitte versuchen Sie es morgen wieder.",
+      "errGeneric": "Etwas hat nicht funktioniert: Bitte versuchen Sie es gleich noch einmal.",
+      "sideTitle": "Wie es weitergeht",
+      "steps": {
+        "one": "Wir prüfen die Daten Ihres Unternehmens.",
+        "two": "Wir senden Ihnen per E-Mail einen Einladungscode als Gründungskunde.",
+        "three": "Sie erstellen Ihre Seite in wenigen Minuten vom Handy aus."
+      }
+    }
   }
 }

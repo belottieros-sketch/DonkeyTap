@@ -7,6 +7,10 @@ import { pageText } from "../../src/lib/site/page-text";
 import { BASE_LANG, SITE_LANGS, SITE_PAGES, sitePath } from "../../src/lib/site/routes";
 import type { Messages } from "../../src/lib/i18n/translator";
 
+import { skipLicencePopup } from "./site-helpers";
+
+test.beforeEach(async ({ page }) => skipLicencePopup(page));
+
 // Sito pubblico (fasi 3–4, docs/PIANO-SITO.md): 8 pagine in 5 lingue, menu,
 // lingua suggerita (mai forzata), hreflang, sitemap, generatore di QR.
 const messages = Object.fromEntries(

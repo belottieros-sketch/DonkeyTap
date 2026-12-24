@@ -8,6 +8,7 @@ const ITEMS = [
   ["/app/admin/partner", "partners"],
   ["/app/admin/bozze", "gifts"],
   ["/app/admin/segnalazioni", "reports"],
+  ["/app/admin/licenze", "licences"],
   ["/app/admin/registro", "log"],
   ["/app/admin/impostazioni", "settings"],
 ] as const;

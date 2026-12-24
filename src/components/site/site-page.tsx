@@ -4,6 +4,7 @@ import { ContactPage } from "@/components/site/pages/contact";
 import { FaqPage } from "@/components/site/pages/faq";
 import { HomePage } from "@/components/site/pages/home";
 import { LegalPage } from "@/components/site/pages/legal";
+import { LicencePage } from "@/components/site/pages/licence";
 import { PricesPage } from "@/components/site/pages/prices";
 import { QrPage } from "@/components/site/pages/qr";
 import { SectorPage } from "@/components/site/sector-page";
@@ -40,6 +41,8 @@ export function sitePage(lang: SiteLang, page: SitePage) {
         return <ContactPage lang={lang} />;
       case "legal":
         return <LegalPage lang={lang} />;
+      case "licence":
+        return <LicencePage lang={lang} />;
     }
   }
   return { default: Page, generateMetadata };

@@ -694,7 +694,8 @@
         "gifts": "Gift drafts",
         "reports": "Reports",
         "log": "Log",
-        "settings": "Settings"
+        "settings": "Settings",
+        "licences": "Licences"
       },
       "security": {
         "title": "Two-factor",
@@ -782,6 +783,23 @@
         "invalidPages": "Enter a number from 1 to 1000, or leave it empty.",
         "invalidCurrency": "Enter a 3-letter currency code, for example CHF.",
         "invalidPrice": "Write prices like 10 or 12.50."
+      },
+      "licences": {
+        "title": "Licence requests",
+        "intro": "Requests from the website. Approving creates a founder invite code valid for 60 days: copy it and send it to the customer.",
+        "empty": "No requests.",
+        "new": "New",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "pages": "Pages allowed",
+        "approve": "Approve and create code",
+        "reject": "Reject",
+        "code": "Invite code: {code}",
+        "total": "Total free licences",
+        "totalHint": "The number visitors see on the website. The counter counts founder pages.",
+        "invalidTotal": "Enter a number from 0 to 1,000,000.",
+        "approvedOk": "Approved: copy the code and send it to the customer.",
+        "rejectedOk": "Request rejected."
       }
     },
     "kind": {
@@ -1528,6 +1546,61 @@
       }
     },
     "marquee": "Menu · Wi-Fi · Bookings · Reviews · Opening hours · WhatsApp · House guide · Maps · Permanent QR",
-    "heroEyebrow": "Your business's phone"
+    "heroEyebrow": "Your business's phone",
+    "licence": {
+      "eyebrow": "Launch offer",
+      "title": "The first {total} licences are free.",
+      "text": "Grab yours: for our first {total} customers the basic plan stays free forever, with a QR code that never changes.",
+      "left": "{left} of {total} left",
+      "given": "{given} already given away",
+      "cta": "REQUEST your free licence",
+      "close": "Close",
+      "later": "Maybe later",
+      "metaTitle": "Free DonkeyTap licence for your business",
+      "metaDescription": "Request your free DonkeyTap licence for your restaurant, holiday rental or business: the basic plan is free forever for our first customers.",
+      "pageTitle": "Request your",
+      "pageTitleEnd": "free licence.",
+      "lead": "Fill in your business details: we check them and send you the code to create your page as a founder.",
+      "formTitle": "Business details",
+      "optional": "optional",
+      "fields": {
+        "company": "Company name",
+        "address": "Address",
+        "country": "Country",
+        "vat": "VAT number",
+        "business": "Type of business",
+        "pages": "How many pages you need",
+        "contact": "Contact person's full name",
+        "email": "Email",
+        "phone": "Phone",
+        "message": "Message"
+      },
+      "types": {
+        "restaurant": "Restaurant or bar",
+        "rental": "Holiday rental",
+        "town_hall": "Town hall or public body",
+        "company": "Company or shop",
+        "other": "Other"
+      },
+      "pagesHint": "One page for each venue or property.",
+      "privacy": "I have read the {link} and agree that you use this data to reply to me.",
+      "privacyLink": "privacy policy",
+      "submit": "Send request",
+      "sending": "Sending…",
+      "doneTitle": "Request sent.",
+      "doneText": "Thank you! We'll check your details and email you the code to create your page.",
+      "errRequired": "Please fill in this field.",
+      "errInvalid": "Please check this field.",
+      "errPrivacy": "We need your consent to send the request.",
+      "errRobot": "Please confirm you're not a robot and try again.",
+      "errWait": "You've already sent several requests today: please try again tomorrow.",
+      "errGeneric": "Something went wrong: please try again shortly.",
+      "sideTitle": "What happens next",
+      "steps": {
+        "one": "We check your business details.",
+        "two": "We email you a founder invite code.",
+        "three": "You create your page from your phone in a few minutes."
+      }
+    }
   }
 }

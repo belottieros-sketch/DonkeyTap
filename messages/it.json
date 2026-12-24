@@ -694,7 +694,8 @@
         "gifts": "Bozze regalo",
         "reports": "Segnalazioni",
         "log": "Registro",
-        "settings": "Impostazioni"
+        "settings": "Impostazioni",
+        "licences": "Licenze"
       },
       "security": {
         "title": "Doppio fattore",
@@ -782,6 +783,23 @@
         "invalidPages": "Scrivi un numero da 1 a 1000, oppure lascia vuoto.",
         "invalidCurrency": "Scrivi un codice di valuta di 3 lettere, per esempio CHF.",
         "invalidPrice": "Scrivi i prezzi come 10 o 12,50."
+      },
+      "licences": {
+        "title": "Richieste di licenza",
+        "intro": "Richieste arrivate dal sito. Approvando, si crea un codice d'invito «fondatore» valido 60 giorni: copialo e mandalo al cliente.",
+        "empty": "Nessuna richiesta.",
+        "new": "Nuova",
+        "approved": "Approvata",
+        "rejected": "Rifiutata",
+        "pages": "Pagine consentite",
+        "approve": "Approva e crea il codice",
+        "reject": "Rifiuta",
+        "code": "Codice d'invito: {code}",
+        "total": "Licenze gratuite in totale",
+        "totalHint": "Il numero che vede chi visita il sito. Il contatore conta le pagine «fondatore».",
+        "invalidTotal": "Scrivi un numero da 0 a 1.000.000.",
+        "approvedOk": "Approvata: copia il codice e mandalo al cliente.",
+        "rejectedOk": "Richiesta rifiutata."
       }
     },
     "kind": {
@@ -1528,6 +1546,61 @@
       }
     },
     "marquee": "Menù · Wi-Fi · Prenotazioni · Recensioni · Orari · WhatsApp · Guida della casa · Mappe · QR permanente",
-    "heroEyebrow": "Il telefono della tua attività"
+    "heroEyebrow": "Il telefono della tua attività",
+    "licence": {
+      "eyebrow": "Offerta di lancio",
+      "title": "Le prime {total} licenze sono gratuite.",
+      "text": "Approfittane: per i primi {total} clienti il livello base resta gratis per sempre, con il QR che non cambia mai.",
+      "left": "Ne restano {left} su {total}",
+      "given": "{given} già regalate",
+      "cta": "RICHIEDI la tua licenza gratuita",
+      "close": "Chiudi",
+      "later": "Più tardi",
+      "metaTitle": "Licenza gratuita DonkeyTap per la tua attività",
+      "metaDescription": "Richiedi la tua licenza gratuita DonkeyTap per il tuo locale, la tua casa vacanza o la tua azienda: livello base gratis per sempre per i primi clienti.",
+      "pageTitle": "Richiedi la tua",
+      "pageTitleEnd": "licenza gratuita.",
+      "lead": "Compila i dati della tua attività: li controlliamo e ti mandiamo il codice per creare la tua pagina da fondatore.",
+      "formTitle": "Dati dell'attività",
+      "optional": "facoltativo",
+      "fields": {
+        "company": "Ragione sociale",
+        "address": "Indirizzo",
+        "country": "Paese",
+        "vat": "Partita IVA / NIF",
+        "business": "Tipo di attività",
+        "pages": "Quante pagine ti servono",
+        "contact": "Nome e cognome del referente",
+        "email": "Email",
+        "phone": "Telefono",
+        "message": "Messaggio"
+      },
+      "types": {
+        "restaurant": "Ristorante o bar",
+        "rental": "Casa vacanza",
+        "town_hall": "Comune o ente",
+        "company": "Azienda o negozio",
+        "other": "Altro"
+      },
+      "pagesHint": "Una pagina per ogni sede o casa.",
+      "privacy": "Ho letto l'{link} e accetto che usiate questi dati per rispondermi.",
+      "privacyLink": "informativa sulla privacy",
+      "submit": "Invia la richiesta",
+      "sending": "Invio in corso…",
+      "doneTitle": "Richiesta inviata.",
+      "doneText": "Grazie! Controlliamo i dati e ti scriviamo all'email indicata con il codice per creare la tua pagina.",
+      "errRequired": "Compila questo campo.",
+      "errInvalid": "Controlla questo campo.",
+      "errPrivacy": "Per inviare la richiesta serve il consenso.",
+      "errRobot": "Conferma di non essere un robot e riprova.",
+      "errWait": "Hai già inviato diverse richieste oggi: riprova domani.",
+      "errGeneric": "Qualcosa non ha funzionato: riprova tra poco.",
+      "sideTitle": "Cosa succede dopo",
+      "steps": {
+        "one": "Controlliamo i dati della tua attività.",
+        "two": "Ti mandiamo per email il codice d'invito da fondatore.",
+        "three": "Crei la tua pagina dal telefono in pochi minuti."
+      }
+    }
   }
 }

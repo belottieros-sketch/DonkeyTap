@@ -108,7 +108,7 @@ const isStatic = (path) =>
 
 // Schermate su donkeytap.com/{nome} (fase A): i primi pezzi che sono pagine del sito
 // restano fuori (stesso elenco di SITE_SEGMENTS in src/lib/paths.ts).
-const SITE = new Set(["accedi", "account", "api", "app", "auth", "contratto", "cookie", "crea", "entra", "offline", "p", "privacy", "q", "riscatta", "rubrica", "prezzi", "ristoranti", "case-vacanza", "generatore-qr", "domande", "contatti", "aviso-legal", "es", "it", "de", "ru", "prices", "restaurants", "holiday-rentals", "qr-code-generator", "faq", "contact", "legal-notice"]);
+const SITE = new Set(["accedi", "account", "api", "app", "auth", "contratto", "cookie", "crea", "entra", "offline", "p", "privacy", "q", "riscatta", "rubrica", "prezzi", "ristoranti", "case-vacanza", "generatore-qr", "domande", "contatti", "aviso-legal", "es", "it", "de", "ru", "prices", "restaurants", "holiday-rentals", "qr-code-generator", "faq", "contact", "legal-notice", "free-licence"]);
 const isScreen = (path) => /^\/[a-z0-9-]{3,40}$/.test(path) && !SITE.has(path.slice(1));
 const isPage = (path) => {
   if (path === "/rubrica") return true;

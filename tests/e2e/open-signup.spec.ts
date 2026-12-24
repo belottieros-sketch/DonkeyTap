@@ -5,6 +5,10 @@ import { expect, test } from "@playwright/test";
 import { totp } from "../totp";
 import { admin, login, noHorizontalScroll, otpFor } from "./editor-helpers";
 
+import { skipLicencePopup } from "./site-helpers";
+
+test.beforeEach(async ({ page }) => skipLicencePopup(page));
+
 // Registrazione libera (docs/PIANO-REGISTRAZIONE.md): dalla home al nome,
 // email con Turnstile (chiavi di prova di Cloudflare), codice, contratto e
 // editor con la pagina già creata; una sola pagina.
