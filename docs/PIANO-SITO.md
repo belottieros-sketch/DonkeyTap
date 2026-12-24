@@ -98,3 +98,8 @@ Sostituisce l'impaginazione alla Tapni. Da donkeylab.es: titoli in **Comfortaa**
 
 - Parti comuni in `src/components/site/shell.tsx` (menu, piè di pagina, titolo, sezioni, schede, passi, domande, fascia) e `widgets.tsx` (campo del nome, telefono, piani).
 - Next tiene la pagina precedente nascosta dopo una navigazione: nei test contano solo gli elementi `:visible`.
+
+### Aloni a specchio e testi centrati (decisione di Eros del 2026-12-24)
+
+- Ogni sezione di `main` ha un alone in alto e uno in basso su lati opposti; l'alone in basso è centrato sul bordo e continua in quello in alto della sezione dopo, così la riga tra due sezioni non si vede. Le sezioni si alternano (destra/sinistra), l'ultima non ha l'alone in basso. Regole in `src/app/site.css`, intensità in `--site-glow`.
+- Sezioni e schede senza immagini hanno i testi centrati; restano a sinistra solo le domande e la tabella dei prezzi.

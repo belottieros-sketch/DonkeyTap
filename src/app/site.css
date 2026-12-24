@@ -15,7 +15,7 @@
   --site-muted: #555b5b;
   --site-line: #e3ebea;
   --site-soft: #f5f8f8;
-  --site-glow: rgb(31 161 152 / 0.16);
+  --site-glow: rgb(31 161 152 / 0.3);
   color-scheme: light;
   min-height: 100dvh;
   overflow-x: clip;
@@ -41,16 +41,58 @@
 }
 
 /* Bande alterne con l'alone verde da un lato, come su donkeylab.es. */
-.site-band-soft {
-  background:
-    radial-gradient(60rem 40rem at 0% 30%, var(--site-glow), transparent 60%),
-    #fff;
+/*
+ * Aloni a specchio (decisione di Eros del 2026-12-24): ogni sezione ha un
+ * alone in alto e uno in basso, su lati opposti. L'alone in basso è centrato
+ * proprio sul bordo e ha la stessa misura di quello in alto della sezione
+ * dopo: le due metà si uniscono e la riga tra le sezioni non si vede mai.
+ * Le sezioni si alternano (A: alto a destra, basso a sinistra; B: il
+ * contrario), così gli aloni scendono a zig-zag e danno movimento.
+ */
+.site main > * {
+  --glow-a: radial-gradient(48rem 30rem at 100% 0%, var(--site-glow), transparent 70%);
+  --glow-b: radial-gradient(48rem 30rem at 0% 100%, var(--site-glow), transparent 70%);
+  background: var(--glow-a), var(--glow-b), #fff;
 }
 
-.site-band-soft.site-band-right {
-  background:
-    radial-gradient(60rem 40rem at 100% 45%, var(--site-glow), transparent 60%),
-    #fff;
+.site main > *:nth-child(even) {
+  --glow-a: radial-gradient(48rem 30rem at 0% 0%, var(--site-glow), transparent 70%);
+  --glow-b: radial-gradient(48rem 30rem at 100% 100%, var(--site-glow), transparent 70%);
+}
+
+/* L'ultima sezione si chiude sul piè di pagina: niente mezzo alone in basso. */
+.site main > *:last-child {
+  background: var(--glow-a), #fff;
+}
+
+/* Contenuti senza immagini sempre centrati (decisione di Eros del 2026-12-24). */
+.site-band:not(:has(.site-hero-grid)) .site-wrap,
+.site-card {
+  text-align: center;
+}
+
+.site-band:not(:has(.site-hero-grid)) .site-eyebrow {
+  justify-content: center;
+}
+
+.site-band:not(:has(.site-hero-grid)) .site-lead,
+.site-band:not(:has(.site-hero-grid)) .site-name,
+.site-band:not(:has(.site-hero-grid)) .site-h2,
+.site-card-icon,
+.site-plans,
+.site-table-wrap,
+.site-qr-form,
+.site-qr-out {
+  margin-inline: auto;
+}
+
+.site-band:not(:has(.site-hero-grid)) .site-qr-out {
+  align-items: center;
+}
+
+.site-faq,
+.site-table {
+  text-align: left;
 }
 
 .site-wrap {
@@ -63,9 +105,7 @@
   max-width: 46rem;
 }
 
-.site-narrow-left {
-  margin-inline: 0;
-}
+
 
 /* Menu in alto: logo, pillola con le pagine al centro, azioni a destra. */
 .site-header {
@@ -388,10 +428,6 @@
 /* Apertura con gli aloni verdi negli angoli. */
 .site-hero {
   padding-top: clamp(2rem, 6vw, 5rem);
-  background:
-    radial-gradient(70rem 45rem at 92% 0%, rgb(31 161 152 / 0.2), transparent 62%),
-    radial-gradient(45rem 32rem at 0% 100%, rgb(31 196 188 / 0.08), transparent 70%),
-    #fff;
 }
 
 .site-hero-grid {
@@ -816,6 +852,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  align-items: center;
   gap: 0.5rem;
   margin: 0.75rem 0 1.25rem;
 }
@@ -885,6 +922,7 @@
 /* Invito finale: pannello verde con l'alone (come la fascia verde di donkeylab.es). */
 .site-final .site-wrap {
   max-width: 76rem;
+  text-align: center;
   padding: clamp(2rem, 6vw, 4.5rem);
   border-radius: 2.25rem;
   background:
