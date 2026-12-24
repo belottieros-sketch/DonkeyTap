@@ -6,14 +6,16 @@ import { parsePlans, type Plan } from "./plans";
 
 /**
  * Piani visibili con i prezzi, in cache per qualche ora: l'admin li aggiorna
- * subito con updateTag("plans"). Se il database non risponde la pagina si
- * disegna comunque, senza cifre (mai prezzi scritti nel codice).
+ * subito con updateTag("plans"). Se il database non risponde (o la migrazione
+ * non è ancora arrivata) la risposta vuota resta in cache solo pochi secondi:
+ * la pagina si disegna senza cifre e riprova subito (mai prezzi nel codice).
  */
 export async function getPublicPlans(): Promise<Plan[]> {
   "use cache";
-  cacheLife("hours");
   cacheTag("plans");
   const { data, error } = await createPublicClient().rpc("get_public_plans");
-  if (error) return [];
-  return parsePlans(data);
+  const plans = error ? [] : parsePlans(data);
+  if (plans.length === 0) cacheLife("seconds");
+  else cacheLife("hours");
+  return plans;
 }
