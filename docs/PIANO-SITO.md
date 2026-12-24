@@ -1,4 +1,4 @@
-# Sito pubblico di donkeytap.com — piano (proposta, da approvare)
+# Sito pubblico di donkeytap.com — piano (approvato da Eros il 2026-12-24)
 
 Dal brief `docs/BRIEF-SITO.md`, fase 1 (analisi, domande, piano). Nessun codice prima dell'ok di Eros.
 
@@ -39,3 +39,23 @@ Dal brief `docs/BRIEF-SITO.md`, fase 1 (analisi, domande, piano). Nessun codice 
 - Modulo contatti (fase 5): invio con Resend dal sito (serve una chiave nuova, solo su Vercel) oppure solo `info@`.
 - Statistiche del sito (fase 5): quale strumento, solo dopo il consenso.
 - Vercel Pro prima del lancio commerciale (il piano gratuito è per uso non commerciale); Supabase Pro prima di stampare QR per i clienti.
+
+## Fase A — indirizzi corti: schema proposto (da approvare prima della migrazione)
+
+Oggi il titolare può cambiare l'indirizzo in «Nome, descrizione e logo»: il vecchio smette di funzionare e potrebbe prenderlo un altro.
+
+| Cosa | Proposta |
+| --- | --- |
+| Tabella `profile_slug_history` | `slug` (chiave, mai riusabile), `profile_id` (null se la pagina è stata eliminata), `retired_at`. RLS attiva, nessun client la legge né la scrive |
+| Trigger | quando un profilo cambia `slug`, il vecchio entra nello storico; quando un profilo viene eliminato, i suoi indirizzi (attuale e vecchi) restano nello storico con `profile_id` null |
+| `slug_available` / `slug_check` | un indirizzo nello storico risulta preso, per sempre |
+| `public.resolve_old_slug(slug)` | per i visitatori: l'indirizzo attuale della stessa pagina, solo se è pubblicata; altrimenti null |
+| Indirizzi riservati | si aggiungono `es`, `en`, `it`, `de`, `ru` e le pagine del sito previste (`prezzi`, `ristoranti`, `case-vacanza`, `comuni`, `generatore-qr`, `domande`, `faq`, `contatti`, `blog`, `chi-siamo`, `segnalatori`, `agenti`) |
+
+Nel sito:
+
+- `donkeytap.com/{nome}` (con `/i/{icona}`, `/contatto`, `/segnala`) mostra la schermata; le pagine del sito hanno sempre la precedenza.
+- `/p/{nome}` porta a `/{nome}` con un reindirizzamento permanente: i link già condivisi funzionano.
+- `/q/{codice}` apre direttamente `/{nome}`: i QR già stampati non cambiano.
+- Un vecchio indirizzo porta a quello nuovo; uno di una pagina eliminata risponde «pagina non trovata».
+- Link interni, condivisione, file contatto, QR del computer, rubrica e pagine senza rete usano `/{nome}`.
