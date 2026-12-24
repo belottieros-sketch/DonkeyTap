@@ -13,10 +13,14 @@ Dal brief `docs/BRIEF-SITO.md`, fase 1 (analisi, domande, piano). Nessun codice 
 | --- | --- |
 | Prezzi | «Base gratis per sempre per i primi 1.000 clienti» + cosa conterrà il Pro, **senza cifre** finché non si decidono |
 | Indirizzi | Passare a `donkeytap.com/nome` **prima della home**; `/p/nome` e i QR già stampati continuano a funzionare |
-| Stile | Come www.donkeylab.es ma **in chiaro** (bianco al posto del nero), accento **verde del logo `#1FA198`** |
+| Stile | **Impaginazione come Tapni**, **funzioni come Linktree**, **identità Donkey Lab**: in chiaro, accento verde del logo `#1FA198` |
 | Contatti | `info@donkeytap.com` (casella da creare su Aruba) e segnaposto evidente per i dati della società |
 
-Dallo stile di donkeylab.es prendiamo i principi, non i testi né le immagini: etichette numerate (01, 02…), titoli grandi con una seconda riga in corsivo, passi numerati, domande frequenti a fisarmonica, barra in alto con un solo pulsante principale e il selettore della lingua.
+### Come si traduce (principi, mai testi, immagini o layout copiati)
+
+- **Da Tapni, l'impaginazione:** sfondo chiaro con sfumature morbide, schede arrotondate, un solo colore forte (il verde `#1FA198`), titoli grandi e brevi, molto spazio, barra in alto arrotondata con un solo pulsante principale, prova dal vivo del prodotto nella home.
+- **Da Linktree, l'uso:** si parte subito scrivendo il nome della propria pagina, «Crea gratis» senza passaggi inutili, funzioni spiegate per cosa fanno (link, temi, QR, statistiche, contatti), piani facili da confrontare.
+- **Sempre un prodotto Donkey Lab:** logo «Donkey Lab» sopra e «Digital Tap» sotto in alto a sinistra, «un prodotto Donkey Lab» con il collegamento a donkeylab.es nel piè di pagina e nella pagina Contatti, stesso verde e stesso tono di www.donkeylab.es.
 
 ## Fasi (ognuna in anteprima, poi l'ok di Eros, poi main)
 
