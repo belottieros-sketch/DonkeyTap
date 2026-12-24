@@ -1560,17 +1560,10 @@ main .site-legal .site-wrap {
 }
 
 .site-licence-logo {
-  width: min(15rem, 70%);
+  width: 100%;
+  max-width: 24rem;
   height: auto;
-}
-
-.site-licence-wordmark {
-  margin-top: -0.25rem;
-  color: var(--site-accent-ink);
-  font-size: clamp(2rem, 9vw, 2.75rem);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 1;
+  margin-block: 1.25rem 0.5rem;
 }
 
 .site-licence-title {

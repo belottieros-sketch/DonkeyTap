@@ -87,10 +87,7 @@ export function LicencePopup({
           <span aria-hidden="true">✕</span>
         </button>
         {/* eslint-disable-next-line @next/next/no-img-element -- logo vettoriale DonkeyTap */}
-        <img src="/brand/donkeytap.svg" alt="" className="site-licence-logo" width={168} height={42} />
-        <p className="site-licence-wordmark" aria-hidden="true">
-          DIGITAL TAP
-        </p>
+        <img src="/brand/donkeytap.svg" alt="DONKEY LAB · Digital Tap" className="site-licence-logo" width={168} height={42} />
         <p className="site-eyebrow">{labels.eyebrow}</p>
         <h2 id="licence-popup-title" className="site-licence-title">
           {labels.title}
