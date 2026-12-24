@@ -25,7 +25,7 @@ export default function Page() {
 async function Settings() {
   const { supabase } = await requireAdmin("/app/admin/impostazioni");
   const [{ t }, { data }] = await Promise.all([editorTranslator(), supabase.rpc("admin_get_settings")]);
-  const values = (data ?? {}) as Record<string, boolean | number>;
+  const values = (data ?? {}) as Record<string, boolean | number | string>;
   const number = (key: string, label: string, hint: string) => (
     <label className="ed-field">
       {label}
@@ -59,6 +59,18 @@ async function Settings() {
           {number("open_profile_limit", t("editor.adm.settings.pages"), t("editor.adm.settings.pagesHint"))}
           {number("open_signups_per_network_day", t("editor.adm.settings.network"), t("editor.adm.settings.networkHint"))}
           {number("open_signups_per_hour", t("editor.adm.settings.hour"), t("editor.adm.settings.hourHint"))}
+          <label className="ed-field">
+            {t("editor.adm.settings.contact")}
+            <input
+              type="email"
+              name="contact_email"
+              maxLength={190}
+              className="ed-input"
+              defaultValue={typeof values.contact_email === "string" ? values.contact_email : ""}
+              data-testid="setting-contact_email"
+            />
+            <span className="ed-hint">{t("editor.adm.settings.contactHint")}</span>
+          </label>
         </ActionForm>
       </div>
     </div>

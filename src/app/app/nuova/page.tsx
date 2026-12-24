@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
@@ -18,6 +19,8 @@ const TEMPLATE_ICON: Record<string, string> = {
   business: "briefcase",
 };
 
+type Room = { can_add: boolean; contact_email: string | null };
+
 export default function Page() {
   return (
     <Suspense fallback={<LoadingBlock />}>
@@ -30,6 +33,36 @@ async function NewPage() {
   const { supabase, user } = await requireUser("/app/nuova");
   const [memberships, { t, locale }] = await Promise.all([getMemberships(supabase, user.id), editorTranslator()]);
   if (memberships.length === 0) redirect("/app/benvenuto");
+  // Limite di pagine: le organizzazioni piene non si offrono (decisione del 2026-12-24).
+  const rooms = await Promise.all(
+    memberships.map(async (m) => (await supabase.rpc("profile_room", { p_org: m.organizationId })).data as Room | null),
+  );
+  const open = memberships.filter((_, i) => rooms[i]?.can_add !== false);
+  if (open.length === 0) {
+    const email = rooms.find((r) => r?.contact_email)?.contact_email;
+    return (
+      <div className="ed-page">
+        <h1 className="text-2xl font-bold">{t("editor.newPage")}</h1>
+        <div className="ed-card" data-testid="page-limit">
+          <h2 className="text-lg font-semibold">{t("editor.newPageForm.limitTitle")}</h2>
+          <p className="text-muted">{t("editor.newPageForm.limitText")}</p>
+          {email ? (
+            <a
+              className="ed-button"
+              data-testid="page-limit-contact"
+              href={`mailto:${email}?subject=${encodeURIComponent(t("editor.newPageForm.limitSubject"))}`}
+            >
+              {t("editor.newPageForm.limitContact")}
+            </a>
+          ) : null}
+          {email ? <p className="ed-hint">{email}</p> : null}
+          <Link className="ed-link" href="/app">
+            {t("editor.newPageForm.limitBack")}
+          </Link>
+        </div>
+      </div>
+    );
+  }
   const { data: templates } = await supabase.from("templates").select("key, names").eq("active", true).order("position");
 
   return (
@@ -37,11 +70,11 @@ async function NewPage() {
       <h1 className="text-2xl font-bold">{t("editor.newPage")}</h1>
       <div className="ed-card">
         <ActionForm action={createProfile} submitLabel={t("editor.newPageForm.create")} pendingLabel={t("editor.saving")} testId="new-page-form">
-          {memberships.length > 1 ? (
+          {open.length > 1 ? (
             <label className="ed-field">
               {t("editor.organization")}
               <select className="ed-input" name="organization">
-                {memberships.map((m) => (
+                {open.map((m) => (
                   <option key={m.organizationId} value={m.organizationId}>
                     {m.organization.name}
                   </option>
@@ -49,7 +82,7 @@ async function NewPage() {
               </select>
             </label>
           ) : (
-            <input type="hidden" name="organization" value={memberships[0].organizationId} />
+            <input type="hidden" name="organization" value={open[0].organizationId} />
           )}
           <fieldset className="flex flex-col gap-2">
             <legend className="mb-2 font-semibold">{t("editor.newPageForm.template")}</legend>

@@ -195,7 +195,12 @@
       "language": "Lingua dei testi",
       "create": "Crea la pagina",
       "errorName": "Scrivi il nome della pagina (massimo 80 caratteri).",
-      "limit": "Hai raggiunto il numero di pagine del tuo piano. Scrivici per aggiungerne altre."
+      "limit": "Hai raggiunto il numero di pagine del tuo piano. Scrivici per aggiungerne altre.",
+      "limitTitle": "Hai già la tua pagina",
+      "limitText": "Per gestire più pagine serve il piano Pro, in arrivo. Intanto scrivici e le attiviamo noi.",
+      "limitContact": "Scrivici",
+      "limitSubject": "Vorrei gestire più pagine DonkeyTap",
+      "limitBack": "Torna alle mie pagine"
     },
     "hub": {
       "preview": "Anteprima",
@@ -755,7 +760,10 @@
         "networkHint": "Contate con un codice che cambia ogni giorno, senza salvare l'indirizzo.",
         "hour": "Registrazioni all'ora in tutto",
         "hourHint": "Freno generale contro le ondate di spam.",
-        "invalid": "Scrivi un numero intero da 0 a 1000."
+        "invalid": "Scrivi un numero intero da 0 a 1000.",
+        "contact": "Email di contatto",
+        "contactHint": "La vede chi ha raggiunto il numero di pagine e vuole aggiungerne altre. Vuota: nessun pulsante.",
+        "invalidEmail": "Scrivi un indirizzo email valido, oppure lascia vuoto."
       }
     }
   },

@@ -77,6 +77,17 @@ describe("RLS registrazione libera", () => {
     expect(second.error?.code).toBe("DT003");
   });
 
+  it("profile_room: posto finito per il membro, niente per gli estranei, email dall'admin", async () => {
+    const { data: org } = await open.client.from("organizations").select("id").eq("signup_source", "open").single();
+    const mine = await open.client.rpc("profile_room", { p_org: org!.id });
+    expect(mine.data).toMatchObject({ can_add: false, used: 1, limit: 1, contact_email: null });
+    expect((await other.client.rpc("profile_room", { p_org: org!.id })).data).toBeNull();
+    expect((await other.client.rpc("admin_set_setting", { p_key: "contact_email", p_value: "a@b.es" })).error).not.toBeNull();
+    await setting("contact_email", "ciao@esempio.es");
+    expect((await open.client.rpc("profile_room", { p_org: org!.id })).data).toMatchObject({ contact_email: "ciao@esempio.es" });
+    await setting("contact_email", "");
+  });
+
   it("il limite non si aggira con un inserimento diretto né cambiando l'organizzazione", async () => {
     const { data: org } = await open.client.from("organizations").select("id").eq("signup_source", "open").single();
     const ins = await open.client.from("profiles").insert({

@@ -195,7 +195,12 @@
       "language": "Language of the texts",
       "create": "Create the page",
       "errorName": "Enter the page name (up to 80 characters).",
-      "limit": "You've reached the number of pages in your plan. Write to us to add more."
+      "limit": "You've reached the number of pages in your plan. Write to us to add more.",
+      "limitTitle": "You already have your page",
+      "limitText": "Managing more pages needs the Pro plan, coming soon. Meanwhile, write to us and we'll turn them on for you.",
+      "limitContact": "Write to us",
+      "limitSubject": "I'd like to manage more DonkeyTap pages",
+      "limitBack": "Back to my pages"
     },
     "hub": {
       "preview": "Preview",
@@ -755,7 +760,10 @@
         "networkHint": "Counted with a code that changes every day, without storing the address.",
         "hour": "Sign-ups per hour in total",
         "hourHint": "Overall brake against waves of spam.",
-        "invalid": "Enter a whole number from 0 to 1000."
+        "invalid": "Enter a whole number from 0 to 1000.",
+        "contact": "Contact email",
+        "contactHint": "Shown to people who reached their number of pages and want more. Empty: no button.",
+        "invalidEmail": "Enter a valid email address, or leave it empty."
       }
     }
   },

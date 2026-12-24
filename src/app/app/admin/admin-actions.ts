@@ -87,12 +87,17 @@ export async function adminSaveSettings(_prev: ActionState, form: FormData): Pro
   const { supabase } = await requireAdmin("/app/admin/impostazioni");
   const { t } = await editorTranslator();
   const numbers = ["open_profile_limit", "open_signups_per_network_day", "open_signups_per_hour"] as const;
-  const values: [string, boolean | number][] = [["open_signup", form.get("open_signup") === "on"]];
+  const values: [string, boolean | number | string][] = [["open_signup", form.get("open_signup") === "on"]];
   for (const key of numbers) {
     const value = Number(text(form, key));
     if (!Number.isInteger(value) || value < 0 || value > 1000) return { error: t("editor.adm.settings.invalid") };
     values.push([key, value]);
   }
+  const email = text(form, "contact_email").toLowerCase();
+  if (email && !/^[^@\s<>"]{1,64}@[a-z0-9.-]{1,120}\.[a-z]{2,24}$/.test(email)) {
+    return { error: t("editor.adm.settings.invalidEmail") };
+  }
+  values.push(["contact_email", email]);
   for (const [key, value] of values) {
     const { error } = await supabase.rpc("admin_set_setting", { p_key: key, p_value: value });
     if (error) return done(error);

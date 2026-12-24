@@ -68,11 +68,11 @@ test.describe("Registrazione libera", () => {
       .single();
     expect(prof).toMatchObject({ profile_type: "person", organizations: { signup_source: "open", profile_limit: 1 } });
 
-    // Seconda pagina: oltre il limite.
+    // Seconda pagina: al posto del modulo, il messaggio del piano Pro (2026-12-24).
     await page.goto("/app/nuova");
-    await page.getByTestId("page-name").fill(`Seconda ${run}`);
-    await page.getByTestId("new-page-form").locator("button[type=submit]").click();
-    await expect(page.getByTestId("form-error")).toContainText("numero di pagine");
+    await expect(page.getByTestId("page-limit")).toContainText("piano Pro");
+    await expect(page.getByTestId("new-page-form")).toHaveCount(0);
+    await noHorizontalScroll(page);
   });
 
   test("admin: pagine da verificare e interruttore della registrazione", async ({ page, browser }) => {
@@ -97,6 +97,10 @@ test.describe("Registrazione libera", () => {
     await noHorizontalScroll(page);
 
     await page.goto("/app/admin/impostazioni");
+    await page.getByTestId("setting-contact_email").fill("ciao@esempio");
+    await page.getByTestId("settings-form").locator("button[type=submit]").click();
+    await expect(page.getByTestId("form-error")).toBeVisible();
+    await page.getByTestId("setting-contact_email").fill("ciao@esempio.test");
     await page.getByTestId("setting-open_signup").uncheck();
     await page.getByTestId("settings-form").locator("button[type=submit]").click();
     await expect(page.getByTestId("form-ok")).toBeVisible();
@@ -108,6 +112,7 @@ test.describe("Registrazione libera", () => {
       await visitor.close();
     } finally {
       await page.getByTestId("setting-open_signup").check();
+      await page.getByTestId("setting-contact_email").fill("");
       await page.getByTestId("settings-form").locator("button[type=submit]").click();
       await expect(page.getByTestId("form-ok")).toBeVisible();
     }

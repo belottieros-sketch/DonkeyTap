@@ -195,7 +195,12 @@
       "language": "Sprache der Texte",
       "create": "Seite erstellen",
       "errorName": "Gib den Namen der Seite ein (höchstens 80 Zeichen).",
-      "limit": "Sie haben die Anzahl der Seiten Ihres Tarifs erreicht. Schreiben Sie uns, um weitere hinzuzufügen."
+      "limit": "Sie haben die Anzahl der Seiten Ihres Tarifs erreicht. Schreiben Sie uns, um weitere hinzuzufügen.",
+      "limitTitle": "Du hast deine Seite schon",
+      "limitText": "Für mehrere Seiten braucht es den Pro-Plan, der bald kommt. Schreib uns inzwischen, wir schalten sie für dich frei.",
+      "limitContact": "Schreib uns",
+      "limitSubject": "Ich möchte mehrere DonkeyTap-Seiten verwalten",
+      "limitBack": "Zurück zu meinen Seiten"
     },
     "hub": {
       "preview": "Vorschau",
@@ -755,7 +760,10 @@
         "networkHint": "Gezählt mit einem täglich wechselnden Code, ohne die Adresse zu speichern.",
         "hour": "Registrierungen pro Stunde insgesamt",
         "hourHint": "Allgemeine Bremse gegen Spamwellen.",
-        "invalid": "Geben Sie eine ganze Zahl von 0 bis 1000 ein."
+        "invalid": "Geben Sie eine ganze Zahl von 0 bis 1000 ein.",
+        "contact": "Kontakt-E-Mail",
+        "contactHint": "Sehen alle, die ihre Seitenzahl erreicht haben und mehr möchten. Leer: kein Button.",
+        "invalidEmail": "Gib eine gültige E-Mail-Adresse ein oder lass das Feld leer."
       }
     }
   },
