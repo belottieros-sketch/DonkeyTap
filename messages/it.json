@@ -1023,6 +1023,10 @@
         "contact": {
           "title": "Contatti",
           "text": "Scrivici per qualsiasi cosa"
+        },
+        "donkeylab": {
+          "title": "Donkey Lab",
+          "text": "Software e marketing su misura"
         }
       }
     },

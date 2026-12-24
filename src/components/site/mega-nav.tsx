@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { TileIcon } from "@/components/phone-screen/tile-icon";
 
-export type NavItem = { key: string; href: string; title: string; text: string; icon: string };
+export type NavItem = { key: string; href: string; title: string; text: string; icon: string; external?: boolean };
 export type NavGroup = { key: string; label: string; items: NavItem[] };
 
 /**
@@ -69,15 +69,18 @@ export function MegaNav({ groups, links }: { groups: NavGroup[]; links: { key: s
               <ul className="site-mega-grid">
                 {group.items.map((item) => (
                   <li key={item.key}>
-                    <Link href={item.href} className="site-mega-link" onClick={() => setOpen(null)}>
+                    <NavLink item={item} className="site-mega-link" onClick={() => setOpen(null)}>
                       <span className="site-mega-icon" aria-hidden="true">
                         <TileIcon name={item.icon} className="size-5" colored />
                       </span>
                       <span className="min-w-0">
-                        <span className="site-mega-title">{item.title}</span>
+                        <span className="site-mega-title">
+                          {item.title}
+                          {item.external ? <span aria-hidden="true"> ↗</span> : null}
+                        </span>
                         <span className="site-mega-text">{item.text}</span>
                       </span>
-                    </Link>
+                    </NavLink>
                   </li>
                 ))}
               </ul>
@@ -93,5 +96,20 @@ export function MegaNav({ groups, links }: { groups: NavGroup[]; links: { key: s
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Voce del menu: le pagine del sito con Link, i siti esterni (Donkey Lab) in una scheda nuova. */
+export function NavLink({ item, className, onClick, children }: { item: NavItem; className?: string; onClick?: () => void; children: ReactNode }) {
+  if (item.external)
+    return (
+      <a href={item.href} className={className} onClick={onClick} target="_blank" rel="noopener" data-testid={`site-nav-${item.key}`}>
+        {children}
+      </a>
+    );
+  return (
+    <Link href={item.href} className={className} onClick={onClick}>
+      {children}
+    </Link>
   );
 }

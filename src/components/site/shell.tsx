@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 import { TileGradients, TileIcon } from "@/components/phone-screen/tile-icon";
 import { LangHint } from "@/components/site/lang-hint";
-import { MegaNav, type NavGroup } from "@/components/site/mega-nav";
+import { MegaNav, NavLink, type NavGroup, type NavItem } from "@/components/site/mega-nav";
 import { publicEnv } from "@/lib/env";
 import { LOCALE_NAMES } from "@/lib/i18n/config";
 import { loadMessages, type Translator } from "@/lib/i18n/translator";
@@ -173,8 +173,17 @@ export async function SiteShell({
       title: t(`site.nav.items.${key}.title`),
       text: t(`site.nav.items.${key}.text`),
       icon,
-    })),
+    })) as NavItem[],
   }));
+  // Software e marketing su misura: il sito di Donkey Lab, in una scheda nuova.
+  menu.find((group) => group.key === "resources")?.items.push({
+    key: "donkeylab",
+    href: "https://www.donkeylab.es",
+    title: t("site.nav.items.donkeylab.title"),
+    text: t("site.nav.items.donkeylab.text"),
+    icon: "globe",
+    external: true,
+  });
   // Testi del suggerimento nella lingua suggerita: servono tutte e cinque.
   const all = await Promise.all(SITE_LANGS.map((other) => loadMessages(other)));
   const links = siteAlternates(page);
@@ -240,10 +249,13 @@ export async function SiteShell({
                     <ul>
                       {group.items.map((item) => (
                         <li key={item.key}>
-                          <Link href={item.href}>
-                            <span className="site-mega-title">{item.title}</span>
+                          <NavLink item={item}>
+                            <span className="site-mega-title">
+                              {item.title}
+                              {item.external ? <span aria-hidden="true"> ↗</span> : null}
+                            </span>
                             <span className="site-mega-text">{item.text}</span>
-                          </Link>
+                          </NavLink>
                         </li>
                       ))}
                     </ul>

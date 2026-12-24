@@ -104,6 +104,14 @@ test.describe("sito da PC", () => {
     await expect(page).toHaveURL(/\/it\/ristoranti$/);
   });
 
+  test("menu Risorse: Donkey Lab porta a donkeylab.es in una scheda nuova", async ({ page }) => {
+    await page.goto("/it");
+    await page.getByTestId("site-mega-resources").click();
+    const link = page.locator("#site-mega-resources").getByTestId("site-nav-donkeylab");
+    await expect(link).toHaveAttribute("href", "https://www.donkeylab.es");
+    await expect(link).toHaveAttribute("target", "_blank");
+  });
+
   test("telefono d'esempio: si sfoglia trascinando col mouse, il clic dopo il trascinamento non apre l'icona", async ({ page }) => {
     await page.goto("/it");
     const phone = page.getByTestId("demo-phone").first();
