@@ -51,8 +51,9 @@ test.describe("T1: struttura e accessibilità", () => {
   test("griglia a 4 colonne con il nome sotto ogni icona", async ({ page }) => {
     await openScreen(page, "/trattoria-del-molo?lang=it");
     const tiles = page.getByTestId("tile-grid").locator("section").first().locator("li");
-    // Prima pagina: riquadro (2 righe) + avviso (1 riga) + 12 icone.
-    await expect(tiles).toHaveCount(12);
+    // Prima pagina: riquadro e avviso sopra, poi fino a 24 icone (6 righe piene).
+    const total = await page.getByTestId("tile-grid").locator("li").count();
+    await expect(tiles).toHaveCount(Math.min(24, total));
     const tops = await tiles.evaluateAll((items) => items.map((li) => Math.round(li.getBoundingClientRect().top)));
     expect(tops.filter((top) => top === tops[0])).toHaveLength(4);
     await expect(tiles.first()).toContainText("Menù");
@@ -127,6 +128,7 @@ test.describe("T1.5: stile Vetro", () => {
     const grid = page.getByTestId("tile-grid");
     const pages = grid.locator(":scope > section");
     await expect(pages).toHaveCount(2);
+    await expect(pages.nth(0).locator("li")).toHaveCount(24);
     await expect(pages.nth(1).locator("li")).toHaveCount(6);
     for (const p of await pages.all()) expect(await p.locator("li").count()).toBeLessThanOrEqual(24);
 
@@ -138,9 +140,9 @@ test.describe("T1.5: stile Vetro", () => {
     await dots.nth(1).click();
     await expect(grid).toHaveAttribute("data-page", "1");
     await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
-    await expect(pages.nth(1).getByRole("link", { name: /YouTube/ })).toBeInViewport();
+    await expect(pages.nth(1).getByRole("link", { name: /Opinioni/ })).toBeInViewport();
 
-    await page.getByRole("link", { name: /YouTube/ }).focus();
+    await page.getByRole("link", { name: /Opinioni/ }).focus();
     await page.keyboard.press("ArrowLeft");
     await expect(grid).toHaveAttribute("data-page", "0");
     await expect(page.getByTestId("profile-name")).toBeInViewport();

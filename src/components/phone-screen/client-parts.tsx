@@ -178,6 +178,11 @@ export function PageScroller({
     // In una pagina da destra a sinistra scrollLeft è negativo.
     const dir = getComputedStyle(el).direction === "rtl" ? -1 : 1;
     el.scrollTo({ left: dir * clamped * el.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    // La prima pagina (6 righe sotto il riquadro) può essere più alta dello
+    // schermo: i puntini stanno sotto, quindi chi li tocca va riportato
+    // all'inizio della griglia, o non vedrebbe le prime icone della pagina.
+    const top = el.getBoundingClientRect().top;
+    if (top < 0) window.scrollBy({ top: top - 8, behavior: reduce ? "auto" : "smooth" });
   }, [total]);
 
   useEffect(() => {

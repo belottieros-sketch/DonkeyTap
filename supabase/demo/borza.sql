@@ -3,7 +3,17 @@
 -- Wi-Fi e testi della guida sono inventati. Si può rieseguire.
 -- Il CI la carica sul Supabase di prova dopo seed.sql (db-deploy.yml).
 -- Generato: modificare i dati qui e tenerlo allineato a mano.
+-- Gli indirizzi di una pagina eliminata non si riassegnano mai (fase A del sito):
+-- gli esempi liberano i propri prima di ricrearsi con gli stessi.
+create temporary table seed_freed_slugs as
+  select slug from public.profiles where organization_id = '00000000-0000-4000-8000-0000000b0001'
+  union
+  select h.old_slug from public.slug_history h
+  join public.profiles p on p.id = h.profile_id
+  where p.organization_id = '00000000-0000-4000-8000-0000000b0001';
 delete from public.organizations where id = '00000000-0000-4000-8000-0000000b0001';
+delete from public.slug_history where profile_id is null and old_slug in (select slug from seed_freed_slugs);
+drop table seed_freed_slugs;
 insert into public.organizations (id, name, country, timezone, currency)
 values ('00000000-0000-4000-8000-0000000b0001', 'Borza Holidays (demo)', 'ES', 'Atlantic/Canary', 'EUR');
 

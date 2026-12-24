@@ -5,7 +5,17 @@
 -- Il file si può rieseguire: cancella e ricrea l'organizzazione degli esempi
 -- (la cancellazione si propaga a profili, schermate, icone e storico slug).
 
+-- Gli indirizzi di una pagina eliminata non si riassegnano mai (fase A del sito):
+-- gli esempi liberano i propri prima di ricrearsi con gli stessi.
+create temporary table seed_freed_slugs as
+  select slug from public.profiles where organization_id = '00000000-0000-4000-8000-000000000001'
+  union
+  select h.old_slug from public.slug_history h
+  join public.profiles p on p.id = h.profile_id
+  where p.organization_id = '00000000-0000-4000-8000-000000000001';
 delete from public.organizations where id = '00000000-0000-4000-8000-000000000001';
+delete from public.slug_history where profile_id is null and old_slug in (select slug from seed_freed_slugs);
+drop table seed_freed_slugs;
 
 insert into public.organizations (id, name, country, timezone, currency)
 values ('00000000-0000-4000-8000-000000000001', 'DonkeyLab · esempi', 'ES', 'Atlantic/Canary', 'EUR');
@@ -226,7 +236,7 @@ from (values
 ) as v (screen_id, position, service)
 where t.screen_id = v.screen_id and t.position = v.position;
 
--- La Trattoria ha più di 16 icone: la griglia va su due pagine (4×6).
+-- La Trattoria ha più di 24 icone: la griglia va su due pagine (4×6, prima pagina piena).
 insert into public.tiles (screen_id, position, type, icon, service, label, config) values
   ('00000000-0000-4000-8000-000000000201', 90,  'link', 'star',         'tripadvisor', '{"es":"Tripadvisor","en":"Tripadvisor","it":"Tripadvisor","de":"Tripadvisor","ru":"Tripadvisor"}', '{"url":"https://example.com/tripadvisor"}'),
   ('00000000-0000-4000-8000-000000000201', 100, 'link', 'calendar-check','thefork',    '{"es":"TheFork","en":"TheFork","it":"TheFork","de":"TheFork","ru":"TheFork"}', '{"url":"https://example.com/thefork"}'),
@@ -237,7 +247,19 @@ insert into public.tiles (screen_id, position, type, icon, service, label, confi
   ('00000000-0000-4000-8000-000000000201', 150, 'link', 'camera',       'tiktok',      '{"es":"TikTok","en":"TikTok","it":"TikTok","de":"TikTok","ru":"TikTok"}', '{"url":"https://example.com/tiktok"}'),
   ('00000000-0000-4000-8000-000000000201', 160, 'link', 'globe',        null,          '{"es":"Web","en":"Website","it":"Sito web","de":"Website","ru":"Сайт"}', '{"url":"https://example.com/trattoria"}'),
   ('00000000-0000-4000-8000-000000000201', 170, 'link', 'camera',       'youtube',     '{"es":"YouTube","en":"YouTube","it":"YouTube","de":"YouTube","ru":"YouTube"}', '{"url":"https://example.com/youtube"}'),
-  ('00000000-0000-4000-8000-000000000201', 180, 'link', 'link',         'paypal',      '{"es":"Propina","en":"Tip","it":"Mancia","de":"Trinkgeld","ru":"Чаевые"}', '{"url":"https://example.com/paypal"}');
+  ('00000000-0000-4000-8000-000000000201', 180, 'link', 'link',         'paypal',      '{"es":"Propina","en":"Tip","it":"Mancia","de":"Trinkgeld","ru":"Чаевые"}', '{"url":"https://example.com/paypal"}'),
+  ('00000000-0000-4000-8000-000000000201', 190, 'link', 'utensils', null, '{"es":"Vinos","en":"Wines","it":"Vini","de":"Weine","ru":"Вина"}', '{"url":"https://example.com/vini"}'),
+  ('00000000-0000-4000-8000-000000000201', 200, 'link', 'calendar-check', null, '{"es":"Eventos","en":"Events","it":"Eventi","de":"Events","ru":"События"}', '{"url":"https://example.com/eventi"}'),
+  ('00000000-0000-4000-8000-000000000201', 210, 'link', 'images', null, '{"es":"Galería","en":"Gallery","it":"Galleria","de":"Galerie","ru":"Галерея"}', '{"url":"https://example.com/galleria"}'),
+  ('00000000-0000-4000-8000-000000000201', 220, 'link', 'star', null, '{"es":"Tarjeta regalo","en":"Gift card","it":"Buono regalo","de":"Gutschein","ru":"Подарочная карта"}', '{"url":"https://example.com/buono"}'),
+  ('00000000-0000-4000-8000-000000000201', 230, 'link', 'globe', null, '{"es":"Quiénes somos","en":"About us","it":"Chi siamo","de":"Über uns","ru":"О нас"}', '{"url":"https://example.com/chi-siamo"}'),
+  ('00000000-0000-4000-8000-000000000201', 240, 'link', 'shopping-bag', null, '{"es":"Catering","en":"Catering","it":"Catering","de":"Catering","ru":"Кейтеринг"}', '{"url":"https://example.com/catering"}'),
+  ('00000000-0000-4000-8000-000000000201', 250, 'link', 'map-pin', null, '{"es":"Aparcamiento","en":"Parking","it":"Parcheggio","de":"Parken","ru":"Парковка"}', '{"url":"https://example.com/parcheggio"}'),
+  ('00000000-0000-4000-8000-000000000201', 260, 'link', 'link', null, '{"es":"Boletín","en":"Newsletter","it":"Newsletter","de":"Newsletter","ru":"Рассылка"}', '{"url":"https://example.com/newsletter"}'),
+  ('00000000-0000-4000-8000-000000000201', 270, 'link', 'calendar-check', null, '{"es":"Grupos","en":"Groups","it":"Gruppi","de":"Gruppen","ru":"Группы"}', '{"url":"https://example.com/gruppi"}'),
+  ('00000000-0000-4000-8000-000000000201', 280, 'link', 'images', null, '{"es":"Terraza","en":"Terrace","it":"Terrazza","de":"Terrasse","ru":"Терраса"}', '{"url":"https://example.com/terrazza"}'),
+  ('00000000-0000-4000-8000-000000000201', 290, 'link', 'globe', null, '{"es":"Trabaja con nosotros","en":"Jobs","it":"Lavora con noi","de":"Jobs","ru":"Вакансии"}', '{"url":"https://example.com/lavoro"}'),
+  ('00000000-0000-4000-8000-000000000201', 300, 'link', 'star', null, '{"es":"Opiniones","en":"Feedback","it":"Opinioni","de":"Feedback","ru":"Мнения"}', '{"url":"https://example.com/opinioni"}');
 
 -- Laura: servizi del portfolio (catalogo completo T1.5).
 insert into public.tiles (screen_id, position, type, icon, service, label, config) values

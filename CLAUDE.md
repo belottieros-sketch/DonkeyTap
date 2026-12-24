@@ -112,7 +112,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 - **Struttura (stile Vetro, T1.5, `docs/PIANO-GRAFICA.md`):**
   - foto di sfondo a tutto schermo dalla raccolta DonkeyTap (gratis); sfondo personalizzato come modulo a pagamento;
-  - griglia 4×6 da sfogliare di lato, con i puntini; la prima pagina ha in alto il riquadro del profilo (logo, nome, una riga di descrizione, stato aperto/chiuso) e l'avviso facoltativo;
+  - griglia 4×6 da sfogliare di lato, con i puntini; la prima pagina ha in alto il riquadro del profilo (logo, nome, una riga di descrizione, stato aperto/chiuso) e l'avviso facoltativo, e sotto comunque 6 righe piene (24 icone, decisione di Eros del 2026-12-24: una prima pagina mezza vuota non invita a sfogliare);
   - nome sotto ogni icona; loghi dei servizi come le icone ufficiali delle app, icone nostre piatte a colori;
   - barra fissa in vetro con al massimo 4 azioni (Chiama, WhatsApp, Salva, Condividi).
 - **Stile:** ispirato alla schermata di uno smartphone ma originale. Niente icone, font, cornici o marchi Apple. I loghi di terzi vanno usati secondo le loro linee guida.
