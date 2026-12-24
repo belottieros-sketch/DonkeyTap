@@ -685,6 +685,28 @@ body {
   padding-bottom: 10.75rem;
 }
 
+/* Il marchio in fondo alla pagina serve solo ai telefoni bassi (sotto). */
+.dt-brand.dt-brand-inline {
+  display: none;
+}
+
+/* Telefoni bassi (2026-12-24): con 6 righe piene il marchio fisso coprirebbe
+   i nomi dell'ultima riga; scende sotto i puntini e la barra resta sola. */
+@media (max-height: 799px) {
+  .dt-brand.dt-brand-docked {
+    display: none;
+  }
+
+  .dt-brand.dt-brand-inline {
+    display: flex;
+    margin-top: 0.25rem;
+  }
+
+  .dt-main[data-branding] {
+    padding-bottom: 7.5rem;
+  }
+}
+
 .dt-brand {
   display: flex;
   align-items: center;

@@ -67,7 +67,7 @@ test.describe("T1: struttura e accessibilità", () => {
           const r = el.getBoundingClientRect();
           return { text: el.textContent?.trim() ?? el.tagName, w: r.width, h: r.height };
         })
-        .filter((r) => r.w < 44 || r.h < 44),
+        .filter((r) => (r.w > 0 || r.h > 0) && (r.w < 44 || r.h < 44)),
     );
     expect(small).toEqual([]);
   });
@@ -324,7 +324,8 @@ async function freshPage(browser: Browser, extra: BrowserContextOptions = {}) {
 test.describe("T1.5: marchio DonkeyTap nella versione gratuita", () => {
   test("fascia sopra la barra con il logo, porta a 'Crea la tua pagina'", async ({ page }) => {
     await openScreen(page, "/trattoria-del-molo?lang=it");
-    const strip = page.getByTestId("brand-strip");
+    // Telefoni bassi (sotto 800 px): il marchio sta sotto i puntini; più alti: sopra la barra.
+    const strip = page.locator('[data-testid^="brand-strip"]:visible');
     await expect(strip).toBeVisible();
     await expect(strip).toHaveAttribute("aria-label", "Crea la tua pagina con DonkeyTap");
     // Foto scura: logo negativo.
@@ -339,15 +340,15 @@ test.describe("T1.5: marchio DonkeyTap nella versione gratuita", () => {
 
   test("su foto chiara il logo chiaro; c'è anche nella casa vacanza", async ({ page }) => {
     await openScreen(page, "/vuoto-esempio?lang=it");
-    await expect(page.getByTestId("brand-strip").locator("img.dt-logo-on-light")).toBeVisible();
+    await expect(page.locator('[data-testid^="brand-strip"]:visible img.dt-logo-on-light')).toBeVisible();
     await openScreen(page, "/casa-atlantico?lang=it");
-    await expect(page.getByTestId("brand-strip")).toBeVisible();
+    await expect(page.locator('[data-testid^="brand-strip"]:visible')).toHaveCount(1);
   });
 
   test("con il modulo 'Senza marchio' niente fascia e niente avvio", async ({ browser }) => {
     const { context, page } = await freshPage(browser);
     await openScreen(page, "/solar-esempio?lang=it");
-    await expect(page.getByTestId("brand-strip")).toHaveCount(0);
+    await expect(page.locator('[data-testid^="brand-strip"]')).toHaveCount(0);
     await expect(page.getByTestId("brand-splash")).toHaveCount(0);
     await context.close();
   });
@@ -429,4 +430,15 @@ test("il vecchio indirizzo /p/ porta a quello corto", async ({ page, request }) 
   await page.goto("/p/trattoria-del-molo");
   await expect(page).toHaveURL(/\/trattoria-del-molo$/);
   await expect(page.getByTestId("profile-name")).toBeVisible();
+});
+
+// Telefoni bassi (2026-12-24): il marchio non copre i nomi dell'ultima riga.
+test("telefono basso: il marchio scende sotto i puntini, quello fisso sparisce", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/trattoria-del-molo?lang=it");
+  await expect(page.getByTestId("brand-strip")).toBeHidden();
+  await expect(page.getByTestId("brand-strip-inline")).toBeAttached();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByTestId("brand-strip")).toBeVisible();
+  await expect(page.getByTestId("brand-strip-inline")).toBeHidden();
 });

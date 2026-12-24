@@ -344,13 +344,13 @@ function BrandLogo({ className }: { className: string }) {
 }
 
 /** Fascia sopra la barra: porta a "Crea la tua pagina". */
-function BrandStrip({ ctx }: { ctx: Ctx }) {
+function BrandStrip({ ctx, inline = false }: { ctx: Ctx; inline?: boolean }) {
   return (
     <a
       href={`/crea?lang=${ctx.locale}`}
-      className="dt-brand dt-glass"
+      className={`dt-brand dt-glass ${inline ? "dt-brand-inline" : "dt-brand-docked"}`}
       aria-label={ctx.t("screen.brand")}
-      data-testid="brand-strip"
+      data-testid={inline ? "brand-strip-inline" : "brand-strip"}
     >
       <BrandLogo className="dt-brand-logo" />
     </a>
@@ -518,6 +518,8 @@ export function PhoneScreen(ctx: Ctx) {
       <TopBar />
       <main className="dt-main" data-branding={ctx.data.branding || undefined}>
         <Pages ctx={ctx} />
+        {/* Telefoni bassi: il marchio scende sotto i puntini e non copre l'ultima riga. */}
+        {ctx.data.branding ? <BrandStrip ctx={ctx} inline /> : null}
       </main>
       <ActionBar ctx={ctx} />
       {ctx.aside}
