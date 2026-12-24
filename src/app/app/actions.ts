@@ -182,6 +182,19 @@ export async function setStatus(profileId: string, status: "draft" | "published"
   refresh(profile.slug);
 }
 
+/** Cambio del tipo di pagina (docs/PIANO-TIPO.md): solo il titolare, le icone restano. */
+export async function changeTemplate(profileId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}/tipo`);
+  if (profile.role !== "owner") return { error: t("editor.kind.ownerOnly") };
+  const template = String(form.get("template") ?? "");
+  if (!/^[a-z_]{2,40}$/.test(template)) return { error: t("editor.errorGeneric") };
+  const { error } = await supabase.rpc("change_profile_template", { p_profile: profile.id, p_template: template });
+  if (error) return failed(t("editor.errorGeneric"), error.message);
+  refresh(profile.slug);
+  return { ok: t("editor.kind.saved") };
+}
+
 export async function deleteProfile(profileId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
   const { t } = await editorTranslator();
   const { supabase, profile } = await requireProfile(profileId, `/app/p/${profileId}`);

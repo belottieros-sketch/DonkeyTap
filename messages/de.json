@@ -219,7 +219,8 @@
       "deleteHint": "Die Seite und ihre Symbole werden gelöscht. Das lässt sich nicht rückgängig machen.",
       "errorConfirm": "Setze das Häkchen zur Bestätigung.",
       "pin": "PIN für die Codes",
-      "stats": "Statistik"
+      "stats": "Statistik",
+      "kind": "Seitentyp"
     },
     "details": {
       "name": "Name",
@@ -765,6 +766,14 @@
         "contactHint": "Sehen alle, die ihre Seitenzahl erreicht haben und mehr möchten. Leer: kein Button.",
         "invalidEmail": "Gib eine gültige E-Mail-Adresse ein oder lass das Feld leer."
       }
+    },
+    "kind": {
+      "submit": "Typ ändern",
+      "keeps": "Adresse, gedruckte QR-Codes, Statistiken, Symbole, Logo, Hintergrund und Farben bleiben gleich. Unter Symbole findest du die Vorschläge für den neuen Typ.",
+      "rental": "Wählst du Ferienunterkunft, kommen auch die Karten des Gästeführers (WLAN, Check-in, Regeln) dazu, versteckt, bis du sie ausfüllst.",
+      "saved": "Typ geändert. Unter Symbole findest du die neuen Vorschläge.",
+      "ownerOnly": "Nur der Inhaber kann den Seitentyp ändern.",
+      "toTiles": "Zu den Symbolen"
     }
   },
   "guest": {

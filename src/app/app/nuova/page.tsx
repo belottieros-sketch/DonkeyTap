@@ -5,19 +5,12 @@ import { Suspense } from "react";
 import { ActionForm } from "@/components/editor/action-form";
 import { TileIcon } from "@/components/phone-screen/tile-icon";
 import { editorTranslator, getMemberships, requireUser, textIn } from "@/lib/editor/context";
+import { TEMPLATE_ICON } from "@/lib/editor/templates";
 import { LOCALES, LOCALE_NAMES } from "@/lib/i18n/config";
 
 import { createProfile } from "../actions";
 import { LoadingBlock } from "../loading-block";
 import { NameAndSlug } from "./slug-field";
-
-const TEMPLATE_ICON: Record<string, string> = {
-  restaurant: "utensils",
-  rental: "house",
-  municipality: "landmark",
-  person: "contact",
-  business: "briefcase",
-};
 
 type Room = { can_add: boolean; contact_email: string | null };
 

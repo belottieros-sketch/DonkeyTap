@@ -219,7 +219,8 @@
       "deleteHint": "Elimini la pagina e le sue icone. Non si può annullare.",
       "errorConfirm": "Spunta la conferma per eliminare.",
       "pin": "PIN dei codici",
-      "stats": "Statistiche"
+      "stats": "Statistiche",
+      "kind": "Tipo di pagina"
     },
     "details": {
       "name": "Nome",
@@ -765,6 +766,14 @@
         "contactHint": "La vede chi ha raggiunto il numero di pagine e vuole aggiungerne altre. Vuota: nessun pulsante.",
         "invalidEmail": "Scrivi un indirizzo email valido, oppure lascia vuoto."
       }
+    },
+    "kind": {
+      "submit": "Cambia tipo",
+      "keeps": "Restano uguali indirizzo, QR già stampati, statistiche, icone, logo, sfondo e colori. In Icone trovi i suggerimenti del nuovo tipo.",
+      "rental": "Se scegli Casa vacanza, arrivano anche le schede della guida (Wi-Fi, check-in, regole), nascoste finché non le completi.",
+      "saved": "Tipo cambiato. In Icone trovi i suggerimenti nuovi.",
+      "ownerOnly": "Il tipo della pagina lo cambia solo il titolare.",
+      "toTiles": "Vai alle icone"
     }
   },
   "guest": {

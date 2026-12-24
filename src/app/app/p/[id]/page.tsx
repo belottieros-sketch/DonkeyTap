@@ -91,6 +91,7 @@ async function Hub({ params }: { params: PageProps<"/app/p/[id]">["params"] }) {
             [`${base}/aspetto`, t("editor.hub.look"), "hub-look"],
             [`${base}/qr`, t("editor.hub.qr"), "hub-qr"],
             [`${base}/pin`, t("editor.hub.pin"), "hub-pin"],
+            ...(profile.role === "owner" ? [[`${base}/tipo`, t("editor.hub.kind"), "hub-kind"]] : []),
           ].map(([href, label, testId]) => (
             <li key={href}>
               <Link href={href} className="ed-link font-medium" data-testid={testId}>

@@ -219,7 +219,8 @@
       "deleteHint": "This deletes the page and its icons. It can't be undone.",
       "errorConfirm": "Tick the confirmation to delete.",
       "pin": "Codes PIN",
-      "stats": "Statistics"
+      "stats": "Statistics",
+      "kind": "Page type"
     },
     "details": {
       "name": "Name",
@@ -765,6 +766,14 @@
         "contactHint": "Shown to people who reached their number of pages and want more. Empty: no button.",
         "invalidEmail": "Enter a valid email address, or leave it empty."
       }
+    },
+    "kind": {
+      "submit": "Change type",
+      "keeps": "Address, printed QR codes, statistics, icons, logo, background and colours stay the same. In Icons you'll find the suggestions for the new type.",
+      "rental": "If you choose Holiday rental, the guide cards arrive too (Wi-Fi, check-in, rules), hidden until you complete them.",
+      "saved": "Type changed. In Icons you'll find the new suggestions.",
+      "ownerOnly": "Only the owner can change the page type.",
+      "toTiles": "Go to icons"
     }
   },
   "guest": {
@@ -917,7 +926,7 @@
     "forTitle": "Who it's for",
     "for": {
       "restaurant": "Restaurants and bars: menu with allergens in 5 languages, bookings, reviews.",
-      "rental": "Holiday homes: house guide, one-tap Wi-Fi, codes protected by a PIN.",
+      "rental": "Holiday rentals: house guide, one-tap Wi-Fi, codes protected by a PIN.",
       "town": "Town halls: offices, opening hours, useful numbers and events on one screen.",
       "person": "People and companies: all your contacts and links, like a business card."
     },

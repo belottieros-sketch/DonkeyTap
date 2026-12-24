@@ -1,4 +1,4 @@
-# Cambio del tipo di pagina — piano (proposta, da approvare)
+# Cambio del tipo di pagina — piano (approvato da Eros il 2026-12-24)
 
 Richiesta di Eros del 2026-12-24: chi sbaglia tipo, o da persona apre un'attività,
 cambia il tipo dalla pagina stessa senza ricrearla.
@@ -33,3 +33,7 @@ descrizione, sfondo, colori, barra, lingue, PIN, vetrina e stato (bozza o online
 
 - `db`: il titolare cambia il tipo; collaboratore ed estraneo no; le icone restano; Casa vacanza aggiunge la guida una volta sola; categoria azzerata.
 - Playwright (360 px): Persona → Ristorante, i suggerimenti diventano quelli del ristorante, l'indirizzo non cambia; il collaboratore non vede la voce.
+
+## Stato
+
+Fatto: migrazione `…_change_profile_template.sql`, pagina `/app/p/{id}/tipo`, testi in 5 lingue, test `tests/db/change-template.rls.test.ts` e `tests/e2e/change-template.spec.ts`.
