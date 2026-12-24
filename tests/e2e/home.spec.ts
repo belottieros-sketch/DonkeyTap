@@ -14,6 +14,15 @@ test.describe("Home", () => {
     await expect(page.getByTestId("make-video")).toBeVisible();
   });
 
+  test("le sfumature del sito non coprono la foto di sfondo del telefono d'esempio", async ({ page }) => {
+    await page.goto("/it");
+    const phone = page.getByTestId("demo-phone").first();
+    await expect(phone.getByTestId("profile-name")).toBeVisible();
+    const backgrounds = await phone.locator("main > *").evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundImage));
+    expect(backgrounds.length).toBeGreaterThan(0);
+    for (const bg of backgrounds) expect(bg).not.toContain("radial-gradient");
+  });
+
   test("il campo del nome dice se è libero e porta a Crea con il nome già scritto", async ({ page }) => {
     await page.goto("/it");
     const input = page.getByTestId("hero-name-input");

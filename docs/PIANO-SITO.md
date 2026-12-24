@@ -117,3 +117,8 @@ Sostituisce l'impaginazione alla Tapni. Da donkeylab.es: titoli in **Comfortaa**
 | Immagini dei link | `/api/og/{lingua}/{pagina}` (`next/og`, nessuna libreria nuova, Inter Bold da `assets/fonts/`), generate alla pubblicazione; titoli da `src/lib/site/page-text.ts` |
 | Sitemap e robots | `src/app/sitemap.ts` (pagine del sito in 5 lingue con le alternative; per ora niente pagine dei clienti), `src/app/robots.ts` (sul sito di prova `Disallow: /`) |
 | Telefono d'esempio | i titoli dentro il telefono sono `h2` (`ctx.heading`), così la pagina ha un solo `h1` |
+
+### Correzioni del 2026-12-24 (dopo la fase 4)
+
+- Gli aloni a specchio valgono solo per le sezioni del sito (`.site > main > *`): con `.site main > *` finivano anche dentro il `main` del telefono d'esempio e coprivano la foto di sfondo (errore introdotto con gli aloni, f8955cf). Un test in `tests/e2e/home.spec.ts` lo controlla.
+- Logo della barra più grande (`.site-logo`: 44 px su telefono, 56 px da 64rem) e barra in vetro chiaro (bianco al 55 %, sfocatura con colori più vivi).

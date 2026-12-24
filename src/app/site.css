@@ -48,20 +48,22 @@
  * dopo: le due metà si uniscono e la riga tra le sezioni non si vede mai.
  * Le sezioni si alternano (A: alto a destra, basso a sinistra; B: il
  * contrario), così gli aloni scendono a zig-zag e danno movimento.
+ * Solo le sezioni del sito (`.site > main`): il telefono d'esempio ha un suo
+ * `main` e le sue icone devono lasciar vedere la foto di sfondo.
  */
-.site main > * {
+.site > main > * {
   --glow-a: radial-gradient(48rem 30rem at 100% 0%, var(--site-glow), transparent 70%);
   --glow-b: radial-gradient(48rem 30rem at 0% 100%, var(--site-glow), transparent 70%);
   background: var(--glow-a), var(--glow-b), #fff;
 }
 
-.site main > *:nth-child(even) {
+.site > main > *:nth-child(even) {
   --glow-a: radial-gradient(48rem 30rem at 0% 0%, var(--site-glow), transparent 70%);
   --glow-b: radial-gradient(48rem 30rem at 100% 100%, var(--site-glow), transparent 70%);
 }
 
 /* L'ultima sezione si chiude sul piè di pagina: niente mezzo alone in basso. */
-.site main > *:last-child {
+.site > main > *:last-child {
   background: var(--glow-a), #fff;
 }
 
@@ -114,10 +116,25 @@ main .site-legal .site-wrap {
   top: 0;
   z-index: 30;
   padding: 0.75rem max(4vw, 0.75rem);
-  background: rgb(255 255 255 / 0.82);
-  border-bottom: 1px solid rgb(227 235 234 / 0.7);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  /* Vetro chiaro (decisione di Eros del 2026-12-24): poco bianco, molta
+     sfocatura e colori un po' più vivi dietro, con un filo di luce in basso. */
+  background: rgb(255 255 255 / 0.55);
+  border-bottom: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow: 0 1px 0 rgb(19 32 31 / 0.05), 0 8px 24px rgb(19 32 31 / 0.04);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+/* Logo ben leggibile: anche la riga sottile «digital tap». */
+.site-logo {
+  width: auto;
+  height: 2.75rem;
+}
+
+@media (min-width: 64rem) {
+  .site-logo {
+    height: 3.5rem;
+  }
 }
 
 .site-nav {

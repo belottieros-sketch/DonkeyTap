@@ -160,7 +160,7 @@ export async function SiteShell({
             aria-label={t("site.nav.home")}
             className="site-nav-logo"
           >
-            <Logo className="h-9 w-auto" />
+            <Logo className="site-logo" />
           </Link>
           <ul className="site-nav-links">
             {NAV.map(([target, key]) => (
