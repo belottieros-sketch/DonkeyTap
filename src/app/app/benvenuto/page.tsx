@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { ActionForm } from "@/components/editor/action-form";
 import { INVITE_COOKIE } from "@/lib/editor/constants";
-import { editorTranslator, requireUser } from "@/lib/editor/context";
-import { readPendingSignup, SIGNUP_COOKIE } from "@/lib/signup";
+import { editorTranslator, getMemberships, requireUser } from "@/lib/editor/context";
+import { Turnstile } from "@/components/turnstile";
+import { readPendingSignup, SIGNUP_COOKIE, turnstileKeys } from "@/lib/signup";
 
 import { startOrganization } from "../actions";
 import { LoadingBlock } from "../loading-block";
@@ -19,12 +21,15 @@ export default function Page() {
 }
 
 async function Welcome() {
-  await requireUser("/app/benvenuto");
-  const [{ t }, cookieStore] = await Promise.all([editorTranslator(), cookies()]);
+  const { supabase, user } = await requireUser("/app/benvenuto");
+  const [{ t, locale }, cookieStore] = await Promise.all([editorTranslator(), cookies()]);
   const invite = cookieStore.get(INVITE_COOKIE)?.value ?? "";
   // Registrazione libera (docs/PIANO-REGISTRAZIONE.md): niente invito, la
   // pagina scelta in /crea nasce insieme all'organizzazione.
   const pending = invite ? null : readPendingSignup(cookieStore.get(SIGNUP_COOKIE)?.value);
+  // Chi ha già un'organizzazione crea le pagine lì (con il suo limite), non una seconda.
+  if (pending && (await getMemberships(supabase, user.id)).length > 0) redirect("/app/nuova");
+  const keys = pending ? turnstileKeys() : null;
   return (
     <div className="ed-page">
       <h1 className="text-2xl font-bold">{t("editor.welcome.title")}</h1>
@@ -63,6 +68,8 @@ async function Welcome() {
               </Link>
             </span>
           </label>
+          {/* Anche chi era già entrato (senza passare dall'email) fa il controllo di Cloudflare. */}
+          {keys ? <Turnstile siteKey={keys.siteKey} language={locale} /> : null}
         </ActionForm>
       </div>
     </div>

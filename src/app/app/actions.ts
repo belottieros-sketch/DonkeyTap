@@ -17,7 +17,7 @@ import {
   type ServiceOption,
 } from "@/lib/editor/tiles";
 import { EDITOR_LOCALE_COOKIE, isLocale } from "@/lib/i18n/config";
-import { clientNetwork, readPendingSignup, SIGNUP_COOKIE, slugVariant } from "@/lib/signup";
+import { clientNetwork, readPendingSignup, SIGNUP_COOKIE, slugVariant, verifyTurnstile } from "@/lib/signup";
 
 /*
  * Azioni dell'editor (T2). Ogni azione usa il client con la sessione
@@ -51,6 +51,9 @@ export async function startOrganization(_prev: ActionState, form: FormData): Pro
   const cookieStore = await cookies();
   const pending = form.get("open") === "1" ? readPendingSignup(cookieStore.get(SIGNUP_COOKIE)?.value) : null;
   if (form.get("open") === "1" && !pending) return { error: t("editor.welcome.errorExpired") };
+  if (pending && !(await verifyTurnstile(text(form, "turnstile"), clientNetwork(await headers())))) {
+    return { error: t("create.errorRobot") };
+  }
   const { data: version } = await supabase.rpc("current_legal_version", { p_key: "owner_contract" });
   const { data, error } = await supabase.rpc("start_organization", {
     p_invite: pending ? "" : text(form, "invite"),

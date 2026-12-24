@@ -32,6 +32,7 @@ async function EmailStep() {
   if (!pending || !keys) redirect("/crea");
   const supabase = await createSessionClient();
   const { data } = await supabase.auth.getUser();
+  // Già entrato: il contratto (con Turnstile) o, se ha già un'organizzazione, Nuova pagina.
   if (data.user) redirect("/app/benvenuto");
 
   const { t, locale } = await guestTranslator();

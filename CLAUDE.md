@@ -205,7 +205,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 | Cosa | Dove |
 | --- | --- |
-| Percorso | `/crea` (tipo, nome, indirizzo con `slug_check` anonimo) → cookie `dt_signup` di 30 minuti (`src/lib/signup.ts`) → `/crea/email` (email con Turnstile, poi codice) → `/app/benvenuto` (contratto) → `start_organization(p_open, p_client)` e `create_profile` → editor. Con il link di un partner `/crea` resta com'era |
+| Percorso | `/crea` (tipo, nome, indirizzo con `slug_check` anonimo) → cookie `dt_signup` di 30 minuti (`src/lib/signup.ts`) → `/crea/email` (email con Turnstile, poi codice) → `/app/benvenuto` (contratto, di nuovo con Turnstile: chi era già entrato salta l'email; chi ha già un'organizzazione va a `/app/nuova`) → `start_organization(p_open, p_client)` e `create_profile` → editor. Con il link di un partner `/crea` resta com'era |
 | Database | migrazione `…_open_signup.sql`: `organizations.signup_source` (`invite`, `partner`, `gift`, `open`) e `profile_limit` (null = nessun limite, `open` parte da 1, lo cambia solo l'admin); `platform_settings` (interruttore e limiti); `open_signups` (hash giornaliero della rete, 2 giorni); `reserved_slugs`; trigger `guard_profile_insert` (limite e indirizzi riservati); `noindex` per le pagine `open` non verificate |
 | Turnstile | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY`, facoltative: fuori dalla produzione valgono le chiavi di prova di Cloudflare; in produzione senza chiavi la registrazione libera resta chiusa. Componente `src/components/turnstile.tsx`, verifica in `sendCode` (`src/app/accedi/actions.ts`) |
 | Admin | `/app/admin/impostazioni` (interruttore e limiti), in Pagine il filtro «da verificare» e le pagine consentite per organizzazione |

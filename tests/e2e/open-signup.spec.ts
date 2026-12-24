@@ -48,7 +48,7 @@ test.describe("Registrazione libera", () => {
     await expect(page.getByTestId("open-summary")).toContainText(name);
     await page.getByTestId("email-input").fill(email);
     // Il gettone di prova di Cloudflare arriva da solo.
-    await expect(page.locator("input[name=turnstile]")).not.toHaveValue("", { timeout: 20_000 });
+    await expect(page.getByTestId("email-form").locator("input[name=turnstile]")).not.toHaveValue("", { timeout: 20_000 });
     await page.getByTestId("email-form").locator("button[type=submit]").click();
     await expect(page.getByTestId("code-form")).toBeVisible();
     await page.getByTestId("code-input").fill(await otpFor(email));
@@ -58,6 +58,8 @@ test.describe("Registrazione libera", () => {
     await expect(page.getByTestId("welcome-open")).toContainText(name);
     await expect(page.getByTestId("welcome-name")).toHaveValue(name);
     await page.getByTestId("welcome-contract").check();
+    // Anche il contratto ha il controllo di Cloudflare (chi era già entrato salta l'email).
+    await expect(page.getByTestId("welcome-form").locator("input[name=turnstile]")).not.toHaveValue("", { timeout: 20_000 });
     await page.getByTestId("welcome-form").locator("button[type=submit]").click();
     await expect(page).toHaveURL(/\/app\/p\/[0-9a-f-]{36}$/);
 
@@ -73,6 +75,15 @@ test.describe("Registrazione libera", () => {
     await expect(page.getByTestId("page-limit")).toContainText("piano Pro");
     await expect(page.getByTestId("new-page-form")).toHaveCount(0);
     await noHorizontalScroll(page);
+
+    // Già entrato e con un'organizzazione: «Crea la tua pagina» porta a Nuova pagina, non a una seconda organizzazione.
+    await page.goto("/crea?lang=it");
+    await page.getByTestId("open-slug").fill(`altra-${run}`);
+    await page.getByTestId("open-name").fill(`Altra ${run}`);
+    await expect(page.getByTestId("open-slug-status")).toHaveText("Indirizzo libero");
+    await page.getByTestId("open-form").locator("button[type=submit]").click();
+    await expect(page).toHaveURL(/\/app\/nuova$/);
+    await expect(page.getByTestId("page-limit")).toBeVisible();
   });
 
   test("admin: pagine da verificare e interruttore della registrazione", async ({ page, browser }) => {

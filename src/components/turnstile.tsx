@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 type TurnstileApi = {
   render: (el: HTMLElement, options: Record<string, unknown>) => string;
   remove: (id: string) => void;
+  reset: (id: string) => void;
 };
 
 declare global {
@@ -33,8 +34,8 @@ function loadScript(): Promise<TurnstileApi> {
 /**
  * Verifica "non sono un robot" di Cloudflare Turnstile (registrazione libera).
  * Di solito non chiede nulla; il gettone finisce nel campo nascosto "turnstile"
- * del modulo e il server lo controlla con Cloudflare. Per un gettone nuovo
- * (dopo un invio) basta cambiare la `key` del componente.
+ * del modulo e il server lo controlla con Cloudflare. Il gettone vale una
+ * volta sola: dopo ogni invio del modulo il widget ne prepara uno nuovo.
  */
 export function Turnstile({ siteKey, language }: { siteKey: string; language: string }) {
   const box = useRef<HTMLDivElement>(null);
@@ -58,7 +59,18 @@ export function Turnstile({ siteKey, language }: { siteKey: string; language: st
         });
       })
       .catch(() => setToken(""));
+    // Il gettone è già nel FormData dell'invio: poi se ne prepara uno nuovo.
+    const form = box.current?.closest("form");
+    const onSubmit = () =>
+      window.setTimeout(() => {
+        if (api && id) {
+          setToken("");
+          api.reset(id);
+        }
+      }, 300);
+    form?.addEventListener("submit", onSubmit);
     return () => {
+      form?.removeEventListener("submit", onSubmit);
       alive = false;
       if (api && id) api.remove(id);
     };
