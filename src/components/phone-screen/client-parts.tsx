@@ -3,7 +3,6 @@
 import { WifiOff } from "lucide-react";
 import { Children, useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 
-import { LOCALE_COOKIE, LOCALE_NAMES, type Locale } from "@/lib/i18n/config";
 
 /* ------------------------------------------------------------------------ */
 /* Avviso di connessione assente                                             */
@@ -97,55 +96,6 @@ export function ShareButton({
         {feedback}
       </p>
     </>
-  );
-}
-
-/* ------------------------------------------------------------------------ */
-/* Selettore di lingua                                                       */
-/* ------------------------------------------------------------------------ */
-
-/**
- * Funziona anche senza JavaScript: è un modulo GET con ?lang=xx. Con
- * JavaScript la scelta si applica subito e resta in un cookie tecnico.
- */
-export function LanguageSwitcher({
-  current,
-  options,
-  labels,
-}: {
-  current: Locale;
-  options: Locale[];
-  labels: { language: string; change: string };
-}) {
-  const formRef = useRef<HTMLFormElement>(null);
-
-  return (
-    <form ref={formRef} method="get" className="flex items-center" data-testid="language-switcher">
-      <label className="sr-only" htmlFor="dt-lang">
-        {labels.language}
-      </label>
-      <select
-        id="dt-lang"
-        name="lang"
-        defaultValue={current}
-        className="dt-lang-select"
-        onChange={(event) => {
-          document.cookie = `${LOCALE_COOKIE}=${event.currentTarget.value}; path=/; max-age=31536000; samesite=lax`;
-          formRef.current?.requestSubmit();
-        }}
-      >
-        {options.map((lang) => (
-          <option key={lang} value={lang} lang={lang}>
-            {LOCALE_NAMES[lang]}
-          </option>
-        ))}
-      </select>
-      <noscript>
-        <button type="submit" className="ml-2 underline">
-          {labels.change}
-        </button>
-      </noscript>
-    </form>
   );
 }
 

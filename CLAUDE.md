@@ -349,7 +349,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Esempi | `supabase/seed.sql`, dati inventati; `npm run db:reset` li ricarica |
 | Demo di clienti reali | `supabase/demo/*.sql` (oggi Borza Holidays: vetrina `/p/borza-holidays` e una pagina per ognuna delle 18 case, es. `/p/borza-casa-del-sol`), dati pubblici con il consenso di Eros; il CI le carica sul Supabase di prova dopo il seed; in locale `psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -f supabase/demo/borza.sql` |
 
-- Lingua del visitatore: `?lang=xx`, poi cookie tecnico `dt_lang`, poi browser, poi lingua predefinita del profilo.
+- Lingua del visitatore: `?lang=xx`, poi cookie tecnico `dt_lang`, poi browser, poi lingua predefinita del profilo. Sulla schermata non c'è un selettore (decisione di Eros del 2026-12-24): la si cambia in fondo a Rubrica, Account o Entra.
 - Lingua dell'editor: cookie `dt_ui` (scelta in Organizzazione), poi lingua del telefono; non segue mai `dt_lang` delle pagine pubbliche (dal 2026-12-21).
 - La barra in basso la sceglie il titolare: al massimo 4 azioni tra i contatti segnati (`tiles.in_action_bar`), Salva e Condividi (`profiles.bar_save`, `bar_share`, di partenza accesi); il limite lo controlla il database.
 - Salva (anticipo di T5): scheda con "Salva nel telefono" (file contatto da `/p/{slug}/contatto`, `src/lib/vcard.ts`, mai codici Wi-Fi o testi delle schede) e "Salva tutto in DonkeyTap" (rubrica, T5.5).

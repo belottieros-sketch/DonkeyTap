@@ -232,15 +232,13 @@ test.describe("T1: azioni", () => {
     await expect(page.getByTestId("tile-grid")).toBeVisible();
   });
 
-  test("selettore di lingua: la scelta cambia la schermata e resta salvata", async ({ page, context }) => {
-    await openScreen(page, "/casa-atlantico?lang=en");
-    await page.getByLabel("Language").selectOption("ru");
-    await expect(page.getByTestId("action-share")).toHaveText("Поделиться");
-    await expect(page.getByTestId("profile-name")).toContainText("Каса Атлантико");
-    const cookies = await context.cookies();
-    expect(cookies.find((c) => c.name === "dt_lang")?.value).toBe("ru");
+  test("niente selettore di lingua: vale la lingua scelta in Rubrica (cookie) o del telefono", async ({ page, context, baseURL }) => {
+    await openScreen(page, "/casa-atlantico");
+    await expect(page.getByTestId("language-switcher")).toHaveCount(0);
+    await context.addCookies([{ name: "dt_lang", value: "ru", url: baseURL! }]);
     await page.goto("/casa-atlantico");
     await expect(page.getByTestId("action-share")).toHaveText("Поделиться");
+    await expect(page.getByTestId("profile-name")).toContainText("Каса Атлантико");
   });
 
   test("contenuto senza traduzione: lingua predefinita del profilo, con lang corretto", async ({ page }) => {

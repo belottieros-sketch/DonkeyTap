@@ -14,7 +14,7 @@ import { hasCodeBlocks } from "@/lib/tiles/blocks";
 
 import { BlocksView, openingDetail } from "./blocks-view";
 import { CodesProvider, PinGate, SecretCopy, SecretText } from "./codes";
-import { BrandSplash, EventBeacon, LanguageSwitcher, OfflineBanner, PageScroller, SaveButton, ShareButton } from "./client-parts";
+import { BrandSplash, EventBeacon, OfflineBanner, PageScroller, SaveButton, ShareButton } from "./client-parts";
 import { OwnerSlot } from "./owner-slot";
 import { TileGradients, TileIcon } from "./tile-icon";
 import { isPublicScreenBase, isScreenHref, screenPath, shortPath } from "@/lib/paths";
@@ -163,7 +163,7 @@ function Widget({ ctx }: { ctx: Ctx }) {
             <BadgeCheck role="img" aria-label={ctx.t("screen.verified")} className="ms-1 inline size-[18px] align-[-3px]" />
           ) : null}
         </h1>
-        <Text value={profile.tagline} ctx={ctx} as="p" className="dt-break dt-on-muted mt-0.5 text-[13px] leading-snug" />
+        <Text value={profile.tagline} ctx={ctx} as="p" className="dt-break dt-on-muted mt-0.5 line-clamp-1 text-[13px] leading-snug" />
         {profile.showcase ? (
           <p className="mt-0.5">
             <Link href={`${screenPath(profile.showcase.slug)}${ctx.query}`} className="dt-showcase dt-break" data-testid="showcase-link">
@@ -471,19 +471,13 @@ function ownerLabels(ctx: Ctx): OwnerLabels {
 /* Schermata e pannello                                                      */
 /* ------------------------------------------------------------------------ */
 
-function TopBar({ ctx }: { ctx: Ctx }) {
-  const { profile } = ctx.data;
-  const languages = profile.languages.includes(ctx.locale) ? profile.languages : [ctx.locale, ...profile.languages];
-  if (languages.length < 2) return <div className="h-3" />;
-  return (
-    <div className="dt-topbar">
-      <LanguageSwitcher
-        current={ctx.locale}
-        options={languages}
-        labels={{ language: ctx.t("screen.language"), change: ctx.t("screen.change") }}
-      />
-    </div>
-  );
+/**
+ * Margine in alto. Niente selettore di lingua (decisione di Eros del
+ * 2026-12-24): la schermata parla la lingua del telefono; chi vuole un'altra
+ * lingua la sceglie in Rubrica o Account (cookie dt_lang) o con ?lang=xx.
+ */
+function TopBar() {
+  return <div className="h-3" />;
 }
 
 /**
@@ -521,7 +515,7 @@ export function PhoneScreen(ctx: Ctx) {
       {ctx.data.branding && isPublicScreenBase(ctx.basePath) ? <BrandSplashGate /> : null}
       <OfflineBanner message={ctx.t("screen.offline")} />
       {isPublicScreenBase(ctx.basePath) ? <EventBeacon slug={ctx.data.profile.slug} /> : null}
-      <TopBar ctx={ctx} />
+      <TopBar />
       <main className="dt-main" data-branding={ctx.data.branding || undefined}>
         <Pages ctx={ctx} />
       </main>
