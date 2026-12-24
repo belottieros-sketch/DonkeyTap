@@ -1,3 +1,5 @@
+import { SITE_ROOT_SEGMENTS } from "@/lib/site/routes";
+
 /**
  * Indirizzi delle schermate pubbliche (fase A, docs/PIANO-SITO.md):
  * donkeytap.com/{nome}. Il vecchio /p/{nome} porta qui (proxy) e resta valido
@@ -9,6 +11,7 @@ export const SITE_SEGMENTS = new Set([
   "accedi", "account", "api", "app", "auth", "contratto", "cookie", "crea", "entra",
   "offline", "p", "privacy", "q", "riscatta", "rubrica", "manifest.webmanifest", "sw.js",
   "prezzi", "ristoranti", "case-vacanza", "generatore-qr", "domande", "contatti", "aviso-legal",
+  ...SITE_ROOT_SEGMENTS,
   "brand", "icons", "sfondi", "modelli", "favicon.ico", "robots.txt", "sitemap.xml",
 ]);
 

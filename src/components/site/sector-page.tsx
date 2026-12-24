@@ -8,6 +8,7 @@ import {
   SiteSteps,
 } from "@/components/site/shell";
 import { SiteDemoPhone, SiteNameField } from "@/components/site/widgets";
+import type { SiteLang } from "@/lib/site/routes";
 import { getTranslator, loadMessages } from "@/lib/i18n/translator";
 
 /**
@@ -44,10 +45,10 @@ const SECTORS = {
 
 const STEPS = ["one", "two", "three"] as const;
 
-export async function SectorPage({ sector }: { sector: keyof typeof SECTORS }) {
+export async function SectorPage({ lang, sector }: { lang: SiteLang; sector: keyof typeof SECTORS }) {
   const [t, messages] = await Promise.all([
-    getTranslator("it"),
-    loadMessages("it"),
+    getTranslator(lang),
+    loadMessages(lang),
   ]);
   const conf = SECTORS[sector];
   // Testi della pagina letti come oggetto: le chiavi cambiano da un tipo all'altro.
@@ -64,12 +65,12 @@ export async function SectorPage({ sector }: { sector: keyof typeof SECTORS }) {
   };
 
   return (
-    <SiteShell t={t}>
+    <SiteShell lang={lang} page={sector === "restaurant" ? "restaurants" : "rentals"} t={t}>
       <SiteHero
         title={text.title}
         titleEnd={text.titleEnd}
         lead={text.lead}
-        aside={<SiteDemoPhone t={t} messages={messages} only={sector} />}
+        aside={<SiteDemoPhone lang={lang} t={t} messages={messages} only={sector} />}
       >
         <SiteNameField t={t} testId="hero-name" />
         <p className="site-small">{t("site.hero.note")}</p>

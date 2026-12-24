@@ -1,53 +1,104 @@
+import { readFileSync } from "node:fs";
+
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-// Fase 3 del sito (docs/PIANO-SITO.md): pagine del lancio, menu, generatore di QR.
-const PAGES = [
-  ["/prezzi", "Prezzi semplici"],
-  ["/ristoranti", "Il tuo ristorante"],
-  ["/case-vacanza", "La tua casa vacanza"],
-  ["/generatore-qr", "Generatore di QR"],
-  ["/domande", "Domande frequenti"],
-  ["/contatti", "Contatti"],
-] as const;
+import { pageText } from "../../src/lib/site/page-text";
+import { BASE_LANG, SITE_LANGS, SITE_PAGES, sitePath } from "../../src/lib/site/routes";
+import type { Messages } from "../../src/lib/i18n/translator";
 
-test.describe("Pagine del sito", () => {
-  for (const [path, title] of PAGES) {
-    test(`${path}: titolo, nessuno scorrimento orizzontale a 360 px, accessibilità`, async ({ page }) => {
-      await page.goto(path);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-      await expect(page.getByTestId("page-title")).toContainText(title);
-      await expect(page.getByTestId("site-company")).toBeVisible();
-      await page.waitForTimeout(300);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      expect(overflow).toBeLessThanOrEqual(0);
-      const results = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-        .exclude("[data-testid=demo-phone] .dt-screen")
-        .exclude(".site-marquee")
-        .analyze();
-      expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+// Sito pubblico (fasi 3–4, docs/PIANO-SITO.md): 8 pagine in 5 lingue, menu,
+// lingua suggerita (mai forzata), hreflang, sitemap, generatore di QR.
+const messages = Object.fromEntries(
+  SITE_LANGS.map((lang) => [lang, JSON.parse(readFileSync(`messages/${lang}.json`, "utf8")) as Messages]),
+);
+
+test.describe("Pagine del sito in 5 lingue", () => {
+  for (const lang of SITE_LANGS) {
+    test(`${lang}: ogni pagina ha un titolo, la sua lingua, niente scorrimento orizzontale a 360 px e nessun errore di accessibilità`, async ({ page }) => {
+      test.setTimeout(120_000);
+      for (const name of SITE_PAGES) {
+        const path = sitePath(lang, name);
+        await page.goto(path);
+        await expect(page.getByRole("heading", { level: 1 }), path).toHaveCount(1);
+        const text = pageText(messages[lang]!, name);
+        if (name === "legal") await expect(page.getByTestId("legal-body"), path).toBeVisible();
+        else await expect(page.getByTestId("page-title"), path).toContainText(text.title);
+        await expect(page).toHaveTitle(text.metaTitle);
+        await expect(page.locator(".site").first()).toHaveAttribute("lang", lang);
+        await expect(page.getByTestId("site-company")).toBeVisible();
+        await page.waitForTimeout(200);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        expect(overflow, path).toBeLessThanOrEqual(0);
+        const results = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+          .exclude("[data-testid=demo-phone] .dt-screen")
+          .exclude(".site-marquee")
+          .analyze();
+        expect(results.violations.map((v) => `${path} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+      }
     });
   }
 
+  test("hreflang con x-default, indirizzo canonico e immagine per i link condivisi", async ({ page, request }) => {
+    await page.goto("/es/precios");
+    const alternates = page.locator('link[rel="alternate"][hreflang]');
+    await expect(alternates).toHaveCount(6);
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute("href", /\/prices$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="ru"]')).toHaveAttribute("href", /\/ru\/ceny$/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/es\/precios$/);
+    const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+    expect(image).toMatch(/\/api\/og\/es\/prices$/);
+    const png = await request.get(new URL(image!).pathname);
+    expect(png.status()).toBe(200);
+    expect(png.headers()["content-type"]).toBe("image/png");
+  });
+
+  test("sitemap con le 5 lingue e robots", async ({ request }) => {
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    expect(sitemap).toContain("/es/precios</loc>");
+    expect(sitemap).toContain('hreflang="x-default"');
+    expect(sitemap).not.toContain("aviso-legal");
+    // In locale e sul sito di prova nessuna indicizzazione.
+    expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
+  });
+
+  test("i vecchi indirizzi italiani portano alle pagine italiane nuove", async ({ page }) => {
+    await page.goto("/prezzi");
+    await expect(page).toHaveURL(/\/it\/prezzi$/);
+    await expect(page.getByTestId("page-title")).toContainText("Prezzi semplici");
+    await page.goto("/case-vacanza");
+    await expect(page).toHaveURL(/\/it\/case-vacanza$/);
+  });
+
+  test("selettore della lingua: stessa pagina in un'altra lingua, anche gli esempi del telefono", async ({ page }) => {
+    await page.goto("/restaurants");
+    await page.locator("footer").getByTestId("site-lang-de").click();
+    await expect(page).toHaveURL(/\/de\/restaurants$/);
+    await expect(page.locator("[data-testid=page-title]:visible")).toContainText("Ihr Restaurant");
+    await expect(page.locator("[data-testid=demo-phone]:visible").getByTestId("profile-name")).toHaveText("Trattoria Beispiel");
+  });
+
   test("menu del telefono: porta alle pagine", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/it");
     await page.getByTestId("site-menu").click();
     await page.getByRole("link", { name: "Case vacanza" }).first().click();
-    await expect(page).toHaveURL(/\/case-vacanza$/);
+    await expect(page).toHaveURL(/\/it\/case-vacanza$/);
     // Next tiene la pagina precedente nascosta (Activity): contano solo quelle visibili.
     await expect(page.locator("[data-testid=page-title]:visible")).toContainText("La tua casa vacanza");
     await expect(page.locator("[data-testid=demo-phone]:visible").getByTestId("profile-name")).toHaveText("Casa Esempio");
   });
 
-  test("prezzi senza cifre", async ({ page }) => {
-    await page.goto("/prezzi");
-    await expect(page.getByTestId("price-table")).toBeVisible();
-    await expect(page.locator("main")).not.toContainText("€");
+  test("prezzi senza cifre in nessuna lingua", async ({ page }) => {
+    for (const lang of SITE_LANGS) {
+      await page.goto(sitePath(lang, "prices"));
+      await expect(page.getByTestId("price-table")).toBeVisible();
+      await expect(page.locator("main")).not.toContainText("€");
+    }
   });
 
   test("generatore di QR: link sbagliato, poi QR e download PNG e SVG", async ({ page }) => {
-    await page.goto("/generatore-qr");
+    await page.goto(sitePath("it", "qr"));
     await page.getByTestId("qr-input").fill("ciao");
     await expect(page.getByTestId("qr-png")).toHaveCount(0);
     await page.getByTestId("qr-input").fill("www.esempio.com");
@@ -59,11 +110,33 @@ test.describe("Pagine del sito", () => {
     expect((await download).suggestedFilename()).toBe("qr-esempio-com.svg");
   });
 
-  test("aviso legal con il segnaposto, e l'indirizzo non è una pagina cliente", async ({ page }) => {
-    await page.goto("/aviso-legal?lang=es");
+  test("note legali con il segnaposto; gli indirizzi del sito non sono pagine dei clienti", async ({ page }) => {
+    await page.goto("/aviso-legal");
+    await expect(page).toHaveURL(/\/es\/aviso-legal$/);
     await expect(page.getByTestId("legal-body")).toContainText("TEXTO PROVISIONAL");
+    await page.goto(sitePath(BASE_LANG, "home"));
+    for (const slug of ["aviso-legal", "faq", "holiday-rentals"]) {
+      await page.getByTestId("hero-name-input").fill(slug);
+      await expect(page.getByTestId("hero-name-status")).toHaveAttribute("data-status", "taken");
+    }
+  });
+});
+
+test.describe("Lingua suggerita", () => {
+  test.use({ locale: "de-DE" });
+
+  test("propone la lingua del browser senza spostare, e chi chiude non la rivede", async ({ page }) => {
     await page.goto("/");
-    await page.getByTestId("hero-name-input").fill("aviso-legal");
-    await expect(page.getByTestId("hero-name-status")).toHaveAttribute("data-status", "taken");
+    await expect(page).toHaveURL(/\/$/);
+    const hint = page.getByTestId("site-lang-hint");
+    await expect(hint).toContainText("Diese Seite gibt es auch auf Deutsch.");
+    await expect(hint.getByRole("link")).toHaveAttribute("href", "/de");
+    await hint.getByRole("button", { name: "Schließen" }).click();
+    await expect(hint).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByTestId("page-title")).toBeVisible();
+    await expect(page.getByTestId("site-lang-hint")).toHaveCount(0);
+    await page.goto("/de");
+    await expect(page.getByTestId("site-lang-hint")).toHaveCount(0);
   });
 });

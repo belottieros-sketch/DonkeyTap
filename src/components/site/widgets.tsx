@@ -6,6 +6,7 @@ import { siteHost } from "@/components/site/shell";
 import { publicEnv } from "@/lib/env";
 import type { Messages, Translator } from "@/lib/i18n/translator";
 import type { DemoKey } from "@/lib/site/demo-screens";
+import type { SiteLang } from "@/lib/site/routes";
 
 /** Campo «donkeytap.com/nome» con i testi e le chiavi pubbliche già pronti. */
 export function SiteNameField({
@@ -39,10 +40,12 @@ export function SiteNameField({
 
 /** Telefono interattivo: tutti gli esempi, o uno solo (pagine per tipo). */
 export function SiteDemoPhone({
+  lang,
   t,
   messages,
   only,
 }: {
+  lang: SiteLang;
   t: Translator;
   messages: Messages;
   only?: DemoKey;
@@ -50,6 +53,7 @@ export function SiteDemoPhone({
   return (
     <DemoPhone
       only={only}
+      locale={lang}
       messages={{
         screen: messages.screen,
         wifi: messages.wifi,

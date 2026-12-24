@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { SITE_ROOT_SEGMENTS } from "@/lib/site/routes";
+
 import { adminClient, anonClient, createOrganization, createTestUser, deleteTestUser, type TestUser } from "./helpers";
 
 // Indirizzi corti (fase A, docs/PIANO-SITO.md): un indirizzo usato una volta non
@@ -62,8 +64,11 @@ describe("Indirizzi corti: storico permanente", () => {
     expect((await create(stranger, otherOrg, gone)).error?.code).toBe("23505");
   });
 
-  it("le lingue e le pagine del sito sono riservate (anche aviso-legal, fase 3)", async () => {
-    for (const slug of ["it", "es", "prezzi", "case-vacanza", "generatore-qr", "contatti", "aviso-legal"]) {
+  it("le lingue e le pagine del sito sono riservate (aviso-legal, fase 3; pagine inglesi alla radice, fase 4)", async () => {
+    for (const slug of [
+      "it", "es", "prezzi", "case-vacanza", "generatore-qr", "contatti", "aviso-legal",
+      ...SITE_ROOT_SEGMENTS,
+    ]) {
       const check = (await anonClient().rpc("slug_check", { p_slug: slug })).data;
       expect([slug, check]).toEqual([slug, slug.length < 3 ? "invalid" : "taken"]);
     }

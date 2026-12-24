@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 // disponibilità, telefono interattivo con esempi inventati, prezzi senza cifre.
 test.describe("Home", () => {
   test("promessa, un solo titolo principale, prezzi senza cifre e piè di pagina Donkey Lab", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/it");
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByTestId("page-title")).toContainText("Tutta la tua attività");
     await expect(page.getByTestId("plan-pro")).toContainText("In arrivo");
@@ -15,7 +15,7 @@ test.describe("Home", () => {
   });
 
   test("il campo del nome dice se è libero e porta a Crea con il nome già scritto", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/it");
     const input = page.getByTestId("hero-name-input");
     await input.fill("trattoria-del-molo");
     await expect(page.getByTestId("hero-name-status")).toHaveAttribute("data-status", "taken");
@@ -28,18 +28,18 @@ test.describe("Home", () => {
   });
 
   test("telefono interattivo: esempi per tipo, le schede si aprono dentro la home", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/it");
     const phone = page.getByTestId("demo-phone");
     await expect(phone.getByTestId("profile-name")).toHaveText("Trattoria Esempio");
     await phone.getByRole("link", { name: "Menù" }).click();
-    await expect(page).toHaveURL(/\/$/);
-    await expect(phone.getByRole("heading", { level: 1, name: "Menù" })).toBeVisible();
+    await expect(page).toHaveURL(/\/it$/);
+    await expect(phone.getByRole("heading", { level: 2, name: "Menù" })).toBeVisible();
     await phone.getByTestId("panel-back").click();
     await expect(phone.getByTestId("profile-name")).toBeVisible();
 
     // Un collegamento esterno finto non porta fuori dalla home.
     await phone.getByRole("link", { name: "Instagram" }).click();
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/it$/);
     await expect(phone.getByTestId("demo-notice")).toBeVisible();
 
     // Frecce della tastiera tra gli esempi.
@@ -55,7 +55,7 @@ test.describe("Home", () => {
   });
 
   test("a 360 px non scorre in orizzontale e non ha errori di accessibilità", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/it");
     await expect(page.getByTestId("demo-phone").getByTestId("profile-name")).toBeVisible();
     await page.waitForTimeout(400);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

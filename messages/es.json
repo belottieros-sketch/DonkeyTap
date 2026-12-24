@@ -945,464 +945,476 @@
     "contract": "Condiciones"
   },
   "site": {
-    "metaTitle": "DonkeyTap · Tutta la tua attività in un telefono",
-    "metaDescription": "Un QR apre una schermata a icone con menù, Wi-Fi, contatti, orari e prenotazioni. Nel browser, senza scaricare nulla. Si parte gratis.",
+    "metaTitle": "DonkeyTap · Todo tu negocio en la pantalla de un móvil",
+    "metaDescription": "Un QR abre una pantalla de iconos con carta, wifi, contacto, horarios y reservas. En el navegador, sin descargar nada. Empieza gratis.",
     "nav": {
-      "label": "Menu principale",
-      "signIn": "Accedi",
-      "start": "Crea gratis",
-      "home": "DonkeyTap, pagina iniziale",
-      "menu": "Menu",
-      "restaurants": "Ristoranti",
-      "rentals": "Case vacanza",
-      "prices": "Prezzi",
+      "label": "Menú principal",
+      "signIn": "Entrar",
+      "start": "Crear gratis",
+      "startShort": "Crear",
+      "home": "DonkeyTap, página de inicio",
+      "menu": "Menú",
+      "restaurants": "Restaurantes",
+      "rentals": "Alquiler vacacional",
+      "prices": "Precios",
       "qr": "QR gratis",
-      "faq": "Domande",
-      "contact": "Contatti"
+      "faq": "Preguntas",
+      "contact": "Contacto",
+      "language": "Idioma"
+    },
+    "lang": {
+      "label": "Idioma",
+      "hint": "Esta página también está en español.",
+      "open": "Ver en español",
+      "close": "Cerrar"
     },
     "hero": {
-      "title": "Tutta la tua attività",
-      "titleEnd": "in un telefono.",
-      "lead": "Chi inquadra il tuo QR apre una schermata a icone: menù, Wi-Fi, contatti, orari, prenotazioni. Nel browser, senza scaricare nulla.",
-      "note": "Gratis, dal telefono, in pochi minuti."
+      "title": "Todo tu negocio",
+      "titleEnd": "en un móvil.",
+      "lead": "Quien escanea tu QR abre una pantalla de iconos: carta, wifi, contacto, horarios, reservas. En el navegador, sin descargar nada.",
+      "note": "Gratis, desde el móvil, en pocos minutos."
     },
     "name": {
-      "field": "Il nome della tua pagina",
-      "placeholder": "il-tuo-nome",
-      "submit": "Crea gratis",
-      "free": "È libero: prendilo adesso.",
-      "taken": "Già preso: prova una variante.",
-      "invalid": "Da 3 a 40 caratteri: lettere, numeri e trattini.",
-      "checking": "Controllo…"
+      "field": "El nombre de tu página",
+      "placeholder": "tu-nombre",
+      "submit": "Crear gratis",
+      "free": "Está libre: resérvalo ya.",
+      "taken": "Ya está cogido: prueba otra opción.",
+      "invalid": "De 3 a 40 caracteres: letras, números y guiones.",
+      "checking": "Comprobando…"
     },
     "demo": {
-      "title": "Provalo qui",
-      "lead": "Tocca le icone come farebbe un tuo cliente.",
-      "choose": "Scegli un esempio",
+      "title": "Pruébalo aquí",
+      "lead": "Toca los iconos como lo haría tu cliente.",
+      "choose": "Elige un ejemplo",
       "tabs": {
-        "restaurant": "Ristorante",
-        "rental": "Casa vacanza",
-        "town": "Comune",
+        "restaurant": "Restaurante",
+        "rental": "Alquiler vacacional",
+        "town": "Ayuntamiento",
         "person": "Persona",
-        "business": "Azienda"
+        "business": "Empresa"
       },
-      "hint": "Esempi inventati: nomi, numeri e link sono finti.",
-      "fake": "Nell'esempio questo collegamento è finto: nella tua pagina apre la chiamata, WhatsApp, la mappa o il sito.",
-      "video": "Perché serve a: {type}",
-      "videoSoon": "Filmato in arrivo"
+      "hint": "Ejemplos inventados: nombres, números y enlaces son ficticios.",
+      "fake": "En el ejemplo este enlace es ficticio: en tu página abre la llamada, WhatsApp, el mapa o la web.",
+      "video": "Para qué sirve: {type}",
+      "videoSoon": "Vídeo próximamente"
     },
     "make": {
-      "title": "Guarda come si crea",
-      "caption": "Filmato dimostrativo in arrivo: dal nome della pagina al QR stampato."
+      "title": "Mira cómo se crea",
+      "caption": "Vídeo de demostración próximamente: del nombre de la página al QR impreso."
     },
     "how": {
-      "title": "Come funziona",
+      "title": "Cómo funciona",
       "steps": {
         "one": {
-          "title": "Scegli il nome",
-          "text": "Scrivi il nome della tua pagina e il tipo di attività: parti da un modello già pronto."
+          "title": "Elige el nombre",
+          "text": "Escribe el nombre de tu página y el tipo de negocio: partes de una plantilla ya preparada."
         },
         "two": {
-          "title": "Scegli le icone",
-          "text": "Dal telefono decidi cosa mostrare: menù, Wi-Fi, orari, contatti, prenotazioni."
+          "title": "Elige los iconos",
+          "text": "Desde el móvil decides qué mostrar: carta, wifi, horarios, contacto, reservas."
         },
         "three": {
-          "title": "Stampa il QR",
-          "text": "Lo metti sul tavolo, alla porta o in camera. Quando cambi qualcosa, il QR resta lo stesso."
+          "title": "Imprime el QR",
+          "text": "En la mesa, en la puerta o en la habitación. Cuando cambias algo, el QR sigue siendo el mismo."
         }
       }
     },
     "for": {
-      "title": "Per chi è",
+      "title": "Para quién es",
       "items": {
         "restaurant": {
-          "title": "Ristoranti e bar",
-          "text": "Menù con allergeni, prenotazioni, asporto e recensioni in un solo QR."
+          "title": "Restaurantes y bares",
+          "text": "Carta con alérgenos, reservas, comida para llevar y reseñas en un solo QR."
         },
         "rental": {
-          "title": "Case vacanza",
-          "text": "Wi-Fi in un tocco, guida della casa e codici protetti da PIN."
+          "title": "Alquiler vacacional",
+          "text": "Wifi en un toque, guía de la casa y códigos protegidos con PIN."
         },
         "town": {
-          "title": "Comuni",
-          "text": "Uffici, orari, numeri utili e avvisi per cittadini e turisti."
+          "title": "Ayuntamientos",
+          "text": "Oficinas, horarios, teléfonos útiles y avisos para vecinos y turistas."
         },
         "person": {
-          "title": "Persone",
-          "text": "Tutti i tuoi contatti e link, come un biglietto da visita."
+          "title": "Personas",
+          "text": "Todos tus contactos y enlaces, como una tarjeta de visita."
         },
         "business": {
-          "title": "Aziende",
-          "text": "Preventivi, orari, sede e recensioni, sempre aggiornati."
+          "title": "Empresas",
+          "text": "Presupuestos, horarios, dirección y reseñas, siempre al día."
         }
       }
     },
     "why": {
-      "title": "Perché DonkeyTap",
+      "title": "Por qué DonkeyTap",
       "items": {
         "noApp": {
-          "title": "Nessuna app da scaricare",
-          "text": "I tuoi clienti inquadrano il QR e usano tutto dal browser."
+          "title": "Sin apps que descargar",
+          "text": "Tus clientes escanean el QR y lo usan todo desde el navegador."
         },
         "sameQr": {
-          "title": "Il QR non cambia mai",
-          "text": "Cambi la destinazione, mai il codice stampato. Nemmeno nel piano gratuito."
+          "title": "El QR no cambia nunca",
+          "text": "Cambias el destino, nunca el código impreso. Ni siquiera en el plan gratuito."
         },
         "update": {
-          "title": "Aggiorni quando vuoi",
-          "text": "Orari, menù e avvisi si cambiano dal telefono e valgono subito."
+          "title": "Actualiza cuando quieras",
+          "text": "Horarios, carta y avisos se cambian desde el móvil y se ven al instante."
         }
       }
     },
     "prices": {
-      "title": "Prezzi",
+      "title": "Planes",
       "base": {
         "name": "Base",
         "price": "Gratis",
-        "note": "Per i primi 1.000 clienti resta gratis per sempre.",
+        "note": "Gratis para siempre para los primeros 1.000 clientes.",
         "items": {
-          "one": "La tua pagina con le icone",
-          "two": "QR permanente da stampare",
-          "three": "Statistiche senza cookie",
-          "four": "5 lingue"
+          "one": "Tu página de iconos",
+          "two": "QR permanente para imprimir",
+          "three": "Estadísticas sin cookies",
+          "four": "5 idiomas"
         }
       },
       "pro": {
         "name": "Pro",
-        "price": "In arrivo",
-        "note": "Il prezzo lo pubblichiamo quando sarà acquistabile.",
+        "price": "Próximamente",
+        "note": "Publicaremos el precio cuando se pueda contratar.",
         "items": {
-          "one": "Sfondo personalizzato",
-          "two": "Senza il marchio DonkeyTap",
-          "three": "Più pagine per più sedi",
-          "four": "Moduli avanzati"
+          "one": "Fondo personalizado",
+          "two": "Sin la marca DonkeyTap",
+          "three": "Más páginas para más locales",
+          "four": "Módulos avanzados"
         }
       },
-      "cta": "Inizia gratis"
+      "cta": "Empezar gratis"
     },
     "faq": {
-      "title": "Domande frequenti",
+      "title": "Preguntas frecuentes",
       "items": {
         "app": {
-          "q": "I miei clienti devono scaricare un'app?",
-          "a": "No. Inquadrano il QR e la pagina si apre nel browser del telefono. L'app serve solo a chi vuole salvare le pagine nella sua rubrica."
+          "q": "¿Mis clientes tienen que descargar una app?",
+          "a": "No. Escanean el QR y la página se abre en el navegador del móvil. La app solo es para quien quiere guardar páginas en su agenda."
         },
         "qr": {
-          "q": "Se cambio qualcosa devo ristampare il QR?",
-          "a": "No. Il QR stampato resta sempre lo stesso: cambi contenuti e destinazione dal telefono e il QR apre la versione nuova."
+          "q": "Si cambio algo, ¿tengo que volver a imprimir el QR?",
+          "a": "No. El QR impreso es siempre el mismo: cambias el contenido y el destino desde el móvil y el QR abre la versión nueva."
         },
         "cost": {
-          "q": "Quanto costa?",
-          "a": "Si parte gratis. Il piano Pro, con le funzioni avanzate, è in arrivo: il prezzo lo pubblichiamo quando sarà acquistabile."
+          "q": "¿Cuánto cuesta?",
+          "a": "Se empieza gratis. El plan Pro, con las funciones avanzadas, llegará pronto: publicaremos el precio cuando se pueda contratar."
         },
         "languages": {
-          "q": "In quali lingue funziona?",
-          "a": "Spagnolo, inglese, italiano, tedesco e russo. Ogni visitatore vede la pagina nella lingua del suo telefono."
+          "q": "¿En qué idiomas funciona?",
+          "a": "Español, inglés, italiano, alemán y ruso. Cada visitante ve la página en el idioma de su móvil."
         },
         "more": {
-          "q": "Ho più locali o più case: come faccio?",
-          "a": "Si parte con una pagina. Per gestirne di più scrivici: lo prepariamo insieme."
+          "q": "Tengo varios locales o varias casas: ¿qué hago?",
+          "a": "Se empieza con una página. Para gestionar más, escríbenos y lo preparamos juntos."
         },
         "privacy": {
-          "q": "Raccogliete i dati dei miei clienti?",
-          "a": "No. Contiamo solo le scansioni e i tocchi, in forma anonima e senza cookie di profilazione."
+          "q": "¿Recogéis los datos de mis clientes?",
+          "a": "No. Solo contamos escaneos y toques, de forma anónima y sin cookies de seguimiento."
         }
       }
     },
     "final": {
-      "title": "La tua pagina è a un nome di distanza.",
-      "lead": "Scegli il nome: il resto lo fai dal telefono."
+      "title": "Tu página está a un nombre de distancia.",
+      "lead": "Elige el nombre: el resto lo haces desde el móvil."
     },
     "footer": {
-      "by": "Un prodotto",
-      "contact": "Contatti",
-      "company": "[Dati della società: ragione sociale, indirizzo e partita IVA — da completare]",
-      "privacy": "Privacy",
-      "cookie": "Cookie",
-      "terms": "Condizioni",
-      "guest": "Hai salvato delle pagine? Apri la tua rubrica",
-      "pages": "Pagine",
-      "legal": "Note legali",
+      "by": "Un producto de",
+      "contact": "Contacto",
+      "company": "[Datos de la empresa: razón social, dirección y NIF — por completar]",
+      "privacy": "Privacidad",
+      "cookie": "Cookies",
+      "terms": "Condiciones",
+      "guest": "¿Has guardado páginas? Abre tu agenda",
+      "pages": "Páginas",
+      "legal": "Legal",
       "notice": "Aviso legal"
     },
     "pricesPage": {
-      "metaTitle": "Prezzi · DonkeyTap",
-      "metaDescription": "Base gratis per sempre per i primi 1.000 clienti. Il piano Pro, con le funzioni avanzate, è in arrivo.",
-      "title": "Prezzi semplici,",
-      "titleEnd": "si parte gratis.",
-      "lead": "Il piano Base resta gratis per sempre per i primi 1.000 clienti. Il Pro aggiungerà le funzioni avanzate: il prezzo lo pubblichiamo quando sarà acquistabile.",
-      "compare": "Confronta i piani",
-      "feature": "Funzione",
-      "yes": "Incluso",
-      "no": "Non incluso",
+      "metaTitle": "Precios · DonkeyTap",
+      "metaDescription": "Plan Base gratis para siempre para los primeros 1.000 clientes. El plan Pro, con funciones avanzadas, llegará pronto.",
+      "title": "Precios claros,",
+      "titleEnd": "empiezas gratis.",
+      "lead": "El plan Base es gratis para siempre para los primeros 1.000 clientes. El Pro añadirá las funciones avanzadas: publicaremos el precio cuando se pueda contratar.",
+      "compare": "Compara los planes",
+      "feature": "Función",
+      "yes": "Incluido",
+      "no": "No incluido",
       "rows": {
-        "page": "Pagina a icone con il tuo nome",
-        "qr": "QR permanente da stampare",
-        "menu": "Menù con allergeni",
-        "home": "Wi-Fi e guida della casa",
-        "languages": "5 lingue",
-        "stats": "Statistiche senza cookie",
-        "backgrounds": "Sfondi della raccolta DonkeyTap",
-        "customBg": "Sfondo personalizzato",
-        "noBrand": "Senza il marchio DonkeyTap",
-        "more": "Più pagine per più sedi"
+        "page": "Página de iconos con tu nombre",
+        "qr": "QR permanente para imprimir",
+        "menu": "Carta con alérgenos",
+        "home": "Wifi y guía de la casa",
+        "languages": "5 idiomas",
+        "stats": "Estadísticas sin cookies",
+        "backgrounds": "Fondos de la colección DonkeyTap",
+        "customBg": "Fondo personalizado",
+        "noBrand": "Sin la marca DonkeyTap",
+        "more": "Más páginas para más locales"
       },
-      "faqTitle": "Domande sui prezzi",
+      "faqTitle": "Preguntas sobre precios",
       "faq": {
         "card": {
-          "q": "Serve la carta di credito?",
-          "a": "No. Per il piano Base non chiediamo nessun pagamento."
+          "q": "¿Hace falta tarjeta de crédito?",
+          "a": "No. Para el plan Base no pedimos ningún pago."
         },
         "after": {
-          "q": "Cosa succede dopo i primi 1.000 clienti?",
-          "a": "Chi entra tra i primi 1.000 tiene il Base gratis per sempre. Le condizioni per chi arriva dopo le pubblichiamo prima, su questa pagina."
+          "q": "¿Qué pasa después de los primeros 1.000 clientes?",
+          "a": "Quien entra entre los primeros 1.000 conserva el plan Base gratis para siempre. Las condiciones para quien llegue después las publicaremos antes en esta página."
         },
         "qr": {
-          "q": "Se non passo al Pro, il mio QR si spegne?",
-          "a": "No. Il QR non si spegne mai, nemmeno nel piano gratuito."
+          "q": "Si no paso al Pro, ¿se apaga mi QR?",
+          "a": "No. El QR no se apaga nunca, ni siquiera en el plan gratuito."
         },
         "more": {
-          "q": "Ho più locali o più case: quanto costa?",
-          "a": "Si parte con una pagina. Per più sedi scrivici: troviamo insieme la soluzione giusta."
+          "q": "Tengo varios locales o casas: ¿cuánto cuesta?",
+          "a": "Se empieza con una página. Para varios locales, escríbenos y buscamos juntos la mejor solución."
         }
       }
     },
     "restaurantsPage": {
-      "metaTitle": "DonkeyTap per ristoranti e bar",
-      "metaDescription": "Menù con allergeni, prenotazioni, WhatsApp, recensioni e Wi-Fi in un solo QR sul tavolo. Senza app, in 5 lingue.",
-      "title": "Il tuo ristorante",
-      "titleEnd": "in un QR sul tavolo.",
-      "lead": "Il cliente inquadra il QR e trova menù, prenotazioni, Wi-Fi e recensioni, nella lingua del suo telefono.",
-      "featuresTitle": "Cosa trova il tuo cliente",
+      "metaTitle": "DonkeyTap para restaurantes y bares",
+      "metaDescription": "Carta con alérgenos, reservas, WhatsApp, reseñas y wifi en un solo QR en la mesa. Sin app, en 5 idiomas.",
+      "title": "Tu restaurante",
+      "titleEnd": "en un QR en la mesa.",
+      "lead": "El cliente escanea el QR y encuentra la carta, las reservas, el wifi y las reseñas, en el idioma de su móvil.",
+      "featuresTitle": "Lo que encuentra tu cliente",
       "features": {
         "menu": {
-          "title": "Menù con allergeni",
-          "text": "I 14 allergeni per ogni piatto, con il filtro. Lo carichi da un foglio Excel e lo cambi quando vuoi."
+          "title": "Carta con alérgenos",
+          "text": "Los 14 alérgenos de cada plato, con filtro. La subes desde una hoja de Excel y la cambias cuando quieras."
         },
         "book": {
-          "title": "Prenotazioni e WhatsApp",
-          "text": "Chiamata, WhatsApp o il tuo sistema di prenotazione, in un tocco."
+          "title": "Reservas y WhatsApp",
+          "text": "Llamada, WhatsApp o tu sistema de reservas, en un toque."
         },
         "reviews": {
-          "title": "Recensioni",
-          "text": "Google, TripAdvisor o TheFork: porti i clienti contenti dove contano."
+          "title": "Reseñas",
+          "text": "Google, Tripadvisor o TheFork: lleva a los clientes contentos donde cuenta."
         },
         "wifi": {
-          "title": "Wi-Fi per i clienti",
-          "text": "Rete e password in una scheda, con il tasto per copiarla."
+          "title": "Wifi para clientes",
+          "text": "Red y contraseña en una ficha, con el botón para copiarla."
         },
         "hours": {
-          "title": "Orari e aperto adesso",
-          "text": "Gli orari della settimana e lo stato aperto o chiuso, sempre giusti."
+          "title": "Horarios y abierto ahora",
+          "text": "El horario de la semana y si estás abierto o cerrado, siempre correcto."
         },
         "languages": {
-          "title": "Per i turisti",
-          "text": "La pagina si apre in spagnolo, inglese, italiano, tedesco o russo, come il telefono di chi guarda."
+          "title": "Para turistas",
+          "text": "La página se abre en español, inglés, italiano, alemán o ruso, según el móvil de quien la mira."
         }
       },
-      "stepsTitle": "Pronto in tre passi",
+      "stepsTitle": "Listo en tres pasos",
       "steps": {
         "one": {
-          "title": "Parti dal modello Ristorante",
-          "text": "Le icone giuste ci sono già: scegli quali mostrare."
+          "title": "Parte de la plantilla Restaurante",
+          "text": "Los iconos adecuados ya están: eliges cuáles mostrar."
         },
         "two": {
-          "title": "Carica il menù",
-          "text": "Compili il nostro foglio Excel o scrivi i piatti dal telefono."
+          "title": "Sube la carta",
+          "text": "Rellenas nuestra hoja de Excel o escribes los platos desde el móvil."
         },
         "three": {
-          "title": "Stampa i QR per i tavoli",
-          "text": "Cartoncini pronti da stampare. Il QR resta lo stesso anche quando cambi il menù."
+          "title": "Imprime los QR para las mesas",
+          "text": "Tarjetas listas para imprimir. El QR sigue siendo el mismo aunque cambies la carta."
         }
       },
-      "faqTitle": "Domande dei ristoratori",
+      "faqTitle": "Preguntas de restauradores",
       "faq": {
         "prices": {
-          "q": "Posso cambiare piatti e prezzi ogni giorno?",
-          "a": "Sì. Le modifiche valgono subito e il QR sui tavoli resta lo stesso."
+          "q": "¿Puedo cambiar platos y precios cada día?",
+          "a": "Sí. Los cambios se ven al instante y el QR de las mesas sigue siendo el mismo."
         },
         "allergens": {
-          "q": "Come funzionano gli allergeni?",
-          "a": "Per ogni piatto segni i 14 allergeni previsti in Europa. Il cliente può nascondere i piatti che non fanno per lui."
+          "q": "¿Cómo funcionan los alérgenos?",
+          "a": "En cada plato marcas los 14 alérgenos que exige la normativa europea. El cliente puede ocultar los platos que no le convienen."
         },
         "tablet": {
-          "q": "Mi serve un tablet o una stampante speciale?",
-          "a": "No. Gestisci tutto dal telefono e stampi i QR con una stampante normale o in tipografia."
+          "q": "¿Necesito una tablet o una impresora especial?",
+          "a": "No. Lo gestionas todo desde el móvil e imprimes los QR con una impresora normal o en una imprenta."
         }
       }
     },
     "rentalsPage": {
-      "metaTitle": "DonkeyTap per case vacanza",
-      "metaDescription": "Wi-Fi in un tocco, guida della casa e codici protetti da PIN. Un QR per casa, senza app per gli ospiti.",
-      "title": "La tua casa vacanza",
-      "titleEnd": "spiegata in un QR.",
-      "lead": "L'ospite inquadra il QR e trova Wi-Fi, regole della casa, check-out e consigli della zona. Tu rispondi a meno messaggi.",
-      "featuresTitle": "Cosa trova il tuo ospite",
+      "metaTitle": "DonkeyTap para alquiler vacacional",
+      "metaDescription": "Wifi en un toque, guía de la casa y códigos protegidos con PIN. Un QR por casa, sin app para los huéspedes.",
+      "title": "Tu alquiler vacacional",
+      "titleEnd": "explicado en un QR.",
+      "lead": "El huésped escanea el QR y encuentra el wifi, las normas de la casa, el check-out y consejos de la zona. Tú respondes menos mensajes.",
+      "featuresTitle": "Lo que encuentra tu huésped",
       "features": {
         "wifi": {
-          "title": "Wi-Fi in un tocco",
-          "text": "Il QR del Wi-Fi apre subito la scheda con rete, password e i passaggi per collegarsi."
+          "title": "Wifi en un toque",
+          "text": "El QR del wifi abre directamente la ficha con la red, la contraseña y los pasos para conectarse."
         },
         "guide": {
-          "title": "Guida della casa",
-          "text": "Check-in, check-out, lavatrice, raccolta differenziata: tutto in schede facili da leggere."
+          "title": "Guía de la casa",
+          "text": "Check-in, check-out, lavadora, reciclaje: todo en fichas fáciles de leer."
         },
         "codes": {
-          "title": "Codici protetti da PIN",
-          "text": "Codici di porte e cassette si vedono solo con il PIN che dai all'ospite."
+          "title": "Códigos protegidos con PIN",
+          "text": "Los códigos de puertas y cajetines solo se ven con el PIN que le das al huésped."
         },
         "area": {
-          "title": "Consigli della zona",
-          "text": "Spiagge, ristoranti, trasporti ed escursioni che consigli tu."
+          "title": "Consejos de la zona",
+          "text": "Playas, restaurantes, transporte y excursiones que recomiendas tú."
         },
         "contact": {
-          "title": "Contatti diretti",
-          "text": "Chiamata e WhatsApp sempre a portata di mano, anche in emergenza."
+          "title": "Contacto directo",
+          "text": "Llamada y WhatsApp siempre a mano, también en caso de emergencia."
         },
         "showcase": {
-          "title": "Più case, una vetrina",
-          "text": "Una pagina per ogni casa e una vetrina con tutte le tue case, con un QR uguale per tutte."
+          "title": "Varias casas, un escaparate",
+          "text": "Una página por casa y un escaparate con todas, con un mismo QR para todas."
         }
       },
-      "stepsTitle": "Pronta in tre passi",
+      "stepsTitle": "Listo en tres pasos",
       "steps": {
         "one": {
-          "title": "Parti dal modello Casa vacanza",
-          "text": "La guida d'esempio c'è già: la completi con i dati della tua casa."
+          "title": "Parte de la plantilla Alquiler vacacional",
+          "text": "La guía de ejemplo ya está: la completas con los datos de tu casa."
         },
         "two": {
-          "title": "Aggiungi Wi-Fi e codici",
-          "text": "Scrivi rete e password, e i codici da proteggere con il PIN."
+          "title": "Añade wifi y códigos",
+          "text": "Escribe la red y la contraseña, y los códigos que quieras proteger con PIN."
         },
         "three": {
-          "title": "Stampa i QR",
-          "text": "Uno all'ingresso e uno per il Wi-Fi. Quando cambi qualcosa, i QR restano gli stessi."
+          "title": "Imprime los QR",
+          "text": "Uno en la entrada y otro para el wifi. Cuando cambias algo, los QR siguen siendo los mismos."
         }
       },
-      "faqTitle": "Domande dei proprietari",
+      "faqTitle": "Preguntas de propietarios",
       "faq": {
         "codes": {
-          "q": "I codici della casa sono al sicuro?",
-          "a": "Si vedono solo con il PIN e non entrano mai nel file contatto che l'ospite può salvare."
+          "q": "¿Los códigos de la casa están seguros?",
+          "a": "Solo se ven con el PIN y nunca entran en el archivo de contacto que el huésped puede guardar."
         },
         "many": {
-          "q": "Ho più case: come faccio?",
-          "a": "Una pagina per ogni casa, con il suo Wi-Fi e le sue statistiche, più una vetrina facoltativa con tutte le tue case."
+          "q": "Tengo varias casas: ¿qué hago?",
+          "a": "Una página por casa, con su wifi y sus estadísticas, y un escaparate opcional con todas tus casas."
         },
         "app": {
-          "q": "Gli ospiti devono scaricare un'app?",
-          "a": "No. Si apre tutto nel browser. Chi vuole può salvare la casa nella sua rubrica DonkeyTap."
+          "q": "¿Los huéspedes tienen que descargar una app?",
+          "a": "No. Todo se abre en el navegador. Quien quiera puede guardar la casa en su agenda DonkeyTap."
         }
       }
     },
     "qrPage": {
-      "metaTitle": "Generatore di QR gratuito · DonkeyTap",
-      "metaDescription": "Crea un QR da qualsiasi link e scaricalo in PNG o SVG. Gratis, senza account, senza scadenza.",
-      "title": "Generatore di QR",
-      "titleEnd": "gratis, senza account.",
-      "lead": "Scrivi un link e scarica il QR in PNG o SVG. Si crea nel tuo browser: il link non arriva ai nostri server.",
-      "label": "Il link del QR",
-      "placeholder": "https://www.esempio.com",
-      "invalid": "Scrivi un link valido, per esempio https://www.esempio.com",
-      "preview": "Anteprima del QR per {link}",
-      "empty": "Il QR comparirà qui",
-      "png": "Scarica PNG",
-      "svg": "Scarica SVG",
-      "fixed": "È un QR fisso: porta sempre a questo link, non si può cambiare dopo la stampa e non conta le scansioni.",
-      "upsellTitle": "Vuoi un QR che puoi cambiare?",
-      "upsellText": "Con una pagina DonkeyTap il QR stampato resta lo stesso: cambi la destinazione dal telefono e vedi quante volte viene inquadrato.",
-      "upsellCta": "Crea la tua pagina gratis",
-      "faqTitle": "Domande sui QR",
+      "metaTitle": "Generador de QR gratis · DonkeyTap",
+      "metaDescription": "Crea un QR con cualquier enlace y descárgalo en PNG o SVG. Gratis, sin cuenta y sin caducidad.",
+      "title": "Generador de QR",
+      "titleEnd": "gratis, sin cuenta.",
+      "lead": "Escribe un enlace y descarga el QR en PNG o SVG. Se crea en tu navegador: el enlace no llega a nuestros servidores.",
+      "label": "El enlace del QR",
+      "placeholder": "https://www.ejemplo.com",
+      "invalid": "Escribe un enlace válido, por ejemplo https://www.ejemplo.com",
+      "preview": "Vista previa del QR para {link}",
+      "empty": "El QR aparecerá aquí",
+      "png": "Descargar PNG",
+      "svg": "Descargar SVG",
+      "fixed": "Es un QR fijo: lleva siempre a este enlace, no se puede cambiar después de imprimirlo y no cuenta los escaneos.",
+      "upsellTitle": "¿Quieres un QR que puedas cambiar?",
+      "upsellText": "Con una página DonkeyTap el QR impreso es siempre el mismo: cambias el destino desde el móvil y ves cuántas veces lo escanean.",
+      "upsellCta": "Crea tu página gratis",
+      "faqTitle": "Preguntas sobre los QR",
       "faq": {
         "expire": {
-          "q": "Il QR scade?",
-          "a": "No. Contiene direttamente il tuo link e funziona finché il link funziona."
+          "q": "¿El QR caduca?",
+          "a": "No. Contiene directamente tu enlace y funciona mientras el enlace funcione."
         },
         "change": {
-          "q": "Posso cambiare il link dopo averlo stampato?",
-          "a": "Con questo generatore no. Con una pagina DonkeyTap sì: il QR resta lo stesso e cambi solo la destinazione."
+          "q": "¿Puedo cambiar el enlace después de imprimirlo?",
+          "a": "Con este generador, no. Con una página DonkeyTap, sí: el QR es el mismo y solo cambias el destino."
         },
         "format": {
-          "q": "Meglio PNG o SVG?",
-          "a": "PNG per usarlo subito su documenti e social. SVG per la tipografia: resta nitido a qualsiasi misura."
+          "q": "¿PNG o SVG?",
+          "a": "PNG para usarlo enseguida en documentos y redes sociales. SVG para imprenta: se ve nítido a cualquier tamaño."
         }
       }
     },
     "faqPage": {
-      "metaTitle": "Domande frequenti · DonkeyTap",
-      "metaDescription": "Come funziona DonkeyTap: app, QR, lingue, prezzi, privacy e gestione dal telefono.",
-      "title": "Domande frequenti",
-      "lead": "Non trovi la risposta? Scrivici a info@donkeytap.com.",
+      "metaTitle": "Preguntas frecuentes · DonkeyTap",
+      "metaDescription": "Cómo funciona DonkeyTap: app, QR, idiomas, precios, privacidad y gestión desde el móvil.",
+      "title": "Preguntas frecuentes",
+      "lead": "¿No encuentras la respuesta? Escríbenos a info@donkeytap.com.",
       "groups": {
-        "general": "In generale",
-        "qr": "Il QR",
-        "prices": "Prezzi",
-        "owners": "Per i titolari"
+        "general": "En general",
+        "qr": "El QR",
+        "prices": "Precios",
+        "owners": "Para propietarios"
       },
       "items": {
         "time": {
-          "q": "Quanto ci vuole a creare la pagina?",
-          "a": "Pochi minuti dal telefono: scegli il nome e il tipo di attività, poi le icone da mostrare."
+          "q": "¿Cuánto se tarda en crear la página?",
+          "a": "Unos minutos desde el móvil: eliges el nombre y el tipo de negocio, y luego los iconos que quieres mostrar."
         },
         "edit": {
-          "q": "Chi può modificare la pagina?",
-          "a": "Tu e i collaboratori che inviti. I collaboratori modificano la pagina ma non la eliminano."
+          "q": "¿Quién puede modificar la página?",
+          "a": "Tú y los colaboradores que invites. Los colaboradores modifican la página pero no pueden eliminarla."
         },
         "print": {
-          "q": "Come stampo il QR?",
-          "a": "Dalla tua pagina scarichi il QR in PNG, SVG o in un cartoncino PDF pronto da stampare."
+          "q": "¿Cómo imprimo el QR?",
+          "a": "Desde tu página descargas el QR en PNG, SVG o en una tarjeta PDF lista para imprimir."
         },
         "generator": {
-          "q": "Che differenza c'è con il generatore di QR gratuito?",
-          "a": "Il generatore crea un QR fisso verso un link. Il QR della tua pagina DonkeyTap non cambia mai, ma la destinazione sì, e conta le scansioni."
+          "q": "¿Qué diferencia hay con el generador de QR gratis?",
+          "a": "El generador crea un QR fijo hacia un enlace. El QR de tu página DonkeyTap no cambia nunca, pero el destino sí, y cuenta los escaneos."
         }
       }
     },
     "contactPage": {
-      "metaTitle": "Contatti · DonkeyTap",
-      "metaDescription": "Scrivi a DonkeyTap, un prodotto Donkey Lab.",
-      "title": "Contatti",
-      "lead": "Domande, più sedi, collaborazioni: scrivici.",
+      "metaTitle": "Contacto · DonkeyTap",
+      "metaDescription": "Escribe a DonkeyTap, un producto de Donkey Lab.",
+      "title": "Contacto",
+      "lead": "Dudas, varios locales, colaboraciones: escríbenos.",
       "emailTitle": "Email",
-      "emailText": "Per titolari, partner e stampa.",
-      "labTitle": "Un prodotto Donkey Lab",
-      "labText": "DonkeyTap è progettato e gestito da Donkey Lab.",
+      "emailText": "Para propietarios, partners y prensa.",
+      "labTitle": "Un producto de Donkey Lab",
+      "labText": "DonkeyTap lo diseña y gestiona Donkey Lab.",
       "labLink": "Visita donkeylab.es",
-      "partnersTitle": "Segnalatori e agenti",
-      "partnersText": "Conosci ristoranti o case vacanza? Scrivici per diventare segnalatore o agente.",
-      "companyTitle": "Dati della società"
+      "partnersTitle": "Prescriptores y agentes",
+      "partnersText": "¿Conoces restaurantes o alquileres vacacionales? Escríbenos para ser prescriptor o agente.",
+      "companyTitle": "Datos de la empresa"
+    },
+    "legalPage": {
+      "metaTitle": "Aviso legal · DonkeyTap",
+      "metaDescription": "Información legal de DonkeyTap, un producto de Donkey Lab."
     },
     "sections": {
       "how": {
-        "eyebrow": "Il metodo",
-        "title": "Dal nome al QR",
-        "titleEnd": "in tre passi."
+        "eyebrow": "El método",
+        "title": "Del nombre al QR",
+        "titleEnd": "en tres pasos."
       },
       "for": {
-        "eyebrow": "Per chi è",
-        "title": "Una pagina",
-        "titleEnd": "per ogni attività."
+        "eyebrow": "Para quién es",
+        "title": "Una página",
+        "titleEnd": "para cada negocio."
       },
       "why": {
-        "eyebrow": "I vantaggi",
-        "title": "Perché scegliere",
+        "eyebrow": "Ventajas",
+        "title": "Por qué elegir",
         "titleEnd": "DonkeyTap."
       },
       "prices": {
-        "eyebrow": "Prezzi",
-        "title": "Prezzi semplici,",
-        "titleEnd": "si parte gratis."
+        "eyebrow": "Precios",
+        "title": "Precios claros,",
+        "titleEnd": "empiezas gratis."
       },
       "faq": {
-        "eyebrow": "Domande",
-        "title": "Domande",
-        "titleEnd": "frequenti."
+        "eyebrow": "Preguntas",
+        "title": "Preguntas",
+        "titleEnd": "frecuentes."
       },
       "demo": {
-        "eyebrow": "Provalo qui"
+        "eyebrow": "Pruébalo aquí"
       }
     },
-    "marquee": "Menù · Wi-Fi · Prenotazioni · Recensioni · Orari · WhatsApp · Guida della casa · Mappe · QR permanente",
-    "heroEyebrow": "Il telefono della tua attività"
+    "marquee": "Carta · Wifi · Reservas · Reseñas · Horarios · WhatsApp · Guía de la casa · Mapas · QR permanente",
+    "heroEyebrow": "El móvil de tu negocio"
   }
 }

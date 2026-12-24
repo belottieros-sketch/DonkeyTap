@@ -4,9 +4,19 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { TileGradients, TileIcon } from "@/components/phone-screen/tile-icon";
+import { LangHint } from "@/components/site/lang-hint";
 import { publicEnv } from "@/lib/env";
-import type { Translator } from "@/lib/i18n/translator";
+import { LOCALE_NAMES } from "@/lib/i18n/config";
+import { loadMessages, type Translator } from "@/lib/i18n/translator";
 import { isFinalQrBase } from "@/lib/qr";
+import {
+  BASE_LANG,
+  SITE_LANGS,
+  siteAlternates,
+  sitePath,
+  type SiteLang,
+  type SitePage,
+} from "@/lib/site/routes";
 
 import "@/app/site.css";
 
@@ -24,24 +34,54 @@ const montserrat = Montserrat({
 });
 
 /**
- * Parti comuni delle pagine del sito (fasi 2 e 3, docs/PIANO-SITO.md): menu in
- * alto, piè di pagina Donkey Lab e i blocchi che si ripetono (titolo, schede,
- * domande). L'aspetto definitivo arriva con la fase «Estetica».
+ * Parti comuni delle pagine del sito (fasi 2–4, docs/PIANO-SITO.md): menu in
+ * alto con la lingua, piè di pagina Donkey Lab e i blocchi che si ripetono
+ * (titolo, schede, domande). L'aspetto definitivo arriva con la fase «Estetica».
  */
 
 /** Pagine del sito nel menu e nel piè di pagina. */
 const NAV = [
-  ["/ristoranti", "restaurants"],
-  ["/case-vacanza", "rentals"],
-  ["/prezzi", "prices"],
-  ["/generatore-qr", "qr"],
-  ["/domande", "faq"],
-] as const;
+  ["restaurants", "restaurants"],
+  ["rentals", "rentals"],
+  ["prices", "prices"],
+  ["qr", "qr"],
+  ["faq", "faq"],
+] as const satisfies readonly (readonly [SitePage, string])[];
 
-/** Titolo, descrizione e indicizzazione: solo sul dominio definitivo, mai sul sito di prova. */
-export function siteMetadata(title: string, description: string): Metadata {
-  const index = isFinalQrBase(publicEnv().NEXT_PUBLIC_SITE_URL);
-  return { title, description, robots: { index, follow: index } };
+/** Lingua per Open Graph (Facebook, WhatsApp). */
+const OG_LOCALE: Record<SiteLang, string> = { en: "en_GB", es: "es_ES", it: "it_IT", de: "de_DE", ru: "ru_RU" };
+
+/**
+ * Titolo, descrizione, indirizzo canonico, hreflang con x-default (l'inglese
+ * alla radice) e immagine per i link condivisi. Indicizzazione solo sul
+ * dominio definitivo, mai sul sito di prova; le note legali (segnaposto) mai.
+ */
+export function siteMetadata(lang: SiteLang, page: SitePage, title: string, description: string): Metadata {
+  const base = publicEnv().NEXT_PUBLIC_SITE_URL;
+  const index = isFinalQrBase(base) && page !== "legal";
+  const url = sitePath(lang, page);
+  const image = { url: `/api/og/${lang}/${page}`, width: 1200, height: 630, alt: title };
+  return {
+    metadataBase: new URL(base),
+    title,
+    description,
+    robots: { index, follow: index },
+    alternates: {
+      canonical: url,
+      languages: { ...siteAlternates(page), "x-default": sitePath(BASE_LANG, page) },
+    },
+    openGraph: {
+      type: "website",
+      siteName: "DonkeyTap",
+      title,
+      description,
+      url,
+      locale: OG_LOCALE[lang],
+      alternateLocale: SITE_LANGS.filter((other) => other !== lang).map((other) => OG_LOCALE[other]),
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
+  };
 }
 
 /** Indirizzo del sito senza https:// (per il campo del nome). */
@@ -65,38 +105,82 @@ function Logo({ className }: { className: string }) {
   );
 }
 
-export function SiteShell({
+/** Collegamenti alla stessa pagina nelle altre lingue (selettore visibile, mai un reindirizzamento). */
+function LangLinks({ lang, page }: { lang: SiteLang; page: SitePage }) {
+  const links = siteAlternates(page);
+  return (
+    <>
+      {SITE_LANGS.map((other) => (
+        <li key={other}>
+          <Link
+            href={links[other]}
+            hrefLang={other}
+            lang={other}
+            aria-current={other === lang ? "true" : undefined}
+            className="site-lang-link"
+            data-testid={`site-lang-${other}`}
+          >
+            {LOCALE_NAMES[other]}
+          </Link>
+        </li>
+      ))}
+    </>
+  );
+}
+
+export async function SiteShell({
+  lang,
+  page,
   t,
   children,
 }: {
+  lang: SiteLang;
+  page: SitePage;
   t: Translator;
   children: ReactNode;
 }) {
+  const href = (target: SitePage) => sitePath(lang, target);
+  // Testi del suggerimento nella lingua suggerita: servono tutte e cinque.
+  const all = await Promise.all(SITE_LANGS.map((other) => loadMessages(other)));
+  const links = siteAlternates(page);
+  const hints = Object.fromEntries(
+    SITE_LANGS.map((other, i) => [other, { href: links[other], ...all[i]!.site.lang }]),
+  ) as unknown as Record<SiteLang, { href: string; hint: string; open: string; close: string }>;
   return (
     <div
-      lang="it"
+      lang={lang}
       className={`site ${comfortaa.variable} ${montserrat.variable}`}
     >
       <TileGradients />
+      <LangHint lang={lang} hints={hints} />
       <header className="site-header">
         <nav aria-label={t("site.nav.label")} className="site-nav">
           <Link
-            href="/"
+            href={href("home")}
             aria-label={t("site.nav.home")}
             className="site-nav-logo"
           >
             <Logo className="h-9 w-auto" />
           </Link>
           <ul className="site-nav-links">
-            {NAV.map(([href, key]) => (
-              <li key={href}>
-                <Link href={href} className="site-nav-link">
+            {NAV.map(([target, key]) => (
+              <li key={target}>
+                <Link href={href(target)} className="site-nav-link">
                   {t(`site.nav.${key}`)}
                 </Link>
               </li>
             ))}
           </ul>
           <div className="site-nav-actions">
+            <details className="site-lang" data-testid="site-lang">
+              <summary aria-label={t("site.nav.language")}>
+                <TileIcon name="globe" className="size-4" />
+                <span>{lang.toUpperCase()}</span>
+              </summary>
+              <ul className="site-lang-menu">
+                <LangLinks lang={lang} page={page} />
+              </ul>
+            </details>
             <Link
               href="/app"
               className="site-nav-link site-nav-signin"
@@ -109,7 +193,11 @@ export function SiteShell({
               className="site-button site-button-small"
               data-testid="site-nav-start"
             >
-              {t("site.nav.start")}
+              {/* Su telefono la versione corta: in russo e tedesco quella lunga va a capo. */}
+              <span className="site-nav-start-long">{t("site.nav.start")}</span>
+              <span className="site-nav-start-short" aria-hidden="true">
+                {t("site.nav.startShort")}
+              </span>
             </Link>
           </div>
           {/* Su telefono le pagine stanno in un menu che si apre senza JavaScript. */}
@@ -118,16 +206,21 @@ export function SiteShell({
               <span aria-hidden="true">☰</span>
             </summary>
             <ul className="site-nav-drawer">
-              {NAV.map(([href, key]) => (
-                <li key={href}>
-                  <Link href={href}>{t(`site.nav.${key}`)}</Link>
+              {NAV.map(([target, key]) => (
+                <li key={target}>
+                  <Link href={href(target)}>{t(`site.nav.${key}`)}</Link>
                 </li>
               ))}
               <li>
-                <Link href="/contatti">{t("site.nav.contact")}</Link>
+                <Link href={href("contact")}>{t("site.nav.contact")}</Link>
               </li>
               <li>
                 <Link href="/app">{t("site.nav.signIn")}</Link>
+              </li>
+              <li className="site-nav-drawer-langs">
+                <ul aria-label={t("site.nav.language")}>
+                  <LangLinks lang={lang} page={page} />
+                </ul>
               </li>
             </ul>
           </details>
@@ -165,20 +258,26 @@ export function SiteShell({
           </div>
           <nav aria-label={t("site.footer.pages")} className="site-footer-col">
             <p className="site-footer-title">{t("site.footer.pages")}</p>
-            {NAV.map(([href, key]) => (
-              <Link key={href} href={href}>
+            {NAV.map(([target, key]) => (
+              <Link key={target} href={href(target)}>
                 {t(`site.nav.${key}`)}
               </Link>
             ))}
-            <Link href="/contatti">{t("site.nav.contact")}</Link>
+            <Link href={href("contact")}>{t("site.nav.contact")}</Link>
             <Link href="/rubrica">{t("site.footer.guest")}</Link>
           </nav>
           <nav aria-label={t("site.footer.legal")} className="site-footer-col">
             <p className="site-footer-title">{t("site.footer.legal")}</p>
-            <Link href="/aviso-legal">{t("site.footer.notice")}</Link>
+            <Link href={href("legal")}>{t("site.footer.notice")}</Link>
             <Link href="/privacy">{t("site.footer.privacy")}</Link>
             <Link href="/cookie">{t("site.footer.cookie")}</Link>
             <Link href="/contratto">{t("site.footer.terms")}</Link>
+          </nav>
+          <nav aria-label={t("site.nav.language")} className="site-footer-col">
+            <p className="site-footer-title">{t("site.nav.language")}</p>
+            <ul className="site-footer-langs">
+              <LangLinks lang={lang} page={page} />
+            </ul>
           </nav>
         </div>
       </footer>

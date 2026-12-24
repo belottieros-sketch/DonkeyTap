@@ -49,6 +49,8 @@ export type Ctx = {
   renderNow?: (render: () => ReactNode, fallback: ReactNode) => ReactNode;
   /** Pannello accanto al telefono sugli schermi larghi (schermata pubblica). */
   aside?: ReactNode;
+  /** Livello dei titoli: h2 quando la schermata è un esempio dentro un'altra pagina (sito, fase 4). */
+  heading?: "h1" | "h2";
   /** Schermata pubblica: il titolare collegato vede il suo tasto nella barra (T6.1). */
   owner?: boolean;
 };
@@ -146,6 +148,7 @@ export function OpeningStatus({ ctx }: { ctx: Ctx }) {
 function Widget({ ctx }: { ctx: Ctx }) {
   const { profile } = ctx.data;
   const name = plain(profile.name, ctx);
+  const Heading = ctx.heading ?? "h1";
   return (
     <header className="dt-widget dt-glass">
       {profile.logo ? (
@@ -157,12 +160,12 @@ function Widget({ ctx }: { ctx: Ctx }) {
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <h1 className="dt-break text-lg font-bold leading-tight" data-testid="profile-name">
+        <Heading className="dt-break text-lg font-bold leading-tight" data-testid="profile-name">
           <Text value={profile.name} ctx={ctx} />
           {profile.verified ? (
             <BadgeCheck role="img" aria-label={ctx.t("screen.verified")} className="ms-1 inline size-[18px] align-[-3px]" />
           ) : null}
-        </h1>
+        </Heading>
         <Text value={profile.tagline} ctx={ctx} as="p" className="dt-break dt-on-muted mt-0.5 line-clamp-1 text-[13px] leading-snug" />
         {profile.showcase ? (
           <p className="mt-0.5">
@@ -643,7 +646,7 @@ export function PanelScreen({ tile, body, ...ctx }: Ctx & { tile: PanelTile; bod
           <article className="flex flex-col gap-4 p-4">
             <div className="flex items-center gap-3">
               <Glyph tile={tile} />
-              <Text value={tile.label} ctx={ctx} as="h1" className="dt-break text-2xl font-bold" />
+              <Text value={tile.label} ctx={ctx} as={ctx.heading ?? "h1"} className="dt-break text-2xl font-bold" />
             </div>
             {locked ? <PinGateFor ctx={ctx} /> : null}
             {tile.action.kind === "panel" && plain(tile.action.body, ctx) ? (

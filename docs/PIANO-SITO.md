@@ -103,3 +103,17 @@ Sostituisce l'impaginazione alla Tapni. Da donkeylab.es: titoli in **Comfortaa**
 
 - Ogni sezione di `main` ha un alone in alto e uno in basso su lati opposti; l'alone in basso è centrato sul bordo e continua in quello in alto della sezione dopo, così la riga tra due sezioni non si vede. Le sezioni si alternano (destra/sinistra), l'ultima non ha l'alone in basso. Regole in `src/app/site.css`, intensità in `--site-glow`.
 - Sezioni e schede senza immagini hanno i testi centrati; restano a sinistra solo le domande e la tabella dei prezzi.
+
+## Fase 4 — 5 lingue e SEO (decisioni di Eros del 2026-12-24)
+
+| Cosa | Dove |
+| --- | --- |
+| Indirizzi | inglese alla radice (`/prices`), le altre lingue sotto il codice con indirizzi tradotti (`/es/precios`, `/it/prezzi`, `/de/preise`, `/ru/ceny`, russo in lettere latine); mappa unica in `src/lib/site/routes.ts`; ogni pagina in `src/app` è una riga che chiama `sitePage(lingua, pagina)` (`src/components/site/site-page.tsx`), le pagine stanno in `src/components/site/pages/` |
+| Vecchi indirizzi | `/prezzi`, `/ristoranti`… (fase 3) portano per sempre a `/it/…` con 308 (`OLD_SITE_PATHS`, `redirects` in `next.config.ts`); `/aviso-legal` a `/es/aviso-legal` |
+| Database | migrazione `…_site_languages.sql`: riserva gli indirizzi inglesi alla radice e si ferma se una pagina di un cliente ne usa già uno |
+| Lingua | selettore nella barra (da 64rem), nella tendina del telefono e nel piè di pagina; `LangHint` (`src/components/site/lang-hint.tsx`) propone la lingua del browser in quella lingua, mai un reindirizzamento; chi chiude non la rivede (`localStorage`) |
+| Testi | `messages/*.json`, sezione `site`, in 5 lingue; esempi del telefono tradotti in `src/lib/site/demo-i18n.ts`; elenco da far rivedere in `docs/REVISIONE-TRADUZIONI.md` |
+| SEO | `siteMetadata` in `src/components/site/shell.tsx`: titolo e descrizione per pagina e lingua, canonico, `hreflang` con `x-default` (inglese), Open Graph e Twitter; indicizzazione solo sul dominio definitivo, mai per le note legali (segnaposto) |
+| Immagini dei link | `/api/og/{lingua}/{pagina}` (`next/og`, nessuna libreria nuova, Inter Bold da `assets/fonts/`), generate alla pubblicazione; titoli da `src/lib/site/page-text.ts` |
+| Sitemap e robots | `src/app/sitemap.ts` (pagine del sito in 5 lingue con le alternative; per ora niente pagine dei clienti), `src/app/robots.ts` (sul sito di prova `Disallow: /`) |
+| Telefono d'esempio | i titoli dentro il telefono sono `h2` (`ctx.heading`), così la pagina ha un solo `h1` |

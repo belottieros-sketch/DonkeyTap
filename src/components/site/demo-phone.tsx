@@ -15,6 +15,7 @@ import {
   PhoneScreen,
   type Ctx,
 } from "@/components/phone-screen/phone-screen";
+import type { Locale } from "@/lib/i18n/config";
 import type { Messages, Translator } from "@/lib/i18n/translator";
 import { DEMO_KEYS, DEMO_SCREENS, type DemoKey } from "@/lib/site/demo-screens";
 
@@ -30,12 +31,15 @@ const noop = () => () => {};
  * è quello di chi guarda e il server non spende nulla.
  */
 export function DemoPhone({
+  locale,
   messages,
   labels,
   only,
 }: {
   /** Un solo esempio, senza le linguette (pagine Ristoranti e Case vacanza). */
   only?: DemoKey;
+  /** Lingua della pagina del sito: anche gli esempi la seguono. */
+  locale: Locale;
   messages: Pick<Messages, "screen" | "wifi" | "owner" | "report" | "status">;
   labels: {
     choose: string;
@@ -59,16 +63,16 @@ export function DemoPhone({
   const t = useMemo(
     () =>
       createTranslator({
-        locale: "it",
+        locale,
         messages: messages as Messages,
       }) as unknown as Translator,
-    [messages],
+    [locale, messages],
   );
 
   const data = DEMO_SCREENS[current];
   // Indirizzo finto con #: nessun motore di ricerca lo segue come pagina.
   const base = `#esempio-${current}`;
-  const ctx: Ctx = { data, locale: "it", t, basePath: base, query: "" };
+  const ctx: Ctx = { data, locale, t, basePath: base, query: "", heading: "h2" };
   const tile = panel
     ? (data.tiles.find(
         (candidate) =>

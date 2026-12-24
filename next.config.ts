@@ -6,11 +6,16 @@ import {
 } from "next/constants";
 
 import { serverEnv } from "./src/lib/env";
+import { OLD_SITE_PATHS } from "./src/lib/site/routes";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Indirizzi italiani della fase 3 → pagine italiane della fase 4 (308, per sempre).
+  async redirects() {
+    return Object.entries(OLD_SITE_PATHS).map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   // Service worker della web app (T5.5): sempre la versione nuova.
   async headers() {
     return [
@@ -26,6 +31,7 @@ const nextConfig: NextConfig = {
   // Font dei cartoncini (T3): letti dal disco dalla rotta dei download.
   outputFileTracingIncludes: {
     "/app/p/[id]/qr/[qr]/[file]": ["./assets/fonts/*.ttf"],
+    "/api/og/[lang]/[page]": ["./assets/fonts/*.ttf", "./public/brand/donkeytap.svg"],
   },
   turbopack: {
     rules: {

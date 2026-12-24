@@ -100,14 +100,14 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | `donkeytap.ch/q/{code}` | Lo stesso, per i clienti svizzeri |
 | `{slug}.donkeytap.com` | Schermata pubblica del profilo |
 | `donkeytap.com/{slug}` | Schermata pubblica (indirizzo principale dalla fase A del sito, `docs/PIANO-SITO.md`) |
-| `donkeytap.com/prezzi`, `/ristoranti`, `/case-vacanza`, `/generatore-qr`, `/domande`, `/contatti`, `/aviso-legal` | Pagine del sito (`docs/PIANO-SITO.md`, stile donkeylab.es in chiaro, `src/app/site.css`) |
+| `donkeytap.com/`, `/prices`, `/restaurants`, `/holiday-rentals`, `/qr-code-generator`, `/faq`, `/contact`, `/legal-notice` | Sito in inglese; le altre lingue sotto `/es`, `/it`, `/de`, `/ru` con indirizzi tradotti (`src/lib/site/routes.ts`, fase 4 di `docs/PIANO-SITO.md`, stile in `src/app/site.css`). I vecchi `/prezzi`, `/ristoranti`… portano a `/it/…` |
 | `/p/{slug}` | Vecchio indirizzo: il `proxy` lo porta a `/{slug}` (308); resta valido nei link salvati |
 | `app.donkeytap.com` | Editor, admin, area partner |
 
 - Il dominio dipende da una variabile d'ambiente, non va scritto nel codice.
 - I codici QR sono casuali, brevi e non indovinabili; non derivano dallo slug.
 - Se un profilo cambia slug, i QR continuano a funzionare.
-- Un indirizzo usato una volta non si riassegna mai, nemmeno dopo l'eliminazione della pagina (`slug_history`, migrazione `…_short_addresses.sql`); il vecchio porta al nuovo solo se la pagina è pubblicata. Una nuova pagina del sito va aggiunta prima a `reserved_slugs` (migrazione) e a `SITE_SEGMENTS`.
+- Un indirizzo usato una volta non si riassegna mai, nemmeno dopo l'eliminazione della pagina (`slug_history`, migrazione `…_short_addresses.sql`); il vecchio porta al nuovo solo se la pagina è pubblicata. Una nuova pagina del sito va aggiunta prima a `reserved_slugs` (migrazione), a `src/lib/site/routes.ts` (in 5 lingue) e a `public/sw.js`; `SITE_SEGMENTS` la prende da `routes.ts`.
 
 ## La schermata pubblica
 

@@ -951,6 +951,7 @@
       "label": "Menu principale",
       "signIn": "Accedi",
       "start": "Crea gratis",
+      "startShort": "Crea",
       "home": "DonkeyTap, pagina iniziale",
       "menu": "Menu",
       "restaurants": "Ristoranti",
@@ -958,7 +959,14 @@
       "prices": "Prezzi",
       "qr": "QR gratis",
       "faq": "Domande",
-      "contact": "Contatti"
+      "contact": "Contatti",
+      "language": "Lingua"
+    },
+    "lang": {
+      "label": "Lingua",
+      "hint": "Questa pagina è disponibile anche in italiano.",
+      "open": "Apri in italiano",
+      "close": "Chiudi"
     },
     "hero": {
       "title": "Tutta la tua attività",
@@ -1122,8 +1130,8 @@
       "terms": "Condizioni",
       "guest": "Hai salvato delle pagine? Apri la tua rubrica",
       "pages": "Pagine",
-      "legal": "Note legali",
-      "notice": "Aviso legal"
+      "legal": "Informazioni legali",
+      "notice": "Note legali"
     },
     "pricesPage": {
       "metaTitle": "Prezzi · DonkeyTap",
@@ -1371,6 +1379,10 @@
       "partnersTitle": "Segnalatori e agenti",
       "partnersText": "Conosci ristoranti o case vacanza? Scrivici per diventare segnalatore o agente.",
       "companyTitle": "Dati della società"
+    },
+    "legalPage": {
+      "metaTitle": "Note legali · DonkeyTap",
+      "metaDescription": "Informazioni legali di DonkeyTap, un prodotto Donkey Lab."
     },
     "sections": {
       "how": {

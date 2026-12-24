@@ -10,7 +10,7 @@
  *   chiede le pagine intere: la pagina manda «dt-warm» con quelle da tenere
  *   (quella aperta e, nella rubrica, le pagine salvate) e i suoi file.
  */
-const VERSION = "dt-v6";
+const VERSION = "dt-v7";
 // Le pagine non cambiano nome a ogni versione: un aggiornamento non deve
 // svuotare la rubrica tenuta per quando manca la rete.
 const PAGES = "dt-pages";
@@ -108,7 +108,7 @@ const isStatic = (path) =>
 
 // Schermate su donkeytap.com/{nome} (fase A): i primi pezzi che sono pagine del sito
 // restano fuori (stesso elenco di SITE_SEGMENTS in src/lib/paths.ts).
-const SITE = new Set(["accedi", "account", "api", "app", "auth", "contratto", "cookie", "crea", "entra", "offline", "p", "privacy", "q", "riscatta", "rubrica", "prezzi", "ristoranti", "case-vacanza", "generatore-qr", "domande", "contatti", "aviso-legal"]);
+const SITE = new Set(["accedi", "account", "api", "app", "auth", "contratto", "cookie", "crea", "entra", "offline", "p", "privacy", "q", "riscatta", "rubrica", "prezzi", "ristoranti", "case-vacanza", "generatore-qr", "domande", "contatti", "aviso-legal", "es", "it", "de", "ru", "prices", "restaurants", "holiday-rentals", "qr-code-generator", "faq", "contact", "legal-notice"]);
 const isScreen = (path) => /^\/[a-z0-9-]{3,40}$/.test(path) && !SITE.has(path.slice(1));
 const isPage = (path) => {
   if (path === "/rubrica") return true;
