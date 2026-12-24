@@ -250,7 +250,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Logica | `src/lib/editor/tiles.ts` (dal modulo all'icona, con gli stessi controlli del database), `src/lib/editor/context.ts` (utente, profilo, lingua dell'editor) |
 | Logo | bucket Storage `logos` (pubblico, JPG/PNG/WebP ≤ 2 MB), file in `{profilo}/logo-….webp`, ridotto a 512 px nel telefono; `profiles.logo_path` |
 | Anteprima | `/app/p/{id}/anteprima`: `public.get_preview_screen(profilo)`, anche in bozza, solo per i membri |
-| Tipo di pagina | `/app/p/{id}/tipo`, solo il titolare: `public.change_profile_template` cambia tipo e modello, azzera la categoria, aggiunge nascoste le schede complete del modello che mancano; icone, stile, indirizzo e QR restano (`docs/PIANO-TIPO.md`) |
+| Cambia modello | `/app/p/{id}/tipo`, solo il titolare: `public.change_profile_template` cambia tipo e modello, azzera la categoria, aggiunge nascoste le schede complete del modello che mancano; icone, stile, indirizzo e QR restano (`docs/PIANO-TIPO.md`) |
 | Collaboratori | ruolo `editor`: modifica le pagine, non le elimina e non gestisce le persone. L'invito è un link da copiare (`organization_invitations`, token salvato come hash, 14 giorni) finché non c'è un servizio email |
 
 - Admin della piattaforma: `update user_settings set platform_role = 'admin' where user_id = (select id from auth.users where email = '…');` dall'editor SQL di Supabase.

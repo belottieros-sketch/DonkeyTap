@@ -220,7 +220,7 @@
       "errorConfirm": "Tick the confirmation to delete.",
       "pin": "Codes PIN",
       "stats": "Statistics",
-      "kind": "Page type"
+      "kind": "Change template"
     },
     "details": {
       "name": "Name",
@@ -768,12 +768,14 @@
       }
     },
     "kind": {
-      "submit": "Change type",
-      "keeps": "Address, printed QR codes, statistics, icons, logo, background and colours stay the same. In Icons you'll find the suggestions for the new type.",
+      "submit": "Change template",
+      "keeps": "Address, printed QR codes, statistics, icons, logo, background and colours stay the same. In Icons you'll find the suggestions for the new template.",
       "rental": "If you choose Holiday rental, the guide cards arrive too (Wi-Fi, check-in, rules), hidden until you complete them.",
-      "saved": "Type changed. In Icons you'll find the new suggestions.",
-      "ownerOnly": "Only the owner can change the page type.",
-      "toTiles": "Go to icons"
+      "saved": "Template changed. In Icons you'll find the new suggestions.",
+      "ownerOnly": "Only the owner can change the template.",
+      "toTiles": "Go to icons",
+      "title": "Change template",
+      "examples": "Restaurant, holiday rental, town hall, person, business"
     }
   },
   "guest": {

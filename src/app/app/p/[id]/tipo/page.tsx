@@ -34,7 +34,7 @@ async function Kind({ params }: { params: PageProps<"/app/p/[id]/tipo">["params"
       <Link href={`/app/p/${profile.id}`} className="text-sm font-semibold text-muted">
         ← {textIn(profile.name, profile.defaultLanguage)}
       </Link>
-      <h1 className="text-2xl font-bold">{t("editor.hub.kind")}</h1>
+      <h1 className="text-2xl font-bold">{t("editor.kind.title")}</h1>
       <div className="ed-card">
         <ActionForm
           action={changeTemplate.bind(null, profile.id)}

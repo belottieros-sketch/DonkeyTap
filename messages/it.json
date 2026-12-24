@@ -220,7 +220,7 @@
       "errorConfirm": "Spunta la conferma per eliminare.",
       "pin": "PIN dei codici",
       "stats": "Statistiche",
-      "kind": "Tipo di pagina"
+      "kind": "Cambia modello"
     },
     "details": {
       "name": "Nome",
@@ -768,12 +768,14 @@
       }
     },
     "kind": {
-      "submit": "Cambia tipo",
-      "keeps": "Restano uguali indirizzo, QR già stampati, statistiche, icone, logo, sfondo e colori. In Icone trovi i suggerimenti del nuovo tipo.",
+      "submit": "Cambia modello",
+      "keeps": "Restano uguali indirizzo, QR già stampati, statistiche, icone, logo, sfondo e colori. In Icone trovi i suggerimenti del nuovo modello.",
       "rental": "Se scegli Casa vacanza, arrivano anche le schede della guida (Wi-Fi, check-in, regole), nascoste finché non le completi.",
-      "saved": "Tipo cambiato. In Icone trovi i suggerimenti nuovi.",
-      "ownerOnly": "Il tipo della pagina lo cambia solo il titolare.",
-      "toTiles": "Vai alle icone"
+      "saved": "Modello cambiato. In Icone trovi i suggerimenti nuovi.",
+      "ownerOnly": "Il modello lo cambia solo il titolare.",
+      "toTiles": "Vai alle icone",
+      "title": "Cambia modello",
+      "examples": "Ristorante, casa vacanza, Comune, persona, azienda"
     }
   },
   "guest": {

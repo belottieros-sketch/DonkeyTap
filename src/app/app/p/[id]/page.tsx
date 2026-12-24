@@ -91,7 +91,6 @@ async function Hub({ params }: { params: PageProps<"/app/p/[id]">["params"] }) {
             [`${base}/aspetto`, t("editor.hub.look"), "hub-look"],
             [`${base}/qr`, t("editor.hub.qr"), "hub-qr"],
             [`${base}/pin`, t("editor.hub.pin"), "hub-pin"],
-            ...(profile.role === "owner" ? [[`${base}/tipo`, t("editor.hub.kind"), "hub-kind"]] : []),
           ].map(([href, label, testId]) => (
             <li key={href}>
               <Link href={href} className="ed-link font-medium" data-testid={testId}>
@@ -100,6 +99,17 @@ async function Hub({ params }: { params: PageProps<"/app/p/[id]">["params"] }) {
               </Link>
             </li>
           ))}
+          {profile.role === "owner" ? (
+            <li>
+              <Link href={`${base}/tipo`} className="ed-link font-medium" data-testid="hub-kind">
+                <span className="flex flex-col">
+                  {t("editor.hub.kind")}
+                  <span className="text-sm font-normal text-muted">{t("editor.kind.examples")}</span>
+                </span>
+                <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted" />
+              </Link>
+            </li>
+          ) : null}
         </ul>
       </nav>
 

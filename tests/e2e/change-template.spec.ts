@@ -7,7 +7,7 @@ import { admin, login, newInviteCode, noHorizontalScroll } from "./editor-helper
 // Cambio del tipo di pagina (docs/PIANO-TIPO.md): Persona → Ristorante dal
 // telefono, l'indirizzo resta e i suggerimenti diventano quelli del ristorante;
 // il collaboratore non vede la voce.
-test("il titolare cambia il tipo, il collaboratore non può", async ({ page, browser }) => {
+test("il titolare cambia il modello, il collaboratore non può", async ({ page, browser }) => {
   test.setTimeout(150_000);
   const run = randomUUID().slice(0, 8);
   const slug = `tipo-${run}`;
@@ -36,6 +36,7 @@ test("il titolare cambia il tipo, il collaboratore non può", async ({ page, bro
   await expect(page.locator('[data-testid=tile-suggestion][href*="icon=map-pin"]').filter({ visible: true })).toHaveCount(0);
 
   await page.goto(profileUrl);
+  await expect(visible("hub-kind")).toContainText("Cambia modello");
   await visible("hub-kind").click();
   await expect(page).toHaveURL(/\/tipo$/);
   await expect(page.getByTestId("kind-person")).toBeChecked();

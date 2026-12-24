@@ -220,7 +220,7 @@
       "errorConfirm": "Setze das Häkchen zur Bestätigung.",
       "pin": "PIN für die Codes",
       "stats": "Statistik",
-      "kind": "Seitentyp"
+      "kind": "Vorlage ändern"
     },
     "details": {
       "name": "Name",
@@ -768,12 +768,14 @@
       }
     },
     "kind": {
-      "submit": "Typ ändern",
-      "keeps": "Adresse, gedruckte QR-Codes, Statistiken, Symbole, Logo, Hintergrund und Farben bleiben gleich. Unter Symbole findest du die Vorschläge für den neuen Typ.",
+      "submit": "Vorlage ändern",
+      "keeps": "Adresse, gedruckte QR-Codes, Statistiken, Symbole, Logo, Hintergrund und Farben bleiben gleich. Unter Symbole findest du die Vorschläge für die neue Vorlage.",
       "rental": "Wählst du Ferienunterkunft, kommen auch die Karten des Gästeführers (WLAN, Check-in, Regeln) dazu, versteckt, bis du sie ausfüllst.",
-      "saved": "Typ geändert. Unter Symbole findest du die neuen Vorschläge.",
-      "ownerOnly": "Nur der Inhaber kann den Seitentyp ändern.",
-      "toTiles": "Zu den Symbolen"
+      "saved": "Vorlage geändert. Unter Symbole findest du die neuen Vorschläge.",
+      "ownerOnly": "Nur der Inhaber kann die Vorlage ändern.",
+      "toTiles": "Zu den Symbolen",
+      "title": "Vorlage ändern",
+      "examples": "Restaurant, Ferienunterkunft, Gemeinde, Person, Unternehmen"
     }
   },
   "guest": {
