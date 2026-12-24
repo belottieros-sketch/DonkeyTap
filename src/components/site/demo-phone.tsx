@@ -28,12 +28,13 @@ const noop = () => () => {};
  * Tasto del titolare al centro della barra (T6.1), con un pannello d'esempio:
  * le voci portano all'avviso «esempio» come gli altri collegamenti finti.
  */
-function demoOwner(data: Ctx["data"]): OwnerPanel {
+function demoOwner(data: Ctx["data"], locale: Locale): OwnerPanel {
   const done = new Set(["logo", "tagline", "tiles", "bar", "published", "qr"]);
   return {
     id: "esempio",
     name: data.profile.name,
-    default_language: data.profile.defaultLanguage,
+    // Le iniziali come nel riquadro in alto, nella lingua di chi guarda.
+    default_language: data.profile.name[locale] ? locale : data.profile.defaultLanguage,
     logo: null,
     status: "published",
     checklist: CHECK_KEYS.map((key) => ({ key, done: done.has(key) })),
@@ -90,7 +91,7 @@ export function DemoPhone({
   const data = DEMO_SCREENS[current];
   // Indirizzo finto con #: nessun motore di ricerca lo segue come pagina.
   const base = `#esempio-${current}`;
-  const ctx: Ctx = { data, locale, t, basePath: base, query: "", heading: "h2", demoOwner: demoOwner(data) };
+  const ctx: Ctx = { data, locale, t, basePath: base, query: "", heading: "h2", demoOwner: demoOwner(data, locale) };
   const tile = panel
     ? (data.tiles.find(
         (candidate) =>

@@ -53,9 +53,13 @@ test.describe("T1: struttura e accessibilità", () => {
     const tiles = page.getByTestId("tile-grid").locator("section").first().locator("li");
     // Prima pagina: riquadro e avviso sopra, poi 6 righe piene (5 sui telefoni bassi).
     const total = await page.getByTestId("tile-grid").locator("li").count();
-    const rows = Number(await page.getByTestId("tile-grid").getAttribute("data-rows"));
-    expect(rows).toBeGreaterThanOrEqual(5);
-    await expect(tiles).toHaveCount(Math.min(rows * 4, total));
+    // Le righe si ricalcolano nel browser dopo il primo disegno: si aspetta che coincidano.
+    await expect
+      .poll(async () => {
+        const rows = Number(await page.getByTestId("tile-grid").getAttribute("data-rows"));
+        return rows >= 5 && (await tiles.count()) === Math.min(rows * 4, total);
+      })
+      .toBe(true);
     const tops = await tiles.evaluateAll((items) => items.map((li) => Math.round(li.getBoundingClientRect().top)));
     expect(tops.filter((top) => top === tops[0])).toHaveLength(4);
     await expect(tiles.first()).toContainText("Menù");
@@ -131,8 +135,10 @@ test.describe("T1.5: stile Vetro", () => {
     const pages = grid.locator(":scope > section");
     // 30 icone: 24 + 6 con 6 righe, 20 + 10 con 5 (telefono di prova 360×740).
     await expect(pages).toHaveCount(2);
+    await expect
+      .poll(async () => (await pages.nth(0).locator("li").count()) === Number(await grid.getAttribute("data-rows")) * 4)
+      .toBe(true);
     const rows = Number(await grid.getAttribute("data-rows"));
-    await expect(pages.nth(0).locator("li")).toHaveCount(rows * 4);
     await expect(pages.nth(1).locator("li")).toHaveCount(30 - rows * 4);
     for (const p of await pages.all()) expect(await p.locator("li").count()).toBeLessThanOrEqual(24);
 

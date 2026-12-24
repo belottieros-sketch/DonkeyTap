@@ -21,14 +21,19 @@ export function OwnerSlot({
   order,
   labels,
   demo,
+  pad = false,
 }: {
   slug: string;
   order: number;
   labels: OwnerLabels;
   /** Telefono d'esempio del sito: pannello finto, nessuna richiesta al server. */
   demo?: OwnerPanel;
+  /** Azioni dispari: un posto vuoto a sinistra tiene il tasto al centro della barra. */
+  pad?: boolean;
 }) {
-  const [panel, setPanel] = useState<OwnerPanel | null>(demo ?? null);
+  const [fetched, setPanel] = useState<OwnerPanel | null>(null);
+  // Nel telefono d'esempio il pannello segue l'esempio scelto (iniziali comprese).
+  const panel = demo ?? fetched;
   const [open, setOpen] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
   const first = useRef<HTMLAnchorElement>(null);
@@ -76,6 +81,8 @@ export function OwnerSlot({
   ];
 
   return (
+    <>
+    {pad ? <li aria-hidden="true" className="min-w-0 flex-1" style={{ order: -2 }} /> : null}
     <li className="dt-owner-slot" style={{ order }}>
       <button
         ref={opener}
@@ -160,5 +167,6 @@ export function OwnerSlot({
         </div>
       ) : null}
     </li>
+    </>
   );
 }

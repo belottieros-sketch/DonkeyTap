@@ -31,6 +31,14 @@ test.describe("Home", () => {
     // Le pagine si sfogliano coi puntini (anche col dito; col mouse in desktop.spec.ts).
     await phone.getByTestId("page-dots").locator("button").nth(1).click();
     await expect(grid).toHaveAttribute("data-page", "1");
+    // Il tasto del titolare sta al centro della barra (anche con 3 azioni) e
+    // mostra le iniziali dell'esempio scelto.
+    await phone.getByRole("tab").nth(2).click();
+    const bar = await phone.locator(".dt-dock").boundingBox();
+    const owner = await phone.getByTestId("owner-button").boundingBox();
+    if (bar && owner) expect(Math.abs(owner.x + owner.width / 2 - (bar.x + bar.width / 2))).toBeLessThan(8);
+    const initials = (await phone.getByTestId("profile-name").innerText()).split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+    await expect(phone.getByTestId("owner-button")).toHaveText(initials);
     // Il tasto centrale apre il pannello d'esempio del titolare.
     await phone.getByTestId("owner-button").click();
     await expect(phone.getByTestId("owner-sheet")).toBeVisible();

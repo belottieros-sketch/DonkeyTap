@@ -438,7 +438,7 @@ function ActionBar({ ctx }: { ctx: Ctx }) {
           </li>
         ) : null}
         {ctx.owner || ctx.demoOwner ? (
-          <OwnerSlot slug={ctx.data.profile.slug} order={Math.floor(count / 2) * 2 - 1} labels={ownerLabels(ctx)} demo={ctx.demoOwner} />
+          <OwnerSlot slug={ctx.data.profile.slug} order={Math.floor(count / 2) * 2 - 1} labels={ownerLabels(ctx)} demo={ctx.demoOwner} pad={count % 2 === 1} />
         ) : null}
       </ul>
     </nav>
