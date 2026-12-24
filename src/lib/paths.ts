@@ -30,5 +30,5 @@ export function isScreenHref(href: string): boolean {
 
 /** La pagina mostra una schermata pubblica (non l'anteprima dell'editor)? */
 export function isPublicScreenBase(basePath: string): boolean {
-  return basePath !== "" && !basePath.startsWith("/app/");
+  return basePath.startsWith("/") && !basePath.startsWith("/app/");
 }

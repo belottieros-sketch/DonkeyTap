@@ -943,5 +943,177 @@
     "privacy": "Конфиденциальность",
     "cookie": "Cookie",
     "contract": "Условия"
+  },
+  "site": {
+    "metaTitle": "DonkeyTap · Tutta la tua attività in un telefono",
+    "metaDescription": "Un QR apre una schermata a icone con menù, Wi-Fi, contatti, orari e prenotazioni. Nel browser, senza scaricare nulla. Si parte gratis.",
+    "nav": {
+      "label": "Menu principale",
+      "signIn": "Accedi",
+      "start": "Crea gratis",
+      "home": "DonkeyTap, pagina iniziale"
+    },
+    "hero": {
+      "title": "Tutta la tua attività",
+      "titleEnd": "in un telefono.",
+      "lead": "Chi inquadra il tuo QR apre una schermata a icone: menù, Wi-Fi, contatti, orari, prenotazioni. Nel browser, senza scaricare nulla.",
+      "note": "Gratis, dal telefono, in pochi minuti."
+    },
+    "name": {
+      "field": "Il nome della tua pagina",
+      "placeholder": "il-tuo-nome",
+      "submit": "Crea gratis",
+      "free": "È libero: prendilo adesso.",
+      "taken": "Già preso: prova una variante.",
+      "invalid": "Da 3 a 40 caratteri: lettere, numeri e trattini.",
+      "checking": "Controllo…"
+    },
+    "demo": {
+      "title": "Provalo qui",
+      "lead": "Tocca le icone come farebbe un tuo cliente.",
+      "choose": "Scegli un esempio",
+      "tabs": {
+        "restaurant": "Ristorante",
+        "rental": "Casa vacanza",
+        "town": "Comune",
+        "person": "Persona",
+        "business": "Azienda"
+      },
+      "hint": "Esempi inventati: nomi, numeri e link sono finti.",
+      "fake": "Nell'esempio questo collegamento è finto: nella tua pagina apre la chiamata, WhatsApp, la mappa o il sito.",
+      "video": "Perché serve a: {type}",
+      "videoSoon": "Filmato in arrivo"
+    },
+    "make": {
+      "title": "Guarda come si crea",
+      "caption": "Filmato dimostrativo in arrivo: dal nome della pagina al QR stampato."
+    },
+    "how": {
+      "title": "Come funziona",
+      "steps": {
+        "one": {
+          "title": "Scegli il nome",
+          "text": "Scrivi il nome della tua pagina e il tipo di attività: parti da un modello già pronto."
+        },
+        "two": {
+          "title": "Scegli le icone",
+          "text": "Dal telefono decidi cosa mostrare: menù, Wi-Fi, orari, contatti, prenotazioni."
+        },
+        "three": {
+          "title": "Stampa il QR",
+          "text": "Lo metti sul tavolo, alla porta o in camera. Quando cambi qualcosa, il QR resta lo stesso."
+        }
+      }
+    },
+    "for": {
+      "title": "Per chi è",
+      "items": {
+        "restaurant": {
+          "title": "Ristoranti e bar",
+          "text": "Menù con allergeni, prenotazioni, asporto e recensioni in un solo QR."
+        },
+        "rental": {
+          "title": "Case vacanza",
+          "text": "Wi-Fi in un tocco, guida della casa e codici protetti da PIN."
+        },
+        "town": {
+          "title": "Comuni",
+          "text": "Uffici, orari, numeri utili e avvisi per cittadini e turisti."
+        },
+        "person": {
+          "title": "Persone",
+          "text": "Tutti i tuoi contatti e link, come un biglietto da visita."
+        },
+        "business": {
+          "title": "Aziende",
+          "text": "Preventivi, orari, sede e recensioni, sempre aggiornati."
+        }
+      }
+    },
+    "why": {
+      "title": "Perché DonkeyTap",
+      "items": {
+        "noApp": {
+          "title": "Nessuna app da scaricare",
+          "text": "I tuoi clienti inquadrano il QR e usano tutto dal browser."
+        },
+        "sameQr": {
+          "title": "Il QR non cambia mai",
+          "text": "Cambi la destinazione, mai il codice stampato. Nemmeno nel piano gratuito."
+        },
+        "update": {
+          "title": "Aggiorni quando vuoi",
+          "text": "Orari, menù e avvisi si cambiano dal telefono e valgono subito."
+        }
+      }
+    },
+    "prices": {
+      "title": "Prezzi",
+      "base": {
+        "name": "Base",
+        "price": "Gratis",
+        "note": "Per i primi 1.000 clienti resta gratis per sempre.",
+        "items": {
+          "one": "La tua pagina con le icone",
+          "two": "QR permanente da stampare",
+          "three": "Statistiche senza cookie",
+          "four": "5 lingue"
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "In arrivo",
+        "note": "Il prezzo lo pubblichiamo quando sarà acquistabile.",
+        "items": {
+          "one": "Sfondo personalizzato",
+          "two": "Senza il marchio DonkeyTap",
+          "three": "Più pagine per più sedi",
+          "four": "Moduli avanzati"
+        }
+      },
+      "cta": "Inizia gratis"
+    },
+    "faq": {
+      "title": "Domande frequenti",
+      "items": {
+        "app": {
+          "q": "I miei clienti devono scaricare un'app?",
+          "a": "No. Inquadrano il QR e la pagina si apre nel browser del telefono. L'app serve solo a chi vuole salvare le pagine nella sua rubrica."
+        },
+        "qr": {
+          "q": "Se cambio qualcosa devo ristampare il QR?",
+          "a": "No. Il QR stampato resta sempre lo stesso: cambi contenuti e destinazione dal telefono e il QR apre la versione nuova."
+        },
+        "cost": {
+          "q": "Quanto costa?",
+          "a": "Si parte gratis. Il piano Pro, con le funzioni avanzate, è in arrivo: il prezzo lo pubblichiamo quando sarà acquistabile."
+        },
+        "languages": {
+          "q": "In quali lingue funziona?",
+          "a": "Spagnolo, inglese, italiano, tedesco e russo. Ogni visitatore vede la pagina nella lingua del suo telefono."
+        },
+        "more": {
+          "q": "Ho più locali o più case: come faccio?",
+          "a": "Si parte con una pagina. Per gestirne di più scrivici: lo prepariamo insieme."
+        },
+        "privacy": {
+          "q": "Raccogliete i dati dei miei clienti?",
+          "a": "No. Contiamo solo le scansioni e i tocchi, in forma anonima e senza cookie di profilazione."
+        }
+      }
+    },
+    "final": {
+      "title": "La tua pagina è a un nome di distanza.",
+      "lead": "Scegli il nome: il resto lo fai dal telefono."
+    },
+    "footer": {
+      "by": "Un prodotto",
+      "contact": "Contatti",
+      "company": "[Dati della società: ragione sociale, indirizzo e partita IVA — da completare]",
+      "privacy": "Privacy",
+      "cookie": "Cookie",
+      "terms": "Condizioni",
+      "guest": "Hai salvato delle pagine? Apri la tua rubrica"
+    }
   }
 }

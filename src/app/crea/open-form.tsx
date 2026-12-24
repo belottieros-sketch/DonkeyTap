@@ -32,16 +32,19 @@ export function OpenSignupForm({
   supabase,
   site,
   lang,
+  initialSlug = "",
 }: {
   templates: { key: string; name: string }[];
+  /** Indirizzo già scelto nel campo della home (/crea?nome=…). */
+  initialSlug?: string;
   labels: Labels;
   supabase: { url: string; key: string };
   site: string;
   lang: string;
 }) {
   const [name, setName] = useState("");
-  const [slug, setSlug] = useState("");
-  const [touched, setTouched] = useState(false);
+  const [slug, setSlug] = useState(initialSlug);
+  const [touched, setTouched] = useState(initialSlug !== "");
   const [state, setState] = useState<{ slug: string; result: string } | null>(null);
   const shown = touched ? slug : slugify(name);
   const client = useMemo(() => createBrowserSessionClient(supabase.url, supabase.key), [supabase.url, supabase.key]);

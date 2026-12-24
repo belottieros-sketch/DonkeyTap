@@ -24,7 +24,7 @@ test.describe("Registrazione libera", () => {
     const name = `Prova Libera ${run}`;
 
     await page.goto("/");
-    await page.getByTestId("home-start").click();
+    await page.getByTestId("site-nav-start").click();
     await expect(page).toHaveURL(/\/crea$/);
 
     await page.goto("/crea?lang=it");

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cookies, headers } from "next/headers";
 
 import { PARTNER_CODE, REF_COOKIE } from "@/lib/editor/constants";
+import { isValidSlug } from "@/lib/editor/tiles";
 import { Suspense } from "react";
 
 import { publicEnv } from "@/lib/env";
@@ -82,6 +83,7 @@ async function CreateText({ searchParams }: Pick<PageProps<"/crea">, "searchPara
           <OpenSignupForm
             templates={templates}
             lang={locale}
+            initialSlug={typeof query.nome === "string" && isValidSlug(query.nome) ? query.nome : ""}
             site={env.NEXT_PUBLIC_SITE_URL.replace(/^https?:\/\//, "")}
             supabase={{ url: env.NEXT_PUBLIC_SUPABASE_URL, key: env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
             labels={{

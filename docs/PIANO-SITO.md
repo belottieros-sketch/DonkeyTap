@@ -65,3 +65,17 @@ Nel sito:
 - `/q/{codice}` apre direttamente `/{nome}`: i QR già stampati non cambiano.
 - Un vecchio indirizzo porta a quello nuovo; uno di una pagina eliminata risponde «pagina non trovata».
 - Link interni, condivisione, file contatto, QR del computer, rubrica e pagine senza rete usano `/{nome}`.
+
+## Fase 2 — home in italiano (sul ramo di lavoro, in attesa dell'ok di Eros)
+
+Decisioni di Eros: promessa «Tutta la tua attività in un telefono»; telefono con esempi inventati, uno per tipo (servono per i filmati); campo del nome che porta a `/crea` con l'indirizzo già scritto, più un filmato dimostrativo; la home provvisoria resta su donkeytap.com fino a «Porta in main».
+
+| Cosa | Dove |
+| --- | --- |
+| Pagina | `src/app/page.tsx`: menu, promessa con campo del nome, telefono interattivo, come funziona, per chi è, perché, prezzi (Base gratis, Pro «in arrivo», nessuna cifra), domande, chiusura, piè di pagina Donkey Lab con segnaposto della società |
+| Testi | `messages/*.json`, sezione `site`: per ora l'italiano in tutti i file (le traduzioni arrivano con la fase 4) |
+| Telefono | `src/components/site/demo-phone.tsx` con i dati inventati di `src/lib/site/demo-screens.ts` (5 tipi, 24 icone in prima pagina); le schede si aprono dentro il telefono, i link finti mostrano un avviso; disegnato solo nel browser |
+| Campo del nome | `src/components/site/name-field.tsx` (`slug_check`) → `/crea?nome=…`, che `OpenSignupForm` riceve come `initialSlug` |
+| Stile | classi `.site-*` in `globals.css`: bianco, verde del logo `#1FA198` per i dettagli, `#14827B` per i pulsanti (contrasto AA del testo bianco) |
+| Filmati | segnaposto 9:16 per ogni esempio e 16:9 «Guarda come si crea», da riempire con Higgsfield a sito finito |
+| Indicizzazione | solo sul dominio definitivo (`isFinalQrBase`) |

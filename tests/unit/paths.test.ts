@@ -25,5 +25,6 @@ describe("indirizzi delle schermate", () => {
     expect(isPublicScreenBase("/casa")).toBe(true);
     expect(isPublicScreenBase("/app/p/1/anteprima")).toBe(false);
     expect(isPublicScreenBase("")).toBe(false);
+    expect(isPublicScreenBase("#esempio-restaurant")).toBe(false);
   });
 });

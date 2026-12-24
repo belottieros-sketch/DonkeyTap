@@ -1,22 +1,70 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-// Home di donkeytap.com (piano dominio): presentazione e «Crea la tua pagina».
+// Home del sito (fase 2, docs/PIANO-SITO.md): promessa, campo del nome con la
+// disponibilità, telefono interattivo con esempi inventati, prezzi senza cifre.
 test.describe("Home", () => {
-  test("presenta DonkeyTap e porta a Crea la tua pagina", async ({ page }) => {
-    await page.goto("/?lang=it");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Il telefono del tuo locale, in un QR");
+  test("promessa, un solo titolo principale, prezzi senza cifre e piè di pagina Donkey Lab", async ({ page }) => {
+    await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await page.getByTestId("home-start").click();
-    await expect(page).toHaveURL(/\/crea$/);
+    await expect(page.getByTestId("home-title")).toContainText("Tutta la tua attività");
+    await expect(page.getByTestId("plan-pro")).toContainText("In arrivo");
+    await expect(page.getByTestId("plan-pro")).not.toContainText("€");
+    await expect(page.getByTestId("site-donkeylab")).toHaveAttribute("href", "https://www.donkeylab.es");
+    await expect(page.getByTestId("make-video")).toBeVisible();
   });
 
-  test("a 360 px non scorre in orizzontale, anche in russo", async ({ page }) => {
-    await page.goto("/?lang=ru");
-    await expect(page.getByTestId("home-title")).toBeVisible();
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
+  test("il campo del nome dice se è libero e porta a Crea con il nome già scritto", async ({ page }) => {
+    await page.goto("/");
+    const input = page.getByTestId("hero-name-input");
+    await input.fill("trattoria-del-molo");
+    await expect(page.getByTestId("hero-name-status")).toHaveAttribute("data-status", "taken");
+    const free = `prova-${Date.now().toString(36)}`;
+    await input.fill(`Prova ${free.slice(6)}`);
+    await expect(page.getByTestId("hero-name-status")).toHaveAttribute("data-status", "ok");
+    await page.getByTestId("hero-name-submit").click();
+    await expect(page).toHaveURL(new RegExp(`/crea\\?nome=prova-${free.slice(6)}$`));
+    await expect(page.getByTestId("open-slug")).toHaveValue(`prova-${free.slice(6)}`);
+  });
+
+  test("telefono interattivo: esempi per tipo, le schede si aprono dentro la home", async ({ page }) => {
+    await page.goto("/");
+    const phone = page.getByTestId("demo-phone");
+    await expect(phone.getByTestId("profile-name")).toHaveText("Trattoria Esempio");
+    await phone.getByRole("link", { name: "Menù" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(phone.getByRole("heading", { level: 1, name: "Menù" })).toBeVisible();
+    await phone.getByTestId("panel-back").click();
+    await expect(phone.getByTestId("profile-name")).toBeVisible();
+
+    // Un collegamento esterno finto non porta fuori dalla home.
+    await phone.getByRole("link", { name: "Instagram" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(phone.getByTestId("demo-notice")).toBeVisible();
+
+    // Frecce della tastiera tra gli esempi.
+    await page.getByTestId("demo-tab-restaurant").focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByTestId("demo-tab-rental")).toHaveAttribute("aria-selected", "true");
+    await expect(phone.getByTestId("profile-name")).toHaveText("Casa Esempio");
+    await expect(page.getByTestId("demo-video-rental")).toBeVisible();
+    for (const key of ["town", "person", "business"]) {
+      await page.getByTestId(`demo-tab-${key}`).click();
+      await expect(phone.getByTestId("tile-grid")).toBeVisible();
+    }
+  });
+
+  test("a 360 px non scorre in orizzontale e non ha errori di accessibilità", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByTestId("demo-phone").getByTestId("profile-name")).toBeVisible();
+    await page.waitForTimeout(400);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .exclude("[data-testid=demo-phone] .dt-screen")
+      .analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 
   test("il controllo di salute risponde in JSON", async ({ request }) => {
