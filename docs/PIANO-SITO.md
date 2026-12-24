@@ -31,6 +31,7 @@ Dal brief `docs/BRIEF-SITO.md`, fase 1 (analisi, domande, piano). Nessun codice 
 | 3 | **Altre pagine del lancio**: Prezzi, Ristoranti, Case vacanza, Generatore di QR gratuito, Domande frequenti, Contatti, pagine legali (segnaposto) | anteprima |
 | 4 | **5 lingue e SEO**: `/es`, `/en`, `/it`, `/de`, `/ru` con selettore e lingua suggerita (mai forzata), titoli e immagini social per pagina e lingua, `hreflang` con `x-default`, sitemap, robots; testi da far rivedere a un madrelingua segnalati | anteprima |
 | 5 | **Consenso, conversioni, email**: banner dei cookie (rifiutare facile quanto accettare), conversioni (registrazione, pagina pubblicata), UTM conservati fino alla registrazione, modulo contatti con Cloudflare | anteprima |
+| E | **Estetica** (decisione di Eros del 2026-12-24): immagini e filmati con Higgsfield al posto dei segnaposto, posizione dei titoli, sfumature, sfondi, piccoli movimenti; una volta sola su tutte le pagine | anteprima |
 | 6 | **Controlli finali**: velocità da telefono (LCP < 2,5 s, INP < 200 ms, CLS < 0,1), accessibilità WCAG 2.2 AA, link, QR e pagine esistenti; poi la pubblicazione | donkeytap.com, con l'ok |
 
 ## Immagini e filmati (decisione di Eros del 2026-12-24)
@@ -79,3 +80,21 @@ Decisioni di Eros: promessa «Tutta la tua attività in un telefono»; telefono 
 | Stile | classi `.site-*` in `globals.css`: bianco, verde del logo `#1FA198` per i dettagli, `#14827B` per i pulsanti (contrasto AA del testo bianco) |
 | Filmati | segnaposto 9:16 per ogni esempio e 16:9 «Guarda come si crea», da riempire con Higgsfield a sito finito |
 | Indicizzazione | solo sul dominio definitivo (`isFinalQrBase`) |
+
+## Stile: donkeylab.es in chiaro (decisione di Eros del 2026-12-24)
+
+Sostituisce l'impaginazione alla Tapni. Da donkeylab.es: titoli in **Comfortaa** con la seconda riga in corsivo verde che sfuma, testi in **Montserrat** (tutti e due con `next/font`, anche in cirillico), etichette «+ SEZIONE», aloni verdi sfumati negli angoli, schede molto arrotondate con il numero grande e tenue, menu a pillola al centro, pulsanti a pillola con la freccia nel cerchio bianco, fascia inclinata con le parole che scorrono (ferma con meno movimento), pannello verde per l'invito finale. Bianco al posto del nero. Stile in `src/app/site.css`, caricato solo dalle pagine del sito (`src/components/site/shell.tsx`).
+
+## Fase 3 — pagine del lancio (sul ramo di lavoro, in attesa dell'ok di Eros)
+
+| Pagina | Cosa |
+| --- | --- |
+| `/prezzi` | piani, tabella di confronto, domande sui prezzi; nessuna cifra |
+| `/ristoranti`, `/case-vacanza` | `src/components/site/sector-page.tsx`: telefono con il solo esempio del tipo (`DemoPhone only`), cosa trova il cliente, tre passi, domande |
+| `/generatore-qr` | `src/components/site/qr-generator.tsx`: QR fisso creato nel browser con `qrcode` (il link non va al server), PNG 1024 px e SVG; link controllati da `src/lib/site/qr-link.ts`; invito alla pagina DonkeyTap |
+| `/domande` | domande divise per argomento |
+| `/contatti` | email, Donkey Lab, segnalatori e agenti, segnaposto della società; il modulo arriva con la fase 5 |
+| `/aviso-legal` | testo segnaposto in `legal_documents` (`legal_notice`), migrazione `…_site_pages.sql` che riserva anche `aviso-legal`, `aviso`, `note-legali` |
+
+- Parti comuni in `src/components/site/shell.tsx` (menu, piè di pagina, titolo, sezioni, schede, passi, domande, fascia) e `widgets.tsx` (campo del nome, telefono, piani).
+- Next tiene la pagina precedente nascosta dopo una navigazione: nei test contano solo gli elementi `:visible`.

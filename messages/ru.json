@@ -951,7 +951,14 @@
       "label": "Menu principale",
       "signIn": "Accedi",
       "start": "Crea gratis",
-      "home": "DonkeyTap, pagina iniziale"
+      "home": "DonkeyTap, pagina iniziale",
+      "menu": "Menu",
+      "restaurants": "Ristoranti",
+      "rentals": "Case vacanza",
+      "prices": "Prezzi",
+      "qr": "QR gratis",
+      "faq": "Domande",
+      "contact": "Contatti"
     },
     "hero": {
       "title": "Tutta la tua attività",
@@ -1113,7 +1120,289 @@
       "privacy": "Privacy",
       "cookie": "Cookie",
       "terms": "Condizioni",
-      "guest": "Hai salvato delle pagine? Apri la tua rubrica"
-    }
+      "guest": "Hai salvato delle pagine? Apri la tua rubrica",
+      "pages": "Pagine",
+      "legal": "Note legali",
+      "notice": "Aviso legal"
+    },
+    "pricesPage": {
+      "metaTitle": "Prezzi · DonkeyTap",
+      "metaDescription": "Base gratis per sempre per i primi 1.000 clienti. Il piano Pro, con le funzioni avanzate, è in arrivo.",
+      "title": "Prezzi semplici,",
+      "titleEnd": "si parte gratis.",
+      "lead": "Il piano Base resta gratis per sempre per i primi 1.000 clienti. Il Pro aggiungerà le funzioni avanzate: il prezzo lo pubblichiamo quando sarà acquistabile.",
+      "compare": "Confronta i piani",
+      "feature": "Funzione",
+      "yes": "Incluso",
+      "no": "Non incluso",
+      "rows": {
+        "page": "Pagina a icone con il tuo nome",
+        "qr": "QR permanente da stampare",
+        "menu": "Menù con allergeni",
+        "home": "Wi-Fi e guida della casa",
+        "languages": "5 lingue",
+        "stats": "Statistiche senza cookie",
+        "backgrounds": "Sfondi della raccolta DonkeyTap",
+        "customBg": "Sfondo personalizzato",
+        "noBrand": "Senza il marchio DonkeyTap",
+        "more": "Più pagine per più sedi"
+      },
+      "faqTitle": "Domande sui prezzi",
+      "faq": {
+        "card": {
+          "q": "Serve la carta di credito?",
+          "a": "No. Per il piano Base non chiediamo nessun pagamento."
+        },
+        "after": {
+          "q": "Cosa succede dopo i primi 1.000 clienti?",
+          "a": "Chi entra tra i primi 1.000 tiene il Base gratis per sempre. Le condizioni per chi arriva dopo le pubblichiamo prima, su questa pagina."
+        },
+        "qr": {
+          "q": "Se non passo al Pro, il mio QR si spegne?",
+          "a": "No. Il QR non si spegne mai, nemmeno nel piano gratuito."
+        },
+        "more": {
+          "q": "Ho più locali o più case: quanto costa?",
+          "a": "Si parte con una pagina. Per più sedi scrivici: troviamo insieme la soluzione giusta."
+        }
+      }
+    },
+    "restaurantsPage": {
+      "metaTitle": "DonkeyTap per ristoranti e bar",
+      "metaDescription": "Menù con allergeni, prenotazioni, WhatsApp, recensioni e Wi-Fi in un solo QR sul tavolo. Senza app, in 5 lingue.",
+      "title": "Il tuo ristorante",
+      "titleEnd": "in un QR sul tavolo.",
+      "lead": "Il cliente inquadra il QR e trova menù, prenotazioni, Wi-Fi e recensioni, nella lingua del suo telefono.",
+      "featuresTitle": "Cosa trova il tuo cliente",
+      "features": {
+        "menu": {
+          "title": "Menù con allergeni",
+          "text": "I 14 allergeni per ogni piatto, con il filtro. Lo carichi da un foglio Excel e lo cambi quando vuoi."
+        },
+        "book": {
+          "title": "Prenotazioni e WhatsApp",
+          "text": "Chiamata, WhatsApp o il tuo sistema di prenotazione, in un tocco."
+        },
+        "reviews": {
+          "title": "Recensioni",
+          "text": "Google, TripAdvisor o TheFork: porti i clienti contenti dove contano."
+        },
+        "wifi": {
+          "title": "Wi-Fi per i clienti",
+          "text": "Rete e password in una scheda, con il tasto per copiarla."
+        },
+        "hours": {
+          "title": "Orari e aperto adesso",
+          "text": "Gli orari della settimana e lo stato aperto o chiuso, sempre giusti."
+        },
+        "languages": {
+          "title": "Per i turisti",
+          "text": "La pagina si apre in spagnolo, inglese, italiano, tedesco o russo, come il telefono di chi guarda."
+        }
+      },
+      "stepsTitle": "Pronto in tre passi",
+      "steps": {
+        "one": {
+          "title": "Parti dal modello Ristorante",
+          "text": "Le icone giuste ci sono già: scegli quali mostrare."
+        },
+        "two": {
+          "title": "Carica il menù",
+          "text": "Compili il nostro foglio Excel o scrivi i piatti dal telefono."
+        },
+        "three": {
+          "title": "Stampa i QR per i tavoli",
+          "text": "Cartoncini pronti da stampare. Il QR resta lo stesso anche quando cambi il menù."
+        }
+      },
+      "faqTitle": "Domande dei ristoratori",
+      "faq": {
+        "prices": {
+          "q": "Posso cambiare piatti e prezzi ogni giorno?",
+          "a": "Sì. Le modifiche valgono subito e il QR sui tavoli resta lo stesso."
+        },
+        "allergens": {
+          "q": "Come funzionano gli allergeni?",
+          "a": "Per ogni piatto segni i 14 allergeni previsti in Europa. Il cliente può nascondere i piatti che non fanno per lui."
+        },
+        "tablet": {
+          "q": "Mi serve un tablet o una stampante speciale?",
+          "a": "No. Gestisci tutto dal telefono e stampi i QR con una stampante normale o in tipografia."
+        }
+      }
+    },
+    "rentalsPage": {
+      "metaTitle": "DonkeyTap per case vacanza",
+      "metaDescription": "Wi-Fi in un tocco, guida della casa e codici protetti da PIN. Un QR per casa, senza app per gli ospiti.",
+      "title": "La tua casa vacanza",
+      "titleEnd": "spiegata in un QR.",
+      "lead": "L'ospite inquadra il QR e trova Wi-Fi, regole della casa, check-out e consigli della zona. Tu rispondi a meno messaggi.",
+      "featuresTitle": "Cosa trova il tuo ospite",
+      "features": {
+        "wifi": {
+          "title": "Wi-Fi in un tocco",
+          "text": "Il QR del Wi-Fi apre subito la scheda con rete, password e i passaggi per collegarsi."
+        },
+        "guide": {
+          "title": "Guida della casa",
+          "text": "Check-in, check-out, lavatrice, raccolta differenziata: tutto in schede facili da leggere."
+        },
+        "codes": {
+          "title": "Codici protetti da PIN",
+          "text": "Codici di porte e cassette si vedono solo con il PIN che dai all'ospite."
+        },
+        "area": {
+          "title": "Consigli della zona",
+          "text": "Spiagge, ristoranti, trasporti ed escursioni che consigli tu."
+        },
+        "contact": {
+          "title": "Contatti diretti",
+          "text": "Chiamata e WhatsApp sempre a portata di mano, anche in emergenza."
+        },
+        "showcase": {
+          "title": "Più case, una vetrina",
+          "text": "Una pagina per ogni casa e una vetrina con tutte le tue case, con un QR uguale per tutte."
+        }
+      },
+      "stepsTitle": "Pronta in tre passi",
+      "steps": {
+        "one": {
+          "title": "Parti dal modello Casa vacanza",
+          "text": "La guida d'esempio c'è già: la completi con i dati della tua casa."
+        },
+        "two": {
+          "title": "Aggiungi Wi-Fi e codici",
+          "text": "Scrivi rete e password, e i codici da proteggere con il PIN."
+        },
+        "three": {
+          "title": "Stampa i QR",
+          "text": "Uno all'ingresso e uno per il Wi-Fi. Quando cambi qualcosa, i QR restano gli stessi."
+        }
+      },
+      "faqTitle": "Domande dei proprietari",
+      "faq": {
+        "codes": {
+          "q": "I codici della casa sono al sicuro?",
+          "a": "Si vedono solo con il PIN e non entrano mai nel file contatto che l'ospite può salvare."
+        },
+        "many": {
+          "q": "Ho più case: come faccio?",
+          "a": "Una pagina per ogni casa, con il suo Wi-Fi e le sue statistiche, più una vetrina facoltativa con tutte le tue case."
+        },
+        "app": {
+          "q": "Gli ospiti devono scaricare un'app?",
+          "a": "No. Si apre tutto nel browser. Chi vuole può salvare la casa nella sua rubrica DonkeyTap."
+        }
+      }
+    },
+    "qrPage": {
+      "metaTitle": "Generatore di QR gratuito · DonkeyTap",
+      "metaDescription": "Crea un QR da qualsiasi link e scaricalo in PNG o SVG. Gratis, senza account, senza scadenza.",
+      "title": "Generatore di QR",
+      "titleEnd": "gratis, senza account.",
+      "lead": "Scrivi un link e scarica il QR in PNG o SVG. Si crea nel tuo browser: il link non arriva ai nostri server.",
+      "label": "Il link del QR",
+      "placeholder": "https://www.esempio.com",
+      "invalid": "Scrivi un link valido, per esempio https://www.esempio.com",
+      "preview": "Anteprima del QR per {link}",
+      "empty": "Il QR comparirà qui",
+      "png": "Scarica PNG",
+      "svg": "Scarica SVG",
+      "fixed": "È un QR fisso: porta sempre a questo link, non si può cambiare dopo la stampa e non conta le scansioni.",
+      "upsellTitle": "Vuoi un QR che puoi cambiare?",
+      "upsellText": "Con una pagina DonkeyTap il QR stampato resta lo stesso: cambi la destinazione dal telefono e vedi quante volte viene inquadrato.",
+      "upsellCta": "Crea la tua pagina gratis",
+      "faqTitle": "Domande sui QR",
+      "faq": {
+        "expire": {
+          "q": "Il QR scade?",
+          "a": "No. Contiene direttamente il tuo link e funziona finché il link funziona."
+        },
+        "change": {
+          "q": "Posso cambiare il link dopo averlo stampato?",
+          "a": "Con questo generatore no. Con una pagina DonkeyTap sì: il QR resta lo stesso e cambi solo la destinazione."
+        },
+        "format": {
+          "q": "Meglio PNG o SVG?",
+          "a": "PNG per usarlo subito su documenti e social. SVG per la tipografia: resta nitido a qualsiasi misura."
+        }
+      }
+    },
+    "faqPage": {
+      "metaTitle": "Domande frequenti · DonkeyTap",
+      "metaDescription": "Come funziona DonkeyTap: app, QR, lingue, prezzi, privacy e gestione dal telefono.",
+      "title": "Domande frequenti",
+      "lead": "Non trovi la risposta? Scrivici a info@donkeytap.com.",
+      "groups": {
+        "general": "In generale",
+        "qr": "Il QR",
+        "prices": "Prezzi",
+        "owners": "Per i titolari"
+      },
+      "items": {
+        "time": {
+          "q": "Quanto ci vuole a creare la pagina?",
+          "a": "Pochi minuti dal telefono: scegli il nome e il tipo di attività, poi le icone da mostrare."
+        },
+        "edit": {
+          "q": "Chi può modificare la pagina?",
+          "a": "Tu e i collaboratori che inviti. I collaboratori modificano la pagina ma non la eliminano."
+        },
+        "print": {
+          "q": "Come stampo il QR?",
+          "a": "Dalla tua pagina scarichi il QR in PNG, SVG o in un cartoncino PDF pronto da stampare."
+        },
+        "generator": {
+          "q": "Che differenza c'è con il generatore di QR gratuito?",
+          "a": "Il generatore crea un QR fisso verso un link. Il QR della tua pagina DonkeyTap non cambia mai, ma la destinazione sì, e conta le scansioni."
+        }
+      }
+    },
+    "contactPage": {
+      "metaTitle": "Contatti · DonkeyTap",
+      "metaDescription": "Scrivi a DonkeyTap, un prodotto Donkey Lab.",
+      "title": "Contatti",
+      "lead": "Domande, più sedi, collaborazioni: scrivici.",
+      "emailTitle": "Email",
+      "emailText": "Per titolari, partner e stampa.",
+      "labTitle": "Un prodotto Donkey Lab",
+      "labText": "DonkeyTap è progettato e gestito da Donkey Lab.",
+      "labLink": "Visita donkeylab.es",
+      "partnersTitle": "Segnalatori e agenti",
+      "partnersText": "Conosci ristoranti o case vacanza? Scrivici per diventare segnalatore o agente.",
+      "companyTitle": "Dati della società"
+    },
+    "sections": {
+      "how": {
+        "eyebrow": "Il metodo",
+        "title": "Dal nome al QR",
+        "titleEnd": "in tre passi."
+      },
+      "for": {
+        "eyebrow": "Per chi è",
+        "title": "Una pagina",
+        "titleEnd": "per ogni attività."
+      },
+      "why": {
+        "eyebrow": "I vantaggi",
+        "title": "Perché scegliere",
+        "titleEnd": "DonkeyTap."
+      },
+      "prices": {
+        "eyebrow": "Prezzi",
+        "title": "Prezzi semplici,",
+        "titleEnd": "si parte gratis."
+      },
+      "faq": {
+        "eyebrow": "Domande",
+        "title": "Domande",
+        "titleEnd": "frequenti."
+      },
+      "demo": {
+        "eyebrow": "Provalo qui"
+      }
+    },
+    "marquee": "Menù · Wi-Fi · Prenotazioni · Recensioni · Orari · WhatsApp · Guida della casa · Mappe · QR permanente",
+    "heroEyebrow": "Il telefono della tua attività"
   }
 }

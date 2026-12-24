@@ -100,6 +100,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | `donkeytap.ch/q/{code}` | Lo stesso, per i clienti svizzeri |
 | `{slug}.donkeytap.com` | Schermata pubblica del profilo |
 | `donkeytap.com/{slug}` | Schermata pubblica (indirizzo principale dalla fase A del sito, `docs/PIANO-SITO.md`) |
+| `donkeytap.com/prezzi`, `/ristoranti`, `/case-vacanza`, `/generatore-qr`, `/domande`, `/contatti`, `/aviso-legal` | Pagine del sito (`docs/PIANO-SITO.md`, stile donkeylab.es in chiaro, `src/app/site.css`) |
 | `/p/{slug}` | Vecchio indirizzo: il `proxy` lo porta a `/{slug}` (308); resta valido nei link salvati |
 | `app.donkeytap.com` | Editor, admin, area partner |
 

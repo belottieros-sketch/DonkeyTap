@@ -62,8 +62,8 @@ describe("Indirizzi corti: storico permanente", () => {
     expect((await create(stranger, otherOrg, gone)).error?.code).toBe("23505");
   });
 
-  it("le lingue e le pagine del sito sono riservate", async () => {
-    for (const slug of ["it", "es", "prezzi", "case-vacanza", "generatore-qr", "contatti"]) {
+  it("le lingue e le pagine del sito sono riservate (anche aviso-legal, fase 3)", async () => {
+    for (const slug of ["it", "es", "prezzi", "case-vacanza", "generatore-qr", "contatti", "aviso-legal"]) {
       const check = (await anonClient().rpc("slug_check", { p_slug: slug })).data;
       expect([slug, check]).toEqual([slug, slug.length < 3 ? "invalid" : "taken"]);
     }

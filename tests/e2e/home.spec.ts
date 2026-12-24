@@ -7,7 +7,7 @@ test.describe("Home", () => {
   test("promessa, un solo titolo principale, prezzi senza cifre e piè di pagina Donkey Lab", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await expect(page.getByTestId("home-title")).toContainText("Tutta la tua attività");
+    await expect(page.getByTestId("page-title")).toContainText("Tutta la tua attività");
     await expect(page.getByTestId("plan-pro")).toContainText("In arrivo");
     await expect(page.getByTestId("plan-pro")).not.toContainText("€");
     await expect(page.getByTestId("site-donkeylab")).toHaveAttribute("href", "https://www.donkeylab.es");

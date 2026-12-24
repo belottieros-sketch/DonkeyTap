@@ -1,0 +1,1082 @@
+/* ------------------------------------------------------------------------ */
+/* Sito pubblico (fasi 2-3, docs/PIANO-SITO.md): lo stile di donkeylab.es    */
+/* in versione chiara. Titoli in Comfortaa con la seconda riga in corsivo     */
+/* verde, testi in Montserrat, aloni verdi sfumati, schede molto arrotondate, */
+/* etichette «+ SEZIONE», pulsanti a pillola con la freccia nel cerchio.      */
+/* ------------------------------------------------------------------------ */
+
+.site {
+  /* Verde del logo per aloni e dettagli; #00857f per testi e pulsanti
+     (contrasto AA del testo bianco e del testo verde su bianco: 4,5:1). */
+  --site-accent: #1fa198;
+  --site-accent-strong: #00857f;
+  --site-accent-ink: #00706b;
+  --site-ink: #1a1a1a;
+  --site-muted: #555b5b;
+  --site-line: #e3ebea;
+  --site-soft: #f5f8f8;
+  --site-glow: rgb(31 161 152 / 0.16);
+  color-scheme: light;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: #fff;
+  color: var(--site-ink);
+  font-family: var(--font-montserrat), var(--font-inter), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.site-title,
+.site-h2,
+.site-h3,
+.site-plan-price,
+.site-marquee {
+  font-family: var(--font-comfortaa), var(--font-montserrat), system-ui, sans-serif;
+}
+
+.site-band {
+  position: relative;
+  padding-block: clamp(3rem, 7vw, 6rem);
+  padding-inline: max(5vw, 1rem);
+}
+
+/* Bande alterne con l'alone verde da un lato, come su donkeylab.es. */
+.site-band-soft {
+  background:
+    radial-gradient(60rem 40rem at 0% 30%, var(--site-glow), transparent 60%),
+    #fff;
+}
+
+.site-band-soft.site-band-right {
+  background:
+    radial-gradient(60rem 40rem at 100% 45%, var(--site-glow), transparent 60%),
+    #fff;
+}
+
+.site-wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+.site-narrow {
+  max-width: 46rem;
+}
+
+.site-narrow-left {
+  margin-inline: 0;
+}
+
+/* Menu in alto: logo, pillola con le pagine al centro, azioni a destra. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 0.75rem max(4vw, 0.75rem);
+  background: rgb(255 255 255 / 0.82);
+  border-bottom: 1px solid rgb(227 235 234 / 0.7);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+.site-nav-logo {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  margin-inline-end: auto;
+}
+
+.site-nav-links {
+  display: none;
+}
+
+.site-nav-link {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-nav-link:hover {
+  color: var(--site-accent-ink);
+}
+
+.site-nav-signin {
+  display: none;
+}
+
+.site-nav-more {
+  position: relative;
+}
+
+.site-nav-more summary {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--site-ink);
+  color: #fff;
+  font-size: 1.125rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.site-nav-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-nav-drawer {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  display: flex;
+  min-width: 15rem;
+  flex-direction: column;
+  padding: 0.5rem;
+  border: 1px solid var(--site-line);
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 20px 50px rgb(26 26 26 / 0.14);
+}
+
+.site-nav-drawer a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: 1rem;
+  border-radius: 1rem;
+  font-weight: 600;
+}
+
+.site-nav-drawer a:hover {
+  background: var(--site-soft);
+  color: var(--site-accent-ink);
+}
+
+@media (min-width: 64rem) {
+  .site-nav-logo {
+    flex: 1 0 0;
+  }
+
+  .site-nav-links {
+    display: flex;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--site-line);
+    border-radius: 999px;
+    background: var(--site-soft);
+  }
+
+  .site-nav-signin {
+    display: flex;
+  }
+
+  .site-nav-actions {
+    display: flex;
+    flex: 1 0 0;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .site-nav-more {
+    display: none;
+  }
+}
+
+/* Pulsanti a pillola con la freccia nel cerchio bianco. */
+.site-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0.375rem 0.25rem 1.375rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--site-accent-strong);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgb(0 133 127 / 0.28);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.site-button::after {
+  content: "";
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: 50%;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 11L11 5M6 5h5v5' fill='none' stroke='%2300857f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 1rem no-repeat;
+}
+
+.site-button:hover {
+  background: var(--site-accent-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-button:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.site-button-small {
+  min-height: 44px;
+  padding-inline-start: 1rem;
+  font-size: 0.875rem;
+  box-shadow: none;
+}
+
+.site-button-small::after {
+  width: 1.875rem;
+  height: 1.875rem;
+}
+
+.site-button-ghost {
+  background: #fff;
+  color: var(--site-accent-ink);
+  box-shadow: inset 0 0 0 2px var(--site-accent-strong);
+}
+
+.site-button-ghost::after {
+  background-color: var(--site-soft);
+}
+
+.site-button-ghost:hover {
+  background: var(--site-soft);
+}
+
+.site a:focus-visible,
+.site button:focus-visible,
+.site summary:focus-visible,
+.site input:focus-visible {
+  outline: 3px solid var(--site-accent-ink);
+  outline-offset: 2px;
+}
+
+/* Titoli: seconda riga in corsivo verde, che sfuma (donkeylab.es). */
+.site-title {
+  font-size: clamp(2.25rem, 6.4vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.site-title em,
+.site-h2 em {
+  display: block;
+  font-style: italic;
+  background: linear-gradient(90deg, var(--site-accent-ink), var(--site-accent-strong) 55%, #1a9690);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.site-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
+  color: var(--site-accent-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-eyebrow::before {
+  content: "+";
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.site-lead {
+  max-width: 38rem;
+  margin-top: 1.25rem;
+  color: var(--site-muted);
+  font-size: 1.0625rem;
+}
+
+.site-small {
+  color: var(--site-muted);
+  font-size: 0.875rem;
+}
+
+.site-h2 {
+  margin-bottom: 2rem;
+  font-size: clamp(1.875rem, 4.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.site-h3 {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Schede: bianche, molto arrotondate, bordo sottile, numero grande e tenue. */
+.site-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1.75rem;
+  border: 1px solid var(--site-line);
+  border-radius: 1.75rem;
+  background: rgb(255 255 255 / 0.9);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.site-card:hover {
+  border-color: rgb(31 161 152 / 0.55);
+  box-shadow: 0 18px 44px rgb(31 161 152 / 0.12);
+}
+
+.site-card p {
+  margin-top: 0.5rem;
+  color: var(--site-muted);
+  font-size: 0.9375rem;
+}
+
+.site-card-icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 1rem;
+  background: var(--site-soft);
+  color: var(--site-accent-strong);
+}
+
+.site-step::before {
+  content: attr(data-step);
+  position: absolute;
+  top: 0.5rem;
+  right: 1.25rem;
+  color: rgb(31 161 152 / 0.12);
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.site-step .site-h3 {
+  margin-top: 2.5rem;
+}
+
+/* Apertura con gli aloni verdi negli angoli. */
+.site-hero {
+  padding-top: clamp(2rem, 6vw, 5rem);
+  background:
+    radial-gradient(70rem 45rem at 92% 0%, rgb(31 161 152 / 0.2), transparent 62%),
+    radial-gradient(45rem 32rem at 0% 100%, rgb(31 196 188 / 0.08), transparent 70%),
+    #fff;
+}
+
+.site-hero-grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.site-hero-text,
+.site-hero-demo {
+  min-width: 0;
+}
+
+.site-demo-title {
+  margin-bottom: 0.25rem;
+}
+
+@media (min-width: 64rem) {
+  .site-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+
+  .site-hero-text {
+    position: sticky;
+    top: 8rem;
+    padding-top: 3.5rem;
+  }
+}
+
+/* Campo del nome con il pulsante. */
+.site-name {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+  max-width: 34rem;
+  margin-top: 2rem;
+}
+
+.site-name-box {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  padding-inline: 1.25rem;
+  border: 1px solid var(--site-line);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(26 26 26 / 0.06);
+  cursor: text;
+}
+
+.site-name-box:focus-within {
+  border-color: var(--site-accent);
+  box-shadow: 0 0 0 4px rgb(31 161 152 / 0.15);
+}
+
+.site-name-prefix {
+  flex-shrink: 0;
+  color: var(--site-muted);
+  font-weight: 600;
+}
+
+.site-name-input {
+  min-width: 0;
+  flex: 1;
+  padding: 0.5rem 0;
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  font-weight: 700;
+  outline: none;
+}
+
+.site .site-name-input:focus-visible {
+  outline: none;
+}
+
+.site-name-status {
+  min-height: 1.5rem;
+  padding-inline: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--site-muted);
+}
+
+.site-name-status[data-status="ok"] {
+  color: var(--site-accent-ink);
+}
+
+.site-name-status[data-status="taken"],
+.site-name-status[data-status="invalid"] {
+  color: #b42318;
+}
+
+@media (min-width: 36rem) {
+  .site-name {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .site-name-status {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Fascia inclinata con le parole che scorrono (donkeylab.es). */
+.site-marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: 2.5rem;
+}
+
+.site-marquee-row {
+  display: flex;
+  width: max-content;
+  gap: 2rem;
+  padding: 0.875rem 0;
+  font-size: clamp(1.125rem, 2.6vw, 1.75rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.site-marquee-row span::after {
+  content: "✦";
+  margin-inline-start: 2rem;
+  opacity: 0.7;
+}
+
+.site-marquee-a {
+  background: var(--site-accent-strong);
+  color: #fff;
+  transform: rotate(-3deg) scale(1.08);
+}
+
+.site-marquee-b {
+  margin-top: -0.75rem;
+  background: var(--site-soft);
+  color: var(--site-ink);
+  transform: rotate(2deg) scale(1.08);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-marquee-a {
+    animation: site-marquee 40s linear infinite;
+  }
+
+  .site-marquee-b {
+    animation: site-marquee 46s linear infinite reverse;
+  }
+}
+
+@keyframes site-marquee {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* Telefono interattivo. */
+.site-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.site-demo-tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0.25rem;
+  border: 1px solid var(--site-line);
+  border-radius: 999px;
+  background: var(--site-soft);
+  scrollbar-width: none;
+}
+
+.site-demo-tab {
+  flex: none;
+  min-height: 44px;
+  padding: 0 1.125rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--site-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-demo-tab[aria-selected="true"] {
+  background: var(--site-accent-strong);
+  color: #fff;
+}
+
+.site-demo-stage {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+/* Alone verde dietro il telefono. */
+.site-demo-stage::before {
+  content: "";
+  position: absolute;
+  inset: 10% 5%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(31 161 152 / 0.3), transparent 65%);
+  filter: blur(10px);
+}
+
+@media (min-width: 40rem) {
+  .site-demo-stage {
+    grid-template-columns: auto minmax(0, 12rem);
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Cornice neutra (niente cornici di marca), come l'anteprima dell'editor. */
+.site-phone-frame {
+  position: relative;
+  /* Contenitore delle parti "fixed" della schermata (sfondo, barra, avvisi). */
+  transform: translateZ(0);
+  overflow: hidden;
+  width: min(22rem, 100%);
+  height: min(44rem, calc(100dvh - 6rem));
+  min-height: 34rem;
+  border: 0.5rem solid #1a1a1a;
+  border-radius: 2.5rem;
+  background: #1a1a1a;
+  box-shadow: 0 30px 70px rgb(26 26 26 / 0.25);
+}
+
+.site-phone-scroll {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.site-phone-scroll .dt-screen {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.site-phone-scroll .dt-phone {
+  --dt-glyph: min(12vw, 48px);
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 0;
+  box-shadow: none;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Nel telefono della home il marchio sta sotto i puntini (come sui telefoni bassi). */
+.site-phone-scroll .dt-brand.dt-brand-docked {
+  display: none;
+}
+
+.site-phone-scroll .dt-brand.dt-brand-inline {
+  display: flex;
+  margin-top: 0.25rem;
+}
+
+.site-phone-scroll .dt-main[data-branding] {
+  padding-bottom: 7.5rem;
+}
+
+.site-phone-wait {
+  height: 100%;
+  background: linear-gradient(160deg, #1f3533, #111);
+}
+
+.site-demo-notice {
+  position: absolute;
+  inset: auto 0.75rem 6.5rem;
+  z-index: 40;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background: rgb(26 26 26 / 0.92);
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.site-demo-hint {
+  color: var(--site-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* Segnaposto dei filmati: misura giusta, da sostituire nella fase «Estetica». */
+.site-video {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  overflow: hidden;
+  padding: 1rem;
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(30rem 20rem at 80% 10%, rgb(31 161 152 / 0.35), transparent 65%),
+    linear-gradient(160deg, #1f2a29, #111);
+  color: #fff;
+  text-align: center;
+}
+
+.site-video figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  font-size: 0.875rem;
+}
+
+.site-video figcaption span {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.site-video-play {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--site-accent-strong);
+  font-size: 1.125rem;
+}
+
+.site-video-tall {
+  max-width: 9.5rem;
+  aspect-ratio: 9 / 16;
+}
+
+@media (min-width: 40rem) {
+  .site-video-tall {
+    max-width: 12rem;
+  }
+}
+
+.site-video-wide {
+  max-width: 48rem;
+  margin: 2.5rem auto 0;
+  aspect-ratio: 16 / 9;
+}
+
+/* Passi, griglie, prezzi, domande. */
+.site-steps,
+.site-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .site-steps,
+  .site-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-grid {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .site-grid-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.site-plans {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .site-plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 56rem;
+  }
+}
+
+.site-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.site-plan[data-plan="base"] {
+  border: 2px solid var(--site-accent);
+  box-shadow: 0 20px 50px rgb(31 161 152 / 0.14);
+}
+
+.site-plan .site-h3 {
+  margin-top: 0;
+  color: var(--site-accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-plan .site-plan-price {
+  margin-top: 0;
+  color: var(--site-ink);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.site-plan-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.site-plan-list li {
+  padding-inline-start: 1.75rem;
+  background: no-repeat left 0.3em / 1.125rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%2300857f'/%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.site-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.site-faq-item {
+  border: 1px solid var(--site-line);
+  border-radius: 1.5rem;
+  background: #fff;
+  transition: border-color 0.25s;
+}
+
+.site-faq-item[open] {
+  border-color: rgb(31 161 152 / 0.55);
+}
+
+.site-faq-item summary {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.site-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-faq-item summary::after {
+  content: "+";
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  margin-inline-start: auto;
+  border-radius: 50%;
+  background: var(--site-soft);
+  color: var(--site-accent-ink);
+  font-size: 1.25rem;
+}
+
+.site-faq-item[open] summary::after {
+  content: "–";
+  background: var(--site-accent-strong);
+  color: #fff;
+}
+
+.site-faq-item p {
+  padding: 0 1.5rem 1.25rem;
+  color: var(--site-muted);
+}
+
+/* Invito finale: pannello verde con l'alone (come la fascia verde di donkeylab.es). */
+.site-final .site-wrap {
+  max-width: 76rem;
+  padding: clamp(2rem, 6vw, 4.5rem);
+  border-radius: 2.25rem;
+  background:
+    radial-gradient(40rem 26rem at 90% 0%, rgb(255 255 255 / 0.18), transparent 60%),
+    linear-gradient(140deg, #00857f, #005f5b);
+  color: #fff;
+}
+
+.site-final .site-h2 {
+  max-width: 40rem;
+}
+
+.site-final .site-lead {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.site-final .site-name-box {
+  border-color: transparent;
+}
+
+.site-final .site-button {
+  background: #fff;
+  color: var(--site-accent-ink);
+  box-shadow: none;
+}
+
+.site-final .site-button::after {
+  background-color: var(--site-soft);
+}
+
+.site-final .site-name-status,
+.site-final .site-name-status[data-status] {
+  color: #fff;
+}
+
+/* Piè di pagina. */
+.site-footer {
+  border-top: 1px solid var(--site-line);
+  background: var(--site-soft);
+}
+
+.site-footer-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 48rem) {
+  .site-footer-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.site-footer-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-footer-title {
+  margin-bottom: 0.25rem;
+  color: var(--site-accent-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-footer-col a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--site-muted);
+  font-size: 0.875rem;
+}
+
+.site-footer-col a:hover {
+  color: var(--site-accent-ink);
+}
+
+.site-link {
+  color: var(--site-accent-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Tabella di confronto dei prezzi. */
+.site-table-wrap {
+  overflow-x: auto;
+  max-width: 56rem;
+  border: 1px solid var(--site-line);
+  border-radius: 1.75rem;
+  background: #fff;
+}
+
+.site-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.site-table th,
+.site-table td {
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--site-line);
+  text-align: left;
+}
+
+.site-table tbody tr:last-child th,
+.site-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.site-table thead th {
+  color: var(--site-accent-ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-table tbody th {
+  font-weight: 600;
+}
+
+.site-table td {
+  width: 6rem;
+  text-align: center;
+}
+
+.site-yes {
+  color: var(--site-accent-strong);
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.site-no {
+  color: var(--site-muted);
+}
+
+/* Generatore di QR. */
+.site-qr {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.site-qr-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 34rem;
+}
+
+.site-qr-input {
+  min-height: 56px;
+  padding: 0 1.25rem;
+  border: 1px solid var(--site-line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 1rem;
+  box-shadow: 0 10px 30px rgb(26 26 26 / 0.06);
+}
+
+.site-qr-input:focus-visible {
+  border-color: var(--site-accent);
+}
+
+.site-qr-out {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 34rem;
+}
+
+.site-qr-preview {
+  display: grid;
+  width: 15rem;
+  max-width: 100%;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--site-line);
+  border-radius: 1.75rem;
+  background: #fff;
+  box-shadow: 0 20px 50px rgb(31 161 152 / 0.12);
+}
+
+.site-qr-preview img {
+  width: 100%;
+  height: auto;
+  border-radius: 1.5rem;
+}
+
+.site-qr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
