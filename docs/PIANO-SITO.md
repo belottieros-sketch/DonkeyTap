@@ -122,3 +122,10 @@ Sostituisce l'impaginazione alla Tapni. Da donkeylab.es: titoli in **Comfortaa**
 
 - Gli aloni a specchio valgono solo per le sezioni del sito (`.site > main > *`): con `.site main > *` finivano anche dentro il `main` del telefono d'esempio e coprivano la foto di sfondo (errore introdotto con gli aloni, f8955cf). Un test in `tests/e2e/home.spec.ts` lo controlla.
 - Logo della barra più grande (`.site-logo`: 44 px su telefono, 56 px da 64rem) e barra in vetro chiaro (bianco al 55 %, sfocatura con colori più vivi).
+
+## Modifiche del 2026-12-24 (pomeriggio, decisioni di Eros)
+
+- **Prezzi:** 4 piani (Free, Pro, Business, Enterprise) dalla tabella `plans`/`plan_prices`, interruttore Annuale/Mensile, valuta scelta dal visitatore tra quelle presenti, IVA esclusa. Pro e Business: «Scrivici per attivarlo». Enterprise: pagine senza limite, prezzo su richiesta, profilo preparato da noi in ufficio.
+- **Menu in alto** come i siti di prodotto: tendine Prodotto, Per chi, Risorse con titolo e una riga di spiegazione (`mega-nav.tsx`); sul telefono gruppi a fisarmonica nella tendina.
+- **Telefono come vero** (vale anche per le pagine dei clienti): nessuno scorrimento verticale, 6 righe se ci stanno, altrimenti 5 (mai meno di 3), calcolate nel browser (`PageScroller`, `rowsThatFit`); marchio sempre fisso sopra la barra; sul PC si sfoglia anche trascinando col mouse. Nella demo il tasto centrale del titolare apre un pannello d'esempio.
+- **Titolo della home:** «Niente più carte NFC da comprare: basta stampare un QR.», con «Tutta la tua attività in un telefono» nel sottotitolo.

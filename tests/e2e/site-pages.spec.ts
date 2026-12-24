@@ -89,11 +89,29 @@ test.describe("Pagine del sito in 5 lingue", () => {
     await expect(page.locator("[data-testid=demo-phone]:visible").getByTestId("profile-name")).toHaveText("Casa Esempio");
   });
 
-  test("prezzi senza cifre in nessuna lingua", async ({ page }) => {
+  // Menu in alto più completo (decisione di Eros del 2026-12-24): tendine sul PC,
+  // gruppi a fisarmonica nel menu del telefono.
+  test("menu in alto: gruppi con le voci, sul PC e sul telefono", async ({ page }) => {
+    await page.goto("/it");
+    const desktop = page.getByTestId("site-mega-for");
+    if (await desktop.isVisible()) {
+      await desktop.click();
+      await expect(desktop).toHaveAttribute("aria-expanded", "true");
+      await page.locator(".site-mega:visible").getByRole("link").filter({ hasText: "Ristoranti" }).click();
+    } else {
+      await page.getByTestId("site-menu").click();
+      await page.getByTestId("site-drawer-for").click();
+      await page.getByTestId("site-drawer-for").locator("..").getByRole("link").filter({ hasText: "Ristoranti" }).click();
+    }
+    await expect(page).toHaveURL(/\/it\/ristoranti$/);
+  });
+
+  test("prezzi: 4 piani con le cifre in euro in ogni lingua", async ({ page }) => {
     for (const lang of SITE_LANGS) {
       await page.goto(sitePath(lang, "prices"));
       await expect(page.getByTestId("price-table")).toBeVisible();
-      await expect(page.locator("main")).not.toContainText("€");
+      await expect(page.locator("[data-plan]")).toHaveCount(4);
+      await expect(page.getByTestId("plan-pro-price")).toContainText("€");
     }
   });
 

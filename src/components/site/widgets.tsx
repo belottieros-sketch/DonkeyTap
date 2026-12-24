@@ -1,4 +1,3 @@
-import Link from "next/link";
 
 import { DemoPhone } from "@/components/site/demo-phone";
 import { NameField } from "@/components/site/name-field";
@@ -6,7 +5,10 @@ import { siteHost } from "@/components/site/shell";
 import { publicEnv } from "@/lib/env";
 import type { Messages, Translator } from "@/lib/i18n/translator";
 import type { DemoKey } from "@/lib/site/demo-screens";
-import type { SiteLang } from "@/lib/site/routes";
+import { KNOWN_PLANS, type KnownPlan } from "@/lib/site/plans";
+import { getPublicPlans } from "@/lib/site/public-plans";
+import { sitePath, type SiteLang } from "@/lib/site/routes";
+import { PlanCards, type PlanText } from "@/components/site/plans";
 
 /** Campo «donkeytap.com/nome» con i testi e le chiavi pubbliche già pronti. */
 export function SiteNameField({
@@ -79,34 +81,54 @@ export function SiteDemoPhone({
   );
 }
 
-const PLAN_ITEMS = ["one", "two", "three", "four"] as const;
+const ITEM_KEYS = ["one", "two", "three", "four", "five"] as const;
+/** Quanti punti mostrare per piano (i testi sono in `site.prices.{piano}.items`). */
+const PLAN_ITEMS: Record<KnownPlan, number> = { free: 5, pro: 4, business: 4, enterprise: 4 };
+/** Piano incluso nel successivo («Tutto il Pro, più:»). */
+const PLAN_BASE: Partial<Record<KnownPlan, KnownPlan>> = { pro: "free", business: "pro", enterprise: "business" };
 
-/** I due piani (home e Prezzi): nessuna cifra finché i prezzi non sono decisi. */
-export function SitePlans({ t }: { t: Translator }) {
+/** I quattro piani (home e Prezzi), con i prezzi dal database. */
+export async function SitePlans({ t, lang }: { t: Translator; lang: SiteLang }) {
+  const plans = await getPublicPlans();
+  const contact = sitePath(lang, "contact");
+  const texts = Object.fromEntries(
+    KNOWN_PLANS.map((key) => {
+      const base = PLAN_BASE[key];
+      const fixed = key === "free" || key === "enterprise";
+      return [
+        key,
+        {
+          name: t(`site.prices.${key}.name`),
+          price: fixed ? t(`site.prices.${key}.price`) : undefined,
+          note: t(`site.prices.${key}.note`),
+          intro: base ? t("site.prices.includes", { plan: t(`site.prices.${base}.name`) }) : undefined,
+          items: ITEM_KEYS.slice(0, PLAN_ITEMS[key]).map((item) => t(`site.prices.${key}.items.${item}` as "site.prices.free.items.one")),
+          cta:
+            key === "free"
+              ? { label: t("site.prices.cta"), href: "/crea" }
+              : { label: t(key === "enterprise" ? "site.prices.contact" : "site.prices.ask"), href: contact },
+        } satisfies PlanText,
+      ];
+    }),
+  ) as Record<KnownPlan, PlanText>;
   return (
-    <div className="site-plans">
-      {(["base", "pro"] as const).map((plan) => (
-        <article
-          key={plan}
-          className="site-card site-plan"
-          data-plan={plan}
-          data-testid={`plan-${plan}`}
-        >
-          <h3 className="site-h3">{t(`site.prices.${plan}.name`)}</h3>
-          <p className="site-plan-price">{t(`site.prices.${plan}.price`)}</p>
-          <p className="site-small">{t(`site.prices.${plan}.note`)}</p>
-          <ul className="site-plan-list">
-            {PLAN_ITEMS.map((item) => (
-              <li key={item}>{t(`site.prices.${plan}.items.${item}`)}</li>
-            ))}
-          </ul>
-          {plan === "base" ? (
-            <Link href="/crea" className="site-button" data-testid="plan-start">
-              {t("site.prices.cta")}
-            </Link>
-          ) : null}
-        </article>
-      ))}
-    </div>
+    <PlanCards
+      plans={plans}
+      texts={texts}
+      lang={lang}
+      labels={{
+        billing: t("site.prices.billing.label"),
+        yearly: t("site.prices.billing.yearly"),
+        monthly: t("site.prices.billing.monthly"),
+        save: t.raw("site.prices.billing.save") as string,
+        currency: t("site.prices.currency"),
+        perMonth: t("site.prices.perMonth"),
+        billedYearly: t("site.prices.billedYearly"),
+        billedMonthly: t("site.prices.billedMonthly"),
+        vat: t("site.prices.vat"),
+        vatNote: t("site.prices.vatNote"),
+        noPrice: t("site.prices.noPrice"),
+      }}
+    />
   );
 }

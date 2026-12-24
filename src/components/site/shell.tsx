@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { TileGradients, TileIcon } from "@/components/phone-screen/tile-icon";
 import { LangHint } from "@/components/site/lang-hint";
+import { MegaNav, type NavGroup } from "@/components/site/mega-nav";
 import { publicEnv } from "@/lib/env";
 import { LOCALE_NAMES } from "@/lib/i18n/config";
 import { loadMessages, type Translator } from "@/lib/i18n/translator";
@@ -39,7 +40,7 @@ const montserrat = Montserrat({
  * (titolo, schede, domande). L'aspetto definitivo arriva con la fase «Estetica».
  */
 
-/** Pagine del sito nel menu e nel piè di pagina. */
+/** Pagine del sito nel piè di pagina. */
 const NAV = [
   ["restaurants", "restaurants"],
   ["rentals", "rentals"],
@@ -47,6 +48,29 @@ const NAV = [
   ["qr", "qr"],
   ["faq", "faq"],
 ] as const satisfies readonly (readonly [SitePage, string])[];
+
+/**
+ * Menu a tendine (decisione di Eros del 2026-12-24, ispirato a Linktree):
+ * [gruppo, [voce, pagina, sezione della pagina, icona]]. Solo pagine che esistono.
+ */
+const MENU = [
+  ["product", [
+    ["screen", "home", "how", "images"],
+    ["qrCode", "home", "why", "link"],
+    ["menu", "restaurants", null, "utensils"],
+    ["guide", "rentals", null, "key-round"],
+    ["stats", "home", "why", "scroll-text"],
+  ]],
+  ["for", [
+    ["restaurants", "restaurants", null, "utensils"],
+    ["rentals", "rentals", null, "bed"],
+  ]],
+  ["resources", [
+    ["qrFree", "qr", null, "link"],
+    ["faq", "faq", null, "message-circle"],
+    ["contact", "contact", null, "mail"],
+  ]],
+] as const satisfies readonly (readonly [string, readonly (readonly [string, SitePage, string | null, string])[]])[];
 
 /** Lingua per Open Graph (Facebook, WhatsApp). */
 const OG_LOCALE: Record<SiteLang, string> = { en: "en_GB", es: "es_ES", it: "it_IT", de: "de_DE", ru: "ru_RU" };
@@ -140,6 +164,17 @@ export async function SiteShell({
   children: ReactNode;
 }) {
   const href = (target: SitePage) => sitePath(lang, target);
+  const menu: NavGroup[] = MENU.map(([group, items]) => ({
+    key: group,
+    label: t(`site.nav.groups.${group}`),
+    items: items.map(([key, target, section, icon]) => ({
+      key,
+      href: section ? `${href(target)}#${section}` : href(target),
+      title: t(`site.nav.items.${key}.title`),
+      text: t(`site.nav.items.${key}.text`),
+      icon,
+    })),
+  }));
   // Testi del suggerimento nella lingua suggerita: servono tutte e cinque.
   const all = await Promise.all(SITE_LANGS.map((other) => loadMessages(other)));
   const links = siteAlternates(page);
@@ -162,15 +197,7 @@ export async function SiteShell({
           >
             <Logo className="site-logo" />
           </Link>
-          <ul className="site-nav-links">
-            {NAV.map(([target, key]) => (
-              <li key={target}>
-                <Link href={href(target)} className="site-nav-link">
-                  {t(`site.nav.${key}`)}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <MegaNav groups={menu} links={[{ key: "prices", href: href("prices"), label: t("site.nav.prices") }]} />
           <div className="site-nav-actions">
             <details className="site-lang" data-testid="site-lang">
               <summary aria-label={t("site.nav.language")}>
@@ -206,13 +233,25 @@ export async function SiteShell({
               <span aria-hidden="true">☰</span>
             </summary>
             <ul className="site-nav-drawer">
-              {NAV.map(([target, key]) => (
-                <li key={target}>
-                  <Link href={href(target)}>{t(`site.nav.${key}`)}</Link>
+              {menu.map((group) => (
+                <li key={group.key} className="site-nav-drawer-group">
+                  <details>
+                    <summary data-testid={`site-drawer-${group.key}`}>{group.label}</summary>
+                    <ul>
+                      {group.items.map((item) => (
+                        <li key={item.key}>
+                          <Link href={item.href}>
+                            <span className="site-mega-title">{item.title}</span>
+                            <span className="site-mega-text">{item.text}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
                 </li>
               ))}
               <li>
-                <Link href={href("contact")}>{t("site.nav.contact")}</Link>
+                <Link href={href("prices")}>{t("site.nav.prices")}</Link>
               </li>
               <li>
                 <Link href="/app">{t("site.nav.signIn")}</Link>

@@ -51,9 +51,11 @@ test.describe("T1: struttura e accessibilità", () => {
   test("griglia a 4 colonne con il nome sotto ogni icona", async ({ page }) => {
     await openScreen(page, "/trattoria-del-molo?lang=it");
     const tiles = page.getByTestId("tile-grid").locator("section").first().locator("li");
-    // Prima pagina: riquadro e avviso sopra, poi fino a 24 icone (6 righe piene).
+    // Prima pagina: riquadro e avviso sopra, poi 6 righe piene (5 sui telefoni bassi).
     const total = await page.getByTestId("tile-grid").locator("li").count();
-    await expect(tiles).toHaveCount(Math.min(24, total));
+    const rows = Number(await page.getByTestId("tile-grid").getAttribute("data-rows"));
+    expect(rows).toBeGreaterThanOrEqual(5);
+    await expect(tiles).toHaveCount(Math.min(rows * 4, total));
     const tops = await tiles.evaluateAll((items) => items.map((li) => Math.round(li.getBoundingClientRect().top)));
     expect(tops.filter((top) => top === tops[0])).toHaveLength(4);
     await expect(tiles.first()).toContainText("Menù");
@@ -127,9 +129,11 @@ test.describe("T1.5: stile Vetro", () => {
     await openScreen(page, "/trattoria-del-molo?lang=it");
     const grid = page.getByTestId("tile-grid");
     const pages = grid.locator(":scope > section");
+    // 30 icone: 24 + 6 con 6 righe, 20 + 10 con 5 (telefono di prova 360×740).
     await expect(pages).toHaveCount(2);
-    await expect(pages.nth(0).locator("li")).toHaveCount(24);
-    await expect(pages.nth(1).locator("li")).toHaveCount(6);
+    const rows = Number(await grid.getAttribute("data-rows"));
+    await expect(pages.nth(0).locator("li")).toHaveCount(rows * 4);
+    await expect(pages.nth(1).locator("li")).toHaveCount(30 - rows * 4);
     for (const p of await pages.all()) expect(await p.locator("li").count()).toBeLessThanOrEqual(24);
 
     const dots = page.getByTestId("page-dots").getByRole("button");
@@ -432,13 +436,22 @@ test("il vecchio indirizzo /p/ porta a quello corto", async ({ page, request }) 
   await expect(page.getByTestId("profile-name")).toBeVisible();
 });
 
-// Telefoni bassi (2026-12-24): il marchio non copre i nomi dell'ultima riga.
-test("telefono basso: il marchio scende sotto i puntini, quello fisso sparisce", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
+// Telefoni bassi (decisioni di Eros del 2026-12-24): il marchio resta sempre in
+// vista sopra la barra; se 6 righe non ci stanno la pagina ne ha 5 e la
+// schermata non scorre in verticale.
+test("telefono basso: meno righe, marchio in vista, niente coperto", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
   await page.goto("/trattoria-del-molo?lang=it");
-  await expect(page.getByTestId("brand-strip")).toBeHidden();
-  await expect(page.getByTestId("brand-strip-inline")).toBeAttached();
-  await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByTestId("brand-strip")).toBeVisible();
-  await expect(page.getByTestId("brand-strip-inline")).toBeHidden();
+  await expect(page.getByTestId("tile-grid")).not.toHaveAttribute("data-rows", "6");
+  const rows = Number(await page.getByTestId("tile-grid").getAttribute("data-rows"));
+  const first = page.locator(".dt-page").first().locator(".dt-grid > li");
+  await expect(first).toHaveCount(rows * 4);
+  // L'ultima icona della prima pagina finisce sopra il marchio.
+  const last = await first.last().boundingBox();
+  const brand = await page.getByTestId("brand-strip").boundingBox();
+  expect((last?.y ?? 0) + (last?.height ?? 0)).toBeLessThanOrEqual(brand?.y ?? 0);
+  await page.setViewportSize({ width: 390, height: 900 });
+  await expect(page.getByTestId("tile-grid")).toHaveAttribute("data-rows", "6");
+  await expect(page.getByTestId("brand-strip")).toBeVisible();
 });

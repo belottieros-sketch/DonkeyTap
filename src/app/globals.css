@@ -440,6 +440,23 @@ body {
   -webkit-line-clamp: 2;
 }
 
+/* Telefoni bassi: nomi su una riga (come sugli smartphone), così sotto il
+   riquadro stanno 5 righe di icone invece di 4. */
+@media (max-height: 799px) {
+  .dt-tile-label {
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Le pagine si trascinano col mouse: niente trascinamento nativo di link e immagini. */
+.dt-pages a,
+.dt-pages img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
 /* Puntini delle pagine: area toccabile di 44 px, punto di 8 px. */
 .dt-dots {
   display: flex;
@@ -685,27 +702,8 @@ body {
   padding-bottom: 10.75rem;
 }
 
-/* Il marchio in fondo alla pagina serve solo ai telefoni bassi (sotto). */
-.dt-brand.dt-brand-inline {
-  display: none;
-}
-
-/* Telefoni bassi (2026-12-24): con 6 righe piene il marchio fisso coprirebbe
-   i nomi dell'ultima riga; scende sotto i puntini e la barra resta sola. */
-@media (max-height: 799px) {
-  .dt-brand.dt-brand-docked {
-    display: none;
-  }
-
-  .dt-brand.dt-brand-inline {
-    display: flex;
-    margin-top: 0.25rem;
-  }
-
-  .dt-main[data-branding] {
-    padding-bottom: 7.5rem;
-  }
-}
+/* Il marchio resta sempre in vista sopra la barra (decisione di Eros del
+   2026-12-24): sui telefoni bassi la pagina ha 5 righe invece di 6. */
 
 .dt-brand {
   display: flex;

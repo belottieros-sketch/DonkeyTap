@@ -66,7 +66,7 @@ export function LivePhone({
     <aside className="ed-live-aside" aria-label={labels.title} data-testid="live-phone">
       <p className="text-sm font-semibold">{labels.title}</p>
       <p className="ed-hint">{labels.hint}</p>
-      <div className="ed-live-frame" inert>
+      <div className="ed-live-frame" data-phone-frame inert>
         <div className="ed-live-scroll">
           {result.panelTile ? (
             <PanelScreen {...ctx} tile={result.panelTile as Parameters<typeof PanelScreen>[0]["tile"]} />

@@ -765,6 +765,23 @@
         "contact": "Kontakt-E-Mail",
         "contactHint": "Sehen alle, die ihre Seitenzahl erreicht haben und mehr möchten. Leer: kein Button.",
         "invalidEmail": "Gib eine gültige E-Mail-Adresse ein oder lass das Feld leer."
+      },
+      "plans": {
+        "title": "Tarife und Preise",
+        "intro": "Die Preise auf der Preisseite, pro Monat und zzgl. MwSt. Jede Währung hat eigene Preise: keine automatische Umrechnung. Besucher wählen unter den vorhandenen Währungen.",
+        "visible": "Auf der Website sichtbar",
+        "pages": "Enthaltene Seiten",
+        "pagesHint": "Leer: kein Limit. Um einem Kunden den Tarif zu geben, ändern Sie sein Limit unter Seiten.",
+        "contactOnly": "Preis auf Anfrage: Die Website zeigt «Kontakt aufnehmen», ohne Zahlen.",
+        "yearly": "Pro Monat, jährliche Zahlung",
+        "monthly": "Pro Monat, monatliche Zahlung",
+        "currency": "Neue Währung",
+        "currencyHint": "Code mit 3 Buchstaben, zum Beispiel CHF, GBP, USD.",
+        "add": "Währung hinzufügen",
+        "remove": "{currency} entfernen",
+        "invalidPages": "Geben Sie eine Zahl von 1 bis 1000 ein oder lassen Sie das Feld leer.",
+        "invalidCurrency": "Geben Sie einen Währungscode mit 3 Buchstaben ein, zum Beispiel CHF.",
+        "invalidPrice": "Schreiben Sie Preise wie 10 oder 12,50."
       }
     },
     "kind": {
@@ -960,7 +977,54 @@
       "qr": "Gratis-QR",
       "faq": "Fragen",
       "contact": "Kontakt",
-      "language": "Sprache"
+      "language": "Sprache",
+      "groups": {
+        "product": "Produkt",
+        "for": "Für wen",
+        "resources": "Ressourcen"
+      },
+      "items": {
+        "screen": {
+          "title": "Symbol-Bildschirm",
+          "text": "Ihr Betrieb auf einer Seite, geöffnet per QR-Code"
+        },
+        "qrCode": {
+          "title": "Dauerhafter QR-Code",
+          "text": "Einmal drucken, das Ziel jederzeit ändern"
+        },
+        "menu": {
+          "title": "Speisekarte mit Allergenen",
+          "text": "In 5 Sprachen, im Nu aktualisiert"
+        },
+        "guide": {
+          "title": "Hausführer und WLAN",
+          "text": "Regeln, Codes und WLAN mit einem Tipp"
+        },
+        "stats": {
+          "title": "Statistiken",
+          "text": "Scans und Tipps, ohne Cookies"
+        },
+        "restaurants": {
+          "title": "Restaurants und Bars",
+          "text": "Speisekarte, Reservierungen und Bewertungen"
+        },
+        "rentals": {
+          "title": "Ferienwohnungen",
+          "text": "Gästeführer und Kontakte"
+        },
+        "qrFree": {
+          "title": "Kostenloser QR-Code-Generator",
+          "text": "Ein QR-Code in Sekunden"
+        },
+        "faq": {
+          "title": "Fragen",
+          "text": "Die häufigsten Antworten"
+        },
+        "contact": {
+          "title": "Kontakt",
+          "text": "Schreiben Sie uns zu allem"
+        }
+      }
     },
     "lang": {
       "label": "Sprache",
@@ -969,9 +1033,9 @@
       "close": "Schließen"
     },
     "hero": {
-      "title": "Ihr ganzes Geschäft",
-      "titleEnd": "auf einem Handy.",
-      "lead": "Wer Ihren QR-Code scannt, sieht einen Bildschirm mit Symbolen: Speisekarte, WLAN, Kontakt, Öffnungszeiten, Buchungen. Im Browser, ganz ohne Download.",
+      "title": "Schluss mit teuren NFC-Karten:",
+      "titleEnd": "einfach einen QR-Code drucken.",
+      "lead": "Ihr ganzes Geschäft auf einem Handy. Wer Ihren QR-Code scannt, sieht einen Bildschirm mit Symbolen: Speisekarte, WLAN, Kontakt, Öffnungszeiten, Buchungen. Im Browser, ganz ohne Download.",
       "note": "Kostenlos, vom Handy aus, in wenigen Minuten."
     },
     "name": {
@@ -1063,30 +1127,67 @@
       }
     },
     "prices": {
-      "title": "Tarife",
-      "base": {
-        "name": "Base",
-        "price": "Gratis",
+      "title": "Preise",
+      "billing": {
+        "label": "Zahlweise",
+        "yearly": "Jährlich",
+        "monthly": "Monatlich",
+        "save": "−{n} %"
+      },
+      "currency": "Währung",
+      "perMonth": "/ Monat",
+      "billedYearly": "jährliche Zahlung",
+      "billedMonthly": "monatliche Zahlung",
+      "vat": "zzgl. MwSt.",
+      "vatNote": "Preise zzgl. MwSt.: Die Mehrwertsteuer hängt vom Land ab und fällt zwischen Unternehmen in der EU mit USt-IdNr. in der Regel nicht an.",
+      "includes": "Alles aus {plan}, dazu:",
+      "free": {
+        "name": "Free",
+        "price": "Kostenlos",
         "note": "Für unsere ersten 1.000 Kunden für immer kostenlos.",
         "items": {
-          "one": "Ihre eigene Symbolseite",
+          "one": "Ihre Seite mit Symbolen",
           "two": "Dauerhafter QR-Code zum Drucken",
-          "three": "Statistiken ohne Cookies",
-          "four": "5 Sprachen"
+          "three": "Speisekarte mit Allergenen und Hausführer",
+          "four": "Statistiken ohne Cookies",
+          "five": "5 Sprachen"
         }
       },
       "pro": {
         "name": "Pro",
-        "price": "Bald verfügbar",
-        "note": "Den Preis veröffentlichen wir, sobald Pro buchbar ist.",
+        "note": "Eine Seite, komplett anpassbar.",
         "items": {
           "one": "Eigener Hintergrund",
           "two": "Ohne DonkeyTap-Logo",
-          "three": "Mehr Seiten für mehr Standorte",
-          "four": "Erweiterte Module"
+          "three": "Alle erweiterten Module",
+          "four": "Vollständige Anpassung"
         }
       },
-      "cta": "Kostenlos starten"
+      "business": {
+        "name": "Business",
+        "note": "Für Betriebe mit mehreren Standorten.",
+        "items": {
+          "one": "Bis zu 3 Seiten oder Betriebe",
+          "two": "Statistiken aller Standorte zusammen",
+          "three": "Schaufenster mit allen Standorten",
+          "four": "Ein Konto für alle Standorte"
+        }
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Auf Anfrage",
+        "note": "Ab 4 Seiten oder Betrieben.",
+        "items": {
+          "one": "Unbegrenzte Seiten",
+          "two": "Preis passend zu Ihren Standorten",
+          "three": "Einrichtung durch uns",
+          "four": "Wir richten Ihr Profil in unserem Büro ein, als professionellen Service"
+        }
+      },
+      "cta": "Kostenlos starten",
+      "ask": "Schreiben Sie uns zur Aktivierung",
+      "contact": "Kontakt aufnehmen",
+      "noPrice": "Preis auf Anfrage"
     },
     "faq": {
       "title": "Häufige Fragen",
@@ -1101,7 +1202,7 @@
         },
         "cost": {
           "q": "Was kostet es?",
-          "a": "Sie starten kostenlos. Der Pro-Tarif mit erweiterten Funktionen kommt bald: Den Preis veröffentlichen wir, sobald er buchbar ist."
+          "a": "Sie starten kostenlos mit Free. Pro bietet die vollständige Anpassung, Business bis zu 3 Standorte und ab 4 gibt es Enterprise: Die Preise finden Sie auf der Preisseite."
         },
         "languages": {
           "q": "In welchen Sprachen funktioniert es?",
@@ -1135,10 +1236,10 @@
     },
     "pricesPage": {
       "metaTitle": "Preise · DonkeyTap",
-      "metaDescription": "Base für unsere ersten 1.000 Kunden für immer kostenlos. Der Pro-Tarif mit erweiterten Funktionen kommt bald.",
+      "metaDescription": "Free für immer kostenlos, Pro mit vollständiger Anpassung, Business für bis zu 3 Standorte, Enterprise nach Maß. Preise zzgl. MwSt.",
       "title": "Einfache Preise,",
       "titleEnd": "kostenlos starten.",
-      "lead": "Der Base-Tarif bleibt für unsere ersten 1.000 Kunden für immer kostenlos. Pro bringt erweiterte Funktionen: Den Preis veröffentlichen wir, sobald er buchbar ist.",
+      "lead": "Sie starten kostenlos. Brauchen Sie mehr, wechseln Sie zu Pro oder Business; ab 4 Standorten erhalten Sie einen Preis nach Maß.",
       "compare": "Tarife vergleichen",
       "feature": "Funktion",
       "yes": "Enthalten",
@@ -1153,27 +1254,35 @@
         "backgrounds": "Hintergründe aus der DonkeyTap-Sammlung",
         "customBg": "Eigener Hintergrund",
         "noBrand": "Ohne DonkeyTap-Logo",
-        "more": "Mehr Seiten für mehr Standorte"
+        "modules": "Erweiterte Module",
+        "allStats": "Statistiken aller Standorte",
+        "showcase": "Schaufenster mit allen Standorten"
       },
       "faqTitle": "Fragen zu den Preisen",
       "faq": {
         "card": {
           "q": "Brauche ich eine Kreditkarte?",
-          "a": "Nein. Für den Base-Tarif verlangen wir keine Zahlung."
+          "a": "Nein. Free verlangt keine Zahlung. Pro und Business werden derzeit per Nachricht an uns aktiviert: Die Online-Zahlung kommt bald."
         },
         "after": {
           "q": "Was passiert nach den ersten 1.000 Kunden?",
-          "a": "Wer zu den ersten 1.000 gehört, behält Base für immer kostenlos. Die Bedingungen für spätere Kunden veröffentlichen wir vorher auf dieser Seite."
+          "a": "Wer zu den ersten 1.000 gehört, behält Free für immer kostenlos. Die Bedingungen für spätere Kunden veröffentlichen wir vorher auf dieser Seite."
         },
         "qr": {
           "q": "Wird mein QR-Code abgeschaltet, wenn ich nicht zu Pro wechsle?",
           "a": "Nein. Der QR-Code wird nie abgeschaltet, auch nicht im Gratis-Tarif."
         },
         "more": {
-          "q": "Ich habe mehrere Lokale oder Ferienwohnungen: Was kostet das?",
-          "a": "Sie starten mit einer Seite. Für mehrere Standorte schreiben Sie uns, wir finden gemeinsam die passende Lösung."
+          "q": "Ich habe mehrere Lokale oder Häuser: Welcher Tarif?",
+          "a": "Business umfasst bis zu 3 Seiten oder Betriebe. Ab 4 gibt es Enterprise: Schreiben Sie uns, gemeinsam finden wir den passenden Preis."
+        },
+        "vat": {
+          "q": "Sind die Preise inklusive MwSt.?",
+          "a": "Nein, sie verstehen sich zzgl. MwSt. Die Mehrwertsteuer hängt vom Land ab und fällt zwischen Unternehmen in der EU mit USt-IdNr. in der Regel nicht an."
         }
-      }
+      },
+      "pagesRow": "Seiten oder Betriebe",
+      "unlimited": "Unbegrenzt"
     },
     "restaurantsPage": {
       "metaTitle": "DonkeyTap für Restaurants und Bars",

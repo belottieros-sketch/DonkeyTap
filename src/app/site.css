@@ -179,7 +179,7 @@ main .site-legal .site-wrap {
   position: relative;
 }
 
-.site-nav-more summary {
+.site-nav-more > summary {
   display: grid;
   width: 44px;
   height: 44px;
@@ -192,7 +192,7 @@ main .site-legal .site-wrap {
   list-style: none;
 }
 
-.site-nav-more summary::-webkit-details-marker {
+.site-nav-more > summary::-webkit-details-marker {
   display: none;
 }
 
@@ -222,6 +222,134 @@ main .site-legal .site-wrap {
 .site-nav-drawer a:hover {
   background: var(--site-soft);
   color: var(--site-accent-ink);
+}
+
+/* Tendina del telefono: gruppi del menu che si aprono a fisarmonica. */
+.site-nav-drawer {
+  width: min(20rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 7rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.site-nav-drawer-group summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 1rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.site-nav-drawer-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-nav-drawer-group summary::after,
+.site-mega-caret {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s;
+  content: "";
+}
+
+.site-nav-drawer-group details[open] summary::after,
+.site-mega-toggle[aria-expanded="true"] .site-mega-caret {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.site-nav-drawer-group ul {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 0.5rem 0.5rem;
+}
+
+.site-nav-drawer-group a {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: 0.5rem;
+}
+
+/* Menu a tendine da computer (ispirato a Linktree). */
+.site-mega-item {
+  position: relative;
+}
+
+.site-mega-toggle {
+  gap: 0.5rem;
+}
+
+.site-mega {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  z-index: 40;
+  width: min(36rem, 80vw);
+  padding: 0.75rem;
+  border: 1px solid var(--site-line);
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 24px 60px rgb(26 26 26 / 0.16);
+  transform: translateX(-50%);
+}
+
+/* Ponte invisibile: il mouse passa dal pulsante alla tendina senza chiuderla. */
+.site-mega::before {
+  position: absolute;
+  inset: -0.75rem 0 auto;
+  height: 0.75rem;
+  content: "";
+}
+
+.site-mega-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.site-mega-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+}
+
+.site-mega-link:hover,
+.site-mega-link:focus-visible {
+  background: var(--site-soft);
+}
+
+.site-mega-icon {
+  display: grid;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(26 26 26 / 0.1);
+}
+
+.site-mega-title {
+  display: block;
+  color: var(--site-ink);
+  font-weight: 700;
+}
+
+.site-mega-text {
+  display: block;
+  color: var(--site-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 /* Pulsante della barra: versione corta sotto 40rem (lettore di schermo: sempre quella lunga). */
@@ -826,21 +954,28 @@ main .site-legal .site-wrap {
   transform: translateZ(0);
   overflow: hidden;
   width: min(22rem, 100%);
-  height: min(44rem, calc(100dvh - 6rem));
-  min-height: 34rem;
+  height: min(47.5rem, calc(100dvh - 4.5rem));
+  min-height: 36rem;
   border: 0.5rem solid #1a1a1a;
   border-radius: 2.5rem;
   background: #1a1a1a;
   box-shadow: 0 30px 70px rgb(26 26 26 / 0.25);
 }
 
+/* Come un telefono vero: niente scorrimento in verticale, le pagine si
+   sfogliano di lato (6 righe, o 5 se non ci stanno). */
 .site-phone-scroll {
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow-y: auto;
+  overflow: hidden;
   overscroll-behavior: contain;
   scrollbar-width: none;
+}
+
+/* Le schede (menù, guida…) sono lunghe: lì si scorre, come sul telefono. */
+.site-phone-scroll[data-panel] {
+  overflow-y: auto;
 }
 
 .site-phone-scroll .dt-screen {
@@ -851,26 +986,12 @@ main .site-legal .site-wrap {
 }
 
 .site-phone-scroll .dt-phone {
-  --dt-glyph: min(12vw, 48px);
+  --dt-glyph: min(11vw, 44px);
   flex: 1 0 auto;
   width: 100%;
   min-height: 0;
   box-shadow: none;
   font-family: var(--font-inter), system-ui, sans-serif;
-}
-
-/* Nel telefono della home il marchio sta sotto i puntini (come sui telefoni bassi). */
-.site-phone-scroll .dt-brand.dt-brand-docked {
-  display: none;
-}
-
-.site-phone-scroll .dt-brand.dt-brand-inline {
-  display: flex;
-  margin-top: 0.25rem;
-}
-
-.site-phone-scroll .dt-main[data-branding] {
-  padding-bottom: 7.5rem;
 }
 
 .site-phone-wait {
@@ -983,11 +1104,75 @@ main .site-legal .site-wrap {
   gap: 1.25rem;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 40rem) {
   .site-plans {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 56rem;
   }
+}
+
+@media (min-width: 72rem) {
+  .site-plans {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.site-plans-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+/* Annuale / Mensile */
+.site-switch {
+  display: inline-flex;
+  padding: 0.25rem;
+  border: 1px solid var(--site-line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.site-switch button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  color: var(--site-ink);
+  font-weight: 600;
+}
+
+.site-switch button[aria-pressed="true"] {
+  background: var(--site-accent-strong);
+  color: #fff;
+}
+
+.site-switch-save {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: #e3f4f2;
+  color: var(--site-accent-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.site-currency {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.site-currency select {
+  min-height: 44px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--site-line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 1rem;
 }
 
 .site-plan {
@@ -996,7 +1181,7 @@ main .site-legal .site-wrap {
   gap: 0.5rem;
 }
 
-.site-plan[data-plan="base"] {
+.site-plan[data-plan="free"] {
   border: 2px solid var(--site-accent);
   box-shadow: 0 20px 50px rgb(31 161 152 / 0.14);
 }
@@ -1013,23 +1198,56 @@ main .site-legal .site-wrap {
 .site-plan .site-plan-price {
   margin-top: 0;
   color: var(--site-ink);
-  font-size: 2.5rem;
+  font-size: 2.25rem;
   font-weight: 600;
   line-height: 1.1;
 }
 
+.site-plan .site-plan-price-text {
+  font-size: 1.5rem;
+}
+
+.site-plan-per {
+  color: var(--site-muted);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.site-plan-billing {
+  margin-top: -0.25rem;
+  color: var(--site-muted);
+  font-size: 0.875rem;
+}
+
+.site-plan-intro {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  text-align: start;
+}
+
+/* Titolo e prezzo al centro, i punti interni allineati a sinistra (Eros, 2026-12-24). */
 .site-plan-list {
   display: flex;
   flex: 1;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem;
-  margin: 0.75rem 0 1.25rem;
+  margin: 0.5rem 0 1.25rem;
+  text-align: start;
 }
 
 .site-plan-list li {
   padding-inline-start: 1.75rem;
   background: no-repeat left 0.3em / 1.125rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%2300857f'/%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.site-plans-vat {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.site-table-value {
+  font-weight: 700;
 }
 
 .site-faq {

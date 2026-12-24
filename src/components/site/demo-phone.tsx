@@ -16,12 +16,30 @@ import {
   type Ctx,
 } from "@/components/phone-screen/phone-screen";
 import type { Locale } from "@/lib/i18n/config";
+import { CHECK_KEYS, type OwnerPanel } from "@/lib/owner";
 import type { Messages, Translator } from "@/lib/i18n/translator";
 import { DEMO_KEYS, DEMO_SCREENS, type DemoKey } from "@/lib/site/demo-screens";
 
 type PanelTile = Parameters<typeof PanelScreen>[0]["tile"];
 
 const noop = () => () => {};
+
+/**
+ * Tasto del titolare al centro della barra (T6.1), con un pannello d'esempio:
+ * le voci portano all'avviso «esempio» come gli altri collegamenti finti.
+ */
+function demoOwner(data: Ctx["data"]): OwnerPanel {
+  const done = new Set(["logo", "tagline", "tiles", "bar", "published", "qr"]);
+  return {
+    id: "esempio",
+    name: data.profile.name,
+    default_language: data.profile.defaultLanguage,
+    logo: null,
+    status: "published",
+    checklist: CHECK_KEYS.map((key) => ({ key, done: done.has(key) })),
+    week: { scan: 128, taps: 342 },
+  };
+}
 
 /**
  * Telefono interattivo della home (fase 2, docs/PIANO-SITO.md): la stessa
@@ -72,7 +90,7 @@ export function DemoPhone({
   const data = DEMO_SCREENS[current];
   // Indirizzo finto con #: nessun motore di ricerca lo segue come pagina.
   const base = `#esempio-${current}`;
-  const ctx: Ctx = { data, locale, t, basePath: base, query: "", heading: "h2" };
+  const ctx: Ctx = { data, locale, t, basePath: base, query: "", heading: "h2", demoOwner: demoOwner(data) };
   const tile = panel
     ? (data.tiles.find(
         (candidate) =>
@@ -157,9 +175,10 @@ export function DemoPhone({
           aria-labelledby={only ? undefined : `demo-tab-${current}`}
           aria-label={only ? labels.tabs[current] : undefined}
           className="site-phone-frame"
+          data-phone-frame
           onClickCapture={onClick}
         >
-          <div ref={scroller} className="site-phone-scroll">
+          <div ref={scroller} className="site-phone-scroll" data-panel={tile ? "" : undefined}>
             {ready ? (
               tile ? (
                 <PanelScreen {...ctx} tile={tile} />

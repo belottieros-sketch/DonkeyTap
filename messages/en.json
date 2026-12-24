@@ -765,6 +765,23 @@
         "contact": "Contact email",
         "contactHint": "Shown to people who reached their number of pages and want more. Empty: no button.",
         "invalidEmail": "Enter a valid email address, or leave it empty."
+      },
+      "plans": {
+        "title": "Plans and prices",
+        "intro": "The prices visitors see on the Pricing page, per month and excluding VAT. Each currency has its own prices: no automatic conversion. Visitors choose among the currencies listed.",
+        "visible": "Visible on the site",
+        "pages": "Pages included",
+        "pagesHint": "Empty: no limit. To give a customer this plan, change their limit in Pages.",
+        "contactOnly": "Price on request: the site shows «Contact us», with no figures.",
+        "yearly": "Per month, billed yearly",
+        "monthly": "Per month, billed monthly",
+        "currency": "New currency",
+        "currencyHint": "3-letter code, for example CHF, GBP, USD.",
+        "add": "Add the currency",
+        "remove": "Remove {currency}",
+        "invalidPages": "Enter a number from 1 to 1000, or leave it empty.",
+        "invalidCurrency": "Enter a 3-letter currency code, for example CHF.",
+        "invalidPrice": "Write prices like 10 or 12.50."
       }
     },
     "kind": {
@@ -960,7 +977,54 @@
       "qr": "Free QR",
       "faq": "FAQ",
       "contact": "Contact",
-      "language": "Language"
+      "language": "Language",
+      "groups": {
+        "product": "Product",
+        "for": "Who it's for",
+        "resources": "Resources"
+      },
+      "items": {
+        "screen": {
+          "title": "Icon screen",
+          "text": "Your business on one page, opened by the QR code"
+        },
+        "qrCode": {
+          "title": "Permanent QR code",
+          "text": "Print it once, change where it goes whenever you like"
+        },
+        "menu": {
+          "title": "Menu with allergens",
+          "text": "In 5 languages, updated in a moment"
+        },
+        "guide": {
+          "title": "House guide and Wi-Fi",
+          "text": "Rules, codes and Wi-Fi in one tap"
+        },
+        "stats": {
+          "title": "Statistics",
+          "text": "Scans and taps, without cookies"
+        },
+        "restaurants": {
+          "title": "Restaurants and bars",
+          "text": "Menu, bookings and reviews"
+        },
+        "rentals": {
+          "title": "Holiday rentals",
+          "text": "Guest guide and contacts"
+        },
+        "qrFree": {
+          "title": "Free QR code generator",
+          "text": "A QR code ready in seconds"
+        },
+        "faq": {
+          "title": "FAQ",
+          "text": "The most asked questions"
+        },
+        "contact": {
+          "title": "Contact",
+          "text": "Write to us about anything"
+        }
+      }
     },
     "lang": {
       "label": "Language",
@@ -969,9 +1033,9 @@
       "close": "Close"
     },
     "hero": {
-      "title": "Your whole business",
-      "titleEnd": "on one phone screen.",
-      "lead": "Scan your QR code and a screen of icons opens: menu, Wi-Fi, contacts, opening hours, bookings. Right in the browser, nothing to download.",
+      "title": "No more NFC cards to buy:",
+      "titleEnd": "just print a QR code.",
+      "lead": "Your whole business on one phone screen. Scan your QR code and a screen of icons opens: menu, Wi-Fi, contacts, opening hours, bookings. Right in the browser, nothing to download.",
       "note": "Free, from your phone, in a few minutes."
     },
     "name": {
@@ -1063,30 +1127,67 @@
       }
     },
     "prices": {
-      "title": "Plans",
-      "base": {
-        "name": "Base",
+      "title": "Pricing",
+      "billing": {
+        "label": "How you pay",
+        "yearly": "Yearly",
+        "monthly": "Monthly",
+        "save": "−{n}%"
+      },
+      "currency": "Currency",
+      "perMonth": "/ month",
+      "billedYearly": "billed yearly",
+      "billedMonthly": "billed monthly",
+      "vat": "+ VAT",
+      "vatNote": "Prices exclude VAT: VAT depends on the country and is not normally charged between VAT-registered EU businesses.",
+      "includes": "Everything in {plan}, plus:",
+      "free": {
+        "name": "Free",
         "price": "Free",
         "note": "Free forever for our first 1,000 customers.",
         "items": {
-          "one": "Your own icon page",
+          "one": "Your page of icons",
           "two": "Permanent QR code to print",
-          "three": "Cookie-free statistics",
-          "four": "5 languages"
+          "three": "Menu with allergens and house guide",
+          "four": "Cookie-free statistics",
+          "five": "5 languages"
         }
       },
       "pro": {
         "name": "Pro",
-        "price": "Coming soon",
-        "note": "We'll publish the price as soon as you can buy it.",
+        "note": "One page, fully customisable.",
         "items": {
           "one": "Custom background",
           "two": "No DonkeyTap branding",
-          "three": "More pages for more locations",
-          "four": "Advanced modules"
+          "three": "All advanced modules",
+          "four": "Full customisation"
         }
       },
-      "cta": "Start free"
+      "business": {
+        "name": "Business",
+        "note": "For businesses with several locations.",
+        "items": {
+          "one": "Up to 3 pages or businesses",
+          "two": "Statistics for all locations together",
+          "three": "Showcase with all your locations",
+          "four": "One account for all locations"
+        }
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "On request",
+        "note": "From 4 pages or businesses up.",
+        "items": {
+          "one": "Unlimited pages",
+          "two": "Pricing tailored to your locations",
+          "three": "Set-up handled by us",
+          "four": "We set up your profile for you in our office, as a professional service"
+        }
+      },
+      "cta": "Start free",
+      "ask": "Write to us to activate it",
+      "contact": "Contact us",
+      "noPrice": "Price on request"
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -1101,7 +1202,7 @@
         },
         "cost": {
           "q": "How much does it cost?",
-          "a": "You start for free. The Pro plan, with advanced features, is on its way: we'll publish the price as soon as you can buy it."
+          "a": "You start for free with Free. Pro adds full customisation, Business covers up to 3 locations and from 4 up there's Enterprise: prices are on the Pricing page."
         },
         "languages": {
           "q": "Which languages does it support?",
@@ -1135,10 +1236,10 @@
     },
     "pricesPage": {
       "metaTitle": "Pricing · DonkeyTap",
-      "metaDescription": "Base is free forever for our first 1,000 customers. The Pro plan, with advanced features, is coming soon.",
+      "metaDescription": "Free forever, Pro with full customisation, Business for up to 3 locations, Enterprise tailored to you. Prices exclude VAT.",
       "title": "Simple pricing,",
       "titleEnd": "start for free.",
-      "lead": "The Base plan stays free forever for our first 1,000 customers. Pro will add advanced features: we'll publish the price as soon as you can buy it.",
+      "lead": "You start for free. When you need more, move to Pro or Business; from 4 locations up we'll give you a tailored price.",
       "compare": "Compare plans",
       "feature": "Feature",
       "yes": "Included",
@@ -1153,27 +1254,35 @@
         "backgrounds": "Backgrounds from the DonkeyTap collection",
         "customBg": "Custom background",
         "noBrand": "No DonkeyTap branding",
-        "more": "More pages for more locations"
+        "modules": "Advanced modules",
+        "allStats": "Statistics for all locations",
+        "showcase": "Showcase with all locations"
       },
       "faqTitle": "Pricing questions",
       "faq": {
         "card": {
           "q": "Do I need a credit card?",
-          "a": "No. We don't ask for any payment for the Base plan."
+          "a": "No. Free asks for no payment. Pro and Business are activated today by writing to us: online payment is coming soon."
         },
         "after": {
           "q": "What happens after the first 1,000 customers?",
-          "a": "If you join among the first 1,000, Base stays free for you forever. We'll publish the terms for later customers here first."
+          "a": "Anyone among the first 1,000 keeps Free at no cost, forever. We'll publish the terms for later customers on this page first."
         },
         "qr": {
           "q": "If I don't upgrade to Pro, will my QR code stop working?",
           "a": "No. The QR code never switches off, not even on the free plan."
         },
         "more": {
-          "q": "I have several venues or rentals: how much is it?",
-          "a": "You start with one page. For more locations, get in touch and we'll find the right solution together."
+          "q": "I have several restaurants or homes: which plan?",
+          "a": "Business covers up to 3 pages or businesses. From 4 up there's Enterprise: write to us and we'll find the right price together."
+        },
+        "vat": {
+          "q": "Do prices include VAT?",
+          "a": "No, they exclude VAT. VAT depends on the country and is not normally charged between VAT-registered EU businesses."
         }
-      }
+      },
+      "pagesRow": "Pages or businesses",
+      "unlimited": "Unlimited"
     },
     "restaurantsPage": {
       "metaTitle": "DonkeyTap for restaurants and bars",

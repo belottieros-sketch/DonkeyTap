@@ -104,3 +104,56 @@ export async function adminSaveSettings(_prev: ActionState, form: FormData): Pro
   }
   return { ok: t("editor.adm.pages.saved") };
 }
+
+/* Piani e prezzi del sito (decisione di Eros del 2026-12-24): dopo ogni modifica
+   la pagina Prezzi si aggiorna subito (tag "plans"). */
+
+/** «10», «12,50» o «12.50» → centesimi; null se non è un prezzo valido. */
+function cents(value: string): number | null {
+  const clean = value.replace(",", ".");
+  if (!/^\d{1,6}(\.\d{1,2})?$/.test(clean)) return null;
+  return Math.round(Number(clean) * 100);
+}
+
+async function plansDone(error: { message: string } | null): Promise<ActionState> {
+  if (!error) updateTag("plans");
+  return done(error);
+}
+
+export async function adminSavePlan(key: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { supabase } = await requireAdmin("/app/admin/impostazioni");
+  const { t } = await editorTranslator();
+  const raw = text(form, "max_profiles");
+  const max = raw === "" ? null : Number(raw);
+  if (max !== null && (!Number.isInteger(max) || max < 1 || max > 1000)) return { error: t("editor.adm.plans.invalidPages") };
+  const { error } = await supabase.rpc("admin_set_plan", {
+    p_key: key,
+    p_visible: form.get("visible") === "on",
+    // null = nessun limite (Enterprise)
+    p_max_profiles: max as number,
+  });
+  return plansDone(error);
+}
+
+export async function adminSavePlanPrice(key: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { supabase } = await requireAdmin("/app/admin/impostazioni");
+  const { t } = await editorTranslator();
+  const currency = text(form, "currency").toUpperCase();
+  const yearly = cents(text(form, "yearly"));
+  const monthly = cents(text(form, "monthly"));
+  if (!/^[A-Z]{3}$/.test(currency)) return { error: t("editor.adm.plans.invalidCurrency") };
+  if (yearly === null || monthly === null) return { error: t("editor.adm.plans.invalidPrice") };
+  const { error } = await supabase.rpc("admin_set_plan_price", {
+    p_key: key,
+    p_currency: currency,
+    p_yearly: yearly,
+    p_monthly: monthly,
+  });
+  return plansDone(error);
+}
+
+export async function adminDeletePlanPrice(key: string, currency: string): Promise<ActionState> {
+  const { supabase } = await requireAdmin("/app/admin/impostazioni");
+  const { error } = await supabase.rpc("admin_delete_plan_price", { p_key: key, p_currency: currency });
+  return plansDone(error);
+}

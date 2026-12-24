@@ -113,7 +113,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 - **Struttura (stile Vetro, T1.5, `docs/PIANO-GRAFICA.md`):**
   - foto di sfondo a tutto schermo dalla raccolta DonkeyTap (gratis); sfondo personalizzato come modulo a pagamento;
-  - griglia 4×6 da sfogliare di lato, con i puntini; la prima pagina ha in alto il riquadro del profilo (logo, nome, una riga di descrizione, stato aperto/chiuso) e l'avviso facoltativo, e sotto comunque 6 righe piene (24 icone, decisione di Eros del 2026-12-24: una prima pagina mezza vuota non invita a sfogliare);
+  - griglia 4×6 da sfogliare di lato, con i puntini; la prima pagina ha in alto il riquadro del profilo (logo, nome, una riga di descrizione, stato aperto/chiuso) e l'avviso facoltativo, e sotto comunque 6 righe piene (24 icone, decisione di Eros del 2026-12-24: una prima pagina mezza vuota non invita a sfogliare); se 6 righe non ci stanno sullo schermo, 5 (mai meno di 3): la schermata non scorre in verticale e il marchio resta sempre fisso sopra la barra (righe calcolate nel browser da `PageScroller`, cornici con `data-phone-frame`);
   - nome sotto ogni icona; loghi dei servizi come le icone ufficiali delle app, icone nostre piatte a colori;
   - barra fissa in vetro con al massimo 4 azioni (Chiama, WhatsApp, Salva, Condividi).
 - **Stile:** ispirato alla schermata di uno smartphone ma originale. Niente icone, font, cornici o marchi Apple. I loghi di terzi vanno usati secondo le loro linee guida.
@@ -343,7 +343,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Rotte | `src/app/[slug]/` (schermata), `…/i/[tile]/` (pannello), `…/contatto` (file contatto); indirizzi da `src/lib/paths.ts` (`screenPath`, `shortPath`, `SITE_SEGMENTS`, da tenere allineato con `src/app` e `public/sw.js`) |
 | Componenti | `src/components/phone-screen/` (`screen-route.tsx` sceglie lingua e stato) |
 | Dati | solo tramite `public.get_public_screen(slug)`; lettura in cache per pochi minuti con tag `profile:{slug}` |
-| Logica | `src/lib/i18n` (lingua), `src/lib/theme` (temi e contrasto), `src/lib/tiles` (link ammessi), `src/lib/hours.ts` (aperto/chiuso), `src/lib/screen/pages.ts` (pagine 4×6) |
+| Logica | `src/lib/i18n` (lingua), `src/lib/theme` (temi e contrasto), `src/lib/tiles` (link ammessi), `src/lib/hours.ts` (aperto/chiuso), `src/lib/screen/pages.ts` (pagine 4×6, o meno righe sugli schermi bassi) |
 | Testi dell'interfaccia | `messages/{es,en,it,de,ru}.json`, stesse chiavi in tutti i file (lo controlla un test) |
 | Configurazione | tipi, categorie, temi, modelli nella migrazione `…_t1_configuration_data.sql` |
 | Servizi e sfondi (T1.5) | tabelle `link_services` e `backgrounds` (migrazioni `…_t15_*`); file in `public/brand/` (generati da `scripts/brand-icons.mjs`, originali e fonti in `assets/brand-originals/`) e `public/sfondi/` (da `assets/backgrounds/`) |
@@ -370,7 +370,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 - **Domini:** donkeytap.com e donkeytap.ch. Più avanti .it, .es e .uk reindirizzati al .com e mai stampati nei QR.
 - **Primi 1.000 clienti** (ristoranti e case di Tenerife Sud): livello base gratis per sempre.
-- **Prezzi (2026-12-18):** una versione **Pro** a prezzo unico mensile (da definire) con tutti i moduli; chi ha più sedi paga **a consuntivo**, cliente per cliente (l'admin accende i moduli come regalo o a prezzo concordato). I prezzi in `modules.monthly_price_cents` sono segnaposto e non si mostrano ai clienti.
+- **Prezzi (2026-12-24, sostituisce quella del 2026-12-18):** 4 piani nella tabella `plans` con i prezzi per valuta in `plan_prices` (migrazione `…_plans.sql`, nessuna conversione: il visitatore sceglie tra le valute presenti), IVA esclusa, modificabili in Admin → Impostazioni (`admin_set_plan`, `admin_set_plan_price`; sul sito `get_public_plans`, cache `plans`). Free (1 pagina); Pro 10 €/mese pagando l'anno, 12 € mese per mese (1 pagina, personalizzazione); Business 12 €/15 € (3 pagine); Enterprise da 4 pagine, senza limite, prezzo su richiesta e profilo preparato da noi come servizio professionale. Pro e Business si attivano scrivendoci (niente pagamenti fino alla Fase 2): l'admin cambia `profile_limit` e accende i moduli. I prezzi in `modules.monthly_price_cents` restano segnaposto e non si mostrano.
 - **Segnalatore:** 10% dei pagamenti dei primi 12 mesi, in un'unica volta.
 - **Agente:** 10% ricorrente finché il cliente paga e il contratto è attivo.
 - **Referral:** un solo livello. L'attribuzione si registra già dalla Fase 1, anche per i clienti gratuiti.

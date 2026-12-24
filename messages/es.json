@@ -765,6 +765,23 @@
         "contact": "Email de contacto",
         "contactHint": "Lo ve quien ha llegado al número de páginas y quiere más. Vacío: sin botón.",
         "invalidEmail": "Escribe un email válido o déjalo vacío."
+      },
+      "plans": {
+        "title": "Planes y precios",
+        "intro": "Los precios que ve quien visita la página Precios, al mes y sin IVA. Cada moneda tiene sus precios: sin conversión automática. El visitante elige entre las monedas presentes.",
+        "visible": "Visible en el sitio",
+        "pages": "Páginas incluidas",
+        "pagesHint": "Vacío: sin límite. Para activar el plan a un cliente cambia su límite en Páginas.",
+        "contactOnly": "Precio a consultar: el sitio muestra «Contáctanos», sin cifras.",
+        "yearly": "Al mes, pago anual",
+        "monthly": "Al mes, pago mensual",
+        "currency": "Nueva moneda",
+        "currencyHint": "Código de 3 letras, por ejemplo CHF, GBP, USD.",
+        "add": "Añadir la moneda",
+        "remove": "Quitar {currency}",
+        "invalidPages": "Escribe un número de 1 a 1000, o déjalo vacío.",
+        "invalidCurrency": "Escribe un código de moneda de 3 letras, por ejemplo CHF.",
+        "invalidPrice": "Escribe los precios como 10 o 12,50."
       }
     },
     "kind": {
@@ -960,7 +977,54 @@
       "qr": "QR gratis",
       "faq": "Preguntas",
       "contact": "Contacto",
-      "language": "Idioma"
+      "language": "Idioma",
+      "groups": {
+        "product": "Producto",
+        "for": "Para quién",
+        "resources": "Recursos"
+      },
+      "items": {
+        "screen": {
+          "title": "Pantalla de iconos",
+          "text": "Tu negocio en una página, abierta desde el QR"
+        },
+        "qrCode": {
+          "title": "QR permanente",
+          "text": "Lo imprimes una vez y cambias el destino cuando quieras"
+        },
+        "menu": {
+          "title": "Carta con alérgenos",
+          "text": "En 5 idiomas, actualizada al momento"
+        },
+        "guide": {
+          "title": "Guía de la casa y wifi",
+          "text": "Normas, códigos y wifi en un toque"
+        },
+        "stats": {
+          "title": "Estadísticas",
+          "text": "Escaneos y toques, sin cookies"
+        },
+        "restaurants": {
+          "title": "Restaurantes y bares",
+          "text": "Carta, reservas y reseñas"
+        },
+        "rentals": {
+          "title": "Alquiler vacacional",
+          "text": "Guía del huésped y contactos"
+        },
+        "qrFree": {
+          "title": "Generador de QR gratis",
+          "text": "Un QR listo en segundos"
+        },
+        "faq": {
+          "title": "Preguntas",
+          "text": "Las respuestas más buscadas"
+        },
+        "contact": {
+          "title": "Contacto",
+          "text": "Escríbenos para lo que sea"
+        }
+      }
     },
     "lang": {
       "label": "Idioma",
@@ -969,9 +1033,9 @@
       "close": "Cerrar"
     },
     "hero": {
-      "title": "Todo tu negocio",
-      "titleEnd": "en un móvil.",
-      "lead": "Quien escanea tu QR abre una pantalla de iconos: carta, wifi, contacto, horarios, reservas. En el navegador, sin descargar nada.",
+      "title": "Basta de comprar tarjetas NFC:",
+      "titleEnd": "solo imprime un QR.",
+      "lead": "Todo tu negocio en un móvil. Quien escanea tu QR abre una pantalla de iconos: carta, wifi, contacto, horarios, reservas. En el navegador, sin descargar nada.",
       "note": "Gratis, desde el móvil, en pocos minutos."
     },
     "name": {
@@ -1063,30 +1127,67 @@
       }
     },
     "prices": {
-      "title": "Planes",
-      "base": {
-        "name": "Base",
+      "title": "Precios",
+      "billing": {
+        "label": "Cómo pagas",
+        "yearly": "Anual",
+        "monthly": "Mensual",
+        "save": "−{n}%"
+      },
+      "currency": "Moneda",
+      "perMonth": "/ mes",
+      "billedYearly": "pago anual",
+      "billedMonthly": "pago mensual",
+      "vat": "+ IVA",
+      "vatNote": "Precios sin IVA: el IVA depende del país y, entre empresas de la UE con número de IVA, normalmente no se aplica.",
+      "includes": "Todo lo de {plan}, y además:",
+      "free": {
+        "name": "Free",
         "price": "Gratis",
-        "note": "Gratis para siempre para los primeros 1.000 clientes.",
+        "note": "Gratis para siempre para nuestros primeros 1.000 clientes.",
         "items": {
-          "one": "Tu página de iconos",
+          "one": "Tu página con iconos",
           "two": "QR permanente para imprimir",
-          "three": "Estadísticas sin cookies",
-          "four": "5 idiomas"
+          "three": "Carta con alérgenos y guía de la casa",
+          "four": "Estadísticas sin cookies",
+          "five": "5 idiomas"
         }
       },
       "pro": {
         "name": "Pro",
-        "price": "Próximamente",
-        "note": "Publicaremos el precio cuando se pueda contratar.",
+        "note": "Una página, totalmente personalizable.",
         "items": {
           "one": "Fondo personalizado",
           "two": "Sin la marca DonkeyTap",
-          "three": "Más páginas para más locales",
-          "four": "Módulos avanzados"
+          "three": "Todos los módulos avanzados",
+          "four": "Personalización completa"
         }
       },
-      "cta": "Empezar gratis"
+      "business": {
+        "name": "Business",
+        "note": "Para quien tiene varios locales.",
+        "items": {
+          "one": "Hasta 3 páginas o negocios",
+          "two": "Estadísticas de todos los locales juntas",
+          "three": "Escaparate con todos tus locales",
+          "four": "Una sola cuenta para todos los locales"
+        }
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "A consultar",
+        "note": "A partir de 4 páginas o negocios.",
+        "items": {
+          "one": "Páginas sin límite",
+          "two": "Precio a medida de tus locales",
+          "three": "Activación gestionada por nosotros",
+          "four": "Preparamos tu perfil en nuestra oficina, como servicio profesional"
+        }
+      },
+      "cta": "Empieza gratis",
+      "ask": "Escríbenos para activarlo",
+      "contact": "Contáctanos",
+      "noPrice": "Precio a consultar"
     },
     "faq": {
       "title": "Preguntas frecuentes",
@@ -1101,7 +1202,7 @@
         },
         "cost": {
           "q": "¿Cuánto cuesta?",
-          "a": "Se empieza gratis. El plan Pro, con las funciones avanzadas, llegará pronto: publicaremos el precio cuando se pueda contratar."
+          "a": "Empiezas gratis con Free. Pro añade la personalización completa, Business llega hasta 3 locales y a partir de 4 está Enterprise: los precios están en la página Precios."
         },
         "languages": {
           "q": "¿En qué idiomas funciona?",
@@ -1135,10 +1236,10 @@
     },
     "pricesPage": {
       "metaTitle": "Precios · DonkeyTap",
-      "metaDescription": "Plan Base gratis para siempre para los primeros 1.000 clientes. El plan Pro, con funciones avanzadas, llegará pronto.",
+      "metaDescription": "Free gratis para siempre, Pro con personalización completa, Business hasta 3 locales, Enterprise a medida. Precios sin IVA.",
       "title": "Precios claros,",
       "titleEnd": "empiezas gratis.",
-      "lead": "El plan Base es gratis para siempre para los primeros 1.000 clientes. El Pro añadirá las funciones avanzadas: publicaremos el precio cuando se pueda contratar.",
+      "lead": "Empiezas gratis. Cuando necesites más, pasa a Pro o a Business; a partir de 4 locales te hacemos un precio a medida.",
       "compare": "Compara los planes",
       "feature": "Función",
       "yes": "Incluido",
@@ -1153,27 +1254,35 @@
         "backgrounds": "Fondos de la colección DonkeyTap",
         "customBg": "Fondo personalizado",
         "noBrand": "Sin la marca DonkeyTap",
-        "more": "Más páginas para más locales"
+        "modules": "Módulos avanzados",
+        "allStats": "Estadísticas de todos los locales",
+        "showcase": "Escaparate con todos los locales"
       },
       "faqTitle": "Preguntas sobre precios",
       "faq": {
         "card": {
-          "q": "¿Hace falta tarjeta de crédito?",
-          "a": "No. Para el plan Base no pedimos ningún pago."
+          "q": "¿Necesito tarjeta de crédito?",
+          "a": "No. Free no pide ningún pago. Pro y Business se activan hoy escribiéndonos: el pago online llegará pronto."
         },
         "after": {
           "q": "¿Qué pasa después de los primeros 1.000 clientes?",
-          "a": "Quien entra entre los primeros 1.000 conserva el plan Base gratis para siempre. Las condiciones para quien llegue después las publicaremos antes en esta página."
+          "a": "Quien entre entre los primeros 1.000 mantiene Free gratis para siempre. Las condiciones para quien llegue después las publicaremos antes en esta página."
         },
         "qr": {
           "q": "Si no paso al Pro, ¿se apaga mi QR?",
           "a": "No. El QR no se apaga nunca, ni siquiera en el plan gratuito."
         },
         "more": {
-          "q": "Tengo varios locales o casas: ¿cuánto cuesta?",
-          "a": "Se empieza con una página. Para varios locales, escríbenos y buscamos juntos la mejor solución."
+          "q": "Tengo varios locales o casas: ¿qué plan elijo?",
+          "a": "Business incluye hasta 3 páginas o negocios. A partir de 4 está Enterprise: escríbenos y buscamos juntos el precio adecuado."
+        },
+        "vat": {
+          "q": "¿Los precios incluyen IVA?",
+          "a": "No, son sin IVA. El IVA depende del país y, entre empresas de la UE con número de IVA, normalmente no se aplica."
         }
-      }
+      },
+      "pagesRow": "Páginas o negocios",
+      "unlimited": "Sin límite"
     },
     "restaurantsPage": {
       "metaTitle": "DonkeyTap para restaurantes y bares",

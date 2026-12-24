@@ -91,3 +91,32 @@ test.describe("schermata pubblica da PC (versione A)", () => {
     await expect(page.getByTestId("desktop-backdrop")).toBeHidden();
   });
 });
+
+// Sito da PC (decisioni di Eros del 2026-12-24): menu a tendine e telefono
+// d'esempio che si sfoglia trascinando col mouse.
+test.describe("sito da PC", () => {
+  test("menu a tendine: si apre col mouse e porta alla pagina", async ({ page }) => {
+    await page.goto("/it");
+    const toggle = page.getByTestId("site-mega-for");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await page.locator("#site-mega-for").getByRole("link").filter({ hasText: "Ristoranti" }).click();
+    await expect(page).toHaveURL(/\/it\/ristoranti$/);
+  });
+
+  test("telefono d'esempio: si sfoglia trascinando col mouse, il clic dopo il trascinamento non apre l'icona", async ({ page }) => {
+    await page.goto("/it");
+    const phone = page.getByTestId("demo-phone").first();
+    const grid = phone.getByTestId("tile-grid");
+    await expect(phone.getByTestId("page-dots")).toBeVisible();
+    const box = await grid.boundingBox();
+    if (!box) throw new Error("griglia non visibile");
+    const y = box.y + box.height - 60;
+    await page.mouse.move(box.x + box.width - 30, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 30, y, { steps: 6 });
+    await page.mouse.up();
+    await expect(grid).toHaveAttribute("data-page", "1");
+    await expect(phone.getByTestId("demo-notice")).toHaveCount(0);
+  });
+});

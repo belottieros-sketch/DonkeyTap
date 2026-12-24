@@ -2,16 +2,38 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 // Home del sito (fase 2, docs/PIANO-SITO.md): promessa, campo del nome con la
-// disponibilità, telefono interattivo con esempi inventati, prezzi senza cifre.
+// disponibilità, telefono interattivo con esempi inventati, 4 piani con i prezzi
+// della tabella plans (decisione di Eros del 2026-12-24).
 test.describe("Home", () => {
-  test("promessa, un solo titolo principale, prezzi senza cifre e piè di pagina Donkey Lab", async ({ page }) => {
+  test("promessa, un solo titolo principale, 4 piani con i prezzi e piè di pagina Donkey Lab", async ({ page }) => {
     await page.goto("/it");
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await expect(page.getByTestId("page-title")).toContainText("Tutta la tua attività");
-    await expect(page.getByTestId("plan-pro")).toContainText("In arrivo");
-    await expect(page.getByTestId("plan-pro")).not.toContainText("€");
+    await expect(page.getByTestId("page-title")).toContainText("Niente più carte NFC");
+    for (const plan of ["free", "pro", "business", "enterprise"]) await expect(page.getByTestId(`plan-${plan}`)).toBeVisible();
+    // Annuale di partenza: 10 € al mese; mensile: 12 €. IVA esclusa.
+    await expect(page.getByTestId("plan-pro-price")).toContainText("10");
+    await expect(page.getByTestId("plan-pro-price")).toContainText("€");
+    await page.getByTestId("billing-monthly").click();
+    await expect(page.getByTestId("plan-pro-price")).toContainText("12");
+    await expect(page.getByTestId("plan-business-price")).toContainText("15");
+    await expect(page.getByTestId("plan-enterprise-price")).not.toContainText("€");
+    await expect(page.getByTestId("plan-vat")).toBeVisible();
     await expect(page.getByTestId("site-donkeylab")).toHaveAttribute("href", "https://www.donkeylab.es");
     await expect(page.getByTestId("make-video")).toBeVisible();
+  });
+
+  test("telefono d'esempio: si sfoglia, marchio e tasto del titolare in vista", async ({ page }) => {
+    await page.goto("/it");
+    const phone = page.getByTestId("demo-phone").first();
+    const grid = phone.getByTestId("tile-grid");
+    await expect(phone.getByTestId("page-dots")).toBeVisible();
+    await expect(phone.getByTestId("brand-strip")).toBeVisible();
+    // Le pagine si sfogliano coi puntini (anche col dito; col mouse in desktop.spec.ts).
+    await phone.getByTestId("page-dots").locator("button").nth(1).click();
+    await expect(grid).toHaveAttribute("data-page", "1");
+    // Il tasto centrale apre il pannello d'esempio del titolare.
+    await phone.getByTestId("owner-button").click();
+    await expect(phone.getByTestId("owner-sheet")).toBeVisible();
   });
 
   test("le sfumature del sito non coprono la foto di sfondo del telefono d'esempio", async ({ page }) => {

@@ -5,10 +5,9 @@ import type { ReactNode } from "react";
 import { openingState } from "@/lib/hours";
 import { localized, type Locale, type LocalizedText } from "@/lib/i18n/config";
 import type { Translator } from "@/lib/i18n/translator";
-import { CHECK_KEYS, type OwnerLabels } from "@/lib/owner";
+import { CHECK_KEYS, type OwnerLabels, type OwnerPanel } from "@/lib/owner";
 import { logoUrl, type PublicProfile, type PublicScreen, type PublicTile } from "@/lib/screen-data";
 import { eventKindOf } from "@/lib/qr";
-import { paginate } from "@/lib/screen/pages";
 import { screenThemeCss } from "@/lib/theme/screen-theme";
 import { hasCodeBlocks } from "@/lib/tiles/blocks";
 
@@ -53,6 +52,8 @@ export type Ctx = {
   heading?: "h1" | "h2";
   /** Schermata pubblica: il titolare collegato vede il suo tasto nella barra (T6.1). */
   owner?: boolean;
+  /** Telefono d'esempio del sito: il tasto del titolare con un pannello finto. */
+  demoOwner?: OwnerPanel;
 };
 
 /** Testo per lingua con l'attributo lang corretto se si ricade su un'altra lingua. */
@@ -283,45 +284,34 @@ function Tile({ tile, ctx }: { tile: PublicTile; ctx: Ctx }) {
   );
 }
 
-function TileList({ tiles, ctx }: { tiles: PublicTile[]; ctx: Ctx }) {
+/**
+ * Griglia a pagine: la prima con il riquadro del profilo (e l'avviso). Le
+ * righe per pagina (6, o 5 sugli schermi bassi) le sceglie PageScroller.
+ */
+function Pages({ ctx }: { ctx: Ctx }) {
   return (
-    <ul className="dt-grid">
-      {tiles.map((tile) => (
+    <PageScroller
+      labels={{
+        pages: ctx.t("screen.pages"),
+        tiles: ctx.t("screen.tiles"),
+        page: ctx.t("screen.page", { page: "{page}", total: "{total}" }),
+      }}
+      head={
+        <>
+          <Widget ctx={ctx} />
+          <Notice ctx={ctx} />
+        </>
+      }
+      empty={
+        <div className="dt-glass dt-empty" data-testid="empty-state">
+          <h2 className="text-lg font-semibold">{ctx.t("screen.emptyTitle")}</h2>
+          <p className="dt-on-muted mt-1">{ctx.t("screen.emptyBody")}</p>
+        </div>
+      }
+      tiles={ctx.data.tiles.map((tile) => (
         <Tile key={tile.id} tile={tile} ctx={ctx} />
       ))}
-    </ul>
-  );
-}
-
-/** Griglia 4×6 a pagine: la prima con il riquadro del profilo (e l'avviso). */
-function Pages({ ctx }: { ctx: Ctx }) {
-  const pages = paginate(ctx.data.tiles, { hasNotice: hasNotice(ctx) });
-  const total = pages.length;
-  const pageLabels = pages.map((_, i) => ctx.t("screen.page", { page: i + 1, total }));
-
-  return (
-    <PageScroller labels={{ pages: ctx.t("screen.pages"), pageLabels }}>
-      {pages.map((tiles, i) => (
-        <section key={i} className="dt-page" aria-label={total > 1 ? pageLabels[i] : ctx.t("screen.tiles")}>
-          {i === 0 ? (
-            <>
-              <Widget ctx={ctx} />
-              <Notice ctx={ctx} />
-              {tiles.length === 0 ? (
-                <div className="dt-glass dt-empty" data-testid="empty-state">
-                  <h2 className="text-lg font-semibold">{ctx.t("screen.emptyTitle")}</h2>
-                  <p className="dt-on-muted mt-1">{ctx.t("screen.emptyBody")}</p>
-                </div>
-              ) : (
-                <TileList tiles={tiles} ctx={ctx} />
-              )}
-            </>
-          ) : (
-            <TileList tiles={tiles} ctx={ctx} />
-          )}
-        </section>
-      ))}
-    </PageScroller>
+    />
   );
 }
 
@@ -347,13 +337,13 @@ function BrandLogo({ className }: { className: string }) {
 }
 
 /** Fascia sopra la barra: porta a "Crea la tua pagina". */
-function BrandStrip({ ctx, inline = false }: { ctx: Ctx; inline?: boolean }) {
+function BrandStrip({ ctx }: { ctx: Ctx }) {
   return (
     <a
       href={`/crea?lang=${ctx.locale}`}
-      className={`dt-brand dt-glass ${inline ? "dt-brand-inline" : "dt-brand-docked"}`}
+      className="dt-brand dt-glass dt-brand-docked"
       aria-label={ctx.t("screen.brand")}
-      data-testid={inline ? "brand-strip-inline" : "brand-strip"}
+      data-testid="brand-strip"
     >
       <BrandLogo className="dt-brand-logo" />
     </a>
@@ -447,7 +437,9 @@ function ActionBar({ ctx }: { ctx: Ctx }) {
             />
           </li>
         ) : null}
-        {ctx.owner ? <OwnerSlot slug={ctx.data.profile.slug} order={Math.floor(count / 2) * 2 - 1} labels={ownerLabels(ctx)} /> : null}
+        {ctx.owner || ctx.demoOwner ? (
+          <OwnerSlot slug={ctx.data.profile.slug} order={Math.floor(count / 2) * 2 - 1} labels={ownerLabels(ctx)} demo={ctx.demoOwner} />
+        ) : null}
       </ul>
     </nav>
   );
@@ -521,8 +513,6 @@ export function PhoneScreen(ctx: Ctx) {
       <TopBar />
       <main className="dt-main" data-branding={ctx.data.branding || undefined}>
         <Pages ctx={ctx} />
-        {/* Telefoni bassi: il marchio scende sotto i puntini e non copre l'ultima riga. */}
-        {ctx.data.branding ? <BrandStrip ctx={ctx} inline /> : null}
       </main>
       <ActionBar ctx={ctx} />
       {ctx.aside}

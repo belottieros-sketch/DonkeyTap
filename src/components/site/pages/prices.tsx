@@ -8,26 +8,33 @@ import {
 } from "@/components/site/shell";
 import { SiteNameField, SitePlans } from "@/components/site/widgets";
 import type { SiteLang } from "@/lib/site/routes";
+import { KNOWN_PLANS, type KnownPlan } from "@/lib/site/plans";
+import { getPublicPlans } from "@/lib/site/public-plans";
 import { getTranslator } from "@/lib/i18n/translator";
 
-/** Prezzi (fase 3, docs/PIANO-SITO.md): Base gratis per i primi 1.000, Pro in arrivo, nessuna cifra. */
-/** Righe del confronto: [chiave, Base, Pro]. */
+/**
+ * Prezzi (decisione di Eros del 2026-12-24): Free, Pro, Business, Enterprise.
+ * Prezzi e pagine comprese dal database (`plans`), testi dai file di traduzione.
+ */
+/** Righe del confronto: [chiave, Free, Pro, Business, Enterprise]. */
 const ROWS = [
-  ["page", true, true],
-  ["qr", true, true],
-  ["menu", true, true],
-  ["home", true, true],
-  ["languages", true, true],
-  ["stats", true, true],
-  ["backgrounds", true, true],
-  ["customBg", false, true],
-  ["noBrand", false, true],
-  ["more", false, true],
+  ["page", true, true, true, true],
+  ["qr", true, true, true, true],
+  ["menu", true, true, true, true],
+  ["home", true, true, true, true],
+  ["languages", true, true, true, true],
+  ["stats", true, true, true, true],
+  ["backgrounds", true, true, true, true],
+  ["customBg", false, true, true, true],
+  ["noBrand", false, true, true, true],
+  ["modules", false, true, true, true],
+  ["allStats", false, false, true, true],
+  ["showcase", false, false, true, true],
 ] as const;
-const FAQ = ["card", "after", "qr", "more"] as const;
+const FAQ = ["card", "vat", "more", "after", "qr"] as const;
 
 export async function PricesPage({ lang }: { lang: SiteLang }) {
-  const t = await getTranslator(lang);
+  const [t, plans] = await Promise.all([getTranslator(lang), getPublicPlans()]);
   const mark = (on: boolean) => (
     <span
       className={on ? "site-yes" : "site-no"}
@@ -47,24 +54,37 @@ export async function PricesPage({ lang }: { lang: SiteLang }) {
         lead={t("site.pricesPage.lead")}
       />
       <SiteSection id="plans" title={t("site.prices.title")} soft>
-        <SitePlans t={t} />
+        <SitePlans t={t} lang={lang} />
       </SiteSection>
       <SiteSection id="compare" title={t("site.pricesPage.compare")}>
-        <div className="site-table-wrap">
+        {/* Su telefono la tabella scorre di lato: raggiungibile anche da tastiera. */}
+        <div className="site-table-wrap" tabIndex={0} role="region" aria-label={t("site.pricesPage.compare")}>
           <table className="site-table" data-testid="price-table">
             <thead>
               <tr>
                 <th scope="col">{t("site.pricesPage.feature")}</th>
-                <th scope="col">{t("site.prices.base.name")}</th>
-                <th scope="col">{t("site.prices.pro.name")}</th>
+                {plans.map((plan) => (
+                  <th key={plan.key} scope="col">
+                    {t(`site.prices.${plan.key as KnownPlan}.name`)}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
-              {ROWS.map(([key, base, pro]) => (
+              <tr>
+                <th scope="row">{t("site.pricesPage.pagesRow")}</th>
+                {plans.map((plan) => (
+                  <td key={plan.key} className="site-table-value">
+                    {plan.maxProfiles ?? t("site.pricesPage.unlimited")}
+                  </td>
+                ))}
+              </tr>
+              {ROWS.map(([key, ...marks]) => (
                 <tr key={key}>
                   <th scope="row">{t(`site.pricesPage.rows.${key}`)}</th>
-                  <td>{mark(base)}</td>
-                  <td>{mark(pro)}</td>
+                  {plans.map((plan) => (
+                    <td key={plan.key}>{mark(marks[KNOWN_PLANS.indexOf(plan.key as KnownPlan)] ?? false)}</td>
+                  ))}
                 </tr>
               ))}
             </tbody>

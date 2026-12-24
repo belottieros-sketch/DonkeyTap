@@ -16,14 +16,25 @@ function hasSession(): boolean {
   return document.cookie.split(";").some((part) => /^\s*sb-[^=]*-auth-token/.test(part));
 }
 
-export function OwnerSlot({ slug, order, labels }: { slug: string; order: number; labels: OwnerLabels }) {
-  const [panel, setPanel] = useState<OwnerPanel | null>(null);
+export function OwnerSlot({
+  slug,
+  order,
+  labels,
+  demo,
+}: {
+  slug: string;
+  order: number;
+  labels: OwnerLabels;
+  /** Telefono d'esempio del sito: pannello finto, nessuna richiesta al server. */
+  demo?: OwnerPanel;
+}) {
+  const [panel, setPanel] = useState<OwnerPanel | null>(demo ?? null);
   const [open, setOpen] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
   const first = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    if (!hasSession()) return;
+    if (demo || !hasSession()) return;
     let alive = true;
     fetch(`/api/owner?s=${encodeURIComponent(slug)}`, { cache: "no-store", credentials: "same-origin" })
       .then((res) => (res.status === 200 ? (res.json() as Promise<OwnerPanel>) : null))
@@ -34,7 +45,7 @@ export function OwnerSlot({ slug, order, labels }: { slug: string; order: number
     return () => {
       alive = false;
     };
-  }, [slug]);
+  }, [slug, demo]);
 
   const close = useCallback(() => {
     setOpen(false);
