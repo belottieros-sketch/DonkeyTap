@@ -1,0 +1,37 @@
+# Sito pubblico di donkeytap.com — piano (proposta, da approvare)
+
+Dal brief `docs/BRIEF-SITO.md`, fase 1 (analisi, domande, piano). Nessun codice prima dell'ok di Eros.
+
+## Già risolto rispetto al brief
+
+- Nome: **DonkeyTap**, logo «Donkey Lab» sopra e «Digital Tap» sotto (file in `public/brand/`).
+- Dominio collegato, `www` reindirizzato, HTTPS ok; email automatiche con Resend; registrazione libera aperta con Cloudflare Turnstile; indirizzi riservati già in `reserved_slugs`.
+
+## Decisioni di Eros (2026-12-24)
+
+| Tema | Scelta |
+| --- | --- |
+| Prezzi | «Base gratis per sempre per i primi 1.000 clienti» + cosa conterrà il Pro, **senza cifre** finché non si decidono |
+| Indirizzi | Passare a `donkeytap.com/nome` **prima della home**; `/p/nome` e i QR già stampati continuano a funzionare |
+| Stile | Come www.donkeylab.es ma **in chiaro** (bianco al posto del nero), accento **verde del logo `#1FA198`** |
+| Contatti | `info@donkeytap.com` (casella da creare su Aruba) e segnaposto evidente per i dati della società |
+
+Dallo stile di donkeylab.es prendiamo i principi, non i testi né le immagini: etichette numerate (01, 02…), titoli grandi con una seconda riga in corsivo, passi numerati, domande frequenti a fisarmonica, barra in alto con un solo pulsante principale e il selettore della lingua.
+
+## Fasi (ognuna in anteprima, poi l'ok di Eros, poi main)
+
+| Fase | Cosa | Si vede su |
+| --- | --- | --- |
+| A | **Indirizzi corti**: `donkeytap.com/nome` diventa l'indirizzo principale; `/p/nome` porta lì; i QR aprono `/nome`; se un titolare cambia indirizzo il vecchio porta al nuovo e non si riassegna mai (tabella nuova `profile_slug_history`, schema da approvare prima della migrazione); riservati anche `es`, `en`, `it`, `de`, `ru` e le pagine del sito | prova.donkeytap.com |
+| 2 | **Home in italiano**: promessa + campo `donkeytap.com/tuo-locale` con disponibilità e «Crea gratis»; **telefono interattivo** con 3 esempi (ristorante, casa vacanza, Comune) scritti nel sito, stessa grafica delle pagine vere, usabile col pollice, da tastiera e con le animazioni ridotte; come funziona in 3 passi; per chi è; vantaggi; prezzi in sintesi; domande frequenti; invito finale. Niente recensioni né numeri inventati | anteprima Vercel del ramo |
+| 3 | **Altre pagine del lancio**: Prezzi, Ristoranti, Case vacanza, Generatore di QR gratuito, Domande frequenti, Contatti, pagine legali (segnaposto) | anteprima |
+| 4 | **5 lingue e SEO**: `/es`, `/en`, `/it`, `/de`, `/ru` con selettore e lingua suggerita (mai forzata), titoli e immagini social per pagina e lingua, `hreflang` con `x-default`, sitemap, robots; testi da far rivedere a un madrelingua segnalati | anteprima |
+| 5 | **Consenso, conversioni, email**: banner dei cookie (rifiutare facile quanto accettare), conversioni (registrazione, pagina pubblicata), UTM conservati fino alla registrazione, modulo contatti con Cloudflare | anteprima |
+| 6 | **Controlli finali**: velocità da telefono (LCP < 2,5 s, INP < 200 ms, CLS < 0,1), accessibilità WCAG 2.2 AA, link, QR e pagine esistenti; poi la pubblicazione | donkeytap.com, con l'ok |
+
+## Da decidere più avanti (non blocca la fase A e la 2)
+
+- Il verde `#1FA198` va anche nell'app (pulsanti dell'editor e della schermata)? Oggi l'app usa un altro turchese.
+- Modulo contatti (fase 5): invio con Resend dal sito (serve una chiave nuova, solo su Vercel) oppure solo `info@`.
+- Statistiche del sito (fase 5): quale strumento, solo dopo il consenso.
+- Vercel Pro prima del lancio commerciale (il piano gratuito è per uso non commerciale); Supabase Pro prima di stampare QR per i clienti.
