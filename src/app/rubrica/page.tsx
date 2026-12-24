@@ -16,6 +16,7 @@ import { getPublicScreen, logoUrl } from "@/lib/public-screen";
 import { createSessionClient } from "@/lib/supabase/server-client";
 
 import { removeFromBook, saveToBook } from "./actions";
+import { screenPath } from "@/lib/paths";
 
 export const metadata: Metadata = { title: "DonkeyTap", robots: { index: false, follow: false } };
 
@@ -176,7 +177,7 @@ function Entry({ entry, t, locale }: { entry: AddressBookEntry; t: Translator; l
   return (
     <li className="ed-card" data-testid="book-entry" data-slug={entry.slug} data-available={entry.available}>
       {entry.available ? (
-        <Link href={`/p/${entry.slug}`} className="flex min-h-11 items-center gap-3" data-testid="book-open">
+        <Link href={screenPath(entry.slug)} className="flex min-h-11 items-center gap-3" data-testid="book-open" data-dt-screen="">
           <Logo path={entry.logo} name={name} />
           <span className="min-w-0">
             <span className="dt-break block font-semibold">{name}</span>
@@ -206,7 +207,7 @@ function Entry({ entry, t, locale }: { entry: AddressBookEntry; t: Translator; l
               const placeName = nameOf(place.name, entry, locale);
               return (
                 <li key={place.slug}>
-                  <Link href={`/p/${place.slug}`} className="ed-link" data-testid="book-place">
+                  <Link href={screenPath(place.slug)} className="ed-link" data-testid="book-place" data-dt-screen="">
                     <span className="flex min-w-0 items-center gap-2">
                       <Logo path={place.logo} name={placeName} small />
                       <span className="dt-break min-w-0">{placeName}</span>

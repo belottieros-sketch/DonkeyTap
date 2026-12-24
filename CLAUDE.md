@@ -99,12 +99,14 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | `donkeytap.com/q/{code}` | Indirizzo stampato nei QR: registra la scansione e apre la destinazione |
 | `donkeytap.ch/q/{code}` | Lo stesso, per i clienti svizzeri |
 | `{slug}.donkeytap.com` | Schermata pubblica del profilo |
-| `/p/{slug}` | Stessa schermata su percorso; in locale usa questo |
+| `donkeytap.com/{slug}` | Schermata pubblica (indirizzo principale dalla fase A del sito, `docs/PIANO-SITO.md`) |
+| `/p/{slug}` | Vecchio indirizzo: il `proxy` lo porta a `/{slug}` (308); resta valido nei link salvati |
 | `app.donkeytap.com` | Editor, admin, area partner |
 
 - Il dominio dipende da una variabile d'ambiente, non va scritto nel codice.
 - I codici QR sono casuali, brevi e non indovinabili; non derivano dallo slug.
 - Se un profilo cambia slug, i QR continuano a funzionare.
+- Un indirizzo usato una volta non si riassegna mai, nemmeno dopo l'eliminazione della pagina (`slug_history`, migrazione `…_short_addresses.sql`); il vecchio porta al nuovo solo se la pagina è pubblicata. Una nuova pagina del sito va aggiunta prima a `reserved_slugs` (migrazione) e a `SITE_SEGMENTS`.
 
 ## La schermata pubblica
 
@@ -337,7 +339,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 | Cosa | Dove |
 | --- | --- |
-| Rotte | `src/app/p/[slug]/` (schermata), `…/i/[tile]/` (pannello), `…/contatto` (file contatto) |
+| Rotte | `src/app/[slug]/` (schermata), `…/i/[tile]/` (pannello), `…/contatto` (file contatto); indirizzi da `src/lib/paths.ts` (`screenPath`, `shortPath`, `SITE_SEGMENTS`, da tenere allineato con `src/app` e `public/sw.js`) |
 | Componenti | `src/components/phone-screen/` (`screen-route.tsx` sceglie lingua e stato) |
 | Dati | solo tramite `public.get_public_screen(slug)`; lettura in cache per pochi minuti con tag `profile:{slug}` |
 | Logica | `src/lib/i18n` (lingua), `src/lib/theme` (temi e contrasto), `src/lib/tiles` (link ammessi), `src/lib/hours.ts` (aperto/chiuso), `src/lib/screen/pages.ts` (pagine 4×6) |

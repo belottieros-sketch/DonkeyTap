@@ -86,7 +86,7 @@ test("T3: QR principale, download, cambio destinazione e campagna", async ({ pag
   // Il QR apre la schermata e conta la scansione.
   const first = await page.request.get(`/q/${code}`, { maxRedirects: 0 });
   expect(first.status()).toBe(302);
-  expect(new URL(first.headers().location).pathname).toBe(`/p/${slug}`);
+  expect(new URL(first.headers().location).pathname).toBe(`/${slug}`);
 
   // Cambio destinazione: lo stesso indirizzo apre ora la scheda.
   await primary.getByTestId("qr-edit").click();
@@ -94,7 +94,7 @@ test("T3: QR principale, download, cambio destinazione e campagna", async ({ pag
   await primary.getByTestId("qr-edit-form").locator("button[type=submit]").click();
   await expect(page.getByTestId("qr-primary").getByTestId("qr-destination")).toHaveText("Orari");
   const second = await page.request.get(`/q/${code}`, { maxRedirects: 0 });
-  expect(new URL(second.headers().location).pathname).toMatch(new RegExp(`^/p/${slug}/i/[0-9a-f-]{36}$`));
+  expect(new URL(second.headers().location).pathname).toMatch(new RegExp(`^/${slug}/i/[0-9a-f-]{36}$`));
   const opened = await page.request.get(second.headers().location);
   expect(await opened.text()).toContain("Tutti i giorni 9–23");
 
@@ -113,13 +113,13 @@ test("T3: QR principale, download, cambio destinazione e campagna", async ({ pag
   await campaign.getByTestId("qr-toggle").click();
   await expect(page.getByTestId("qr-campaign").locator(".ed-badge")).toBeVisible();
   const off = await page.request.get(`/q/${campaignCode}`, { maxRedirects: 0 });
-  expect(new URL(off.headers().location).pathname).toBe(`/p/${slug}`);
+  expect(new URL(off.headers().location).pathname).toBe(`/${slug}`);
   await noHorizontalScroll(page);
 });
 
 test("R5: i tocchi sulla schermata pubblica si contano", async ({ page }) => {
   test.skip(!profileId, "Serve la pagina del test precedente");
-  await page.goto(`/p/${slug}`);
+  await page.goto(`/${slug}`);
   const beacon = page.waitForRequest((req) => req.url().endsWith("/api/e") && req.method() === "POST");
   await page.getByRole("link", { name: "Orari" }).first().click();
   await beacon; // sendBeacon: il corpo non si legge da qui, si controlla il contatore

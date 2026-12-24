@@ -8,6 +8,7 @@ import { editorTranslator, textIn } from "@/lib/editor/context";
 import { LoadingBlock } from "../../loading-block";
 import { adminCloseReport } from "../admin-actions";
 import { AdminNav } from "../admin-nav";
+import { screenPath } from "@/lib/paths";
 
 /* Admin (T6): segnalazioni dei visitatori ancora aperte. */
 
@@ -47,8 +48,8 @@ async function AdminReports() {
           <li key={r.id} className="ed-card">
             <p className="font-semibold break-words">{textIn(r.name, r.default_language)}</p>
             <p className="text-sm text-muted">
-              <Link href={`/p/${r.slug}`} target="_blank" className="underline">
-                /p/{r.slug}
+              <Link href={screenPath(r.slug)} target="_blank" className="underline">
+                /{r.slug}
               </Link>{" "}
               · {date.format(new Date(r.created_at))}
             </p>

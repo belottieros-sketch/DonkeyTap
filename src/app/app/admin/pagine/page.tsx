@@ -8,6 +8,7 @@ import { editorTranslator, textIn } from "@/lib/editor/context";
 import { LoadingBlock } from "../../loading-block";
 import { adminSaveProfile, adminSetModule, adminSetProfileLimit } from "../admin-actions";
 import { AdminNav } from "../admin-nav";
+import { screenPath } from "@/lib/paths";
 
 /* Admin (T6): cerca le pagine, verifica, fondatore, sospensione e moduli. */
 
@@ -81,14 +82,14 @@ async function AdminPages({ searchParams }: Pick<PageProps<"/app/admin/pagine">,
             <div className="flex flex-col">
               <span className="font-semibold break-words">{textIn(row.name, row.default_language)}</span>
               <span className="text-sm text-muted break-all">
-                {row.organization} · /p/{row.slug} · {t(row.status === "published" ? "editor.statusPublished" : row.status === "suspended" ? "editor.statusSuspended" : "editor.statusDraft")}
+                {row.organization} · /{row.slug} · {t(row.status === "published" ? "editor.statusPublished" : row.status === "suspended" ? "editor.statusSuspended" : "editor.statusDraft")}
               </span>
               {row.signup_source === "open" ? (
                 <span className="text-sm font-semibold" data-testid="admin-open-badge">
                   {t(row.verified ? "editor.adm.pages.openVerified" : "editor.adm.pages.openNoindex")}
                 </span>
               ) : null}
-              <Link href={`/p/${row.slug}`} target="_blank" className="text-sm underline">
+              <Link href={screenPath(row.slug)} target="_blank" className="text-sm underline">
                 {t("editor.adm.pages.open")}
               </Link>
             </div>

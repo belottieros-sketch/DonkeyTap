@@ -98,7 +98,7 @@ test("T5: scheda a blocchi dal telefono e lettura in due lingue", async ({ page 
   await expect(page.getByTestId("hub-status")).toHaveAttribute("data-status", "published");
 
   // Visitatore in italiano: numeri da toccare, giorni chiusi, nessuno scorrimento.
-  await page.goto(`/p/${slug}/i/${tileId}?lang=it`);
+  await page.goto(`/${slug}/i/${tileId}?lang=it`);
   const blocks = page.getByTestId("panel-blocks").filter({ visible: true });
   await expect(blocks.locator("[data-block]")).toHaveCount(3);
   await expect(blocks.getByRole("link", { name: /Anagrafe/ })).toHaveAttribute("href", "tel:+390307479207");
@@ -109,7 +109,7 @@ test("T5: scheda a blocchi dal telefono e lettura in due lingue", async ({ page 
   await noHorizontalScroll(page);
 
   // In russo: interfaccia tradotta, contenuti nella lingua del profilo.
-  await page.goto(`/p/${slug}/i/${tileId}?lang=ru`);
+  await page.goto(`/${slug}/i/${tileId}?lang=ru`);
   const ru = page.getByTestId("panel-blocks").filter({ visible: true });
   await expect(ru.locator("[data-block=hours]")).toContainText("Закрыто");
   await expect(ru.locator("[data-block=hours]")).toContainText(/пн/i);

@@ -102,7 +102,7 @@ test("T5: guida pronta, codici col PIN e QR Wi-Fi", async ({ page }) => {
 
   // L'ospite inquadra il QR Wi-Fi: si apre il pannello Wi-Fi della casa giusta.
   await page.goto(`/q/${code}?lang=it`);
-  await expect(page).toHaveURL(new RegExp(`/p/${slug}/i/[0-9a-f-]{36}`));
+  await expect(page).toHaveURL(new RegExp(`/${slug}/i/[0-9a-f-]{36}`));
   await expect(visible("wifi-ssid")).toHaveText(`Casa_${run}`);
   await expect(visible("wifi-password").locator("[data-locked]")).toBeVisible();
   expect(await page.content()).not.toContain(PASSWORD);
@@ -119,7 +119,7 @@ test("T5: guida pronta, codici col PIN e QR Wi-Fi", async ({ page }) => {
   await expect(visible("pin-gate")).toHaveCount(0);
 
   // Il telefono ricorda il PIN: la scheda Arrivo mostra subito il codice.
-  await page.goto(`/p/${slug}/i/${arrivalId}?lang=ru`);
+  await page.goto(`/${slug}/i/${arrivalId}?lang=ru`);
   await expect(visible("code-value")).toHaveText(CODE);
   await expect(visible("code-copy")).toBeVisible();
   await noHorizontalScroll(page);
@@ -134,12 +134,12 @@ test("T5: guida pronta, codici col PIN e QR Wi-Fi", async ({ page }) => {
   await visible("tile-row").filter({ hasText: "Wi-Fi" }).getByTestId("tile-toggle").click();
   await expect(visible("tile-row").filter({ hasText: "Wi-Fi" })).toHaveAttribute("data-visible", "false");
   await page.goto(`/q/${code}?lang=it`);
-  await expect(page).toHaveURL(new RegExp(`/p/${slug}(\\?|$)`));
+  await expect(page).toHaveURL(new RegExp(`/${slug}(\\?|$)`));
   await expect(visible("profile-name")).toBeVisible();
   await expect(page.getByRole("link", { name: "Arrivo" }).filter({ visible: true })).toBeVisible();
 
   // Il file contatto non contiene mai rete, password o codici.
-  const vcard = await (await page.request.get(`/p/${slug}/contatto`)).text();
+  const vcard = await (await page.request.get(`/${slug}/contatto`)).text();
   expect(vcard).toContain("BEGIN:VCARD");
   for (const secret of [PASSWORD, CODE, `Casa_${run}`]) expect(vcard).not.toContain(secret);
 });
@@ -154,7 +154,7 @@ test("T5: un secondo account non vede PIN, codici né QR Wi-Fi del primo", async
   const qr = await (await page.request.get(`${profileUrl}/qr`)).text();
   expect(qr).not.toContain("qr-wifi");
   // Senza PIN, la pagina pubblica non contiene i codici nemmeno per lui.
-  const html = await (await page.request.get(`/p/${slug}`)).text();
+  const html = await (await page.request.get(`/${slug}`)).text();
   expect(html).not.toContain(PASSWORD);
   expect(html).not.toContain(CODE);
 });

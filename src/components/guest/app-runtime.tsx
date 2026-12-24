@@ -39,7 +39,7 @@ function warmOffline(pathname: string) {
     .then((registration) => {
       const pages = [pathname];
       if (pathname === "/rubrica") {
-        document.querySelectorAll<HTMLAnchorElement>('a[href^="/p/"]').forEach((a) => pages.push(new URL(a.href).pathname));
+        document.querySelectorAll<HTMLAnchorElement>("a[data-dt-screen]").forEach((a) => pages.push(new URL(a.href).pathname));
       }
       const assets = performance
         .getEntriesByType("resource")

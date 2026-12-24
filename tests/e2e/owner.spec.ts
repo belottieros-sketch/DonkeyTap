@@ -24,7 +24,7 @@ test("T6.1: tasto del titolare nella barra, solo per i membri", async ({ page, b
 
     // Visitatore: nessun tasto in più.
     const visitor = await browser.newPage();
-    await visitor.goto(`/p/${SLUG}?lang=it`);
+    await visitor.goto(`/${SLUG}?lang=it`);
     await expect(visitor.getByTestId("action-bar")).toBeVisible();
     await visitor.waitForTimeout(800);
     await expect(visitor.getByTestId("owner-button")).toHaveCount(0);
@@ -33,7 +33,7 @@ test("T6.1: tasto del titolare nella barra, solo per i membri", async ({ page, b
     // Collaboratore collegato: tasto al centro, pannello con Per iniziare e scorciatoie.
     await login(page, email);
     await expect(page).toHaveURL(/\/app$/);
-    await page.goto(`/p/${SLUG}?lang=it`);
+    await page.goto(`/${SLUG}?lang=it`);
     const button = page.getByTestId("owner-button");
     await expect(button).toBeVisible();
     await noHorizontalScroll(page);

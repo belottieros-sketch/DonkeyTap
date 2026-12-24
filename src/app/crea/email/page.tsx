@@ -42,7 +42,7 @@ async function EmailStep() {
       <p className="ed-message" data-testid="open-summary">
         {t("create.emailFor", { name: pending.name })}
         <br />
-        <span className="break-all text-muted">/p/{pending.slug}</span>
+        <span className="break-all text-muted">/{pending.slug}</span>
       </p>
       <p className="text-muted">{t("create.emailIntro")}</p>
       <AuthForm

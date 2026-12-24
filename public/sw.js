@@ -10,7 +10,7 @@
  *   chiede le pagine intere: la pagina manda «dt-warm» con quelle da tenere
  *   (quella aperta e, nella rubrica, le pagine salvate) e i suoi file.
  */
-const VERSION = "dt-v4";
+const VERSION = "dt-v5";
 // Le pagine non cambiano nome a ogni versione: un aggiornamento non deve
 // svuotare la rubrica tenuta per quando manca la rete.
 const PAGES = "dt-pages";
@@ -60,7 +60,7 @@ async function warmPage(path, withPanels = true) {
     const assets = new Set(html.match(/\/(?:_next\/static|sfondi|brand|icons)\/[^"'()\s\\]+/g) || []);
     await warmAssets([...assets]);
     // Dalla schermata, anche le sue schede (orari, uffici, menù…): sono altre pagine.
-    if (withPanels && /^\/p\/[a-z0-9-]+$/.test(path)) {
+    if (withPanels && isScreen(path)) {
       const panels = new Set(html.match(new RegExp(`${path}/i/[0-9a-f-]{36}`, "g")) || []);
       for (const panel of [...panels].slice(0, 40)) await warmPage(panel, false);
     }
@@ -106,7 +106,15 @@ const isStatic = (path) =>
   /^\/(brand|sfondi|icons)\//.test(path) ||
   path === "/manifest.webmanifest";
 
-const isPage = (path) => path === "/rubrica" || /^\/p\/[a-z0-9-]{1,40}(\/i\/[0-9a-f-]{36})?$/.test(path);
+// Schermate su donkeytap.com/{nome} (fase A): i primi pezzi che sono pagine del sito
+// restano fuori (stesso elenco di SITE_SEGMENTS in src/lib/paths.ts).
+const SITE = new Set(["accedi", "account", "api", "app", "auth", "contratto", "cookie", "crea", "entra", "offline", "p", "privacy", "q", "riscatta", "rubrica"]);
+const isScreen = (path) => /^\/[a-z0-9-]{3,40}$/.test(path) && !SITE.has(path.slice(1));
+const isPage = (path) => {
+  if (path === "/rubrica") return true;
+  const m = /^\/([a-z0-9-]{3,40})(\/i\/[0-9a-f-]{36})?$/.exec(path);
+  return Boolean(m && !SITE.has(m[1]));
+};
 
 async function trim(cache) {
   const keys = await cache.keys();

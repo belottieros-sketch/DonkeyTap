@@ -35,7 +35,7 @@ export function NameAndSlug({ labels }: { labels: { name: string; slug: string; 
           }}
           data-testid="page-slug"
         />
-        <span className="ed-hint break-all">{labels.hint.replace("{url}", `/p/${shown || "…"}`)}</span>
+        <span className="ed-hint break-all">{labels.hint.replace("{url}", `/${shown || "…"}`)}</span>
       </label>
     </>
   );

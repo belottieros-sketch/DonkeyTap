@@ -92,7 +92,7 @@ test("T4: menù dal foglio, esaurito e lettura in due lingue", async ({ page }) 
   await expect(page.getByTestId("hub-status")).toHaveAttribute("data-status", "published");
 
   // Visitatore in italiano.
-  await page.goto(`/p/${slug}/i/${tileId}?lang=it`);
+  await page.goto(`/${slug}/i/${tileId}?lang=it`);
   const menu = page.getByTestId("menu");
   await expect(menu.getByTestId("menu-item")).toHaveCount(4);
   await expect(menu.getByTestId("menu-item").first()).toContainText("Bruschetta");
@@ -107,7 +107,7 @@ test("T4: menù dal foglio, esaurito e lettura in due lingue", async ({ page }) 
   await expect(menu.getByTestId("menu-item").filter({ visible: true })).toHaveCount(2);
 
   // Visitatore in russo: nomi tradotti; dove manca la traduzione resta l'italiano.
-  await page.goto(`/p/${slug}/i/${tileId}?lang=ru`);
+  await page.goto(`/${slug}/i/${tileId}?lang=ru`);
   await expect(page.getByTestId("menu").getByTestId("menu-item").first()).toContainText("Брускетта");
   await expect(page.getByTestId("menu").getByTestId("menu-nav")).toContainText("Десерты");
   await expect(page.getByTestId("menu").getByTestId("menu-item").last()).toContainText("Panna cotta");

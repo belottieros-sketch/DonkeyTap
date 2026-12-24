@@ -17,6 +17,7 @@ import { CodesProvider, PinGate, SecretCopy, SecretText } from "./codes";
 import { BrandSplash, EventBeacon, LanguageSwitcher, OfflineBanner, PageScroller, SaveButton, ShareButton } from "./client-parts";
 import { OwnerSlot } from "./owner-slot";
 import { TileGradients, TileIcon } from "./tile-icon";
+import { isPublicScreenBase, isScreenHref, screenPath, shortPath } from "@/lib/paths";
 
 /*
  * Schermata pubblica, stile Vetro (T1.5, docs/PIANO-GRAFICA.md):
@@ -38,7 +39,7 @@ export type Ctx = {
   data: OkScreen;
   locale: Locale;
   t: Translator;
-  /** Percorso della schermata: /p/{slug}, o l'anteprima dell'editor. */
+  /** Percorso della schermata: /{slug}, o l'anteprima dell'editor. */
   basePath: string;
   /** "?lang=xx" se la lingua è stata scelta nell'indirizzo: resta nei link interni. */
   query: string;
@@ -165,7 +166,7 @@ function Widget({ ctx }: { ctx: Ctx }) {
         <Text value={profile.tagline} ctx={ctx} as="p" className="dt-break dt-on-muted mt-0.5 text-[13px] leading-snug" />
         {profile.showcase ? (
           <p className="mt-0.5">
-            <Link href={`/p/${profile.showcase.slug}${ctx.query}`} className="dt-showcase dt-break" data-testid="showcase-link">
+            <Link href={`${screenPath(profile.showcase.slug)}${ctx.query}`} className="dt-showcase dt-break" data-testid="showcase-link">
               {ctx.t("screen.showcaseOf", { name: plain(profile.showcase.name, ctx) })}
             </Link>
           </p>
@@ -205,7 +206,7 @@ function tileHref(tile: PublicTile, ctx: Ctx): { href: string; external: boolean
     case "external": {
       const href = tile.action.href;
       // Schermata DonkeyTap (G1): nella stessa finestra, con la lingua scelta.
-      if (href.startsWith("/p/")) return { href: `${href}${ctx.query}`, external: false };
+      if (isScreenHref(href)) return { href: `${shortPath(href)}${ctx.query}`, external: false };
       return { href, external: !href.startsWith("tel:") && !href.startsWith("mailto:") };
     }
   }
@@ -266,7 +267,7 @@ function Tile({ tile, ctx }: { tile: PublicTile; ctx: Ctx }) {
         <a href={href} target="_blank" rel="noopener noreferrer" className="dt-tile" data-tile-type={tile.type} {...count}>
           {content}
         </a>
-      ) : tile.action.kind === "panel" || tile.action.kind === "wifi" || tile.action.kind === "menu" || href.startsWith("/p/") ? (
+      ) : tile.action.kind === "panel" || tile.action.kind === "wifi" || tile.action.kind === "menu" || isScreenHref(href) ? (
         <Link href={href} className="dt-tile" data-tile-type={tile.type} {...count}>
           {content}
         </Link>
@@ -414,9 +415,9 @@ function ActionBar({ ctx }: { ctx: Ctx }) {
               icon={<OwnGlyph name="user-plus" />}
               phoneIcon={<OwnGlyph name="contact" />}
               appIcon={<OwnGlyph name="star" />}
-              vcardHref={`/p/${ctx.data.profile.slug}/contatto?lang=${ctx.locale}`}
+              vcardHref={`${screenPath(ctx.data.profile.slug)}/contatto?lang=${ctx.locale}`}
               appHref={`/rubrica?salva=${ctx.data.profile.slug}`}
-              reportHref={`/p/${ctx.data.profile.slug}/segnala?lang=${ctx.locale}`}
+              reportHref={`${screenPath(ctx.data.profile.slug)}/segnala?lang=${ctx.locale}`}
               labels={{
                 save: ctx.t("screen.save"),
                 title: ctx.t("screen.saveTitle", { name: plain(ctx.data.profile.name, ctx) }),
@@ -488,7 +489,7 @@ function TopBar({ ctx }: { ctx: Ctx }) {
 /**
  * Schermata pubblica su un computer (versione A, docs/PIANO-WEB.md): sfondo
  * sfocato a tutto schermo e, accanto al telefono, il QR per aprirla sul
- * telefono. Sotto i 1024 px non si vede. Il QR porta a /p/{slug}: non è il
+ * telefono. Sotto i 1024 px non si vede. Il QR porta a /{slug}: non è il
  * QR permanente da stampare (T3).
  */
 export function DesktopAside({ ctx, qrSvg, url }: { ctx: Ctx; qrSvg: string; url: string }) {
@@ -517,9 +518,9 @@ export function PhoneScreen(ctx: Ctx) {
   return (
     <ThemedFrame profile={profile} locale={ctx.locale} wall={profile.background ?? "accent"}>
       {/* Avvio col logo solo sulla schermata pubblica, non nell'anteprima dell'editor. */}
-      {ctx.data.branding && ctx.basePath.startsWith("/p/") ? <BrandSplashGate /> : null}
+      {ctx.data.branding && isPublicScreenBase(ctx.basePath) ? <BrandSplashGate /> : null}
       <OfflineBanner message={ctx.t("screen.offline")} />
-      {ctx.basePath.startsWith("/p/") ? <EventBeacon slug={ctx.data.profile.slug} /> : null}
+      {isPublicScreenBase(ctx.basePath) ? <EventBeacon slug={ctx.data.profile.slug} /> : null}
       <TopBar ctx={ctx} />
       <main className="dt-main" data-branding={ctx.data.branding || undefined}>
         <Pages ctx={ctx} />
@@ -537,12 +538,12 @@ function PanelButtons({ tile, ctx }: { tile: PanelTile; ctx: Ctx }) {
   return (
     <div className="flex flex-col gap-2" data-testid="panel-buttons">
       {tile.action.buttons.map((button, i) => {
-        const internal = button.href.startsWith("/p/");
+        const internal = isScreenHref(button.href);
         const phoneOrMail = button.href.startsWith("tel:") || button.href.startsWith("mailto:");
         const label = <Text value={button.label} ctx={ctx} />;
         const count = ev(button.href.startsWith("tel:") ? "call" : button.href.startsWith("mailto:") ? "email" : "link", tile.id);
         return internal ? (
-          <Link key={i} href={`${button.href}${ctx.query}`} className="dt-button" data-variant={i ? "soft" : undefined} {...count}>
+          <Link key={i} href={`${shortPath(button.href)}${ctx.query}`} className="dt-button" data-variant={i ? "soft" : undefined} {...count}>
             {label}
           </Link>
         ) : (
@@ -631,7 +632,7 @@ export function PanelScreen({ tile, body, ...ctx }: Ctx & { tile: PanelTile; bod
   return (
     <ThemedFrame profile={ctx.data.profile} locale={ctx.locale}>
       <OfflineBanner message={ctx.t("screen.offline")} />
-      {ctx.basePath.startsWith("/p/") ? <EventBeacon slug={ctx.data.profile.slug} /> : null}
+      {isPublicScreenBase(ctx.basePath) ? <EventBeacon slug={ctx.data.profile.slug} /> : null}
       <main className={`flex flex-1 flex-col ${ctx.data.branding ? "pb-40" : "pb-28"}`}>
         <div className="sticky top-0 z-10 flex items-center gap-1 border-b border-[var(--dt-line)] bg-[var(--dt-bg)] px-1">
           <Link href={`${ctx.basePath}${ctx.query}`} className="dt-back" data-testid="panel-back">

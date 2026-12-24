@@ -33,6 +33,10 @@ Dal brief `docs/BRIEF-SITO.md`, fase 1 (analisi, domande, piano). Nessun codice 
 | 5 | **Consenso, conversioni, email**: banner dei cookie (rifiutare facile quanto accettare), conversioni (registrazione, pagina pubblicata), UTM conservati fino alla registrazione, modulo contatti con Cloudflare | anteprima |
 | 6 | **Controlli finali**: velocità da telefono (LCP < 2,5 s, INP < 200 ms, CLS < 0,1), accessibilità WCAG 2.2 AA, link, QR e pagine esistenti; poi la pubblicazione | donkeytap.com, con l'ok |
 
+## Immagini e filmati (decisione di Eros del 2026-12-24)
+
+A sito finito si collega Higgsfield e lì si creano immagini e filmati. Fino ad allora le pagine hanno spazi segnaposto della misura giusta. Solo situazioni d'esempio, mai clienti o recensioni inventate; la chiave di Higgsfield va solo nelle impostazioni, mai in chat né nel codice.
+
 ## Da decidere più avanti (non blocca la fase A e la 2)
 
 - Il verde `#1FA198` va anche nell'app (pulsanti dell'editor e della schermata)? Oggi l'app usa un altro turchese.
@@ -40,7 +44,9 @@ Dal brief `docs/BRIEF-SITO.md`, fase 1 (analisi, domande, piano). Nessun codice 
 - Statistiche del sito (fase 5): quale strumento, solo dopo il consenso.
 - Vercel Pro prima del lancio commerciale (il piano gratuito è per uso non commerciale); Supabase Pro prima di stampare QR per i clienti.
 
-## Fase A — indirizzi corti: schema proposto (da approvare prima della migrazione)
+## Fase A — indirizzi corti (schema approvato il 2026-12-24, fatta sul ramo di lavoro)
+
+Riusato lo storico del T1 (`slug_history`) invece di una tabella nuova: stesso risultato, nessun dato da spostare.
 
 Oggi il titolare può cambiare l'indirizzo in «Nome, descrizione e logo»: il vecchio smette di funzionare e potrebbe prenderlo un altro.
 

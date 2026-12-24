@@ -162,7 +162,7 @@ export type PublicProfile = {
   verified: boolean;
   /** Azioni fisse della barra scelte dal titolare. */
   bar: { save: boolean; share: boolean };
-  /** Vetrina del titolare (G1): "di {nome}", porta a /p/{slug}. */
+  /** Vetrina del titolare (G1): "di {nome}", porta a /{slug}. */
   showcase: { slug: string; name: LocalizedText } | null;
 };
 

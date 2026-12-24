@@ -8,13 +8,14 @@ import { GuestShell } from "@/components/guest/shell";
 import { guestTranslator } from "@/lib/guest";
 
 import { sendReport } from "./actions";
+import { screenPath } from "@/lib/paths";
 
 export const metadata: Metadata = { title: "DonkeyTap", robots: { index: false, follow: false } };
 
 const REASONS = ["impersonation", "wrong_info", "offensive", "scam", "other"] as const;
 
 /* Segnala questa pagina (T6): arriva all'admin, non al titolare. */
-export default function Page({ params, searchParams }: PageProps<"/p/[slug]/segnala">) {
+export default function Page({ params, searchParams }: PageProps<"/[slug]/segnala">) {
   return (
     <GuestShell>
       <Suspense fallback={<div className="ed-page" />}>
@@ -24,13 +25,13 @@ export default function Page({ params, searchParams }: PageProps<"/p/[slug]/segn
   );
 }
 
-async function Report({ params, searchParams }: Pick<PageProps<"/p/[slug]/segnala">, "params" | "searchParams">) {
+async function Report({ params, searchParams }: Pick<PageProps<"/[slug]/segnala">, "params" | "searchParams">) {
   const [{ slug }, query] = await Promise.all([params, searchParams]);
   const { t } = await guestTranslator(query.lang);
   return (
     <div className="ed-page">
-      <Link href={`/p/${slug}`} className="text-sm font-semibold text-muted">
-        ← /p/{slug}
+      <Link href={screenPath(slug)} className="text-sm font-semibold text-muted">
+        ← /{slug}
       </Link>
       <h1 className="flex items-center gap-2 text-2xl font-bold">
         <Flag aria-hidden="true" className="size-6" />

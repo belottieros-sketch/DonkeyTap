@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { screenPath } from "@/lib/paths";
 import { Suspense } from "react";
 import { ChevronRight, ExternalLink, Eye } from "lucide-react";
 
@@ -44,7 +45,7 @@ async function Hub({ params }: { params: PageProps<"/app/p/[id]">["params"] }) {
           <span className="ed-badge" data-status={profile.status} data-testid="hub-status">
             {status}
           </span>
-          <span className="break-all">/p/{profile.slug}</span>
+          <span className="break-all">/{profile.slug}</span>
         </p>
       </header>
 
@@ -75,7 +76,7 @@ async function Hub({ params }: { params: PageProps<"/app/p/[id]">["params"] }) {
           ) : null}
         </div>
         {profile.status === "published" ? (
-          <a href={`/p/${profile.slug}`} target="_blank" rel="noopener" className="ed-link text-sm font-semibold" data-testid="hub-open">
+          <a href={screenPath(profile.slug)} target="_blank" rel="noopener" className="ed-link text-sm font-semibold" data-testid="hub-open">
             {t("editor.hub.openPublic")}
             <ExternalLink aria-hidden="true" className="size-4" />
           </a>

@@ -90,7 +90,7 @@ test("T2: invito, contratto, nuova pagina, icona, logo, pubblica", async ({ page
   await expect(page.getByTestId("logo-preview")).toHaveAttribute("src", /\/storage\/v1\/object\/public\/logos\//, { timeout: 15_000 });
 
   // Prima di pubblicare: la pagina pubblica non esiste, l'anteprima sì.
-  const draft = await page.request.get(`/p/${slug}`);
+  const draft = await page.request.get(`/${slug}`);
   expect(await draft.text()).not.toContain(`Trattoria ${run}`);
   await page.goto(`${profileUrl}/anteprima`);
   await expect(page.getByTestId("preview-banner")).toBeVisible();
@@ -101,7 +101,7 @@ test("T2: invito, contratto, nuova pagina, icona, logo, pubblica", async ({ page
   await page.getByTestId("hub-publish").click();
   await expect(page.getByTestId("hub-status")).toHaveAttribute("data-status", "published");
 
-  await page.goto(`/p/${slug}`);
+  await page.goto(`/${slug}`);
   await expect(page.getByTestId("profile-name")).toHaveText(`Trattoria ${run}`);
   await expect(page.getByTestId("profile-logo")).toBeVisible();
   await expect(page.getByRole("link", { name: "Chiama" }).first()).toHaveAttribute("href", "tel:+34600112233");

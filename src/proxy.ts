@@ -10,6 +10,12 @@ import { publicEnv } from "@/lib/env";
  * pagine e, in ultimo, le regole RLS del database.
  */
 export async function proxy(request: NextRequest) {
+  // Indirizzi corti (fase A, docs/PIANO-SITO.md): /p/{nome}/… porta per sempre a /{nome}/….
+  if (request.nextUrl.pathname.startsWith("/p/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = request.nextUrl.pathname.slice(2);
+    return NextResponse.redirect(url, 308);
+  }
   if (request.nextUrl.pathname === "/crea") return rememberPartner(request);
   let response = NextResponse.next({ request });
   const env = publicEnv();
@@ -42,5 +48,5 @@ function rememberPartner(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/crea", "/app/:path*", "/accedi", "/entra", "/rubrica", "/account", "/riscatta/:path*"],
+  matcher: ["/p/:path*", "/crea", "/app/:path*", "/accedi", "/entra", "/rubrica", "/account", "/riscatta/:path*"],
 };

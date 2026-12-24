@@ -70,7 +70,7 @@ async function MyPages() {
                     <Link href={`/app/p/${p.id}`} className="ed-link" data-testid="page-link">
                       <span className="min-w-0">
                         <span className="block truncate font-medium">{textIn(p.name, p.default_language)}</span>
-                        <span className="block truncate text-sm text-muted">/p/{p.slug}</span>
+                        <span className="block truncate text-sm text-muted">/{p.slug}</span>
                       </span>
                       <span className="flex shrink-0 items-center gap-2">
                         <span className="ed-badge" data-status={p.status}>

@@ -102,7 +102,7 @@ export function OpenSignupForm({
           aria-describedby="open-slug-status"
           data-testid="open-slug"
         />
-        <span className="ed-hint break-all">{labels.slugHint.replace("{url}", `${site}/p/${shown || "…"}`)}</span>
+        <span className="ed-hint break-all">{labels.slugHint.replace("{url}", `${site}/${shown || "…"}`)}</span>
         <span
           id="open-slug-status"
           className="ed-hint font-semibold"

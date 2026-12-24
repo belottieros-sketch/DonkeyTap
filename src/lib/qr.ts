@@ -1,4 +1,5 @@
 import type { PublicTile } from "@/lib/screen-data";
+import { screenPath } from "./paths";
 
 /*
  * QR permanenti (T3, docs/PIANO-T3.md). Logica pura, provata in tests/unit.
@@ -46,7 +47,7 @@ export function isFinalQrBase(base: string): boolean {
 
 /** Dove porta il QR adesso: la schermata o una sua scheda. */
 export function qrDestination(slug: string, tile: string | null): string {
-  return tile ? `/p/${slug}/i/${tile}` : `/p/${slug}`;
+  return screenPath(slug, tile);
 }
 
 /**

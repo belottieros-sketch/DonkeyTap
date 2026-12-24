@@ -135,10 +135,10 @@ test("R5: statistiche della pagina con periodo e numeri", async ({ page }) => {
 test("T6: segnalazione dal pannello Salva e admin solo con il doppio fattore", async ({ page }) => {
   test.setTimeout(120_000);
   await italian(page);
-  await page.goto("/p/trattoria-del-molo");
+  await page.goto("/trattoria-del-molo");
   await page.getByTestId("action-save").click();
   await page.getByTestId("report-link").click();
-  await expect(page).toHaveURL(/\/p\/trattoria-del-molo\/segnala/);
+  await expect(page).toHaveURL(/\/trattoria-del-molo\/segnala/);
   await page.getByTestId("report-wrong_info").check();
   await page.getByTestId("report-note").fill(`Prova ${run}`);
   await page.getByTestId("report-form").locator("button[type=submit]").click();

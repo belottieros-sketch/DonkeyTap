@@ -70,14 +70,14 @@ test.describe("editor largo: anteprima dal vivo", () => {
 
 test.describe("schermata pubblica da PC (versione A)", () => {
   test("sfondo sfocato, telefono al centro e QR per aprirla sul telefono", async ({ page }) => {
-    await page.goto("/p/trattoria-del-molo?lang=it");
+    await page.goto("/trattoria-del-molo?lang=it");
     await expect(page.getByTestId("profile-name")).toBeVisible();
     await expect(page.getByTestId("desktop-backdrop")).toBeVisible();
     const card = page.getByTestId("desktop-qr");
     await expect(card).toBeVisible();
     await expect(card).toContainText("Aprila sul telefono");
     await expect(card.locator("svg")).toBeVisible();
-    await expect(card).toContainText("/p/trattoria-del-molo");
+    await expect(card).toContainText("/trattoria-del-molo");
     await noHorizontalScroll(page);
 
     // Il riquadro sta accanto al telefono, senza coprirlo.

@@ -45,8 +45,8 @@ describe("codici QR (T3)", () => {
   });
 
   it("apre la schermata o la scheda scelta", () => {
-    expect(qrDestination("casa-sol", null)).toBe("/p/casa-sol");
-    expect(qrDestination("casa-sol", "t1")).toBe("/p/casa-sol/i/t1");
+    expect(qrDestination("casa-sol", null)).toBe("/casa-sol");
+    expect(qrDestination("casa-sol", "t1")).toBe("/casa-sol/i/t1");
   });
 });
 

@@ -15,13 +15,14 @@ import { getPublicMenu } from "@/lib/public-menu";
 import { MenuView } from "./menu-view";
 import { DesktopAside, PanelScreen, PhoneScreen, tileHasCodes, type PanelTile } from "./phone-screen";
 import { StatusScreen } from "./status-screens";
+import { isPublicScreenBase, screenPath } from "@/lib/paths";
 
 type RouteParams = { slug: string; tile?: string };
 type SearchParams = Record<string, string | string[] | undefined>;
 
 /**
  * Parte dinamica comune alle rotte della schermata pubblica:
- * /p/{slug} e /p/{slug}/i/{tile}. Va sempre resa dentro <Suspense>
+ * /{slug} e /{slug}/i/{tile}. Va sempre resa dentro <Suspense>
  * (cacheComponents).
  */
 export async function ScreenRoute({
@@ -35,12 +36,12 @@ export async function ScreenRoute({
   const data = await getPublicScreen(slug);
 
   if (data.status === "moved") {
-    permanentRedirect(`/p/${data.slug}` + (tileId ? `/i/${tileId}` : ""));
+    permanentRedirect(screenPath(data.slug, tileId));
   }
   return renderScreen(data, {
     tileId,
     query,
-    basePath: data.status === "ok" ? `/p/${data.profile.slug}` : "",
+    basePath: data.status === "ok" ? screenPath(data.profile.slug) : "",
     loadMenu: data.status === "ok" ? (tile) => getPublicMenu(data.profile.slug, tile) : undefined,
   });
 }
@@ -87,7 +88,7 @@ export async function renderScreen(
     renderOpening,
     renderNow,
     // Tasto del titolare (T6.1): solo sulla schermata pubblica, mai nell'anteprima.
-    owner: basePath.startsWith("/p/"),
+    owner: isPublicScreenBase(basePath),
   };
 
   if (tileId) {
@@ -105,13 +106,13 @@ export async function renderScreen(
   }
 
   // Schermata pubblica (non l'anteprima dell'editor): QR per aprirla sul telefono da un computer.
-  if (basePath.startsWith("/p/")) {
+  if (isPublicScreenBase(basePath)) {
     // Lo stesso indirizzo che il visitatore sta guardando (fino al dominio definitivo, T3).
     const host = headerList.get("host");
     const origin = host && /^[a-z0-9.-]+(:\d+)?$/i.test(host)
       ? `${headerList.get("x-forwarded-proto") === "http" || host.startsWith("localhost") ? "http" : "https"}://${host}`
       : publicEnv().NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
-    const url = `${origin}/p/${data.profile.slug}`;
+    const url = `${origin}${screenPath(data.profile.slug)}`;
     const qrSvg = await QRCode.toString(url, { type: "svg", margin: 1, errorCorrectionLevel: "M" });
     return <PhoneScreen {...ctx} aside={<DesktopAside ctx={ctx} qrSvg={qrSvg} url={url} />} />;
   }

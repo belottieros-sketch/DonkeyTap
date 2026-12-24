@@ -30,7 +30,7 @@ test("T5.5: l'ospite salva una pagina dalla schermata e la ritrova nella rubrica
   const email = `ospite-${run()}@example.com`;
 
   // Dalla barra: Salva → Salva tutto in DonkeyTap → registrazione senza invito.
-  await page.goto("/p/trattoria-del-molo?lang=it");
+  await page.goto("/trattoria-del-molo?lang=it");
   await page.getByTestId("action-save").click();
   await page.getByTestId("save-sheet").getByTestId("save-app").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Entra in DonkeyTap");
@@ -79,7 +79,7 @@ test("T5.5: l'ospite salva una pagina dalla schermata e la ritrova nella rubrica
   });
   await page.reload();
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
-  await page.goto("/p/trattoria-del-molo");
+  await page.goto("/trattoria-del-molo");
   await expect(page.getByTestId("profile-name")).toBeVisible();
   // Senza rete: la rubrica e le pagine salvate restano leggibili anche se
   // l'ospite ci è arrivato navigando dentro l'app (niente ricarica, W1).
@@ -92,27 +92,27 @@ test("T5.5: l'ospite salva una pagina dalla schermata e la ritrova nella rubrica
   });
   await page.getByTestId("book-link").click();
   await expect(page).toHaveURL(/\/rubrica$/);
-  await expect.poll(() => page.evaluate(async () => Boolean(await caches.match("/p/trattoria-del-molo")))).toBe(true);
+  await expect.poll(() => page.evaluate(async () => Boolean(await caches.match("/trattoria-del-molo")))).toBe(true);
   await expect.poll(() => page.evaluate(async () => Boolean(await caches.match("/rubrica")))).toBe(true);
   // Anche le schede della pagina salvata (orari, menù…), non solo la schermata.
   await expect
     .poll(() =>
       page.evaluate(async () => {
         const cache = await caches.open("dt-pages");
-        return (await cache.keys()).some((key) => /\/p\/trattoria-del-molo\/i\//.test(key.url));
+        return (await cache.keys()).some((key) => /\/trattoria-del-molo\/i\//.test(key.url));
       }),
     )
     .toBe(true);
   await context.setOffline(true);
   await page.goto("/rubrica");
   await expect(page.getByTestId("book-entry")).toHaveCount(1);
-  await page.goto("/p/trattoria-del-molo");
+  await page.goto("/trattoria-del-molo");
   await expect(page.getByTestId("profile-name")).toBeVisible();
-  await page.locator('a[href*="/p/trattoria-del-molo/i/"]').first().click();
-  await expect(page).toHaveURL(/\/p\/trattoria-del-molo\/i\//);
+  await page.locator('a[href*="/trattoria-del-molo/i/"]').first().click();
+  await expect(page).toHaveURL(/\/trattoria-del-molo\/i\//);
   await expect(page.locator("h1").first()).toBeVisible();
   await expect(page.getByTestId("offline")).toHaveCount(0);
-  await page.goto("/p/casa-atlantico");
+  await page.goto("/casa-atlantico");
   await expect(page.getByTestId("offline")).toBeVisible();
   await context.setOffline(false);
 
