@@ -15,7 +15,8 @@ export async function getFreeLicences(): Promise<LicenceCounter | null> {
   const { data, error } = await createPublicClient().rpc("get_free_licences");
   const row = data as { total?: unknown; given?: unknown } | null;
   if (error || !row || typeof row.total !== "number" || typeof row.given !== "number") {
-    cacheLife("seconds");
+    // "minutes" e non "seconds": una cache troppo breve ferma la compilazione su Vercel.
+    cacheLife("minutes");
     return null;
   }
   cacheLife("minutes");

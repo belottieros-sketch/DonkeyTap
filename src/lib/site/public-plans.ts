@@ -15,7 +15,8 @@ export async function getPublicPlans(): Promise<Plan[]> {
   cacheTag("plans");
   const { data, error } = await createPublicClient().rpc("get_public_plans");
   const plans = error ? [] : parsePlans(data);
-  if (plans.length === 0) cacheLife("seconds");
+  // "minutes" e non "seconds": una cache troppo breve ferma la compilazione su Vercel.
+  if (plans.length === 0) cacheLife("minutes");
   else cacheLife("hours");
   return plans;
 }
