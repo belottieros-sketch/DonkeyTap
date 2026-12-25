@@ -203,3 +203,9 @@ Fila tra «Per chi è» e «Perché scegliere DonkeyTap». Video verticali 9:16,
 | 8 | Funzione | Primo piano di uno schermo: tocco sull'icona Wi-Fi, «Password copiata» |
 
 Serve l'account Higgsfield di Eros; la chiave si inserisce solo nel modulo sicuro, mai in chat. In alternativa Eros genera i video seguendo questa tabella e li manda.
+
+### Confronto con digitalbusinesscard.com (2026-12-25)
+
+- Loro: biglietto da visita di una persona (QR, link, Wallet Apple/Google, widget con app, lettore di biglietti con IA, raccolta contatti, CRM e Zapier, squadre, 25+ modelli); nessun piano gratuito trovato; Individual 6,99 $/mese, Business 4,99 $ a biglietto, pagando l'anno.
+- Noi: telefono di un'attività (menù con allergeni, guida casa, Wi-Fi, codici col PIN, orari, modulo, vetrina), gratis per i primi 1.000, tutto dal browser.
+- Richiesta di Eros: sito molto più visivo (immagini e animazioni su tutte le pagine, meno testo) e QR nel Wallet (Apple e Google). Contatori, voti e loghi di clienti solo quando saranno veri e con permesso.
