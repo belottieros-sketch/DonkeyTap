@@ -103,7 +103,7 @@ export function applyLook(base: OkScreen, form: FormData, look: LookOptions): Ok
  */
 /** Icone che si aprono in una scheda: nell'anteprima dal vivo si mostrano aperte. */
 function isOpenable(tile: PublicTile): boolean {
-  return tile.action.kind === "panel" || tile.action.kind === "wifi" || tile.action.kind === "menu";
+  return ["panel", "wifi", "menu", "embed"].includes(tile.action.kind);
 }
 
 export function applyTile(
@@ -132,7 +132,11 @@ export function applyTile(
       draft.type === "panel" && existing?.action.kind === "panel" && existing.action.blocks.length
         ? { ...draft.config, blocks: existing.action.blocks }
         : draft.config,
-    in_action_bar: draft.inActionBar,
+    in_action_bar: draft.inActionBar && !form.get("parent_id"),
+    // Opzioni T7 dal modulo: cartella, evidenza e avviso si vedono subito.
+    parent_id: String(form.get("parent_id") ?? "") || null,
+    highlight: ["pulse", "large"].includes(String(form.get("highlight"))) ? form.get("highlight") : null,
+    content_warning: ["adult", "sensitive"].includes(String(form.get("content_warning"))) ? form.get("content_warning") : null,
     service: service
       ? {
           key: service.key,

@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, Pencil, Plus } from "lucide-react";
 
 import { TileIcon } from "@/components/phone-screen/tile-icon";
 import { editorTranslator, requireProfile, textIn } from "@/lib/editor/context";
+import { treeOrder } from "@/lib/editor/tile-options";
 import { kindOf } from "@/lib/editor/tiles";
 
 import { moveTile, toggleTile } from "../../../actions";
@@ -26,7 +27,7 @@ async function Tiles({ params }: { params: PageProps<"/app/p/[id]/icone">["param
   const [{ data: tiles }, { data: template }, { data: services }] = await Promise.all([
     supabase
       .from("tiles")
-      .select("id, type, icon, label, config, service, visible, in_action_bar")
+      .select("id, type, icon, label, config, service, visible, in_action_bar, parent_id, highlight, content_warning, show_from, show_until")
       .eq("screen_id", profile.screenId)
       .order("position")
       .order("created_at"),
@@ -35,7 +36,10 @@ async function Tiles({ params }: { params: PageProps<"/app/p/[id]/icone">["param
       : Promise.resolve({ data: null }),
     supabase.from("link_services").select("key, icon, background"),
   ]);
-  const list = tiles ?? [];
+  const { data: pins } = await supabase.rpc("profile_tile_pins", { p_profile: profile.id });
+  const pinned = new Set(((pins ?? []) as unknown as string[]).map(String));
+  // T7 (L1): le icone di una cartella subito sotto la cartella, rientrate.
+  const list = treeOrder(tiles ?? []);
   const logo = new Map((services ?? []).map((s) => [s.key, s]));
 
   // Suggerimenti del modello non ancora usati (stesso disegno).
@@ -62,11 +66,25 @@ async function Tiles({ params }: { params: PageProps<"/app/p/[id]/icone">["param
           <p className="text-muted">{t("editor.tiles.empty")}</p>
         ) : (
           <ol className="divide-y divide-line" data-testid="tile-list">
-            {list.map((tile, index) => {
+            {list.map((tile) => {
               const service = tile.service ? logo.get(tile.service) : null;
               const editable = kindOf(tile) !== null;
+              const siblings = list.filter((other) => other.parent_id === tile.parent_id);
+              const index = siblings.findIndex((other) => other.id === tile.id);
+              const tags = [
+                tile.highlight === "large" ? t("editor.tiles.large") : tile.highlight === "pulse" ? t("editor.tiles.pulse") : null,
+                pinned.has(tile.id) ? t("editor.tiles.coded") : null,
+                tile.content_warning ? t("editor.tiles.warned") : null,
+                tile.show_from || tile.show_until ? t("editor.tiles.scheduled") : null,
+              ].filter(Boolean);
               return (
-                <li key={tile.id} className="flex items-center gap-2 py-2" data-testid="tile-row" data-visible={tile.visible}>
+                <li
+                  key={tile.id}
+                  className={`flex items-center gap-2 py-2 ${tile.depth ? "ps-6" : ""}`}
+                  data-testid="tile-row"
+                  data-visible={tile.visible}
+                  data-depth={tile.depth}
+                >
                   <span
                     className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-line"
                     style={service?.icon ? { background: service.background } : undefined}
@@ -86,6 +104,7 @@ async function Tiles({ params }: { params: PageProps<"/app/p/[id]/icone">["param
                     <span className="flex gap-2 text-xs text-muted">
                       {!tile.visible ? <span>{t("editor.tiles.hidden")}</span> : null}
                       {tile.in_action_bar ? <span>{t("editor.tiles.inBar")}</span> : null}
+                      {tags.length ? <span data-testid="tile-tags">{tags.join(" · ")}</span> : null}
                     </span>
                   </span>
                   <form action={moveTile.bind(null, profile.id, tile.id, "up")}>
@@ -94,7 +113,7 @@ async function Tiles({ params }: { params: PageProps<"/app/p/[id]/icone">["param
                     </button>
                   </form>
                   <form action={moveTile.bind(null, profile.id, tile.id, "down")}>
-                    <button type="submit" className="grid size-11 place-items-center rounded-lg disabled:opacity-30" disabled={index === list.length - 1} aria-label={t("editor.tiles.moveDown")}>
+                    <button type="submit" className="grid size-11 place-items-center rounded-lg disabled:opacity-30" disabled={index === siblings.length - 1} aria-label={t("editor.tiles.moveDown")}>
                       <ArrowDown aria-hidden="true" className="size-4" />
                     </button>
                   </form>

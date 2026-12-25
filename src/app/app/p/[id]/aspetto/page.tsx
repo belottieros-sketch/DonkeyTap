@@ -19,10 +19,11 @@ export default function Page({ params }: PageProps<"/app/p/[id]/aspetto">) {
 async function Look({ params }: { params: PageProps<"/app/p/[id]/aspetto">["params"] }) {
   const { id } = await params;
   const [{ supabase, profile }, { t, locale }] = await Promise.all([requireProfile(id, `/app/p/${id}/aspetto`), editorTranslator()]);
-  const [{ data: backgrounds }, { data: themes }, { data: premium }] = await Promise.all([
+  const [{ data: backgrounds }, { data: themes }, { data: premium }, { data: warn }] = await Promise.all([
     supabase.from("backgrounds").select("key, names, image, premium").eq("active", true).order("position"),
     supabase.from("themes").select("key, names, accent").eq("active", true).order("position"),
     supabase.rpc("profile_has_module", { target_profile: profile.id, module: "custom_background" }),
+    supabase.from("profiles").select("content_warning").eq("id", profile.id).maybeSingle(),
   ]);
   const available = (backgrounds ?? []).filter((b) => !b.premium || premium === true || b.key === profile.background);
 
@@ -82,6 +83,19 @@ async function Look({ params }: { params: PageProps<"/app/p/[id]/aspetto">["para
             <input type="checkbox" name="bar_share" defaultChecked={profile.barShare} data-testid="bar-share" />
             {t("editor.look.barShare")}
           </label>
+        </fieldset>
+        <fieldset className="ed-card">
+          {/* T7 (L4): avviso prima di tutta la pagina. */}
+          <legend className="sr-only">{t("editor.look.warning")}</legend>
+          <h2 className="font-semibold" aria-hidden="true">
+            {t("editor.look.warning")}
+          </h2>
+          <p className="ed-hint">{t("editor.look.warningHint")}</p>
+          <select className="ed-input" name="content_warning" defaultValue={warn?.content_warning ?? ""} aria-label={t("editor.look.warning")} data-testid="profile-warning">
+            <option value="">{t("editor.tiles.warningNone")}</option>
+            <option value="adult">{t("editor.tiles.warningAdult")}</option>
+            <option value="sensitive">{t("editor.tiles.warningSensitive")}</option>
+          </select>
         </fieldset>
       </ActionForm>
       </DraftSourceArea>

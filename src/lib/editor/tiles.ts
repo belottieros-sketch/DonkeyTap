@@ -1,3 +1,4 @@
+import { detectEmbedProvider } from "@/lib/tiles/embed";
 import { isAllowedButtonHref, isAllowedHttpsUrl, MAX_PANEL_BUTTONS, tileConfigSchemas } from "@/lib/tiles/links";
 
 /**
@@ -6,7 +7,7 @@ import { isAllowedButtonHref, isAllowedHttpsUrl, MAX_PANEL_BUTTONS, tileConfigSc
  * public.is_valid_tile_config). Logica pura, provata in tests/unit.
  */
 
-export const TILE_KINDS = ["service", "link", "phone", "whatsapp", "email", "map", "panel", "wifi", "menu"] as const;
+export const TILE_KINDS = ["service", "link", "phone", "whatsapp", "email", "map", "panel", "wifi", "menu", "folder", "embed"] as const;
 export type TileKind = (typeof TILE_KINDS)[number];
 
 export function isTileKind(value: unknown): value is TileKind {
@@ -24,6 +25,8 @@ export const DEFAULT_ICON: Record<TileKind, string> = {
   panel: "scroll-text",
   wifi: "wifi",
   menu: "utensils",
+  folder: "folder",
+  embed: "camera",
 };
 
 /** Servizio con il logo per i contatti che ne hanno uno. */
@@ -40,10 +43,11 @@ export type TileErrorCode =
   | "errBody"
   | "errButton"
   | "errWifi"
-  | "errService";
+  | "errService"
+  | "errEmbed";
 
 export type TileDraft = {
-  type: "link" | "contact" | "panel" | "wifi" | "menu";
+  type: "link" | "contact" | "panel" | "wifi" | "menu" | "folder" | "embed";
   service: string | null;
   icon: string;
   label: string;
@@ -57,6 +61,8 @@ export function kindOf(tile: { type: string; service: string | null; config: Rec
   if (tile.type === "panel") return "panel";
   if (tile.type === "wifi") return "wifi";
   if (tile.type === "menu") return "menu";
+  if (tile.type === "folder") return "folder";
+  if (tile.type === "embed") return "embed";
   if (tile.type === "contact") {
     const kind = tile.config.kind;
     return isTileKind(kind) ? kind : null;
@@ -157,6 +163,16 @@ export function tileFromForm(
     case "menu":
       // I piatti stanno nelle tabelle del menù (T4), non nella configurazione.
       return { ok: true, tile: { ...base, type: "menu", config: {} } };
+    case "folder":
+      // T7 (L1): le icone dentro hanno parent_id; il disegno lo fanno loro.
+      return { ok: true, tile: { ...base, icon: "folder", type: "folder", config: {} } };
+    case "embed": {
+      // T7 (L3): il servizio si riconosce dall'indirizzo incollato; il logo è il suo.
+      const url = get(form, "url");
+      const provider = detectEmbedProvider(url);
+      if (!provider) return { ok: false, error: "errEmbed" };
+      return { ok: true, tile: { ...base, type: "embed", service: provider, config: { provider, url } } };
+    }
   }
 }
 

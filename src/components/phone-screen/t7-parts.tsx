@@ -38,11 +38,13 @@ export function FolderTile({
   warning?: ReactNode;
   labels: { close: string; open: string };
 }) {
-  const [open, setOpen] = useState(false);
+  // Dove si apre la cartella: sopra tutta la schermata (la griglia che scorre di lato la taglierebbe).
+  const [host, setHost] = useState<Element | null>(null);
+  const open = host !== null;
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);
   const close = useCallback(() => {
-    setOpen(false);
+    setHost(null);
     button.current?.focus();
   }, []);
 
@@ -66,12 +68,12 @@ export function FolderTile({
         aria-haspopup="dialog"
         aria-label={`${title} (${labels.open})`}
         data-ev="panel"
-        onClick={() => setOpen(true)}
+        onClick={(event) => setHost(event.currentTarget.closest(".dt-phone") ?? document.body)}
       >
         {glyph}
         {label}
       </button>
-      {open
+      {host
         ? createPortal(
         <div className="dt-folder-backdrop" onClick={close} data-testid="folder-sheet">
           <div
@@ -98,8 +100,7 @@ export function FolderTile({
             )}
           </div>
         </div>,
-            // Sopra tutta la schermata (la griglia che scorre di lato la taglierebbe).
-            button.current?.closest(".dt-phone") ?? document.body,
+            host,
           )
         : null}
     </>

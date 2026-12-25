@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { editorTranslator, requireProfile, textIn } from "@/lib/editor/context";
+import { tileEditorContext } from "@/lib/editor/tile-context";
 import { kindOf } from "@/lib/editor/tiles";
 
 import { deleteTile } from "../../../../actions";
@@ -23,16 +24,19 @@ async function EditTile({ params }: { params: PageProps<"/app/p/[id]/icone/[tile
   if (!/^[0-9a-f-]{36}$/.test(tileId)) notFound();
   const { data: tile } = await supabase
     .from("tiles")
-    .select("id, type, icon, label, config, service, in_action_bar")
+    .select("id, type, icon, label, config, service, in_action_bar, parent_id, highlight, content_warning, show_from, show_until")
     .eq("id", tileId)
     .eq("screen_id", profile.screenId)
     .maybeSingle();
   if (!tile) notFound();
   const kind = kindOf(tile);
   if (!kind) notFound();
-  const { data: services } = kind === "service"
-    ? await supabase.from("link_services").select("key, name, service_group").eq("active", true).order("name")
-    : { data: [] };
+  const [{ data: services }, ctx] = await Promise.all([
+    kind === "service"
+      ? supabase.from("link_services").select("key, name, service_group").eq("active", true).order("name")
+      : Promise.resolve({ data: [] }),
+    tileEditorContext(supabase, profile),
+  ]);
 
   return (
     <div className="ed-page">
@@ -50,6 +54,11 @@ async function EditTile({ params }: { params: PageProps<"/app/p/[id]/icone/[tile
           {t("editor.blocks.openBlocks")}
         </Link>
       ) : null}
+      {kind === "folder" ? (
+        <Link href={`/app/p/${profile.id}/icone/nuova?cartella=${tile.id}`} className="ed-button" data-variant="soft" data-testid="folder-add">
+          {t("editor.tiles.add")}
+        </Link>
+      ) : null}
       <section className="ed-card">
         <TileForm
           profile={profile}
@@ -57,6 +66,15 @@ async function EditTile({ params }: { params: PageProps<"/app/p/[id]/icone/[tile
           kind={kind}
           services={services ?? []}
           t={t}
+          options={{
+            ...ctx,
+            hasPin: ctx.pinned.has(tile.id),
+            parentId: tile.parent_id,
+            highlight: tile.highlight,
+            warning: tile.content_warning,
+            showFrom: tile.show_from,
+            showUntil: tile.show_until,
+          }}
           values={{
             label: textIn(tile.label, profile.defaultLanguage),
             icon: tile.icon,

@@ -7,12 +7,13 @@ import { redirect } from "next/navigation";
 import type { ActionState } from "@/components/editor/action-form";
 import { INVITE_COOKIE, REF_COOKIE } from "@/lib/editor/constants";
 import { editorTranslator, requireProfile, requireUser } from "@/lib/editor/context";
+import { tileEditorContext } from "@/lib/editor/tile-context";
+import { reorderSiblings, tileOptionsFromForm } from "@/lib/editor/tile-options";
 import {
   isTileKind,
   isValidSlug,
   mergeLocalized,
   mergeTileConfig,
-  reorder,
   tileFromForm,
   type ServiceOption,
 } from "@/lib/editor/tiles";
@@ -241,6 +242,7 @@ export async function saveLook(profileId: string, _prev: ActionState, form: Form
       theme: text(form, "theme") || profile.theme,
       bar_save: form.get("bar_save") === "on",
       bar_share: form.get("bar_share") === "on",
+      content_warning: ["adult", "sensitive"].includes(text(form, "content_warning")) ? text(form, "content_warning") : null,
     })
     .eq("id", profile.id);
   if (error) {
@@ -274,6 +276,23 @@ export async function saveTile(
   const result = tileFromForm(kind, form, profile.defaultLanguage, services);
   if (!result.ok) return { error: t(`editor.tiles.${result.error}` as "editor.tiles.errLabel") };
   const draft = result.tile;
+  // Opzioni T7: cartella (L1), evidenza (L2), avviso e codice (L4), date (L5).
+  const ctx = await tileEditorContext(supabase, profile);
+  const parsed = tileOptionsFromForm(form, {
+    type: draft.type,
+    folders: ctx.folders.filter((f) => f.id !== tileId).map((f) => f.id),
+    timeZone: ctx.timeZone,
+    scheduling: ctx.scheduling,
+  });
+  if (!parsed.ok) return { error: t(`editor.tiles.${parsed.error}`) };
+  const opts = parsed.options;
+  const extra = {
+    parent_id: opts.parentId,
+    highlight: opts.highlight,
+    content_warning: opts.warning,
+    in_action_bar: draft.inActionBar && !opts.parentId,
+    ...(opts.showFrom !== undefined ? { show_from: opts.showFrom, show_until: opts.showUntil ?? null } : {}),
+  };
 
   let error;
   let createdId: string | null = null;
@@ -293,7 +312,7 @@ export async function saveTile(
         icon: draft.icon,
         label: mergeLocalized(previous.label, profile.defaultLanguage, draft.label),
         config: mergeTileConfig(draft, previous.config, profile.defaultLanguage),
-        in_action_bar: draft.inActionBar,
+        ...extra,
       })
       .eq("id", tileId));
   } else {
@@ -312,14 +331,17 @@ export async function saveTile(
       icon: draft.icon,
       label: { [profile.defaultLanguage]: draft.label },
       config: draft.config,
-      in_action_bar: draft.inActionBar,
       position: (last?.position ?? 0) + 10,
+      ...extra,
     }).select("id").single());
     createdId = created?.id ?? null;
   }
+  if (!error && opts.pin !== undefined && (tileId ?? createdId)) {
+    ({ error } = await supabase.rpc("set_tile_pin", { p_tile: (tileId ?? createdId)!, p_pin: opts.pin }));
+  }
   if (error) {
-    if (/barra in basso/i.test(error.message)) return { error: t("editor.tiles.errBarFull") };
-    return failed(t("editor.errorGeneric"), error.message);
+    const known = tileErrorMessage(t, error.message);
+    return known ? { error: known } : failed(t("editor.errorGeneric"), error.message);
   }
   refresh(profile.slug);
   // Un menù nuovo (T4) si riempie subito: dal foglio o piatto per piatto.
@@ -329,11 +351,25 @@ export async function saveTile(
   redirect(`/app/p/${profile.id}/icone`);
 }
 
+/** Errori del database sulle icone (T2, T7) in parole per il titolare. */
+function tileErrorMessage(t: Awaited<ReturnType<typeof editorTranslator>>["t"], message: string): string | null {
+  if (/barra in basso/i.test(message) && /codice/i.test(message)) return t("editor.tiles.errPinBar");
+  if (/barra in basso/i.test(message)) return t("editor.tiles.errBarFull");
+  if (/12 icone/.test(message)) return t("editor.tiles.errFolderFull");
+  if (/2 icone in evidenza/.test(message)) return t("editor.tiles.errHighlightFull");
+  if (/contiene ancora/.test(message)) return t("editor.tiles.errFolderType");
+  if (/cartella/i.test(message)) return t("editor.tiles.errFolder");
+  if (/tiles_child_plain/.test(message)) return t("editor.tiles.errHighlight");
+  if (/tiles_show_range/.test(message)) return t("editor.tiles.errSchedule");
+  if (/codice ha/i.test(message)) return t("editor.tiles.errPin");
+  return null;
+}
+
 async function screenTiles(profileId: string) {
   const ctx = await requireProfile(profileId, `/app/p/${profileId}/icone`);
   const { data } = await ctx.supabase
     .from("tiles")
-    .select("id, position, visible")
+    .select("id, position, visible, parent_id")
     .eq("screen_id", ctx.profile.screenId)
     .order("position")
     .order("created_at");
@@ -342,7 +378,8 @@ async function screenTiles(profileId: string) {
 
 export async function moveTile(profileId: string, tileId: string, direction: "up" | "down") {
   const { supabase, profile, tiles } = await screenTiles(profileId);
-  const ordered = reorder(tiles, tileId, direction);
+  // T7 (L1): si sposta tra le icone dello stesso livello (schermata o cartella).
+  const ordered = reorderSiblings(tiles, tileId, direction);
   await Promise.all(
     ordered.map((tile, index) =>
       tile.position === (index + 1) * 10

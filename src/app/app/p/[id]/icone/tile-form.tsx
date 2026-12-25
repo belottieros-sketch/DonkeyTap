@@ -3,6 +3,7 @@ import { DraftSourceArea } from "@/components/editor/live/live-context";
 import { TILE_ICONS, TileGradients, TileIcon } from "@/components/phone-screen/tile-icon";
 import type { EditorProfile } from "@/lib/editor/context";
 import type { TileKind } from "@/lib/editor/tiles";
+import { PIN_TYPES, utcToZoned } from "@/lib/editor/tile-options";
 import { DEFAULT_ICON } from "@/lib/editor/tiles";
 import type { Translator } from "@/lib/i18n/translator";
 import { MAX_PANEL_BUTTONS } from "@/lib/tiles/links";
@@ -17,6 +18,19 @@ export type TileValues = {
   inActionBar: boolean;
 };
 
+/** Opzioni T7 (L1, L2, L4, L5) dell'icona e ciò che serve per mostrarle. */
+export type TileOptionValues = {
+  folders: { id: string; label: string }[];
+  scheduling: boolean;
+  timeZone: string;
+  hasPin: boolean;
+  parentId: string | null;
+  highlight: string | null;
+  warning: string | null;
+  showFrom: string | null;
+  showUntil: string | null;
+};
+
 type Service = { key: string; name: string; service_group: string };
 
 const str = (v: unknown) => (typeof v === "string" ? v : "");
@@ -27,6 +41,7 @@ export function TileForm({
   tileId,
   kind,
   values,
+  options,
   services,
   t,
 }: {
@@ -34,6 +49,7 @@ export function TileForm({
   tileId: string | null;
   kind: TileKind;
   values: TileValues;
+  options: TileOptionValues;
   services: Service[];
   t: Translator;
 }) {
@@ -42,7 +58,9 @@ export function TileForm({
   const body = (c.body ?? {}) as Record<string, string>;
   const buttons = (Array.isArray(c.buttons) ? c.buttons : []) as { label: Record<string, string>; href: string }[];
   const icon = values.icon || DEFAULT_ICON[kind];
-  const showIconPicker = kind !== "service" && kind !== "whatsapp";
+  const showIconPicker = kind !== "service" && kind !== "whatsapp" && kind !== "folder" && kind !== "embed";
+  const type = kind === "service" ? "link" : kind;
+  const folders = options.folders.filter((f) => f.id !== tileId);
 
   return (
     <DraftSourceArea source={{ mode: "tile", kind, tileId }}>
@@ -147,6 +165,16 @@ export function TileForm({
         </>
       ) : null}
 
+      {kind === "embed" ? (
+        <label className="ed-field">
+          {t("editor.tiles.embedUrl")}
+          <input className="ed-input" name="url" required inputMode="url" autoCapitalize="none" spellCheck={false} defaultValue={str(c.url)} data-testid="tile-url" />
+          <span className="ed-hint">{t("editor.tiles.embedHint")}</span>
+        </label>
+      ) : null}
+
+      {kind === "folder" ? <p className="ed-hint">{t("editor.tiles.folderHint")}</p> : null}
+
       {kind === "wifi" ? (
         <>
           <label className="ed-field">
@@ -189,6 +217,89 @@ export function TileForm({
           {t("editor.tiles.inActionBar")}
         </label>
       ) : null}
+
+      <fieldset className="flex flex-col gap-3" data-testid="tile-options">
+        <legend className="mb-1 font-semibold">{t("editor.tiles.options")}</legend>
+        {kind !== "folder" && folders.length > 0 ? (
+          <label className="ed-field">
+            {t("editor.tiles.parent")}
+            <select className="ed-input" name="parent_id" defaultValue={options.parentId ?? ""} data-testid="tile-parent">
+              <option value="">{t("editor.tiles.parentNone")}</option>
+              {folders.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+        <label className="ed-field">
+          {t("editor.tiles.highlight")}
+          <select className="ed-input" name="highlight" defaultValue={options.highlight ?? ""} data-testid="tile-highlight">
+            <option value="">{t("editor.tiles.highlightNone")}</option>
+            <option value="pulse">{t("editor.tiles.highlightPulse")}</option>
+            <option value="large">{t("editor.tiles.highlightLarge")}</option>
+          </select>
+        </label>
+        <label className="ed-field">
+          {t("editor.tiles.warning")}
+          <select className="ed-input" name="content_warning" defaultValue={options.warning ?? ""} data-testid="tile-warning">
+            <option value="">{t("editor.tiles.warningNone")}</option>
+            <option value="adult">{t("editor.tiles.warningAdult")}</option>
+            <option value="sensitive">{t("editor.tiles.warningSensitive")}</option>
+          </select>
+        </label>
+        {PIN_TYPES.has(type) ? (
+          <div className="flex flex-col gap-2">
+            <label className="ed-field">
+              {t("editor.tiles.pin")}
+              <input
+                className="ed-input"
+                name="tile_pin"
+                minLength={4}
+                maxLength={20}
+                pattern="[A-Za-z0-9]{4,20}"
+                autoCapitalize="none"
+                autoComplete="off"
+                spellCheck={false}
+                data-testid="tile-pin"
+              />
+              <span className="ed-hint">{t("editor.tiles.pinHint")}</span>
+            </label>
+            {options.hasPin ? (
+              <>
+                <p className="text-sm font-medium" data-testid="tile-pin-set">
+                  {t("editor.tiles.pinSet")}
+                </p>
+                <label className="ed-check">
+                  <input type="checkbox" name="tile_pin_remove" data-testid="tile-pin-remove" />
+                  {t("editor.tiles.pinRemove")}
+                </label>
+              </>
+            ) : null}
+          </div>
+        ) : null}
+        {options.scheduling ? (
+          <div className="flex flex-col gap-2">
+            <span className="font-medium">{t("editor.tiles.schedule")}</span>
+            <div className="grid gap-2 sm:grid-cols-2">
+              <label className="ed-field">
+                {t("editor.tiles.showFrom")}
+                <input className="ed-input" type="datetime-local" name="show_from" defaultValue={utcToZoned(options.showFrom, options.timeZone)} data-testid="tile-show-from" />
+              </label>
+              <label className="ed-field">
+                {t("editor.tiles.showUntil")}
+                <input className="ed-input" type="datetime-local" name="show_until" defaultValue={utcToZoned(options.showUntil, options.timeZone)} data-testid="tile-show-until" />
+              </label>
+            </div>
+            <span className="ed-hint">{t("editor.tiles.scheduleHint", { zone: options.timeZone })}</span>
+          </div>
+        ) : (
+          <p className="ed-hint" data-testid="tile-schedule-pro">
+            {t("editor.tiles.schedulePro")}
+          </p>
+        )}
+      </fieldset>
     </ActionForm>
     </DraftSourceArea>
   );
