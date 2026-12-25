@@ -98,7 +98,7 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
         titleEnd={t("site.sections.live.titleEnd")}
       >
         <SiteLive
-          items={(["wifi", "qr", "menu", "save"] as const).map((key) => ({
+          items={(["qr", "menu", "save", "wifi"] as const).map((key) => ({
             key,
             title: t(`site.live.items.${key}.title`),
             text: t(`site.live.items.${key}.text`),
