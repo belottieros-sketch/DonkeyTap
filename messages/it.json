@@ -75,7 +75,27 @@
     "shareEmail": "Email",
     "shareSms": "SMS",
     "shareCopy": "Copia il link",
-    "shareMore": "Altre app"
+    "shareMore": "Altre app",
+    "folderOpen": "apri la cartella",
+    "openLink": "Apri",
+    "embedFrom": "Contenuto da {service}",
+    "embedOpen": "Apri su {service}",
+    "warning": {
+      "adultTitle": "Contenuto per adulti",
+      "adultBody": "Questa pagina è riservata a chi ha almeno 18 anni.",
+      "adultYes": "Ho almeno 18 anni",
+      "sensitiveTitle": "Contenuto sensibile",
+      "sensitiveBody": "Questo contenuto potrebbe non essere adatto a tutti.",
+      "sensitiveYes": "Continua",
+      "no": "Torna indietro"
+    },
+    "tileCode": {
+      "title": "Contenuto protetto",
+      "hint": "Scrivi il codice che ti hanno dato per aprirlo.",
+      "label": "Codice",
+      "submit": "Apri",
+      "wrong": "Codice sbagliato. Riprova."
+    }
   },
   "status": {
     "loading": "Caricamento…",

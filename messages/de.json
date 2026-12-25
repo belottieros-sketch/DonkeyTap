@@ -75,7 +75,27 @@
     "shareEmail": "E-Mail",
     "shareSms": "SMS",
     "shareCopy": "Link kopieren",
-    "shareMore": "Andere Apps"
+    "shareMore": "Andere Apps",
+    "folderOpen": "Ordner öffnen",
+    "openLink": "Öffnen",
+    "embedFrom": "Inhalt von {service}",
+    "embedOpen": "Auf {service} öffnen",
+    "warning": {
+      "adultTitle": "Inhalte für Erwachsene",
+      "adultBody": "Diese Seite ist nur für Personen ab 18 Jahren.",
+      "adultYes": "Ich bin mindestens 18 Jahre alt",
+      "sensitiveTitle": "Sensible Inhalte",
+      "sensitiveBody": "Diese Inhalte sind möglicherweise nicht für alle geeignet.",
+      "sensitiveYes": "Weiter",
+      "no": "Zurück"
+    },
+    "tileCode": {
+      "title": "Geschützter Inhalt",
+      "hint": "Geben Sie den Code ein, den Sie erhalten haben.",
+      "label": "Code",
+      "submit": "Öffnen",
+      "wrong": "Falscher Code. Bitte erneut versuchen."
+    }
   },
   "status": {
     "loading": "Wird geladen…",

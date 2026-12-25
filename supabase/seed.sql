@@ -277,3 +277,61 @@ insert into public.tiles (screen_id, position, type, icon, label, config) values
   ('00000000-0000-4000-8000-000000000202', 5, 'wifi', 'wifi',
    '{"es":"Wi-Fi","en":"Wi-Fi","it":"Wi-Fi","de":"WLAN","ru":"Wi-Fi"}',
    '{"ssid":"CasaAtlantico_Ejemplo","password":"ejemplo-2027","security":"WPA"}');
+
+-- ---------------------------------------------------------------------------
+-- T7 (L1–L5): pagina da creator con le funzioni "da Linktree": cartella,
+-- icone in evidenza, video e musica, avviso, codice su un'icona, icona
+-- programmata. Dati inventati; il video è Big Buck Bunny (Blender
+-- Foundation, licenza Creative Commons).
+-- ---------------------------------------------------------------------------
+
+insert into public.profiles (id, organization_id, profile_type, category, template, slug, status,
+  theme, default_language, languages, name, tagline, verified, founder, background)
+values
+  ('00000000-0000-4000-8000-000000000109', '00000000-0000-4000-8000-000000000001',
+   'person', 'creator', 'person', 'creator-esempio', 'published', 'notte', 'it',
+   array['it', 'es', 'en', 'de', 'ru'],
+   '{"it":"Mara Creator (esempio)","es":"Mara Creator (ejemplo)","en":"Mara Creator (example)","de":"Mara Creator (Beispiel)","ru":"Мара Креатор (пример)"}',
+   '{"it":"Video, musica e viaggi alle Canarie","es":"Vídeos, música y viajes por Canarias","en":"Videos, music and Canary Islands travel","de":"Videos, Musik und Reisen auf den Kanaren","ru":"Видео, музыка и путешествия по Канарам"}',
+   false, false, 'mare-scogli');
+
+insert into public.screens (id, profile_id, name, notice) values
+  ('00000000-0000-4000-8000-000000000210', '00000000-0000-4000-8000-000000000109', 'Principale', null);
+
+insert into public.tiles (id, screen_id, position, type, icon, color, service, highlight, content_warning, label, config) values
+  ('00000000-0000-4000-8000-000000000301', '00000000-0000-4000-8000-000000000210', 10, 'embed', 'camera', null, 'youtube', 'large', null,
+   '{"it":"Ultimo video","es":"Último vídeo","en":"Latest video","de":"Neuestes Video","ru":"Новое видео"}',
+   '{"provider":"youtube","url":"https://www.youtube.com/watch?v=aqz-KE-bpKQ"}'),
+  ('00000000-0000-4000-8000-000000000302', '00000000-0000-4000-8000-000000000210', 20, 'folder', 'folder', null, null, null, null,
+   '{"it":"Social","es":"Redes","en":"Socials","de":"Social Media","ru":"Соцсети"}', '{}'),
+  ('00000000-0000-4000-8000-000000000303', '00000000-0000-4000-8000-000000000210', 30, 'embed', 'calendar-check', null, 'calendly', 'pulse', null,
+   '{"it":"Prenota una call","es":"Reserva una llamada","en":"Book a call","de":"Termin buchen","ru":"Записаться на звонок"}',
+   '{"provider":"calendly","url":"https://calendly.com/esempio/30min"}'),
+  ('00000000-0000-4000-8000-000000000304', '00000000-0000-4000-8000-000000000210', 40, 'link', 'star', '#7c3aed', null, null, null,
+   '{"it":"Contenuti riservati","es":"Contenido reservado","en":"Members only","de":"Nur für Mitglieder","ru":"Только для своих"}',
+   '{"url":"https://example.com/riservato"}'),
+  ('00000000-0000-4000-8000-000000000305', '00000000-0000-4000-8000-000000000210', 50, 'link', 'images', '#b91c1c', null, null, 'sensitive',
+   '{"it":"Dietro le quinte","es":"Detrás de cámaras","en":"Behind the scenes","de":"Hinter den Kulissen","ru":"За кадром"}',
+   '{"url":"https://example.com/backstage"}'),
+  ('00000000-0000-4000-8000-000000000306', '00000000-0000-4000-8000-000000000210', 60, 'embed', 'link', null, 'spotify', null, null,
+   '{"it":"Playlist","es":"Playlist","en":"Playlist","de":"Playlist","ru":"Плейлист"}',
+   '{"provider":"spotify","url":"https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"}'),
+  ('00000000-0000-4000-8000-000000000307', '00000000-0000-4000-8000-000000000210', 70, 'link', 'calendar-check', null, null, null, null,
+   '{"it":"Saldi di Natale","es":"Rebajas de Navidad","en":"Christmas sale","de":"Weihnachtsaktion","ru":"Рождественская распродажа"}',
+   '{"url":"https://example.com/saldi"}');
+
+insert into public.tiles (screen_id, parent_id, position, type, icon, service, label, config) values
+  ('00000000-0000-4000-8000-000000000210', '00000000-0000-4000-8000-000000000302', 1, 'link', 'camera', 'instagram', '{"it":"Instagram","es":"Instagram","en":"Instagram","de":"Instagram","ru":"Instagram"}', '{"url":"https://example.com/instagram"}'),
+  ('00000000-0000-4000-8000-000000000210', '00000000-0000-4000-8000-000000000302', 2, 'link', 'camera', 'tiktok', '{"it":"TikTok","es":"TikTok","en":"TikTok","de":"TikTok","ru":"TikTok"}', '{"url":"https://example.com/tiktok"}'),
+  ('00000000-0000-4000-8000-000000000210', '00000000-0000-4000-8000-000000000302', 3, 'link', 'camera', 'youtube', '{"it":"YouTube","es":"YouTube","en":"YouTube","de":"YouTube","ru":"YouTube"}', '{"url":"https://example.com/youtube"}'),
+  ('00000000-0000-4000-8000-000000000210', '00000000-0000-4000-8000-000000000302', 4, 'link', 'camera', 'facebook', '{"it":"Facebook","es":"Facebook","en":"Facebook","de":"Facebook","ru":"Facebook"}', '{"url":"https://example.com/facebook"}'),
+  ('00000000-0000-4000-8000-000000000210', '00000000-0000-4000-8000-000000000302', 5, 'link', 'images', 'pinterest', '{"it":"Pinterest","es":"Pinterest","en":"Pinterest","de":"Pinterest","ru":"Pinterest"}', '{"url":"https://example.com/pinterest"}');
+
+-- Codice dell'icona "Contenuti riservati": esempio2027 (maiuscole e minuscole non contano).
+insert into public.tile_pins (tile_id, pin_hash)
+values ('00000000-0000-4000-8000-000000000304', extensions.crypt('esempio2027', extensions.gen_salt('bf', 8)));
+
+-- L5: "Saldi di Natale" si vede solo dal 2099 (modulo Icone programmate acceso).
+update public.tiles set show_from = '2099-12-01 00:00+00' where id = '00000000-0000-4000-8000-000000000307';
+insert into public.entitlements (profile_id, module_key, origin)
+values ('00000000-0000-4000-8000-000000000109', 'scheduled_tiles', 'admin');

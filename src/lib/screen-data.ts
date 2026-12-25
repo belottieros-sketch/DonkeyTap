@@ -7,6 +7,7 @@ import { fillHiddenCodes, type Block } from "@/lib/tiles/blocks";
 import { publicEnv } from "@/lib/env";
 import type { TileShape } from "@/lib/theme/screen-theme";
 import { contactHref, isAllowedHref, isTileType, tileConfigSchemas, type TileConfig } from "@/lib/tiles/links";
+import { embedPlayer, type EmbedProvider, type EmbedShape } from "@/lib/tiles/embed";
 
 /**
  * Dati della schermata (risposta di get_public_screen / get_preview_screen):
@@ -47,7 +48,16 @@ export const rawTile = z.object({
   config: z.unknown(),
   in_action_bar: z.boolean(),
   service: rawService.nullable().optional(),
+  // T7: cartella (L1), evidenza (L2), avviso (L4), codice (L4), date (L5, solo anteprima).
+  parent_id: z.string().uuid().nullable().optional(),
+  highlight: z.enum(["pulse", "large"]).nullable().optional(),
+  content_warning: z.enum(["adult", "sensitive"]).nullable().optional(),
+  pin: z.boolean().optional(),
+  show_from: z.string().nullable().optional(),
+  show_until: z.string().nullable().optional(),
 });
+
+export type ContentWarning = "adult" | "sensitive";
 
 const okSchema = z.object({
   status: z.literal("ok"),
@@ -89,6 +99,7 @@ const okSchema = z.object({
     bar: z.object({ save: z.boolean(), share: z.boolean() }).optional().default({ save: true, share: true }),
     // G1: vetrina del titolare, se la casa ne ha una pubblicata.
     showcase: z.object({ slug: z.string().regex(/^[a-z0-9-]{1,40}$/), name: localizedText }).nullable().optional(),
+    content_warning: z.enum(["adult", "sensitive"]).nullable().optional(),
   }),
   screen: z.object({
     id: z.string().uuid(),
@@ -116,7 +127,13 @@ export type TileAction =
   | { kind: "wifi"; ssid: string; password: string; security: "WPA" | "WEP" | "nopass"; locked: boolean }
   | { kind: "file"; href: string }
   /** T4: menù con sezioni, piatti e allergeni; i dati li legge la scheda. */
-  | { kind: "menu" };
+  | { kind: "menu" }
+  /** T7 (L1): cartella; le sue icone hanno `parentId`. */
+  | { kind: "folder" }
+  /** T7 (L3): video, musica o prenotazioni, caricati solo nella scheda. */
+  | { kind: "embed"; provider: EmbedProvider; url: string; src: string; shape: EmbedShape }
+  /** T7 (L4): icona con il codice; la configurazione arriva da reveal_tile(). */
+  | { kind: "coded" };
 
 /** Pulsante sotto il testo di una scheda (Prenota, Come arrivare…). */
 export type PanelButton = { label: LocalizedText; href: string };
@@ -133,7 +150,7 @@ export type TileService = {
 
 export type PublicTile = {
   id: string;
-  type: "link" | "contact" | "panel" | "wifi" | "file" | "menu";
+  type: "link" | "contact" | "panel" | "wifi" | "file" | "menu" | "folder" | "embed";
   label: LocalizedText;
   icon: string;
   color: string | null;
@@ -142,6 +159,16 @@ export type PublicTile = {
   service: TileService | null;
   contactKind: TileConfig<"contact">["kind"] | null;
   action: TileAction;
+  /** L1: cartella che la contiene. */
+  parentId: string | null;
+  /** L2: in evidenza (movimento leggero) o grande (2×2). */
+  highlight: "pulse" | "large" | null;
+  /** L4: avviso prima di aprirla. */
+  warning: ContentWarning | null;
+  /** L4: protetta da un codice (nella pagina pubblica senza configurazione). */
+  coded: boolean;
+  /** L5: date, solo nell'anteprima dell'editor. */
+  schedule: { from: string | null; until: string | null } | null;
 };
 
 export type PublicProfile = {
@@ -164,6 +191,8 @@ export type PublicProfile = {
   bar: { save: boolean; share: boolean };
   /** Vetrina del titolare (G1): "di {nome}", porta a /{slug}. */
   showcase: { slug: string; name: LocalizedText } | null;
+  /** L4: avviso prima di aprire la pagina. */
+  contentWarning: ContentWarning | null;
 };
 
 export type PublicScreen =
@@ -205,7 +234,17 @@ export function toPublicTile(raw: z.infer<typeof rawTile>): PublicTile | null {
           scale: raw.service.scale,
         }
       : null,
+    parentId: raw.parent_id ?? null,
+    highlight: raw.parent_id ? (raw.highlight === "pulse" ? "pulse" : null) : (raw.highlight ?? null),
+    warning: raw.content_warning ?? null,
+    coded: raw.pin === true,
+    schedule: raw.show_from || raw.show_until ? { from: raw.show_from ?? null, until: raw.show_until ?? null } : null,
   };
+
+  // L4: nella pagina pubblica un'icona con il codice arriva senza configurazione.
+  if (base.coded && isEmptyObject(raw.config) && raw.type !== "folder" && raw.type !== "menu") {
+    return { ...base, type: raw.type, contactKind: null, inActionBar: false, action: { kind: "coded" } };
+  }
 
   switch (raw.type) {
     case "link": {
@@ -241,6 +280,21 @@ export function toPublicTile(raw: z.infer<typeof rawTile>): PublicTile | null {
     }
     case "menu":
       return { ...base, type: "menu", contactKind: null, inActionBar: false, action: { kind: "menu" } };
+    case "folder":
+      return { ...base, type: "folder", contactKind: null, inActionBar: false, parentId: null, action: { kind: "folder" } };
+    case "embed": {
+      const config = tileConfigSchemas.embed.safeParse(raw.config);
+      if (!config.success) return null;
+      const player = embedPlayer(config.data.provider, config.data.url);
+      if (!player) return null;
+      return {
+        ...base,
+        type: "embed",
+        contactKind: null,
+        inActionBar: false,
+        action: { kind: "embed", provider: config.data.provider, url: config.data.url, ...player },
+      };
+    }
     case "file": {
       const config = tileConfigSchemas.file.safeParse(raw.config);
       if (!config.success) return null;
@@ -278,10 +332,46 @@ export function parsePublicScreen(data: unknown): PublicScreen {
       verified: profile.verified,
       bar: profile.bar,
       showcase: profile.showcase ?? null,
+      contentWarning: profile.content_warning ?? null,
     },
     screen,
-    tiles: value.tiles.map(toPublicTile).filter((t): t is PublicTile => t !== null),
+    tiles: arrangeTiles(value.tiles.map(toPublicTile).filter((t): t is PublicTile => t !== null)),
   };
+}
+
+function isEmptyObject(value: unknown): boolean {
+  return typeof value === "object" && value !== null && !Array.isArray(value) && Object.keys(value).length === 0;
+}
+
+/**
+ * L1: tiene le icone delle cartelle solo se la cartella c'è; toglie le
+ * cartelle vuote. L'ordine resta quello del titolare.
+ */
+export function arrangeTiles(tiles: PublicTile[]): PublicTile[] {
+  const folders = new Set(tiles.filter((t) => t.action.kind === "folder").map((t) => t.id));
+  const kept = tiles.filter((t) => !t.parentId || folders.has(t.parentId));
+  const filled = new Set(kept.map((t) => t.parentId).filter(Boolean));
+  return kept.filter((t) => t.action.kind !== "folder" || filled.has(t.id));
+}
+
+/** Icone della schermata principale (fuori dalle cartelle). */
+export function topTiles(tiles: PublicTile[]): PublicTile[] {
+  return tiles.filter((t) => !t.parentId);
+}
+
+/** Icone dentro una cartella. */
+export function folderTiles(tiles: PublicTile[], folderId: string): PublicTile[] {
+  return tiles.filter((t) => t.parentId === folderId);
+}
+
+/**
+ * L'icona si apre nella sua scheda (/i/{id}): schede, Wi-Fi, menù, contenuti
+ * incorporati, icone con il codice e icone con un avviso (L4).
+ */
+export function opensPanel(tile: PublicTile): boolean {
+  const kind = tile.action.kind;
+  if (kind === "folder") return false;
+  return kind === "panel" || kind === "wifi" || kind === "menu" || kind === "embed" || kind === "coded" || tile.warning !== null || tile.coded;
 }
 
 /** Indirizzo pubblico di un logo caricato dal titolare (bucket logos). */

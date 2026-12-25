@@ -14,7 +14,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { COLUMNS, ROWS, paginate, rowsThatFit } from "@/lib/screen/pages";
+import { ROWS, layoutPages, rowsThatFit, usedRows } from "@/lib/screen/pages";
 import { ShareLinks, type ShareLabels } from "@/components/share-links";
 
 
@@ -144,8 +144,8 @@ export function PageScroller({
 }: {
   /** Riquadro del profilo e avviso, in cima alla prima pagina. */
   head: ReactNode;
-  /** Le icone già disegnate (<li>), nell'ordine del titolare. */
-  tiles: ReactNode[];
+  /** Le icone già disegnate, nell'ordine del titolare; `size` 2 = icona grande 2×2 (L2). */
+  tiles: { key: string; node: ReactNode; size: 1 | 2 }[];
   /** Al posto della griglia se non ci sono icone. */
   empty: ReactNode;
   /** page: «Pagina {page} di {total}», con i segnaposto. */
@@ -153,7 +153,10 @@ export function PageScroller({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [rows, setRows] = useState<{ first: number; rest: number }>({ first: ROWS, rest: ROWS });
-  const pages = paginate(tiles, rows);
+  const pages = layoutPages(
+    tiles.map((t) => t.size),
+    rows,
+  );
   const total = pages.length;
   const [current, setCurrent] = useState(0);
   const pageLabel = (i: number) => labels.page.replace("{page}", String(i + 1)).replace("{total}", String(total));
@@ -164,8 +167,8 @@ export function PageScroller({
     if (!el) return;
     const measure = () => {
       const grid = el.querySelector<HTMLElement>(".dt-page .dt-grid");
-      const count = grid?.children.length ?? 0;
-      if (!grid || count === 0) return;
+      const rendered = Number(grid?.dataset.used ?? 0);
+      if (!grid || rendered === 0) return;
       // Dentro una cornice (demo del sito, anteprima dell'editor) le parti fisse
       // stanno nella cornice; altrimenti nello schermo.
       const frame = el.closest<HTMLElement>("[data-phone-frame]");
@@ -179,7 +182,6 @@ export function PageScroller({
       }
       const dots = 44;
       const gap = parseFloat(getComputedStyle(grid).rowGap) || 0;
-      const rendered = Math.ceil(count / COLUMNS);
       const pitch = (grid.getBoundingClientRect().height + gap) / rendered;
       if (pitch <= 0) return;
       const fit = (top: number) => Math.floor((limit - dots - (top - origin + scroll) + gap) / pitch);
@@ -271,7 +273,24 @@ export function PageScroller({
         {pages.map((items, i) => (
           <section key={i} className="dt-page" aria-label={total > 1 ? pageLabel(i) : labels.tiles}>
             {i === 0 ? head : null}
-            {i === 0 && items.length === 0 ? empty : <ul className="dt-grid">{items}</ul>}
+            {i === 0 && items.length === 0 ? (
+              empty
+            ) : (
+              <ul className="dt-grid" data-used={usedRows(items)}>
+                {items.map((slot) => {
+                  const tile = tiles[slot.index]!;
+                  return (
+                    <li
+                      key={tile.key}
+                      data-size={slot.size === 2 ? "large" : undefined}
+                      style={{ gridColumn: `${slot.col} / span ${slot.size}`, gridRow: `${slot.row} / span ${slot.size}` }}
+                    >
+                      {tile.node}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </section>
         ))}
       </div>

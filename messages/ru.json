@@ -75,7 +75,27 @@
     "shareEmail": "Эл. почта",
     "shareSms": "SMS",
     "shareCopy": "Скопировать ссылку",
-    "shareMore": "Другие приложения"
+    "shareMore": "Другие приложения",
+    "folderOpen": "открыть папку",
+    "openLink": "Открыть",
+    "embedFrom": "Контент из {service}",
+    "embedOpen": "Открыть в {service}",
+    "warning": {
+      "adultTitle": "Контент для взрослых",
+      "adultBody": "Эта страница только для лиц старше 18 лет.",
+      "adultYes": "Мне есть 18 лет",
+      "sensitiveTitle": "Деликатный контент",
+      "sensitiveBody": "Этот контент может подойти не всем.",
+      "sensitiveYes": "Продолжить",
+      "no": "Назад"
+    },
+    "tileCode": {
+      "title": "Защищённый контент",
+      "hint": "Введите полученный код, чтобы открыть.",
+      "label": "Код",
+      "submit": "Открыть",
+      "wrong": "Неверный код. Попробуйте ещё раз."
+    }
   },
   "status": {
     "loading": "Загрузка…",

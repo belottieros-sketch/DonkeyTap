@@ -5,6 +5,7 @@ import { permanentRedirect } from "next/navigation";
 import { LOCALE_COOKIE, localized, pickLocale } from "@/lib/i18n/config";
 import { getTranslator } from "@/lib/i18n/translator";
 import { getPublicScreen, type PublicScreen } from "@/lib/public-screen";
+import { opensPanel } from "@/lib/screen-data";
 import { publicEnv } from "@/lib/env";
 import QRCode from "qrcode";
 
@@ -92,11 +93,7 @@ export async function renderScreen(
   };
 
   if (tileId) {
-    const tile = data.tiles.find(
-      (candidate): candidate is PanelTile =>
-        candidate.id === tileId &&
-        (candidate.action.kind === "panel" || candidate.action.kind === "wifi" || candidate.action.kind === "menu"),
-    );
+    const tile: PanelTile | undefined = data.tiles.find((candidate) => candidate.id === tileId && opensPanel(candidate));
     if (!tile) return <StatusScreen kind="not_found" locale={locale} t={t} />;
     if (tile.action.kind === "menu") {
       const menu = loadMenu ? await loadMenu(tile.id) : null;
@@ -134,6 +131,7 @@ export async function screenMetadata(params: Promise<RouteParams>): Promise<Meta
     title: tileLabel ? `${tileLabel} · ${name}` : name,
     description: localized(data.profile.tagline, lang, lang)?.text,
     // C4: le schede con password o codici non si indicizzano mai.
-    robots: data.screen.noindex || (tile && tileHasCodes(tile)) ? { index: false, follow: false } : undefined,
+    // T7: nemmeno le icone con il codice o con un avviso.
+    robots: data.screen.noindex || (tile && (tileHasCodes(tile) || tile.coded || tile.warning)) ? { index: false, follow: false } : undefined,
   };
 }

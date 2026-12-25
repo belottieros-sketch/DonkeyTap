@@ -50,6 +50,11 @@ function tile(key: string, t: TileInput, rest: Pick<PublicTile, "type" | "contac
     color: t.color ?? null,
     inActionBar: t.bar ?? false,
     service: t.service ? SERVICES[t.service] : null,
+    parentId: null,
+    highlight: null,
+    warning: null,
+    coded: false,
+    schedule: null,
     ...rest,
   };
 }
@@ -93,6 +98,7 @@ function profile(key: DemoKey, p: { name: string; tagline: string; accent: strin
     verified: false,
     bar: { save: true, share: true },
     showcase: null,
+    contentWarning: null,
   };
 }
 

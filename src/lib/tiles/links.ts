@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { blocksSchema } from "./blocks";
+import { embedConfigSchema } from "./embed";
 
 /**
  * Link ammessi (CLAUDE.md): solo https, tel, mailto e gli indirizzi https di
@@ -73,6 +74,9 @@ export const tileConfigSchemas = {
   wifi,
   // T4: il contenuto del menù sta nelle sue tabelle (menus, menu_sections, menu_items).
   menu: z.object({}).strict(),
+  // T7: cartella (L1), le icone dentro hanno parent_id; contenuto incorporato (L3).
+  folder: z.object({}).strict(),
+  embed: embedConfigSchema,
   file: z.object({
     url: z
       .string()
