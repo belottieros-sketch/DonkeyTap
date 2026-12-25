@@ -105,9 +105,9 @@ insert into public.screens (id, profile_id, name, notice) values
 
 -- Trattoria del Molo
 insert into public.tiles (screen_id, position, type, icon, color, in_action_bar, label, config) values
-  ('00000000-0000-4000-8000-000000000201', 10, 'panel', 'utensils', null, false,
+  ('00000000-0000-4000-8000-000000000201', 10, 'menu', 'utensils', null, false,
    '{"es":"Menú","en":"Menu","it":"Menù","de":"Speisekarte","ru":"Меню"}',
-   '{"body":{"es":"ENTRANTES\nBurrata con tomates de la isla · 12 €\nCarpaccio de pulpo · 14 €\n\nPASTA FRESCA\nTagliatelle al ragú · 15 €\nLinguine con almejas · 18 €\n\nPOSTRES\nTiramisú de la casa · 6 €\n\nCarta de alérgenos completa disponible en T4.","en":"STARTERS\nBurrata with island tomatoes · €12\nOctopus carpaccio · €14\n\nFRESH PASTA\nTagliatelle with ragù · €15\nLinguine with clams · €18\n\nDESSERTS\nHomemade tiramisu · €6\n\nFull allergen menu coming in T4.","it":"ANTIPASTI\nBurrata con pomodori dell''isola · 12 €\nCarpaccio di polpo · 14 €\n\nPASTA FRESCA\nTagliatelle al ragù · 15 €\nLinguine alle vongole · 18 €\n\nDOLCI\nTiramisù della casa · 6 €\n\nMenù completo con allergeni in T4.","de":"VORSPEISEN\nBurrata mit Inseltomaten · 12 €\nOktopus-Carpaccio · 14 €\n\nFRISCHE PASTA\nTagliatelle mit Ragù · 15 €\nLinguine mit Venusmuscheln · 18 €\n\nDESSERTS\nHausgemachtes Tiramisu · 6 €\n\nVollständige Allergenkarte folgt in T4.","ru":"ЗАКУСКИ\nБуррата с островными томатами · 12 €\nКарпаччо из осьминога · 14 €\n\nСВЕЖАЯ ПАСТА\nТальятелле с рагу · 15 €\nЛингвини с вонголе · 18 €\n\nДЕСЕРТЫ\nДомашний тирамису · 6 €\n\nПолное меню с аллергенами появится в T4."}}'),
+   '{}'),
   ('00000000-0000-4000-8000-000000000201', 20, 'contact', 'phone', null, true,
    '{"es":"Reservar","en":"Book","it":"Prenota","de":"Reservieren","ru":"Бронирование"}',
    '{"kind":"phone","value":"+34600000001"}'),
@@ -129,6 +129,25 @@ insert into public.tiles (screen_id, position, type, icon, color, in_action_bar,
   ('00000000-0000-4000-8000-000000000201', 80, 'link', 'calendar-check', '#334155', false,
    '{"es":"Reservar online","en":"Book online","it":"Prenota online","de":"Online reservieren","ru":"Онлайн-бронирование"}',
    '{"url":"https://example.com/prenota"}');
+
+-- Menù della Trattoria (T4): sezioni con categoria, prezzi e allergeni; stile «icone per categoria».
+insert into public.menu_sections (id, tile_id, name, category, position)
+  select '00000000-0000-4000-8000-000000000901'::uuid, t.id, '{"es":"Entrantes","en":"Starters","it":"Antipasti","de":"Vorspeisen","ru":"Закуски"}'::jsonb, 'starters', 10 from public.tiles t where t.screen_id = '00000000-0000-4000-8000-000000000201' and t.type = 'menu'
+  union all
+  select '00000000-0000-4000-8000-000000000902'::uuid, t.id, '{"es":"Pasta fresca","en":"Fresh pasta","it":"Pasta fresca","de":"Frische Pasta","ru":"Свежая паста"}'::jsonb, 'pasta', 20 from public.tiles t where t.screen_id = '00000000-0000-4000-8000-000000000201' and t.type = 'menu'
+  union all
+  select '00000000-0000-4000-8000-000000000903'::uuid, t.id, '{"es":"Pescado","en":"Fish","it":"Pesce","de":"Fisch","ru":"Рыба"}'::jsonb, 'fish', 30 from public.tiles t where t.screen_id = '00000000-0000-4000-8000-000000000201' and t.type = 'menu'
+  union all
+  select '00000000-0000-4000-8000-000000000904'::uuid, t.id, '{"es":"Postres","en":"Desserts","it":"Dolci","de":"Desserts","ru":"Десерты"}'::jsonb, 'desserts', 40 from public.tiles t where t.screen_id = '00000000-0000-4000-8000-000000000201' and t.type = 'menu';
+insert into public.menu_items (section_id, name, description, price_cents, allergens, available, position) values
+  ('00000000-0000-4000-8000-000000000901', '{"es":"Burrata con tomates de la isla","en":"Burrata with island tomatoes","it":"Burrata con pomodori dell''isola","de":"Burrata mit Inseltomaten","ru":"Буррата с островными томатами"}', '{"es":"Tomates de Tenerife, albahaca, aceite de oliva","en":"Tenerife tomatoes, basil, olive oil","it":"Pomodori di Tenerife, basilico, olio d''oliva","de":"Tomaten aus Teneriffa, Basilikum, Olivenöl","ru":"Томаты с Тенерифе, базилик, оливковое масло"}', 1200, '{7}', true, 10),
+  ('00000000-0000-4000-8000-000000000901', '{"es":"Carpaccio de pulpo","en":"Octopus carpaccio","it":"Carpaccio di polpo","de":"Oktopus-Carpaccio","ru":"Карпаччо из осьминога"}', '{"es":"Con limón y pimentón","en":"With lemon and paprika","it":"Con limone e paprica","de":"Mit Zitrone und Paprika","ru":"С лимоном и паприкой"}', 1400, '{14}', true, 20),
+  ('00000000-0000-4000-8000-000000000902', '{"es":"Tagliatelle al ragú","en":"Tagliatelle with ragù","it":"Tagliatelle al ragù","de":"Tagliatelle mit Ragù","ru":"Тальятелле с рагу"}', '{"es":"Ragú de ternera cocinado 6 horas","en":"Beef ragù slow-cooked for 6 hours","it":"Ragù di manzo cotto 6 ore","de":"6 Stunden geschmortes Rinderragù","ru":"Говяжье рагу, томлённое 6 часов"}', 1500, '{1,3,9}', true, 10),
+  ('00000000-0000-4000-8000-000000000902', '{"es":"Linguine con almejas","en":"Linguine with clams","it":"Linguine alle vongole","de":"Linguine mit Venusmuscheln","ru":"Лингвини с вонголе"}', '{"es":"Almejas, ajo, perejil, vino blanco","en":"Clams, garlic, parsley, white wine","it":"Vongole, aglio, prezzemolo, vino bianco","de":"Venusmuscheln, Knoblauch, Petersilie, Weißwein","ru":"Вонголе, чеснок, петрушка, белое вино"}', 1800, '{1,14,12}', false, 20),
+  ('00000000-0000-4000-8000-000000000903', '{"es":"Vieja a la plancha","en":"Grilled parrotfish","it":"Vieja alla piastra","de":"Gegrillter Papageifisch","ru":"Рыба-попугай на гриле"}', '{"es":"Pescado del día con papas arrugadas y mojo verde","en":"Catch of the day with wrinkled potatoes and green mojo","it":"Pesce del giorno con papas arrugadas e mojo verde","de":"Tagesfang mit Runzelkartoffeln und grüner Mojo","ru":"Улов дня с картофелем папас и зелёным мохо"}', 1900, '{4}', true, 10),
+  ('00000000-0000-4000-8000-000000000904', '{"es":"Tiramisú de la casa","en":"Homemade tiramisu","it":"Tiramisù della casa","de":"Hausgemachtes Tiramisu","ru":"Домашний тирамису"}', '{}', 600, '{1,3,7}', true, 10),
+  ('00000000-0000-4000-8000-000000000904', '{"es":"Helado artesano","en":"Artisan ice cream","it":"Gelato artigianale","de":"Hausgemachtes Eis","ru":"Мороженое ручной работы"}', '{"es":"Dos bolas a elegir","en":"Two scoops of your choice","it":"Due gusti a scelta","de":"Zwei Kugeln nach Wahl","ru":"Два шарика на выбор"}', 500, '{7}', true, 20);
+update public.menus set note = '{"es":"Pan y cubierto 1,50 € por persona. IVA incluido.","en":"Bread and cover €1.50 per person. VAT included.","it":"Pane e coperto 1,50 € a persona. IVA inclusa.","de":"Brot und Gedeck 1,50 € pro Person. Inkl. MwSt.","ru":"Хлеб и сервировка 1,50 € с человека. НДС включён."}' where tile_id = (select id from public.tiles where screen_id = '00000000-0000-4000-8000-000000000201' and type = 'menu');
 
 -- Casa Atlántico: schermata Piattaforme (C3: niente prenotazione diretta,
 -- niente dati personali, niente registrazione o installazioni).

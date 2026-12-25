@@ -197,6 +197,8 @@ export function mergeTileConfig(
   previous: Record<string, unknown> | null,
   lang: string,
 ): Record<string, unknown> {
+  // Il link al menù online si cambia dalla pagina del menù, non dal modulo dell'icona.
+  if (draft.type === "menu") return previous && typeof previous.url === "string" ? { url: previous.url } : draft.config;
   if (draft.type !== "panel" || !previous) return draft.config;
   const oldBody = (previous.body ?? {}) as Record<string, string>;
   const newBody = (draft.config.body ?? {}) as Record<string, string>;

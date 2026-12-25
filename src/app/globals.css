@@ -1374,6 +1374,140 @@ textarea.ed-input {
   border-radius: 0.75rem;
   object-fit: cover;
 }
+.dt-menu-chip {
+  gap: 0.375rem;
+}
+/* Disegno della categoria al posto della foto (menu-art.tsx). */
+.dt-menu-art {
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.dt-menu-art-icon {
+  width: 42%;
+  height: 42%;
+  max-width: 4.5rem;
+  max-height: 4.5rem;
+}
+.dt-menu-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  background: var(--dt-surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+/* Classico elegante: titoli con le righe ai lati, puntini fino al prezzo. */
+.dt-menu-serif,
+.dt-menu-elegant-title {
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-weight: 500;
+}
+.dt-menu-elegant-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  font-size: 1.5rem;
+  text-align: center;
+}
+.dt-menu-elegant-title::before,
+.dt-menu-elegant-title::after {
+  content: "";
+  flex: 1;
+  min-width: 1rem;
+  border-top: 1px solid var(--dt-line);
+}
+.dt-menu-elegant {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.dt-menu-elegant:not([data-available]) h3,
+.dt-menu-elegant:not([data-available]) [data-testid="menu-price"] {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.dt-menu-dots {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 1.5px dotted var(--dt-muted);
+  opacity: 0.6;
+  transform: translateY(-0.3rem);
+}
+[data-menu-style="elegant"] .dt-allergen {
+  opacity: 0.75;
+}
+/* Schede e griglia. */
+[data-menu-style="cards"] li:not([data-available]),
+[data-menu-style="grid"] li:not([data-available]) {
+  opacity: 0.6;
+}
+.dt-menu-cover {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.dt-menu-square {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 1rem;
+}
+.dt-menu-cell {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 1rem;
+  text-align: start;
+}
+.dt-menu-cell:focus-visible {
+  outline: 3px solid var(--dt-focus);
+  outline-offset: 3px;
+}
+.dt-menu-tag {
+  position: absolute;
+  inset-inline-end: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  color: #111;
+  font-size: 0.8125rem;
+}
+/* Finestra del piatto nella griglia (popover del browser). */
+.dt-menu-pop {
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--dt-surface);
+  color: var(--dt-text);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
+}
+.dt-menu-pop::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.dt-menu-pop-close {
+  position: absolute;
+  top: 0.5rem;
+  inset-inline-end: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.9);
+  color: #111;
+}
+.dt-menu-pop-close:focus-visible {
+  outline: 3px solid var(--dt-focus);
+}
 /* Allergene numerato: cerchio piccolo, leggibile anche in bianco e nero. */
 .dt-allergen {
   display: inline-grid;

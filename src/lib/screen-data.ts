@@ -278,8 +278,13 @@ export function toPublicTile(raw: z.infer<typeof rawTile>): PublicTile | null {
       const { ssid, password, security } = config.data;
       return { ...base, type: "wifi", contactKind: null, inActionBar: false, action: { kind: "wifi", ssid, password, security, locked } };
     }
-    case "menu":
-      return { ...base, type: "menu", contactKind: null, inActionBar: false, action: { kind: "menu" } };
+    case "menu": {
+      const config = tileConfigSchemas.menu.safeParse(raw.config ?? {});
+      if (!config.success) return null;
+      // Menù già online: l'icona apre direttamente quella pagina.
+      const action: TileAction = config.data.url ? { kind: "external", href: config.data.url } : { kind: "menu" };
+      return { ...base, type: "menu", contactKind: null, inActionBar: false, action };
+    }
     case "folder":
       return { ...base, type: "folder", contactKind: null, inActionBar: false, parentId: null, action: { kind: "folder" } };
     case "embed": {

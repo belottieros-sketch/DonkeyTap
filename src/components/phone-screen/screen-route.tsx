@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
-import { permanentRedirect } from "next/navigation";
+import { permanentRedirect, redirect } from "next/navigation";
 
 import { LOCALE_COOKIE, localized, pickLocale } from "@/lib/i18n/config";
 import { getTranslator } from "@/lib/i18n/translator";
@@ -93,6 +93,9 @@ export async function renderScreen(
   };
 
   if (tileId) {
+    // Menù già online (un QR può puntare a questa icona): si va direttamente là.
+    const online = data.tiles.find((candidate) => candidate.id === tileId && candidate.type === "menu" && candidate.action.kind === "external");
+    if (online?.action.kind === "external") redirect(online.action.href);
     const tile: PanelTile | undefined = data.tiles.find((candidate) => candidate.id === tileId && opensPanel(candidate));
     if (!tile) return <StatusScreen kind="not_found" locale={locale} t={t} />;
     if (tile.action.kind === "menu") {

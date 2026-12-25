@@ -72,8 +72,9 @@ export const tileConfigSchemas = {
   // Testo (T1) e blocchi (T5: contatti, orari, calendario, elenco, avviso, testo), entrambi facoltativi.
   panel: z.object({ body: localized.optional(), blocks: blocksSchema.optional(), buttons: z.array(panelButton).max(MAX_PANEL_BUTTONS).optional() }),
   wifi,
-  // T4: il contenuto del menù sta nelle sue tabelle (menus, menu_sections, menu_items).
-  menu: z.object({}).strict(),
+  // T4: il contenuto del menù sta nelle sue tabelle (menus, menu_sections, menu_items);
+  // `url`: il menù che il locale ha già online, aperto al posto della scheda.
+  menu: z.object({ url: httpsUrl.optional() }).strict(),
   // T7: cartella (L1), le icone dentro hanno parent_id; contenuto incorporato (L3).
   folder: z.object({}).strict(),
   embed: embedConfigSchema,

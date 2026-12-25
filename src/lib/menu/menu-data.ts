@@ -8,6 +8,10 @@ import { publicEnv } from "@/lib/env";
  * Logica pura: schemi, tipi, prezzo nella valuta dell'organizzazione.
  */
 
+/** Aspetti del menù tra cui sceglie il titolare (menus.style). */
+export const MENU_STYLES = ["elegant", "icons", "cards", "grid"] as const;
+export type MenuStyle = (typeof MENU_STYLES)[number];
+
 const localizedText = z.record(z.string(), z.string()).transform((value) => {
   const out: LocalizedText = {};
   for (const [lang, text] of Object.entries(value)) if (isLocale(lang) && text) out[lang] = text;
@@ -19,6 +23,7 @@ const filePath = (ext: string) => new RegExp(`^[0-9a-f-]{36}/[a-z0-9-]{1,60}\\.(
 const okSchema = z.object({
   status: z.literal("ok"),
   currency: z.string().regex(/^[A-Z]{3}$/),
+  style: z.enum(MENU_STYLES).catch("icons"),
   note: localizedText,
   pdf: z.string().regex(filePath("pdf")).nullable(),
   allergens: z.array(z.object({ number: z.number().int().min(1).max(14), key: z.string(), names: localizedText })),
@@ -26,6 +31,7 @@ const okSchema = z.object({
     z.object({
       id: z.string().uuid(),
       name: localizedText,
+      icon: z.string().regex(/^[a-z_]{2,20}$/).catch("other"),
       items: z.array(
         z.object({
           id: z.string().uuid(),
