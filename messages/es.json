@@ -491,7 +491,7 @@
       "languageNote": "Textos en {language}. Los demás idiomas se añaden desde la hoja, con columnas como «Plato (EN)».",
       "sheetTitle": "Desde una hoja Excel o CSV",
       "sheetStep1": "Descarga la plantilla y ábrela con Excel, Numbers, Hojas de Google o LibreOffice.",
-      "sheetStep2": "Una fila por plato: sección, nombre, descripción, precio, alérgenos (números del 1 al 14, la leyenda está en la segunda hoja).",
+      "sheetStep2": "Una fila por plato: sección, nombre, descripción, precio, alérgenos (números del 1 al 14, leyenda en la hoja Alérgenos). La categoría es opcional; la hoja Instrucciones lo explica todo.",
       "sheetStep3": "Guárdala y súbela aquí: antes de sustituir la carta te mostramos lo que hemos leído.",
       "templateXlsx": "Plantilla Excel",
       "templateCsv": "Plantilla CSV",

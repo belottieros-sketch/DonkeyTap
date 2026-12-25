@@ -491,7 +491,7 @@
       "languageNote": "Texte auf {language}. Weitere Sprachen kommen aus der Tabelle, mit Spalten wie „Gericht (EN)“.",
       "sheetTitle": "Aus einer Excel- oder CSV-Tabelle",
       "sheetStep1": "Lade die Vorlage herunter und öffne sie mit Excel, Numbers, Google Tabellen oder LibreOffice.",
-      "sheetStep2": "Eine Zeile pro Gericht: Bereich, Name, Beschreibung, Preis, Allergene (Nummern 1 bis 14, die Legende steht im zweiten Blatt).",
+      "sheetStep2": "Eine Zeile pro Gericht: Bereich, Name, Beschreibung, Preis, Allergene (Nummern 1 bis 14, Legende im Blatt Allergene). Die Kategorie ist optional; das Blatt Anleitung erklärt alles.",
       "sheetStep3": "Speichere sie und lade sie hier hoch: Bevor wir die Speisekarte ersetzen, zeigen wir dir, was wir gelesen haben.",
       "templateXlsx": "Excel-Vorlage",
       "templateCsv": "CSV-Vorlage",

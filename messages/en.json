@@ -491,7 +491,7 @@
       "languageNote": "Texts in {language}. Other languages are added from the sheet, with columns like “Dish (DE)”.",
       "sheetTitle": "From an Excel or CSV sheet",
       "sheetStep1": "Download the template and open it with Excel, Numbers, Google Sheets or LibreOffice.",
-      "sheetStep2": "One row per dish: section, name, description, price, allergens (numbers 1 to 14, the key is on the second sheet).",
+      "sheetStep2": "One row per dish: section, name, description, price, allergens (numbers 1 to 14, key on the Allergens sheet). Category is optional; the Instructions sheet explains everything.",
       "sheetStep3": "Save it and upload it here: before replacing the menu we show you what we read.",
       "templateXlsx": "Excel template",
       "templateCsv": "CSV template",

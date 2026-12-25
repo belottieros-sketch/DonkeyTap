@@ -491,7 +491,7 @@
       "languageNote": "Testi in {language}. Le altre lingue si aggiungono dal foglio, con colonne come «Piatto (EN)».",
       "sheetTitle": "Dal foglio Excel o CSV",
       "sheetStep1": "Scarica il modello e aprilo con Excel, Numbers, Google Fogli o LibreOffice.",
-      "sheetStep2": "Una riga per piatto: sezione, nome, descrizione, prezzo, allergeni (numeri da 1 a 14, la legenda è nel secondo foglio).",
+      "sheetStep2": "Una riga per piatto: sezione, nome, descrizione, prezzo, allergeni (numeri da 1 a 14, legenda nel foglio Allergeni). La categoria è facoltativa; il foglio Istruzioni spiega tutto.",
       "sheetStep3": "Salvalo e caricalo qui: prima di sostituire il menù ti mostriamo cosa abbiamo letto.",
       "templateXlsx": "Modello Excel",
       "templateCsv": "Modello CSV",
