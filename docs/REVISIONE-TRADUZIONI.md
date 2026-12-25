@@ -23,6 +23,7 @@ Le traduzioni del sito le ha scritte Claude, adattate e non parola per parola, e
 | ru | indirizzi in lettere latine (`/ru/ceny`) | si scrivono e si condividono meglio, da confermare |
 | ru | «рекомендатели» per i segnalatori | parola rara, forse meglio «партнёры-рекомендатели» o «реферальные партнёры» |
 | ru | «Аренда жилья» per case vacanza | da confermare rispetto a «Жильё для отдыха» |
+| tutte | modulo «Scrivici» della pagina Contatti (fase 5, 2026-12-25) | testi nuovi, scritti senza madrelingua |
 | en | inglese britannico («holiday rentals», «colour») | scelta per l'Europa |
 
 ## Cosa non è tradotto

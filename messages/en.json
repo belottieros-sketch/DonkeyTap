@@ -695,7 +695,9 @@
         "reports": "Reports",
         "log": "Log",
         "settings": "Settings",
-        "licences": "Licences"
+        "licences": "Licences",
+        "messages": "Messages",
+        "site": "Site"
       },
       "security": {
         "title": "Two-factor",
@@ -800,6 +802,64 @@
         "invalidTotal": "Enter a number from 0 to 1,000,000.",
         "approvedOk": "Approved: copy the code and send it to the customer.",
         "rejectedOk": "Request rejected."
+      },
+      "site": {
+        "title": "Site visits and results",
+        "intro": "Anonymous numbers, no cookies: how many people open the site pages, where they come from and how many then sign up, publish, ask for a licence or write to us.",
+        "visits": "Visits",
+        "kinds": {
+          "signup": "Sign-ups",
+          "published": "Pages published",
+          "licence": "Licence requests",
+          "contact": "Messages"
+        },
+        "empty": "No visits in this period yet.",
+        "bySource": "Where they come from",
+        "source": "Source",
+        "sourceHint": "The source is that of the landing page: someone coming back another day counts again with their new source.",
+        "byPage": "Most viewed pages",
+        "byLanguage": "Languages",
+        "campaigns": "Campaigns",
+        "campaign": "Campaign",
+        "noCampaigns": "No campaigns in this period.",
+        "campaignHint": "To count a campaign add ?utm_source=instagram&utm_campaign=name to the link (for a flyer: utm_source=qr).",
+        "sources": {
+          "direct": "Direct",
+          "google": "Google",
+          "search": "Other search engines",
+          "instagram": "Instagram",
+          "facebook": "Facebook",
+          "whatsapp": "WhatsApp",
+          "tiktok": "TikTok",
+          "qr": "Printed QR",
+          "other": "Other sites"
+        },
+        "pages": {
+          "home": "Home",
+          "prices": "Prices",
+          "restaurants": "Restaurants",
+          "rentals": "Holiday rentals",
+          "qr": "QR generator",
+          "faq": "FAQ",
+          "contact": "Contact",
+          "legal": "Legal notice",
+          "licence": "Free licence",
+          "towns": "Town halls",
+          "businesses": "Businesses",
+          "people": "Professionals",
+          "hotels": "Hotels and B&Bs",
+          "custom": "Custom software"
+        }
+      },
+      "messages": {
+        "title": "Messages from the site",
+        "intro": "Messages from the «Write to us» form on the Contact page. Reply from your email; closed messages are deleted after 90 days.",
+        "empty": "No messages.",
+        "new": "New",
+        "read": "Read",
+        "closed": "Closed",
+        "markRead": "Mark as read",
+        "close": "Close"
       }
     },
     "kind": {
@@ -1924,6 +1984,33 @@
       "ctaText": "Tell us your idea: we'll get back to you, with no obligation.",
       "lab": "Discover Donkey Lab",
       "write": "Write to us"
+    },
+    "contactForm": {
+      "title": "Write to us",
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "topic": "Topic",
+        "message": "Message"
+      },
+      "topics": {
+        "info": "Information about DonkeyTap",
+        "partner": "Becoming a referrer or agent",
+        "licence": "Free licence",
+        "other": "Other"
+      },
+      "privacy": "I have read the {link} and agree that you use this data to reply to me.",
+      "privacyLink": "privacy policy",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "doneTitle": "Message received",
+      "doneText": "Thank you! We will reply by email as soon as possible.",
+      "errRequired": "Required field",
+      "errInvalid": "Please check this field",
+      "errPrivacy": "We need your consent to reply",
+      "errRobot": "Robot check failed: please try again.",
+      "errWait": "You have already written several times today: try again tomorrow or write to info@donkeytap.com.",
+      "errGeneric": "Something went wrong: try again or write to info@donkeytap.com."
     }
   }
 }

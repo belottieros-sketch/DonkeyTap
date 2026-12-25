@@ -695,7 +695,9 @@
         "reports": "Denuncias",
         "log": "Registro",
         "settings": "Ajustes",
-        "licences": "Licencias"
+        "licences": "Licencias",
+        "messages": "Mensajes",
+        "site": "Sitio"
       },
       "security": {
         "title": "Doble factor",
@@ -800,6 +802,64 @@
         "invalidTotal": "Escribe un número de 0 a 1.000.000.",
         "approvedOk": "Aprobada: copia el código y envíalo al cliente.",
         "rejectedOk": "Solicitud rechazada."
+      },
+      "site": {
+        "title": "Visitas y resultados del sitio",
+        "intro": "Números anónimos, sin cookies: cuántas personas abren las páginas del sitio, de dónde llegan y cuántas se registran, publican, piden la licencia o escriben.",
+        "visits": "Visitas",
+        "kinds": {
+          "signup": "Registros",
+          "published": "Páginas publicadas",
+          "licence": "Solicitudes de licencia",
+          "contact": "Mensajes"
+        },
+        "empty": "Aún no hay visitas en este periodo.",
+        "bySource": "De dónde llegan",
+        "source": "Origen",
+        "sourceHint": "El origen es el de la página de llegada: quien vuelve otro día cuenta de nuevo con su nuevo origen.",
+        "byPage": "Páginas más vistas",
+        "byLanguage": "Idiomas",
+        "campaigns": "Campañas",
+        "campaign": "Campaña",
+        "noCampaigns": "Ninguna campaña en este periodo.",
+        "campaignHint": "Para contar una campaña añade al enlace ?utm_source=instagram&utm_campaign=nombre (para un folleto: utm_source=qr).",
+        "sources": {
+          "direct": "Directo",
+          "google": "Google",
+          "search": "Otros buscadores",
+          "instagram": "Instagram",
+          "facebook": "Facebook",
+          "whatsapp": "WhatsApp",
+          "tiktok": "TikTok",
+          "qr": "QR impreso",
+          "other": "Otros sitios"
+        },
+        "pages": {
+          "home": "Inicio",
+          "prices": "Precios",
+          "restaurants": "Restaurantes",
+          "rentals": "Alquiler vacacional",
+          "qr": "Generador de QR",
+          "faq": "Preguntas",
+          "contact": "Contacto",
+          "legal": "Aviso legal",
+          "licence": "Licencia gratuita",
+          "towns": "Ayuntamientos",
+          "businesses": "Empresas",
+          "people": "Profesionales",
+          "hotels": "Hoteles",
+          "custom": "Software a medida"
+        }
+      },
+      "messages": {
+        "title": "Mensajes del sitio",
+        "intro": "Los mensajes del formulario «Escríbenos» de la página Contacto. Responde desde tu email; los mensajes cerrados se borran tras 90 días.",
+        "empty": "Ningún mensaje.",
+        "new": "Nuevo",
+        "read": "Leído",
+        "closed": "Cerrado",
+        "markRead": "Marcar como leído",
+        "close": "Cerrar"
       }
     },
     "kind": {
@@ -1924,6 +1984,33 @@
       "ctaText": "Cuéntanos tu idea: te respondemos nosotros, sin compromiso.",
       "lab": "Conoce Donkey Lab",
       "write": "Escríbenos"
+    },
+    "contactForm": {
+      "title": "Escríbenos",
+      "fields": {
+        "name": "Nombre",
+        "email": "Email",
+        "topic": "Tema",
+        "message": "Mensaje"
+      },
+      "topics": {
+        "info": "Información sobre DonkeyTap",
+        "partner": "Ser colaborador o agente",
+        "licence": "Licencia gratuita",
+        "other": "Otro"
+      },
+      "privacy": "He leído la {link} y acepto que uséis estos datos para responderme.",
+      "privacyLink": "política de privacidad",
+      "submit": "Enviar mensaje",
+      "sending": "Enviando…",
+      "doneTitle": "Mensaje recibido",
+      "doneText": "¡Gracias! Te responderemos por email lo antes posible.",
+      "errRequired": "Campo obligatorio",
+      "errInvalid": "Revisa este campo",
+      "errPrivacy": "Necesitamos tu consentimiento para responderte",
+      "errRobot": "La verificación anti-robot ha fallado: inténtalo de nuevo.",
+      "errWait": "Ya has escrito varias veces hoy: inténtalo mañana o escribe a info@donkeytap.com.",
+      "errGeneric": "Algo ha fallado: inténtalo de nuevo o escribe a info@donkeytap.com."
     }
   }
 }

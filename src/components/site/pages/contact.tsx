@@ -5,18 +5,55 @@ import {
   SiteShell,
   TileIcon,
 } from "@/components/site/shell";
-import type { SiteLang } from "@/lib/site/routes";
+import { ContactForm } from "@/components/site/contact-form";
 import { getTranslator } from "@/lib/i18n/translator";
+import { turnstileKeys } from "@/lib/signup";
+import { CONTACT_FIELDS, CONTACT_TOPICS } from "@/lib/site/contact";
+import type { SiteLang } from "@/lib/site/routes";
 
-/** Contatti (fase 3): email, Donkey Lab, segnaposto della società. Il modulo arriva con la fase 5. */
+/**
+ * Contatti: modulo «Scrivici» (fase 5, messaggi in Admin → Messaggi e per
+ * email), poi email, Donkey Lab e segnaposto della società.
+ */
 export async function ContactPage({ lang }: { lang: SiteLang }) {
   const t = await getTranslator(lang);
+  const keys = turnstileKeys();
+  const [privacyBefore, privacyAfter] = t("site.contactForm.privacy", { link: "\u0000" }).split("\u0000");
   return (
     <SiteShell lang={lang} page="contact" t={t}>
       <SiteHero
         title={t("site.contactPage.title")}
         lead={t("site.contactPage.lead")}
       />
+      {keys ? (
+        <SiteSection id="write" title={t("site.contactForm.title")} narrow>
+          <ContactForm
+            lang={lang}
+            siteKey={keys.siteKey}
+            labels={{
+              fields: Object.fromEntries(CONTACT_FIELDS.map((f) => [f, t(`site.contactForm.fields.${f}`)])) as Record<
+                (typeof CONTACT_FIELDS)[number],
+                string
+              >,
+              topics: Object.fromEntries(CONTACT_TOPICS.map((k) => [k, t(`site.contactForm.topics.${k}`)])) as Record<
+                (typeof CONTACT_TOPICS)[number],
+                string
+              >,
+              privacyBefore: privacyBefore ?? "",
+              privacyLink: t("site.contactForm.privacyLink"),
+              privacyAfter: privacyAfter ?? "",
+              privacyHref: "/privacy",
+              submit: t("site.contactForm.submit"),
+              sending: t("site.contactForm.sending"),
+              doneTitle: t("site.contactForm.doneTitle"),
+              doneText: t("site.contactForm.doneText"),
+              errRequired: t("site.contactForm.errRequired"),
+              errInvalid: t("site.contactForm.errInvalid"),
+              errPrivacy: t("site.contactForm.errPrivacy"),
+            }}
+          />
+        </SiteSection>
+      ) : null}
       <SiteSection id="contact" title={t("site.contactPage.emailTitle")} soft>
         <ul className="site-grid">
           <li className="site-card">

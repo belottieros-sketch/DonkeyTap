@@ -148,3 +148,13 @@ Decisioni di Eros: una pagina per ogni categoria; pagina «Soluzioni su misura»
 - Indirizzi inglesi riservati con la migrazione `…_sector_pages.sql`; il test `tests/db/site-slugs.test.ts` controlla che ogni pagina alla radice sia in `reserved_slugs`.
 - Non c'è un modello «Hotel» nell'editor: si parte da Casa vacanza. Un modello vero va deciso a parte.
 - Testi en, es, de, ru da far rileggere a un madrelingua, come le altre pagine.
+
+## Fase 5 — visite, risultati e contatti (schema approvato da Eros il 2026-12-25)
+
+Decisioni: statistiche nostre senza cookie (niente banner), nessun pixel pubblicitario per ora, messaggi in Admin e per email, quattro risultati (registrazioni, pagine pubblicate, richieste di licenza, messaggi).
+
+- Visite contate da `SiteVisit` → `/api/v` → `site_visits`; provenienza in `src/lib/site/origin.ts`, solo in memoria del browser.
+- Limite noto: senza cookie la provenienza vale per la visita in corso; dopo un ricaricamento o un altro giorno si riparte da quella nuova.
+- Risultati in `site_conversions`; registrazione da `set_organization_origin` nel benvenuto, prima pubblicazione dal trigger su `profiles`.
+- Modulo «Scrivici» nella pagina Contatti, Admin → Messaggi e Admin → Sito; migrazione `…_site_stats.sql`; test `tests/db/site-stats.rls.test.ts`, `tests/unit/site-origin.test.ts`, `tests/e2e/site-stats.spec.ts`.
+- Testi nuovi in en, es, de, ru (modulo di contatto) da far rileggere con gli altri.

@@ -18,6 +18,7 @@ import {
 } from "@/lib/editor/tiles";
 import { EDITOR_LOCALE_COOKIE, isLocale } from "@/lib/i18n/config";
 import { clientNetwork, readPendingSignup, SIGNUP_COOKIE, slugVariant, verifyTurnstile } from "@/lib/signup";
+import { readOrigin } from "@/lib/site/origin";
 
 /*
  * Azioni dell'editor (T2). Ogni azione usa il client con la sessione
@@ -74,6 +75,10 @@ export async function startOrganization(_prev: ActionState, form: FormData): Pro
   if (!data) return { error: t("auth.errorInvite") };
   cookieStore.delete({ name: INVITE_COOKIE, path: "/app" });
   cookieStore.delete({ name: REF_COOKIE, path: "/" });
+  // Statistiche del sito (fase 5): provenienza della registrazione, contata una volta.
+  const origin = readOrigin(pending?.src, pending?.cmp);
+  const counted = await supabase.rpc("set_organization_origin", { p_org: data, p_source: origin.source, p_campaign: origin.campaign });
+  if (counted.error) console.error("Provenienza non salvata:", counted.error.message);
   if (!pending) redirect("/app/nuova");
 
   // La pagina scelta in /crea: se nel frattempo l'indirizzo è stato preso, nome-2, nome-3…

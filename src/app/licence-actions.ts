@@ -7,6 +7,7 @@ import { getTranslator } from "@/lib/i18n/translator";
 import { notifyLicenceRequest } from "@/lib/licence-mail";
 import { clientNetwork, verifyTurnstile } from "@/lib/signup";
 import { parseLicenceForm, type LicenceErrors } from "@/lib/site/licence";
+import { readOrigin } from "@/lib/site/origin";
 import { SITE_LANGS, type SiteLang } from "@/lib/site/routes";
 import { createPublicClient } from "@/lib/supabase/public-client";
 
@@ -28,6 +29,7 @@ export async function submitLicence(lang: SiteLang, _prev: LicenceState, form: F
   }
 
   const { data } = parsed;
+  const origin = readOrigin(form.get("src"), form.get("cmp"));
   const { error } = await createPublicClient().rpc("submit_license_request", {
     p_company: data.company,
     p_address: data.address,
@@ -41,6 +43,8 @@ export async function submitLicence(lang: SiteLang, _prev: LicenceState, form: F
     p_message: data.message ?? "",
     p_language: language,
     p_client: network,
+    p_source: origin.source,
+    p_campaign: origin.campaign,
   });
   if (error) {
     if (error.code === "P0429") return { error: t("site.licence.errWait") };

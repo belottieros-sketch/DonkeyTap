@@ -144,7 +144,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 - Le chiavi stanno solo nelle variabili d'ambiente, mai nel repository né nel browser. Nel repository c'è solo `.env.example`.
 - Limite di richieste su accesso, PIN, moduli e caricamenti; controllo di tipo e peso dei file caricati.
-- Le statistiche sono aggregate e senza cookie di profilazione. Il conteggio (`events`, R5) parte con il T3, la dashboard arriva con il T6. Unica eccezione ai cookie: i pixel di terzi (L7, modulo Pro) sulla pagina del titolare che li attiva, dopo il consenso del visitatore.
+- Le statistiche sono aggregate e senza cookie di profilazione, anche quelle del sito (fase 5). Il conteggio (`events`, R5) parte con il T3, la dashboard arriva con il T6. Unica eccezione ai cookie: i pixel di terzi (L7, modulo Pro) sulla pagina del titolare che li attiva, dopo il consenso del visitatore.
 - Account cancellabile ed esportabile dall'interno del prodotto.
 - Conservazione: 24 mesi per le statistiche, 90 giorni per i moduli chiusi.
 - I testi legali li scrive un professionista: tu prepara solo le pagine con segnaposto evidenti.
@@ -229,6 +229,20 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Admin | `/app/admin/licenze`: elenco, Approva (pagine consentite) → codice d'invito fondatore di 60 giorni da mandare al cliente; Rifiuta. `invite_codes.founder` e `profile_limit`: le pagine create con quel codice sono `founder` (trigger `profiles_mark_founder`) |
 | Avviso email | facoltativo: `RESEND_API_KEY` e `LICENCE_NOTIFY_TO` solo nelle variabili di Vercel (`src/lib/licence-mail.ts`); senza, le richieste restano solo in Admin |
 | Conservazione | richieste chiuse cancellate dopo 90 giorni da `run_retention()` (migrazione `…_free_licences.sql`) |
+
+### Statistiche del sito e contatti (fase 5 del sito, decisioni di Eros del 2026-12-25)
+
+| Cosa | Dove |
+| --- | --- |
+| Visite | `SiteVisit` in `SiteShell` (`src/components/site/origin.tsx`) → `POST /api/v` (robot esclusi) → `record_site_visit`; tabella `site_visits`, contatori giornalieri per pagina, lingua, provenienza e campagna. Niente cookie, niente banner |
+| Provenienza | `src/lib/site/origin.ts` (`classifyOrigin`): `?src=`, `utm_source`/`utm_campaign`, pagina di provenienza, `gclid`/`fbclid`. Calcolata all'arrivo e tenuta solo in memoria (navigando senza ricaricare resta); il campo del nome la porta a `/crea` con `src`/`cmp`, `/crea` la mette nel cookie tecnico `dt_signup`. Stesse regole nel database (`site_source`, `site_campaign`) |
+| Risultati | `site_conversions`: `signup` (`set_organization_origin` dal benvenuto, una volta per organizzazione, salva `organizations.came_from/campaign`), `published` (trigger alla prima pubblicazione, `profiles.first_published_at`), `licence` (`submit_license_request`), `contact` |
+| Contatti | modulo «Scrivici» nella pagina Contatti (`ContactForm`, `src/app/contact-actions.ts`, controlli in `src/lib/site/contact.ts`) con Turnstile → `submit_contact_message` (3 al giorno per rete, 20 all'ora in tutto); avviso per email con `src/lib/admin-mail.ts`, stesse variabili delle licenze (`RESEND_API_KEY`, `LICENCE_NOTIFY_TO`) |
+| Admin | `/app/admin/sito` (visite e risultati per provenienza, pagina, lingua e campagna; `admin_site_stats`) e `/app/admin/messaggi` (Letto, Chiudi) |
+| Conservazione | statistiche 24 mesi, messaggi chiusi 90 giorni (`run_retention`, migrazione `…_site_stats.sql`) |
+
+- Un pixel pubblicitario o un'altra statistica con cookie richiede il banner del consenso: da decidere con Eros prima di aggiungerlo.
+- Per contare un volantino o un post: link con `?utm_source=qr&utm_campaign=nome` (o `instagram`, `whatsapp`…).
 
 ### Statistiche, partner, bozze regalo, admin e privacy (T6, R5, `docs/PIANO-T6.md`, chiusa)
 

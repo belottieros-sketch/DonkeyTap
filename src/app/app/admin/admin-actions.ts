@@ -188,3 +188,15 @@ export async function adminSaveLicenceTotal(_prev: ActionState, form: FormData):
   if (!error) updateTag("licences");
   return done(error);
 }
+
+/** Admin → Messaggi (fase 5): segna letto o chiudi un messaggio del sito. */
+export async function adminSetContactStatus(id: string, status: "read" | "closed"): Promise<ActionState> {
+  const { supabase } = await requireAdmin("/app/admin/messaggi");
+  if (status !== "read" && status !== "closed") {
+    const { t } = await editorTranslator();
+    return { error: t("editor.errorGeneric") };
+  }
+  const { error } = await supabase.rpc("admin_set_contact_status", { p_id: id, p_status: status });
+  if (!error) refreshRoute();
+  return done(error);
+}

@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { TileGradients, TileIcon } from "@/components/phone-screen/tile-icon";
 import { LangHint } from "@/components/site/lang-hint";
 import { LicencePopup } from "@/components/site/licence-popup";
+import { SiteVisit } from "@/components/site/origin";
 import { MegaNav, NavLink, type NavGroup, type NavItem } from "@/components/site/mega-nav";
 import { getFreeLicences } from "@/lib/site/public-licences";
 import { publicEnv } from "@/lib/env";
@@ -206,6 +207,7 @@ export async function SiteShell({
       className={`site ${comfortaa.variable} ${montserrat.variable}`}
     >
       <TileGradients />
+      <SiteVisit page={page} lang={lang} />
       <LangHint lang={lang} hints={hints} />
       <header className="site-header">
         <nav aria-label={t("site.nav.label")} className="site-nav">

@@ -695,7 +695,9 @@
         "reports": "Meldungen",
         "log": "Protokoll",
         "settings": "Einstellungen",
-        "licences": "Lizenzen"
+        "licences": "Lizenzen",
+        "messages": "Nachrichten",
+        "site": "Website"
       },
       "security": {
         "title": "Zwei-Faktor",
@@ -800,6 +802,64 @@
         "invalidTotal": "Geben Sie eine Zahl von 0 bis 1.000.000 ein.",
         "approvedOk": "Freigegeben: Code kopieren und dem Kunden senden.",
         "rejectedOk": "Anfrage abgelehnt."
+      },
+      "site": {
+        "title": "Besuche und Ergebnisse der Website",
+        "intro": "Anonyme Zahlen, ohne Cookies: wie viele Menschen die Seiten öffnen, woher sie kommen und wie viele sich danach registrieren, veröffentlichen, eine Lizenz anfragen oder schreiben.",
+        "visits": "Besuche",
+        "kinds": {
+          "signup": "Registrierungen",
+          "published": "Veröffentlichte Seiten",
+          "licence": "Lizenzanfragen",
+          "contact": "Nachrichten"
+        },
+        "empty": "Noch keine Besuche in diesem Zeitraum.",
+        "bySource": "Woher sie kommen",
+        "source": "Herkunft",
+        "sourceHint": "Die Herkunft ist die der Einstiegsseite: Wer an einem anderen Tag wiederkommt, zählt erneut mit seiner neuen Herkunft.",
+        "byPage": "Meistbesuchte Seiten",
+        "byLanguage": "Sprachen",
+        "campaigns": "Kampagnen",
+        "campaign": "Kampagne",
+        "noCampaigns": "Keine Kampagnen in diesem Zeitraum.",
+        "campaignHint": "Um eine Kampagne zu zählen, füge dem Link ?utm_source=instagram&utm_campaign=name hinzu (für einen Flyer: utm_source=qr).",
+        "sources": {
+          "direct": "Direkt",
+          "google": "Google",
+          "search": "Andere Suchmaschinen",
+          "instagram": "Instagram",
+          "facebook": "Facebook",
+          "whatsapp": "WhatsApp",
+          "tiktok": "TikTok",
+          "qr": "Gedruckter QR",
+          "other": "Andere Websites"
+        },
+        "pages": {
+          "home": "Startseite",
+          "prices": "Preise",
+          "restaurants": "Restaurants",
+          "rentals": "Ferienwohnungen",
+          "qr": "QR-Generator",
+          "faq": "Fragen",
+          "contact": "Kontakt",
+          "legal": "Impressum",
+          "licence": "Gratis-Lizenz",
+          "towns": "Gemeinden",
+          "businesses": "Unternehmen",
+          "people": "Freiberufler",
+          "hotels": "Hotels",
+          "custom": "Individuelle Software"
+        }
+      },
+      "messages": {
+        "title": "Nachrichten von der Website",
+        "intro": "Die Nachrichten aus dem Formular «Schreiben Sie uns» der Kontaktseite. Antworten per E-Mail; geschlossene Nachrichten werden nach 90 Tagen gelöscht.",
+        "empty": "Keine Nachrichten.",
+        "new": "Neu",
+        "read": "Gelesen",
+        "closed": "Geschlossen",
+        "markRead": "Als gelesen markieren",
+        "close": "Schließen"
       }
     },
     "kind": {
@@ -1924,6 +1984,33 @@
       "ctaText": "Erzählen Sie uns Ihre Idee: Wir melden uns, unverbindlich.",
       "lab": "Donkey Lab entdecken",
       "write": "Schreiben Sie uns"
+    },
+    "contactForm": {
+      "title": "Schreiben Sie uns",
+      "fields": {
+        "name": "Name",
+        "email": "E-Mail",
+        "topic": "Thema",
+        "message": "Nachricht"
+      },
+      "topics": {
+        "info": "Informationen zu DonkeyTap",
+        "partner": "Tippgeber oder Agent werden",
+        "licence": "Gratis-Lizenz",
+        "other": "Sonstiges"
+      },
+      "privacy": "Ich habe die {link} gelesen und bin einverstanden, dass Sie diese Daten für Ihre Antwort verwenden.",
+      "privacyLink": "Datenschutzerklärung",
+      "submit": "Nachricht senden",
+      "sending": "Wird gesendet…",
+      "doneTitle": "Nachricht erhalten",
+      "doneText": "Danke! Wir antworten Ihnen so bald wie möglich per E-Mail.",
+      "errRequired": "Pflichtfeld",
+      "errInvalid": "Bitte prüfen Sie dieses Feld",
+      "errPrivacy": "Für die Antwort brauchen wir Ihre Einwilligung.",
+      "errRobot": "Roboter-Prüfung fehlgeschlagen: Bitte versuchen Sie es erneut.",
+      "errWait": "Sie haben heute schon mehrmals geschrieben: Versuchen Sie es morgen oder schreiben Sie an info@donkeytap.com.",
+      "errGeneric": "Etwas hat nicht geklappt: Versuchen Sie es erneut oder schreiben Sie an info@donkeytap.com."
     }
   }
 }

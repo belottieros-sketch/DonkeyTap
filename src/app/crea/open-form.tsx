@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { ActionForm } from "@/components/editor/action-form";
+import { OriginFields } from "@/components/site/origin";
 import { TileIcon } from "@/components/phone-screen/tile-icon";
 import { isValidSlug, slugify } from "@/lib/editor/tiles";
 import { createBrowserSessionClient } from "@/lib/supabase/browser-client";
@@ -71,6 +72,7 @@ export function OpenSignupForm({
   return (
     <ActionForm action={startOpenSignup} submitLabel={labels.next} pendingLabel={labels.pending} testId="open-form">
       <input type="hidden" name="lang" value={lang} />
+      <OriginFields />
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 font-semibold">{labels.kind}</legend>
         {templates.map((tpl, index) => (

@@ -20,9 +20,19 @@ const pendingSchema = z.object({
   name: z.string().trim().min(1).max(80),
   slug: z.string().refine(isValidSlug),
   lang: z.string().refine(isLocale),
+  src: z.string().max(20).optional(),
+  cmp: z.string().max(40).optional(),
 });
 
-export type PendingSignup = { template: (typeof TEMPLATE_KEYS)[number]; name: string; slug: string; lang: Locale };
+export type PendingSignup = {
+  template: (typeof TEMPLATE_KEYS)[number];
+  name: string;
+  slug: string;
+  lang: Locale;
+  /** Provenienza della visita (fase 5, docs/PIANO-SITO.md): solo per le statistiche. */
+  src?: string;
+  cmp?: string;
+};
 
 export function readPendingSignup(raw: string | undefined): PendingSignup | null {
   if (!raw) return null;

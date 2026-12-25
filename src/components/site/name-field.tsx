@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+import { OriginFields } from "@/components/site/origin";
 import { isValidSlug, slugify } from "@/lib/editor/tiles";
 import { createBrowserSessionClient } from "@/lib/supabase/browser-client";
 
@@ -64,6 +65,7 @@ export function NameField({
       </label>
       {/* Il valore inviato è quello già ripulito (minuscole, trattini). */}
       <input type="hidden" name="nome" value={isValidSlug(slug) && status !== "taken" ? slug : ""} />
+      <OriginFields />
       <button type="submit" className="site-button" data-testid={`${testId}-submit`}>
         {labels.submit}
       </button>

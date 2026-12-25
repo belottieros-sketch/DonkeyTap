@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useMemo } from "react";
 
 import { submitLicence, type LicenceState } from "@/app/licence-actions";
+import { OriginFields } from "@/components/site/origin";
 import { Turnstile } from "@/components/turnstile";
 import { BUSINESS_TYPES, LICENCE_COUNTRIES, type LicenceField } from "@/lib/site/licence";
 import type { SiteLang } from "@/lib/site/routes";
@@ -156,6 +157,7 @@ export function LicenceForm({ lang, siteKey, labels }: { lang: SiteLang; siteKey
         </label>
         {err("privacy")}
       </div>
+      <OriginFields />
       <div className="site-field-wide">
         <Turnstile siteKey={siteKey} language={lang} />
       </div>
