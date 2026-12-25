@@ -959,17 +959,20 @@ html[data-dt-splash="on"] .dt-splash {
  * Editor (T2): pensato per il telefono, 360 px. Aree toccabili di 44 px.
  * ------------------------------------------------------------------------- */
 
+/* Verde DonkeyTap (fase 6, decisione di Eros del 2026-12-25): lo stesso del
+   sito (#1fa198), nella tonalità che resta leggibile come testo e sotto il
+   bianco dei pulsanti (5,9:1). Non tocca i colori delle pagine dei titolari. */
 :root {
-  --ed-accent: #0e7490;
+  --ed-accent: #00706b;
   --ed-accent-ink: #ffffff;
-  --ed-soft: #e6f4f7;
+  --ed-soft: #e6f5f3;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ed-accent: #22b8cf;
-    --ed-accent-ink: #062a30;
-    --ed-soft: #0f2a30;
+    --ed-accent: #2cc2b6;
+    --ed-accent-ink: #04201e;
+    --ed-soft: #0d2a28;
   }
 }
 
