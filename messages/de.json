@@ -944,6 +944,29 @@
       "toTiles": "Zu den Symbolen",
       "title": "Vorlage ändern",
       "examples": "Restaurant, Ferienunterkunft, Gemeinde, Person, Unternehmen"
+    },
+    "import": {
+      "title": "Aus Linktree importieren",
+      "intro": "Fügen Sie die Adresse Ihrer Linktree-Seite ein: Wir lesen die öffentlichen Links und zeigen Ihnen die Symbole. Sie wählen, welche hinzukommen.",
+      "url": "Linktree-Adresse",
+      "placeholder": "linktr.ee/ihrname",
+      "read": "Seite lesen",
+      "reading": "Wird gelesen…",
+      "found": "Gefundene Symbole in «{title}»: {count}",
+      "truncated": "Wir zeigen höchstens 30: Die übrigen können Sie von Hand hinzufügen.",
+      "folder": "Ordner · Symbole: {count}",
+      "embed": "Video oder Musik auf der Seite",
+      "adult": "nur Erwachsene",
+      "sensitive": "sensible Inhalte",
+      "note": "Die Symbole kommen ans Ende und sind sofort sichtbar. Codes und Daten aus Linktree werden nicht übernommen: Stellen Sie sie bei Bedarf am Symbol ein.",
+      "confirm": "Ausgewählte Symbole hinzufügen",
+      "adding": "Wird hinzugefügt…",
+      "errUrl": "Geben Sie eine Adresse wie linktr.ee/ihrname ein.",
+      "errFetch": "Wir können diese Seite nicht lesen. Prüfen Sie die Adresse und ob die Seite öffentlich ist.",
+      "errEmpty": "Auf dieser Seite gibt es keine Links zum Importieren.",
+      "errLimit": "Zu viele Abrufe in einer Stunde. Bitte später erneut versuchen.",
+      "errNone": "Wählen Sie mindestens ein Symbol.",
+      "open": "Aus Linktree importieren"
     }
   },
   "guest": {

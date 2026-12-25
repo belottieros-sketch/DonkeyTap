@@ -944,6 +944,29 @@
       "toTiles": "Go to icons",
       "title": "Change template",
       "examples": "Restaurant, holiday rental, town hall, person, business"
+    },
+    "import": {
+      "title": "Import from Linktree",
+      "intro": "Paste the address of your Linktree page: we read the public links and show you the icons. You choose which ones to add.",
+      "url": "Linktree address",
+      "placeholder": "linktr.ee/yourname",
+      "read": "Read the page",
+      "reading": "Reading…",
+      "found": "Icons found in «{title}»: {count}",
+      "truncated": "We show 30 at most: you can add the others by hand.",
+      "folder": "Folder · icons: {count}",
+      "embed": "Video or music in the page",
+      "adult": "adults only",
+      "sensitive": "sensitive content",
+      "note": "The icons are added at the end and show right away. Linktree codes and dates are not copied: set them yourself on the icon if needed.",
+      "confirm": "Add the chosen icons",
+      "adding": "Adding…",
+      "errUrl": "Enter an address like linktr.ee/yourname.",
+      "errFetch": "We can't read that page. Check the address and that the page is public.",
+      "errEmpty": "There are no links to import on that page.",
+      "errLimit": "Too many reads in an hour. Try again later.",
+      "errNone": "Choose at least one icon.",
+      "open": "Import from Linktree"
     }
   },
   "guest": {

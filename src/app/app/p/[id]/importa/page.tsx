@@ -1,0 +1,49 @@
+import Link from "next/link";
+import { Suspense } from "react";
+
+import { editorTranslator, requireProfile, textIn } from "@/lib/editor/context";
+
+import { LoadingBlock } from "../../../loading-block";
+import { ImportFlow } from "./import-flow";
+
+/** Importa da Linktree (T7, L12). */
+export default function Page({ params }: PageProps<"/app/p/[id]/importa">) {
+  return (
+    <Suspense fallback={<LoadingBlock />}>
+      <Import params={params} />
+    </Suspense>
+  );
+}
+
+async function Import({ params }: { params: PageProps<"/app/p/[id]/importa">["params"] }) {
+  const { id } = await params;
+  const [{ profile }, { t }] = await Promise.all([requireProfile(id, `/app/p/${id}/importa`), editorTranslator()]);
+  const k = (key: string) => t(`editor.import.${key}` as "editor.import.title");
+  return (
+    <div className="ed-page">
+      <Link href={`/app/p/${profile.id}/icone`} className="text-sm font-semibold text-muted">
+        ← {textIn(profile.name, profile.defaultLanguage)}
+      </Link>
+      <h1 className="text-2xl font-bold">{k("title")}</h1>
+      <p className="text-muted">{k("intro")}</p>
+      <ImportFlow
+        profileId={profile.id}
+        labels={{
+          url: k("url"),
+          placeholder: k("placeholder"),
+          read: k("read"),
+          reading: k("reading"),
+          found: k("found"),
+          truncated: k("truncated"),
+          folder: k("folder"),
+          embed: k("embed"),
+          adult: k("adult"),
+          sensitive: k("sensitive"),
+          note: k("note"),
+          confirm: k("confirm"),
+          adding: k("adding"),
+        }}
+      />
+    </div>
+  );
+}

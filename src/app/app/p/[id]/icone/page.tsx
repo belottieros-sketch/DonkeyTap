@@ -61,6 +61,10 @@ async function Tiles({ params }: { params: PageProps<"/app/p/[id]/icone">["param
         </Link>
       </div>
 
+      <Link href={`/app/p/${profile.id}/importa`} className="ed-button" data-variant="soft" data-testid="open-import">
+        {t("editor.import.open")}
+      </Link>
+
       <section className="ed-card">
         {list.length === 0 ? (
           <p className="text-muted">{t("editor.tiles.empty")}</p>

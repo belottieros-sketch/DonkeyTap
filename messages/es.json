@@ -944,6 +944,29 @@
       "toTiles": "Ir a los iconos",
       "title": "Cambiar modelo",
       "examples": "Restaurante, alojamiento vacacional, ayuntamiento, persona, empresa"
+    },
+    "import": {
+      "title": "Importar desde Linktree",
+      "intro": "Pega la dirección de tu página de Linktree: leemos los enlaces públicos y te mostramos los iconos. Tú eliges cuáles añadir.",
+      "url": "Dirección de Linktree",
+      "placeholder": "linktr.ee/tunombre",
+      "read": "Leer la página",
+      "reading": "Leyendo…",
+      "found": "Iconos encontrados en «{title}»: {count}",
+      "truncated": "Mostramos 30 como máximo: los demás puedes añadirlos a mano.",
+      "folder": "Carpeta · iconos: {count}",
+      "embed": "Vídeo o música en la página",
+      "adult": "solo mayores de edad",
+      "sensitive": "contenido sensible",
+      "note": "Los iconos se añaden al final y se ven enseguida. Los códigos y fechas de Linktree no se copian: si hacen falta, configúralos tú en el icono.",
+      "confirm": "Añadir los iconos elegidos",
+      "adding": "Añadiendo…",
+      "errUrl": "Escribe una dirección como linktr.ee/tunombre.",
+      "errFetch": "No podemos leer esa página. Revisa la dirección y que la página sea pública.",
+      "errEmpty": "En esa página no hay enlaces para importar.",
+      "errLimit": "Demasiadas lecturas en una hora. Inténtalo más tarde.",
+      "errNone": "Elige al menos un icono.",
+      "open": "Importar desde Linktree"
     }
   },
   "guest": {
