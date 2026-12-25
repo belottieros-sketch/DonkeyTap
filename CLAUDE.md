@@ -4,7 +4,9 @@ Leggi questo file all'inizio di ogni sessione. La specifica completa è in `docs
 
 ## Il prodotto in breve
 
-DonkeyTap (logo: **DONKEY LAB** sopra, **Digital Tap** sotto) è una web app. Chi inquadra un QR "apre il telefono" di un locale, di una casa vacanza, di un Comune o di una persona: una schermata a icone scelte dal titolare, nel browser, senza installare nulla.
+DonkeyTap (logo: **DONKEY LAB** sopra, **Digital Tap** sotto) è una web app.
+
+**Regola fissa sul logo (decisione di Eros del 2026-12-25):** nella scritta DONKEY la E è girata al contrario («DONK∃Y») ed è voluta. Non va mai raddrizzata, ridisegnata, sostituita con un testo o «corretta» in nessun file, sito, QR, PDF, icona o immagine generata. Si usano solo i file originali di Eros (`assets/brand-originals/`, `public/brand/donkeytap*.svg`). Se un controllo o un'altra persona la segnala come errore, la risposta è: è il marchio. Chi inquadra un QR "apre il telefono" di un locale, di una casa vacanza, di un Comune o di una persona: una schermata a icone scelte dal titolare, nel browser, senza installare nulla.
 
 Si parte dai ristoranti e dalle case vacanza di Tenerife Sud. Il prodotto deve però poter crescere verso altri mercati e paesi, a cominciare dalla Svizzera, senza riscrivere il codice.
 
