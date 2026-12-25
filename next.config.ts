@@ -13,8 +13,13 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   // Indirizzi italiani della fase 3 → pagine italiane della fase 4 (308, per sempre).
+  // L'inglese sta alla radice: chi scrive /en o /en/prices arriva lì (fase 6).
   async redirects() {
-    return Object.entries(OLD_SITE_PATHS).map(([source, destination]) => ({ source, destination, permanent: true }));
+    return [
+      ...Object.entries(OLD_SITE_PATHS).map(([source, destination]) => ({ source, destination, permanent: true })),
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
+    ];
   },
   // Service worker della web app (T5.5): sempre la versione nuova.
   async headers() {

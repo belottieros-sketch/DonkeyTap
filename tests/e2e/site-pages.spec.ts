@@ -73,6 +73,34 @@ test.describe("Pagine del sito in 5 lingue", () => {
     await expect(page.getByTestId("page-title")).toContainText("Prezzi semplici");
     await page.goto("/case-vacanza");
     await expect(page).toHaveURL(/\/it\/case-vacanza$/);
+    // L'inglese sta alla radice: /en e /en/… portano lì (fase 6).
+    await page.goto("/en/prices");
+    await expect(page).toHaveURL(/\/prices$/);
+  });
+
+  // Fase 6: ogni indirizzo della sitemap risponde 200 e ogni link interno delle
+  // sue pagine porta a una pagina che esiste (200 o reindirizzamento).
+  test("nessun link interno rotto nelle pagine della sitemap", async ({ request }) => {
+    test.setTimeout(180_000);
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
+    expect(pages.length).toBeGreaterThan(50);
+    const status = new Map<string, number>();
+    const broken: string[] = [];
+    const visit = async (path: string) => {
+      if (!status.has(path)) status.set(path, (await request.get(path, { maxRedirects: 0 })).status());
+      return status.get(path)!;
+    };
+    for (const page of pages) {
+      const response = await request.get(page);
+      if (response.status() !== 200) broken.push(`${page}: ${response.status()}`);
+      const html = await response.text();
+      for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)) {
+        const code = await visit(href!);
+        if (![200, 307, 308].includes(code)) broken.push(`${page} → ${href}: ${code}`);
+      }
+    }
+    expect(broken).toEqual([]);
   });
 
   test("selettore della lingua: stessa pagina in un'altra lingua, anche gli esempi del telefono", async ({ page }) => {
