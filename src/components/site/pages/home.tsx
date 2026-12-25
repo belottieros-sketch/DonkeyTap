@@ -157,8 +157,8 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
         soft
         right
       >
-        <SitePlanSwitch t={t} />
         <SitePlans t={t} lang={lang} />
+        <SitePlanSwitch t={t} />
       </SiteSection>
 
       <SiteSection
