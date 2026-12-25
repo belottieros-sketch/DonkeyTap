@@ -31,6 +31,8 @@ Per accendere le email servono due variabili su Vercel (Production e Preview), s
 - `RESEND_API_KEY` (già prevista per licenze e messaggi);
 - `FORM_NOTIFY_SECRET`: almeno 32 caratteri a caso, da non cambiare (cambiandola, i titolari devono salvare di nuovo l'email).
 
+**Accese in produzione il 2026-12-25** (chiave Resend «DonkeyTap Vercel», solo invio per `donkeytap.com`; provata da Eros: arrivano l'avviso al titolare e la copia al visitatore).
+
 Senza, le richieste arrivano comunque in Richieste e il pallino funziona. Le email già salvate prima della chiave vanno salvate di nuovo.
 
 ## Da far rivedere

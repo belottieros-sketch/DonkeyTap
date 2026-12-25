@@ -264,7 +264,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Logica | `src/lib/tiles/form.ts` (schema, tipi pronti, controlli uguali al database), `src/lib/editor/form-editor.ts` |
 | Schermata e invio | `FormPanel` (`phone-screen.tsx`), `form-view.tsx`, `src/app/form-actions.ts` (consenso, Turnstile, `submit_form`, email con `src/lib/form-mail.ts`) |
 | Editor | `/app/p/{id}/modulo/{icona}` (+ `domanda/…`), `/app/p/{id}/richieste` (+ `csv`), azioni in `src/app/app/form-editor-actions.ts` |
-| Email | avviso al titolare e copia al visitatore solo con `RESEND_API_KEY` e `FORM_NOTIFY_SECRET` (≥ 32 caratteri, solo su Vercel, da non cambiare): l'email del titolare passa dal visitatore solo cifrata (`src/lib/form-seal.ts`) |
+| Email | avviso al titolare e copia al visitatore solo con `RESEND_API_KEY` e `FORM_NOTIFY_SECRET` (≥ 32 caratteri, solo su Vercel, da non cambiare): l'email del titolare passa dal visitatore solo cifrata (`src/lib/form-seal.ts`). Accese in Production e Preview dal 2026-12-25, provate da Eros |
 
 - Gratis per tutti; il collegamento a Mailchimp e simili (L10) resta Pro.
 - Il testo del consenso va fatto rivedere dal professionista insieme alla privacy.
