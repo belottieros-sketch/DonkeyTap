@@ -21,8 +21,8 @@ export function PlanSwitch({ label, texts }: { label: string; texts: PlanSwitchT
   const [plan, setPlan] = useState<Key>("free");
   const text = texts[plan];
   return (
-    <div className="site-switch" data-plan={plan} data-testid="plan-switch">
-      <div role="group" aria-label={label} className="site-switch-tabs">
+    <div className="site-pswitch" data-plan={plan} data-testid="plan-switch">
+      <div role="group" aria-label={label} className="site-pswitch-tabs">
         {KEYS.map((key) => (
           <button
             key={key}
@@ -35,8 +35,8 @@ export function PlanSwitch({ label, texts }: { label: string; texts: PlanSwitchT
           </button>
         ))}
       </div>
-      <div className="site-switch-body">
-        <div className="site-switch-stage" aria-hidden="true">
+      <div className="site-pswitch-body">
+        <div className="site-pswitch-stage" aria-hidden="true">
           {/* Business: altre due sedi dietro, come la vetrina. */}
           <div className="site-mini site-mini-back site-mini-left" />
           <div className="site-mini site-mini-back site-mini-right" />
@@ -53,10 +53,10 @@ export function PlanSwitch({ label, texts }: { label: string; texts: PlanSwitchT
             <div className="site-mini-bar" />
           </div>
         </div>
-        <div className="site-switch-info" aria-live="polite">
-          <p className="site-switch-name">{text.name}</p>
+        <div className="site-pswitch-info" aria-live="polite">
+          <p className="site-pswitch-name">{text.name}</p>
           <p className="site-small">{text.note}</p>
-          <ul key={plan} className="site-switch-list" data-testid="plan-switch-items">
+          <ul key={plan} className="site-pswitch-list" data-testid="plan-switch-items">
             {text.items.map((item, i) => (
               <li key={item} style={{ animationDelay: `${i * 90}ms` }}>
                 {item}
