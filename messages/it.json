@@ -1664,8 +1664,8 @@
         "other": "Altro"
       },
       "pagesHint": "Una pagina per ogni sede o casa.",
-      "privacy": "Ho letto l'{link} e accetto che usiate questi dati per rispondermi.",
-      "privacyLink": "informativa sulla privacy",
+      "privacy": "Ho letto la {link} e accetto che usiate questi dati per rispondermi.",
+      "privacyLink": "nota sulla privacy",
       "submit": "Invia la richiesta",
       "sending": "Invio in corso…",
       "doneTitle": "Richiesta inviata.",
@@ -1999,8 +1999,8 @@
         "licence": "Licenza gratuita",
         "other": "Altro"
       },
-      "privacy": "Ho letto l'{link} e accetto che usiate questi dati per rispondermi.",
-      "privacyLink": "informativa sulla privacy",
+      "privacy": "Ho letto la {link} e accetto che usiate questi dati per rispondermi.",
+      "privacyLink": "nota sulla privacy",
       "submit": "Invia il messaggio",
       "sending": "Invio…",
       "doneTitle": "Messaggio ricevuto",
