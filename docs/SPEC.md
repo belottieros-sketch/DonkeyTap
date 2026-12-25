@@ -202,22 +202,22 @@ Decisione di Eros del 2026-12-22: chi apre la propria schermata pubblica da coll
 
 Decisione di Eros del 2026-12-21: chi usa Linktree (per esempio un influencer che scopre DonkeyTap in un ristorante) deve trovare le stesse funzioni e poter cambiare senza perdere niente. Le funzioni base sono gratuite, quelle avanzate nel Pro; quali siano gratuite resta un dato modificabile dall'admin (`modules`). Prima di iniziare T7 si ricontrolla l'elenco delle funzioni di Linktree sul suo sito.
 
-Già coperte: link e icone dei servizi, temi e sfondi, togliere il marchio (`no_branding`), QR (T3), collaboratori (T2), statistiche (R5), modulo contatti e iscrizione (icona Modulo), pagina protetta (PIN).
+Già coperte: link e icone dei servizi, temi e sfondi, togliere il marchio (`no_branding`), QR (T3), collaboratori (T2), statistiche (R5), pagina protetta (PIN). **Da fare:** il modulo contatti e iscrizione per i titolari (icona Modulo) non esiste ancora nel codice: resta fuori dal T7 e va in una tappa successiva (segnalato a Eros il 2026-12-25).
 
 | Codice | Fase | Piano | Requisito |
 | --- | --- | --- | --- |
 | L1 | 1 (T7) | Gratis | Cartelle e titoli: gruppi di icone che si aprono come le cartelle del telefono |
 | L2 | 1 (T7) | Gratis | Icone in evidenza (più grandi o con un'animazione, ferma se l'utente chiede meno movimento) |
 | L3 | 1 (T7) | Gratis | Contenuti incorporati: video e musica (YouTube, Spotify, SoundCloud, TikTok) e prenotazioni (Calendly e simili); si caricano solo al tocco, così la pagina resta veloce e nessun servizio esterno mette cookie prima |
-| L4 | 1 (T7) | Gratis | Avviso per contenuti sensibili o età minima prima di aprire la pagina o un'icona |
+| L4 | 1 (T7) | Gratis | Avviso per contenuti sensibili o età minima prima di aprire la pagina o un'icona; codice su una sola icona (decisione di Eros del 2026-12-25) |
 | L5 | 1 (T7) | Pro | Icone programmate: si accendono e si spengono da sole a una data e ora (fuso dell'organizzazione) |
-| L6 | 1 (T7) | Pro | Dominio personale (es. `link.nome.com`) che apre la schermata del profilo |
-| L7 | 1 (T7) | Pro | Pixel di Meta e Google Analytics: solo se il titolare li attiva, con il banner del consenso sulla sua pagina; le statistiche DonkeyTap restano senza cookie |
+| L6 | 1 (dopo il T7) | Pro | Dominio personale (es. `link.nome.com`) che apre la schermata del profilo |
+| L7 | 1 (dopo il T7) | Pro | Pixel di Meta e Google Analytics: solo se il titolare li attiva, con il banner del consenso sulla sua pagina; le statistiche DonkeyTap restano senza cookie |
 | L8 | 2 | Pro | Vendite: prodotti digitali, mance e richieste di pagamento (Stripe) |
 | L9 | 2 | Pro | Negozio: prodotti propri, collegamento a Shopify, prodotti affiliati |
 | L10 | 2 | Pro | Collegamento del modulo iscrizione a servizi newsletter (Mailchimp, Klaviyo e simili) |
 | L11 | 2 | Pro | Foto di Instagram e TikTok dentro la pagina, solo se i clienti le chiedono (API di Meta) |
-| L12 | 1 (T7) | Gratis | *(proposta)* Importa da Linktree: dal link pubblico della pagina Linktree si creano le icone in automatico |
+| L12 | 1 (T7) | Gratis | Importa da Linktree: dal link pubblico della pagina Linktree il titolare vede le icone proposte, sceglie e conferma (confermata da Eros il 2026-12-25) |
 
 ## Piani, plugin e referral
 
@@ -339,7 +339,7 @@ La Fase 1 è divisa in nove tappe; si passa alla successiva solo quando i test d
 | T5 | Guida casa (C1–C4), vetrina (G1), QR Wi-Fi e salva contatto | Il QR Wi-Fi apre la casa giusta sul pannello Wi-Fi; il file contatto non contiene codici |
 | T5.5 | Account utente, rubrica (U1) e web app installabile *(posizione proposta)* | Un ospite si registra dal browser, salva la vetrina e la ritrova dalla schermata Home |
 | T6 | Statistiche (R5), bozze regalo, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
-| T7 | Passaggio da Linktree (L1–L7, L12 se confermata) | Una pagina Linktree reale si rifà in DonkeyTap con le stesse funzioni, a 360 px e da computer |
+| T7 | Passaggio da Linktree (L1–L5 e L12; L6 e L7 dopo, decisione di Eros del 2026-12-25) | Una pagina d'esempio DonkeyTap usa tutte le funzioni nuove e funziona dal telefono e da computer (decisione di Eros del 2026-12-25: si prende spunto da Linktree, non si rifà una pagina Linktree) |
 
 **Collaudo sul campo:** dopo T6, 5 ristoranti e 5 case usano il servizio per due settimane prima della campagna *(proposta)*. Si misurano minuti di attivazione, scansioni e richieste di aiuto.
 
@@ -477,7 +477,7 @@ Nome e dominio vanno chiusi prima di stampare i QR; le altre entro la scadenza i
 | Cosa ricevono i primi 1.000 | **Deciso:** livello Aperto gratis per sempre; versione Pro a pagamento; più sedi a consuntivo | T6 |
 | Prezzo della versione Pro e cosa include | Da decidere (un solo prezzo al mese); funzioni "da Linktree": base gratis, avanzate nel Pro (deciso il 2026-12-21) | T6 |
 | Foto di Instagram e TikTok nella pagina | **Deciso:** non in Fase 1; in Fase 2 solo se i clienti le chiedono (L11) | Fase 2 |
-| Pixel di Meta e Google Analytics | **Deciso:** modulo Pro che il titolare attiva, con consenso del visitatore sulla sua pagina (L7) | T7 |
+| Pixel di Meta e Google Analytics | **Deciso:** modulo Pro che il titolare attiva, con consenso del visitatore sulla sua pagina (L7) | dopo il T7 |
 | Compenso del segnalatore | **Deciso:** 10% dei pagamenti dei primi 12 mesi, in un'unica soluzione | Fase 2 |
 | Durata del 10% dell'agente | **Deciso:** finché il cliente paga e il contratto d'agenzia è attivo; contratto da far rivedere a un legale | Fase 2 |
 | Conservazione dei dati | **Deciso:** 24 mesi le statistiche, 90 giorni i moduli chiusi | T6 |

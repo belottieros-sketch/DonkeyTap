@@ -174,7 +174,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | T5 | Guida casa (C1–C4), vetrina (G1), QR Wi-Fi e Salva contatto (vCard) | Il QR Wi-Fi apre la casa giusta sul pannello Wi-Fi; il file contatto non contiene codici |
 | T5.5 | Account utente, rubrica (U1) e web app installabile *(posizione proposta)* | Un ospite si registra dal browser, salva la vetrina e la ritrova dalla schermata Home |
 | T6 | Statistiche (R5), bozze regalo con codice di riscatto, codici referral, admin, privacy | Una bozza viene riscattata col codice di un agente e l'attribuzione resta registrata |
-| T7 | Passaggio da Linktree (L1–L7, L12 se confermata; `docs/SPEC.md`, "Passaggio da Linktree") | Una pagina Linktree reale si rifà in DonkeyTap con le stesse funzioni |
+| T7 | Passaggio da Linktree (L1–L5 e L12; L6 e L7 dopo; `docs/PIANO-T7.md`) | Una pagina d'esempio DonkeyTap usa tutte le funzioni nuove e funziona dal telefono |
 
 **T0 chiusa il 2026-12-18.** **T1 chiusa il 2026-12-18** (piano in `docs/PIANO-T1.md`; online, 52 test Playwright verdi sull'indirizzo pubblico, provata da Eros dal telefono). **T1.5 (grafica, stile Vetro) chiusa il 2026-12-18** (decisioni in `docs/PIANO-GRAFICA.md`; in `main` con 10 migrazioni `…_t15_*`/`…_g1_*`, 86 test Vitest e 67 Playwright verdi, provata da Eros dal telefono insieme alla demo Borza). **T2 (accesso ed editor) chiusa il 2026-12-21** (piano e prova dal telefono in `docs/PIANO-T2.md`; 8 migrazioni `…_t2_*`, provata da Eros dal telefono e dal computer). **Editor largo e schermata da PC chiusi il 2026-12-21** (`docs/PIANO-WEB.md`; 119 test Vitest e 71 Playwright verdi, compreso il progetto `pc-1280`). **T3 (QR) chiusa il 2026-12-21** (provata da Eros dal telefono: cambiata la destinazione, lo stesso QR apre quella nuova). **T5 (casa, guida, codici col PIN, QR Wi-Fi, vetrina) chiusa il 2026-12-21** (`docs/PIANO-T5.md`; provata da Eros dal telefono su una casa di prova). **T5.5 (rubrica dell'ospite e web app) chiusa il 2026-12-22** (`docs/PIANO-T5.5.md`; provata da Eros dal telefono: accesso, Salva, lingua, rubrica e schede senza rete; email ora da `accesso@donkeytap.com`, Google e Apple ancora da impostare online). **T6 (statistiche, partner, bozze regalo, admin, privacy) chiusa il 2026-12-23** (`docs/PIANO-T6.md`; provata da Eros dal telefono: bozza regalo riscattata da un secondo account, attribuzione «bozza regalo» registrata all'agente), con la Modalità titolare (T6.1, `docs/PIANO-T6.1.md`). Il T4 resta aperto finché un locale reale non prova il menù.
 
@@ -243,6 +243,18 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 - Un pixel pubblicitario o un'altra statistica con cookie richiede il banner del consenso: da decidere con Eros prima di aggiungerlo.
 - Per contare un volantino o un post: link con `?utm_source=qr&utm_campaign=nome` (o `instagram`, `whatsapp`…).
+
+### Passaggio da Linktree (T7, L1–L5, L12, `docs/PIANO-T7.md`, in sviluppo sul ramo di lavoro)
+
+| Cosa | Dove |
+| --- | --- |
+| Database | migrazione `…_t7_linktree.sql`: tipi `folder` e `embed`; `tiles.parent_id` (un livello, 12 icone), `highlight` (`pulse`, `large`, al massimo 2), `content_warning`, `show_from`/`show_until` (modulo `scheduled_tiles`); `profiles.content_warning`; `tile_pins` con `set_tile_pin`, `profile_tile_pins`, `reveal_tile`; `import_attempts` con `note_import_attempt` |
+| Schermata | `src/components/phone-screen/t7-parts.tsx` (`FolderTile`, `ContentGate`, `TileCodeGate`, `EmbedFrame`); posti 2×2 con `layoutPages` (`src/lib/screen/pages.ts`); lettori in `src/lib/tiles/embed.ts`; codice con `POST /api/tile-pin`; `opensPanel` in `src/lib/screen-data.ts` decide quali icone aprono la scheda |
+| Editor | opzioni nel modulo dell'icona (`tile-form.tsx`, logica `src/lib/editor/tile-options.ts`, dati `tile-context.ts`); avviso della pagina in Aspetto; `/app/p/{id}/importa` (`src/lib/editor/linktree.ts`, `src/app/app/import-actions.ts`) |
+| Esempio | `creator-esempio` nel seed (codice dell'icona riservata: `esempio2027`) |
+
+- Il server legge solo `https://linktr.ee/{nome}`: l'importazione non è un lettore di pagine qualsiasi.
+- Il modulo contatti dei titolari (icona Modulo) non esiste ancora: tappa successiva.
 
 ### Statistiche, partner, bozze regalo, admin e privacy (T6, R5, `docs/PIANO-T6.md`, chiusa)
 
@@ -384,7 +396,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - Salva (anticipo di T5): scheda con "Salva nel telefono" (file contatto da `/p/{slug}/contatto`, `src/lib/vcard.ts`, mai codici Wi-Fi o testi delle schede) e "Salva tutto in DonkeyTap" (rubrica, T5.5).
 - Icona Wi-Fi (C4, tipo `wifi`): rete, password e protezione; la scheda ha "Copia la password" e i passaggi. Le schede (`panel`) possono avere fino a 12 pulsanti (https, tel, mailto o `/p/{slug}`; `tel` anche con numeri brevi come 112; dal 2026-12-21, per i Comuni: un pulsante per ufficio). Un'icona `link` può aprire una schermata DonkeyTap (`/p/{slug}`, stessa finestra): così la vetrina apre le pagine delle case.
 - Vetrina (G1, primo pezzo): `profiles.showcase_profile_id` (stessa organizzazione); il riquadro della casa mostra "di {vetrina}" e porta lì.
-- Icone nostre: elenco e gradienti in `src/components/phone-screen/tile-icon.tsx`. Un'icona con `tiles.service` mostra il logo del servizio.
+- Icone nostre: elenco e gradienti in `src/components/phone-screen/tile-icon.tsx` (anche `folder` per le cartelle, T7). Un'icona con `tiles.service` mostra il logo del servizio.
 - Loghi: solo file ufficiali e marchi con uso consentito. Senza file (o, per Amazon, senza permesso scritto) il servizio ha `icon` null e mostra l'icona generica.
 - Moduli a pagamento: catalogo in `modules` (prezzi nel database), moduli accesi per profilo in `entitlements` (li accende solo l'admin; con Stripe, in Fase 2, il webhook). `public.profile_has_module(profilo, chiave)` dice se un modulo vale oggi.
 - Sfondi `premium`: con il modulo `custom_background` (o assegnati dall'admin).
