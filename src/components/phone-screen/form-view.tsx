@@ -23,6 +23,7 @@ export type FormViewLabels = {
   errInvalid: string;
   errConsent: string;
   preview: string;
+  previewOpen: string;
   unavailable: string;
 };
 
@@ -160,6 +161,14 @@ export function FormView({
       {preview || !siteKey ? (
         <p className="text-center text-sm text-[var(--dt-muted)]" data-testid="form-preview-note">
           {preview ? labels.preview : labels.unavailable}
+          {preview ? (
+            <>
+              {" "}
+              <a href={`/${slug}/i/${tileId}`} target="_blank" rel="noopener" className="font-semibold underline" data-testid="form-preview-open">
+                {labels.previewOpen}
+              </a>
+            </>
+          ) : null}
         </p>
       ) : null}
       <button type="submit" className="dt-button" disabled={pending || disabled} aria-busy={pending} data-testid="form-submit">

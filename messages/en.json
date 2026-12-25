@@ -112,7 +112,7 @@
       "errRobot": "We couldn't check that you're not a robot: please try again.",
       "errWait": "Too many requests: please try again tomorrow.",
       "errGeneric": "It couldn't be sent: please try again.",
-      "preview": "Preview: the form is sent from the published page.",
+      "preview": "Preview: the form isn't sent from here. To try it, open it on the published page.",
       "unavailable": "The form isn't available right now.",
       "yes": "Yes",
       "no": "No",
@@ -124,7 +124,8 @@
         "copySubject": "Your request to {page}",
         "copyIntro": "This is a copy of the request you sent to {page} (\"{form}\"). They will reply to you directly.",
         "copyIgnore": "Didn't send this request? Just ignore this email."
-      }
+      },
+      "previewOpen": "Open the published page"
     }
   },
   "status": {

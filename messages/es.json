@@ -112,7 +112,7 @@
       "errRobot": "No hemos podido comprobar que no eres un robot: inténtalo de nuevo.",
       "errWait": "Has enviado demasiadas solicitudes: inténtalo mañana.",
       "errGeneric": "No se ha podido enviar: inténtalo de nuevo.",
-      "preview": "Vista previa: el formulario se envía desde la página publicada.",
+      "preview": "Vista previa: aquí el formulario no se envía. Para probarlo, ábrelo en la página publicada.",
       "unavailable": "El formulario no está disponible ahora mismo.",
       "yes": "Sí",
       "no": "No",
@@ -124,7 +124,8 @@
         "copySubject": "Tu solicitud a {page}",
         "copyIntro": "Esta es la copia de la solicitud que has enviado a {page} («{form}»). Te responderán directamente.",
         "copyIgnore": "¿No has enviado tú esta solicitud? Ignora este email."
-      }
+      },
+      "previewOpen": "Abrir la página publicada"
     }
   },
   "status": {

@@ -775,6 +775,7 @@ export function FormPanel({ tile, ctx, siteKey, preview }: { tile: PublicTile; c
         errInvalid: ctx.t("screen.form.errInvalid"),
         errConsent: ctx.t("screen.form.errConsent"),
         preview: ctx.t("screen.form.preview"),
+        previewOpen: ctx.t("screen.form.previewOpen"),
         unavailable: ctx.t("screen.form.unavailable"),
       }}
     />

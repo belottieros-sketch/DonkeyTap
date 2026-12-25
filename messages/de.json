@@ -112,7 +112,7 @@
       "errRobot": "Die Prüfung, dass Sie kein Roboter sind, ist fehlgeschlagen: bitte erneut versuchen.",
       "errWait": "Zu viele Anfragen: bitte morgen erneut versuchen.",
       "errGeneric": "Senden fehlgeschlagen: bitte erneut versuchen.",
-      "preview": "Vorschau: Das Formular wird von der veröffentlichten Seite gesendet.",
+      "preview": "Vorschau: Von hier wird das Formular nicht gesendet. Zum Testen öffnen Sie es auf der veröffentlichten Seite.",
       "unavailable": "Das Formular ist gerade nicht verfügbar.",
       "yes": "Ja",
       "no": "Nein",
@@ -124,7 +124,8 @@
         "copySubject": "Ihre Anfrage an {page}",
         "copyIntro": "Dies ist eine Kopie Ihrer Anfrage an {page} („{form}“). Sie erhalten die Antwort direkt.",
         "copyIgnore": "Sie haben diese Anfrage nicht gesendet? Ignorieren Sie diese E-Mail."
-      }
+      },
+      "previewOpen": "Veröffentlichte Seite öffnen"
     }
   },
   "status": {

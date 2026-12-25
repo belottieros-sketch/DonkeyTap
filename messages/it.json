@@ -112,7 +112,7 @@
       "errRobot": "Non siamo riusciti a verificare che non sei un robot: riprova.",
       "errWait": "Troppe richieste: riprova domani.",
       "errGeneric": "Invio non riuscito: riprova.",
-      "preview": "Anteprima: il modulo si invia dalla pagina pubblicata.",
+      "preview": "Anteprima: da qui il modulo non si invia. Per provarlo aprilo dalla pagina pubblicata.",
       "unavailable": "Il modulo ora non è disponibile.",
       "yes": "Sì",
       "no": "No",
@@ -124,7 +124,8 @@
         "copySubject": "La tua richiesta a {page}",
         "copyIntro": "Questa è la copia della richiesta che hai mandato a {page} («{form}»). Ti risponderanno direttamente.",
         "copyIgnore": "Non hai mandato tu questa richiesta? Ignora questa email."
-      }
+      },
+      "previewOpen": "Apri la pagina pubblicata"
     }
   },
   "status": {
