@@ -15,6 +15,7 @@ import {
 } from "react";
 
 import { COLUMNS, ROWS, paginate, rowsThatFit } from "@/lib/screen/pages";
+import { ShareLinks, type ShareLabels } from "@/components/share-links";
 
 
 /* ------------------------------------------------------------------------ */
@@ -54,60 +55,71 @@ export function OfflineBanner({ message }: { message: string }) {
 
 export function ShareButton({
   title,
+  path,
   icon,
   labels,
 }: {
   title: string;
+  /** Indirizzo della schermata (/{nome}): il dominio è quello che il visitatore sta usando. */
+  path: string;
   /** Icona già disegnata dal server (stile delle icone della barra). */
   icon: ReactNode;
-  labels: { share: string; copied: string; failed: string };
+  labels: ShareLabels & { share: string; title: string; close: string };
 }) {
-  const [feedback, setFeedback] = useState<string | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [open, setOpen] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const close = useCallback(() => {
+    setOpen(false);
+    opener.current?.focus();
+  }, []);
 
-  function show(message: string) {
-    setFeedback(message);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setFeedback(null), 2500);
-  }
-
-  async function share() {
-    const url = window.location.href.split("#")[0] ?? window.location.href;
-    if (typeof navigator.share === "function") {
-      try {
-        await navigator.share({ title, url });
-        return;
-      } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      show(labels.copied);
-    } catch {
-      show(labels.failed);
-    }
-  }
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, close]);
 
   return (
     <>
-      <button type="button" onClick={share} className="dt-action" data-testid="action-share" data-ev="share">
+      <button
+        ref={opener}
+        type="button"
+        onClick={() => setOpen(true)}
+        className="dt-action"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        data-testid="action-share"
+        data-ev="share"
+      >
         {icon}
         <span className="dt-action-label">{labels.share}</span>
       </button>
-      <p
-        role="status"
-        aria-live="polite"
-        className={
-          feedback
-            ? "pointer-events-none absolute inset-x-4 -top-12 rounded-full bg-[var(--dt-text)] px-4 py-2 text-center text-sm text-[var(--dt-bg)]"
-            : "sr-only"
-        }
-      >
-        {feedback}
-      </p>
+      {open ? (
+        <div className="dt-sheet-backdrop" onClick={close}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="dt-share-title"
+            className="dt-sheet"
+            data-testid="share-sheet"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h2 id="dt-share-title" className="dt-break text-xl font-bold">
+                {labels.title}
+              </h2>
+              <button type="button" onClick={close} className="dt-sheet-close" autoFocus>
+                {labels.close}
+              </button>
+            </div>
+            <ShareLinks url={`${window.location.origin}${path}`} title={title} labels={labels} />
+          </div>
+        </div>
+      ) : null}
     </>
   );
 }

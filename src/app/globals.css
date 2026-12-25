@@ -1626,3 +1626,95 @@ textarea.ed-input {
     transition: left 0.15s ease;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Condividi (2026-12-25): QR grande e link per WhatsApp, Telegram, SMS, email.
+ * Nella schermata pubblica prende i colori del tema, nell'editor quelli neutri.
+ * ------------------------------------------------------------------------- */
+.dt-share {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--dt-text, inherit);
+}
+
+.dt-share-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--dt-muted, inherit);
+}
+
+/* Il QR resta sempre nero su bianco, anche col tema scuro: si legge meglio. */
+.dt-share-qr-img {
+  width: min(68vw, 16rem, calc(100dvh - 26rem));
+  min-width: 9rem;
+  aspect-ratio: 1;
+  border-radius: 1rem;
+  background: #fff;
+  padding: 0.5rem;
+}
+
+.dt-share-qr-img svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dt-share-url {
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-weight: 700;
+}
+
+.dt-share-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.dt-share-btn {
+  display: flex;
+  min-height: 3rem;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--dt-line, rgb(0 0 0 / 0.12));
+  border-radius: 0.875rem;
+  background: var(--dt-surface, transparent);
+  color: inherit;
+  font-weight: 600;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.dt-share-btn img,
+.dt-share-btn svg {
+  flex: none;
+}
+
+.dt-share-btn:focus-visible {
+  outline: 3px solid var(--dt-focus, #1fa198);
+  outline-offset: 2px;
+}
+
+.dt-share-note {
+  min-height: 1.25rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.dt-share-wa {
+  display: grid;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 9999px;
+  background: #25d366;
+}

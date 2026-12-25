@@ -69,7 +69,13 @@
       "error": "The PIN could not be checked. Try again.",
       "remember": "Remember the PIN on this phone"
     },
-    "scanWifi": "Scan for the Wi-Fi"
+    "scanWifi": "Scan for the Wi-Fi",
+    "shareTitle": "Share {name}",
+    "shareQrHint": "Let someone scan it with their phone camera",
+    "shareEmail": "Email",
+    "shareSms": "Text message",
+    "shareCopy": "Copy link",
+    "shareMore": "Other apps"
   },
   "status": {
     "loading": "Loading…",
@@ -220,7 +226,10 @@
       "errorConfirm": "Tick the confirmation to delete.",
       "pin": "Codes PIN",
       "stats": "Statistics",
-      "kind": "Change template"
+      "kind": "Change template",
+      "shareTitle": "Share the page",
+      "shareIntro": "Let the person in front of you scan the QR, or send the link via WhatsApp or another message.",
+      "shareDraft": "Publish the page to share it."
     },
     "details": {
       "name": "Name",

@@ -98,8 +98,12 @@ test("T2: invito, contratto, nuova pagina, icona, logo, pubblica", async ({ page
   await expect(page.getByTestId("profile-logo")).toBeVisible();
 
   await page.goto(profileUrl);
+  await expect(page.getByTestId("hub-share-draft")).toBeVisible();
   await page.getByTestId("hub-publish").click();
   await expect(page.getByTestId("hub-status")).toHaveAttribute("data-status", "published");
+  // Condividi dall'editor: QR e link per WhatsApp, pronti appena la pagina è pubblicata.
+  await expect(page.locator("[data-testid=hub-share-links-qr] svg")).toBeVisible();
+  await expect(page.getByTestId("hub-share-links-whatsapp")).toHaveAttribute("href", new RegExp(`%2F${slug}$`));
 
   await page.goto(`/${slug}`);
   await expect(page.getByTestId("profile-name")).toHaveText(`Trattoria ${run}`);

@@ -69,7 +69,13 @@
       "error": "Die PIN konnte nicht geprüft werden. Versuch es noch einmal.",
       "remember": "PIN auf diesem Telefon merken"
     },
-    "scanWifi": "Scannen für das WLAN"
+    "scanWifi": "Scannen für das WLAN",
+    "shareTitle": "{name} teilen",
+    "shareQrHint": "Mit der Kamera eines anderen Handys scannen lassen",
+    "shareEmail": "E-Mail",
+    "shareSms": "SMS",
+    "shareCopy": "Link kopieren",
+    "shareMore": "Andere Apps"
   },
   "status": {
     "loading": "Wird geladen…",
@@ -220,7 +226,10 @@
       "errorConfirm": "Setze das Häkchen zur Bestätigung.",
       "pin": "PIN für die Codes",
       "stats": "Statistik",
-      "kind": "Vorlage ändern"
+      "kind": "Vorlage ändern",
+      "shareTitle": "Seite teilen",
+      "shareIntro": "Lassen Sie den QR-Code scannen oder senden Sie den Link per WhatsApp oder einer anderen Nachricht.",
+      "shareDraft": "Veröffentlichen Sie die Seite, um sie zu teilen."
     },
     "details": {
       "name": "Name",

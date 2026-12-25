@@ -212,15 +212,30 @@ test.describe("T1: azioni", () => {
     expect(box && box.y + box.height).toBeCloseTo(740, 0);
   });
 
-  test("Condividi copia il link se il telefono non ha la condivisione", async ({ page, context }) => {
+  // Condividi (2026-12-25): QR grande da far inquadrare e link per WhatsApp, Telegram, SMS, email.
+  test("Condividi apre il QR e i link per i messaggi; Copia il link e Esc per chiudere", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.addInitScript(() => {
       Object.defineProperty(navigator, "share", { value: undefined });
     });
     await openScreen(page, "/laura-esempio?lang=it");
     await page.getByTestId("action-share").click();
-    await expect(page.getByRole("status").filter({ hasText: "Link copiato" })).toBeVisible();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("/laura-esempio");
+    const sheet = page.getByTestId("share-sheet");
+    await expect(sheet).toBeVisible();
+    await expect(sheet.locator("[data-testid=share-qr] svg")).toBeVisible();
+    await expect(sheet.getByTestId("share-url")).toHaveText(/\/laura-esempio$/);
+    await expect(sheet.getByTestId("share-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\/\?text=.*%2Flaura-esempio$/);
+    await expect(sheet.getByTestId("share-telegram")).toHaveAttribute("href", /^https:\/\/t\.me\/share\/url\?url=/);
+    await expect(sheet.getByTestId("share-sms")).toHaveAttribute("href", /^sms:\?&body=/);
+    await expect(sheet.getByTestId("share-email")).toHaveAttribute("href", /^mailto:\?subject=/);
+    await expect(sheet.getByTestId("share-more")).toHaveCount(0);
+    await sheet.getByTestId("share-copy").click();
+    await expect(sheet.getByTestId("share-note")).toHaveText("Link copiato");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/\/laura-esempio$/);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
   });
 
   test("i link esterni si aprono in un'altra finestra e sono solo https", async ({ page }) => {

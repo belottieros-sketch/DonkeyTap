@@ -69,7 +69,13 @@
       "error": "Non è stato possibile controllare il PIN. Riprova.",
       "remember": "Ricorda il PIN su questo telefono"
     },
-    "scanWifi": "Inquadra per il Wi-Fi"
+    "scanWifi": "Inquadra per il Wi-Fi",
+    "shareTitle": "Condividi {name}",
+    "shareQrHint": "Fallo inquadrare con la fotocamera di un altro telefono",
+    "shareEmail": "Email",
+    "shareSms": "SMS",
+    "shareCopy": "Copia il link",
+    "shareMore": "Altre app"
   },
   "status": {
     "loading": "Caricamento…",
@@ -220,7 +226,10 @@
       "errorConfirm": "Spunta la conferma per eliminare.",
       "pin": "PIN dei codici",
       "stats": "Statistiche",
-      "kind": "Cambia modello"
+      "kind": "Cambia modello",
+      "shareTitle": "Condividi la pagina",
+      "shareIntro": "Fai inquadrare il QR a chi hai davanti, oppure manda il link con WhatsApp o un altro messaggio.",
+      "shareDraft": "Pubblica la pagina per poterla condividere."
     },
     "details": {
       "name": "Nome",

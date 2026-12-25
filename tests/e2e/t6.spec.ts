@@ -134,6 +134,8 @@ test("R5: statistiche della pagina con periodo e numeri", async ({ page }) => {
 
 test("T6: segnalazione dal pannello Salva e admin solo con il doppio fattore", async ({ page }) => {
   test.setTimeout(120_000);
+  // Il limite è di 3 segnalazioni al giorno per rete: più giri dei test nello stesso giorno lo esaurirebbero.
+  await admin().from("abuse_reports").delete().like("note", "Prova %");
   await italian(page);
   await page.goto("/trattoria-del-molo");
   await page.getByTestId("action-save").click();

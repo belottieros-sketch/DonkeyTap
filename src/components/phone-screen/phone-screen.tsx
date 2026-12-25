@@ -428,10 +428,20 @@ function ActionBar({ ctx }: { ctx: Ctx }) {
           <li className="relative min-w-0 flex-1" style={slot(count - 1)}>
             <ShareButton
               title={plain(ctx.data.profile.name, ctx)}
+              path={screenPath(ctx.data.profile.slug)}
               icon={<OwnGlyph name="share-2" />}
               labels={{
                 share: ctx.t("screen.share"),
+                title: ctx.t("screen.shareTitle", { name: plain(ctx.data.profile.name, ctx) }),
+                close: ctx.t("screen.close"),
+                qrHint: ctx.t("screen.shareQrHint"),
+                whatsapp: "WhatsApp",
+                telegram: "Telegram",
+                email: ctx.t("screen.shareEmail"),
+                sms: ctx.t("screen.shareSms"),
+                copy: ctx.t("screen.shareCopy"),
                 copied: ctx.t("screen.linkCopied"),
+                more: ctx.t("screen.shareMore"),
                 failed: ctx.t("screen.shareFailed"),
               }}
             />

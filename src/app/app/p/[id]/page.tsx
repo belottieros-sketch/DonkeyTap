@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import { ChevronRight, ExternalLink, Eye } from "lucide-react";
 
 import { ActionForm } from "@/components/editor/action-form";
+import { ShareLinks } from "@/components/share-links";
+import { publicEnv } from "@/lib/env";
 import { editorTranslator, requireProfile, textIn } from "@/lib/editor/context";
 
 import { deleteProfile, setStatus } from "../../actions";
@@ -81,6 +83,36 @@ async function Hub({ params }: { params: PageProps<"/app/p/[id]">["params"] }) {
             <ExternalLink aria-hidden="true" className="size-4" />
           </a>
         ) : null}
+      </section>
+
+      {/* Condividi (2026-12-25): QR da far inquadrare e link per WhatsApp e gli altri messaggi. */}
+      <section className="ed-card flex flex-col gap-3" data-testid="hub-share">
+        <h2 className="text-lg font-semibold">{t("editor.hub.shareTitle")}</h2>
+        {profile.status === "published" ? (
+          <>
+            <p className="text-sm text-muted">{t("editor.hub.shareIntro")}</p>
+            <ShareLinks
+              url={`${publicEnv().NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}${screenPath(profile.slug)}`}
+              title={textIn(profile.name, profile.defaultLanguage)}
+              testId="hub-share-links"
+              labels={{
+                qrHint: t("screen.shareQrHint"),
+                whatsapp: "WhatsApp",
+                telegram: "Telegram",
+                email: t("screen.shareEmail"),
+                sms: t("screen.shareSms"),
+                copy: t("screen.shareCopy"),
+                copied: t("screen.linkCopied"),
+                more: t("screen.shareMore"),
+                failed: t("screen.shareFailed"),
+              }}
+            />
+          </>
+        ) : (
+          <p className="text-sm text-muted" data-testid="hub-share-draft">
+            {t("editor.hub.shareDraft")}
+          </p>
+        )}
       </section>
 
       <nav className="ed-card" aria-label={t("editor.myPages")}>
