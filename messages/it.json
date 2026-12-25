@@ -2287,6 +2287,11 @@
         "save": "Salva",
         "saved": "Salvato"
       }
+    },
+    "visual": {
+      "name": "trattoria",
+      "open": "Aperto",
+      "closed": "Chiuso"
     }
   }
 }

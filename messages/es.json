@@ -2287,6 +2287,11 @@
         "save": "Guardar",
         "saved": "Guardado"
       }
+    },
+    "visual": {
+      "name": "bar-playa",
+      "open": "Abierto",
+      "closed": "Cerrado"
     }
   }
 }

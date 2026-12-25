@@ -2446,3 +2446,558 @@ body:has(.site-lang-hint) {
     }
   }
 }
+
+/* ===== Home visiva (2026-12-25): foto, telefoni e scene ===== */
+
+/* Telefono piccolo disegnato, con sfondo foto e icone vere. */
+.site-vphone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 6.5rem;
+  aspect-ratio: 9 / 18.5;
+  padding: 0.5rem 0.375rem;
+  overflow: hidden;
+  border: 0.3rem solid #1a1a1a;
+  border-radius: 1.25rem;
+  background-color: #1a1a1a;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 18px 30px -10px rgb(0 0 0 / 0.5);
+}
+
+.site-vphone-card {
+  height: 1.1rem;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.55);
+}
+
+.site-vphone-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.site-vphone-grid span {
+  display: grid;
+  aspect-ratio: 1;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 0.45rem;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+}
+
+.site-vphone-brand img {
+  object-fit: contain;
+}
+
+.site-vphone-bar {
+  margin-top: auto;
+  height: 1rem;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.55);
+}
+
+/* «Per chi è»: schede con foto grande. */
+.site-photo-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-photo-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--site-line);
+  border-radius: 1.75rem;
+  background: #fff;
+  color: var(--site-ink);
+  text-decoration: none;
+  transition: box-shadow 0.3s, translate 0.3s;
+}
+
+.site-photo-card:hover,
+.site-photo-card:focus-visible {
+  translate: 0 -4px;
+  box-shadow: 0 24px 40px -18px rgb(0 112 107 / 0.45);
+}
+
+.site-photo-card:focus-visible {
+  outline: 3px solid var(--site-accent-ink);
+  outline-offset: 3px;
+}
+
+.site-photo {
+  position: relative;
+  display: block;
+  height: 15rem;
+  overflow: hidden;
+}
+
+.site-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.6s ease;
+}
+
+.site-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgb(0 0 0 / 0.35));
+}
+
+.site-photo .site-vphone {
+  position: absolute;
+  z-index: 1;
+  right: 1rem;
+  bottom: -2.5rem;
+  rotate: 6deg;
+  transition: rotate 0.4s ease, translate 0.4s ease;
+}
+
+.site-photo-card:hover .site-photo img {
+  scale: 1.06;
+}
+
+.site-photo-card:hover .site-vphone {
+  rotate: 0deg;
+  translate: 0 -1.5rem;
+}
+
+.site-photo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  text-align: start;
+}
+
+.site-photo-text span {
+  color: var(--site-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.site-photo-go {
+  position: absolute;
+  top: 0.875rem;
+  left: 0.875rem;
+  z-index: 1;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--site-accent-ink);
+  font-weight: 800;
+}
+
+/* Passi con scene. */
+.site-vsteps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-vstep {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.site-vstep-scene {
+  position: relative;
+  display: flex;
+  height: 12rem;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.25rem;
+  background: var(--site-soft);
+  background-position: center;
+  background-size: cover;
+}
+
+.site-vstep-n {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.75rem auto 0;
+  place-items: center;
+  position: relative;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: var(--site-accent-strong);
+  color: #fff;
+  font-weight: 800;
+}
+
+.site-vstep-field {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--site-accent-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--site-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 12px 24px -12px rgb(0 112 107 / 0.5);
+}
+
+.site-vstep-field b {
+  display: inline-block;
+  overflow: hidden;
+  color: var(--site-ink);
+  vertical-align: bottom;
+}
+
+.site-vstep-field i {
+  width: 2px;
+  height: 1.1em;
+  margin-left: 1px;
+  background: var(--site-accent-strong);
+}
+
+.site-vstep-tiles .site-vphone {
+  width: 7rem;
+  translate: 0 1.75rem;
+}
+
+.site-vstep-scan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.25);
+}
+
+.site-vstep-tent {
+  position: relative;
+  display: grid;
+  width: 5.5rem;
+  height: 6.5rem;
+  place-items: center;
+  border-radius: 0.5rem 0.5rem 0.25rem 0.25rem;
+  background: #fff;
+  box-shadow: 0 16px 24px -8px rgb(0 0 0 / 0.5);
+}
+
+.site-vstep-qr {
+  width: 4rem;
+  height: 4rem;
+  fill: #1a1a1a;
+}
+
+.site-vstep-beam {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7rem;
+  height: 3px;
+  margin: -3.25rem 0 0 -3.5rem;
+  background: var(--site-accent);
+  box-shadow: 0 0 12px 2px var(--site-accent);
+  opacity: 0;
+}
+
+/* Perché DonkeyTap: tre scene. */
+.site-why {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-why-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.site-why-scene {
+  position: relative;
+  display: flex;
+  height: 11rem;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(160deg, #0f3d3a, #00706b);
+  color: #fff;
+}
+
+.site-why-noapp {
+  flex-direction: column;
+}
+
+.site-why-browser {
+  width: 12rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.95);
+  color: var(--site-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: start;
+}
+
+.site-why-dl {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.15);
+}
+
+.site-why-print {
+  display: grid;
+  width: 4.5rem;
+  height: 6rem;
+  place-items: end center;
+  padding-bottom: 0.5rem;
+  border: 3px solid #fff;
+  border-radius: 0.625rem;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 12px 20px -8px rgb(0 0 0 / 0.5);
+}
+
+.site-why-print:nth-child(1) {
+  rotate: -8deg;
+}
+
+.site-why-print:nth-child(3) {
+  rotate: 8deg;
+}
+
+.site-why-print .site-vstep-qr {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 3px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.site-why-update {
+  flex-direction: column;
+}
+
+.site-why-status {
+  display: grid;
+}
+
+.site-why-status span {
+  grid-area: 1 / 1;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  background: #b91c1c;
+  font-weight: 700;
+  text-align: center;
+}
+
+.site-why-status span + span {
+  opacity: 0;
+  background: #15803d;
+}
+
+.site-why-toggle {
+  position: relative;
+  width: 3.5rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.3);
+}
+
+.site-why-toggle i {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-vstep-field b {
+    animation: vs-type 5s steps(12, end) infinite;
+  }
+
+  .site-vstep-field i {
+    animation: vs-blink 0.8s steps(1) infinite;
+  }
+
+  .site-vstep-tiles .site-vphone-grid span,
+  .site-photo-card:hover .site-vphone-grid span {
+    animation: vs-pop 4s infinite both;
+  }
+
+  .site-vstep-beam {
+    animation: vs-beam 3s ease-in-out infinite;
+  }
+
+  .site-vstep-tent {
+    animation: vs-float 3s ease-in-out infinite;
+  }
+
+  .site-why-dl {
+    animation: vs-float 3s ease-in-out infinite;
+  }
+
+  .site-why-print {
+    animation: vs-float 4s ease-in-out infinite;
+  }
+
+  .site-why-print:nth-child(2) {
+    animation-delay: 0.6s;
+  }
+
+  .site-why-print:nth-child(3) {
+    animation-delay: 1.2s;
+  }
+
+  .site-why-status span:first-child {
+    animation: scene-out 4s infinite;
+  }
+
+  .site-why-status span + span {
+    animation: scene-in 4s infinite;
+  }
+
+  .site-why-toggle {
+    animation: vs-track 4s infinite;
+  }
+
+  .site-why-toggle i {
+    animation: vs-knob 4s infinite;
+  }
+}
+
+@keyframes vs-type {
+  0% {
+    max-width: 0;
+  }
+  60%,
+  90% {
+    max-width: 8em;
+  }
+  100% {
+    max-width: 0;
+  }
+}
+
+@keyframes vs-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes vs-pop {
+  0% {
+    scale: 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    scale: 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes vs-beam {
+  0%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+    translate: 0 6.5rem;
+  }
+  70% {
+    opacity: 0;
+  }
+}
+
+@keyframes vs-float {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes vs-track {
+  0%,
+  40%,
+  95%,
+  100% {
+    background: rgb(255 255 255 / 0.3);
+  }
+  50%,
+  90% {
+    background: #22c55e;
+  }
+}
+
+@keyframes vs-knob {
+  0%,
+  40%,
+  95%,
+  100% {
+    translate: 0 0;
+  }
+  50%,
+  90% {
+    translate: 1.5rem 0;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Sul telefono le schede si sfogliano di lato (meno da scorrere). */
+  .site-photo-cards {
+    grid-template-columns: none;
+    grid-auto-columns: 78%;
+    grid-auto-flow: column;
+    margin-inline: calc(-1 * max(5vw, 1rem));
+    padding: 0.5rem max(5vw, 1rem) 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(5vw, 1rem);
+    scrollbar-width: none;
+  }
+
+  .site-photo-cards li {
+    scroll-snap-align: start;
+  }
+
+  .site-photo {
+    height: 13rem;
+  }
+}

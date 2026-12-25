@@ -209,3 +209,17 @@ Serve l'account Higgsfield di Eros; la chiave si inserisce solo nel modulo sicur
 - Loro: biglietto da visita di una persona (QR, link, Wallet Apple/Google, widget con app, lettore di biglietti con IA, raccolta contatti, CRM e Zapier, squadre, 25+ modelli); nessun piano gratuito trovato; Individual 6,99 $/mese, Business 4,99 $ a biglietto, pagando l'anno.
 - Noi: telefono di un'attività (menù con allergeni, guida casa, Wi-Fi, codici col PIN, orari, modulo, vetrina), gratis per i primi 1.000, tutto dal browser.
 - Richiesta di Eros: sito molto più visivo (immagini e animazioni su tutte le pagine, meno testo) e QR nel Wallet (Apple e Google). Contatori, voti e loghi di clienti solo quando saranno veri e con permesso.
+
+### Home visiva, spazi pronti per Higgsfield (2026-12-25, scelte di Eros)
+
+Immagini: prima foto vere (raccolta DonkeyTap da Freepik) e telefoni con le icone vere; da lunedì Higgsfield. Testo circa a metà. Parto dalla home, poi le altre pagine con lo stesso stile. Componenti in `src/components/site/visuals.tsx`.
+
+| Spazio | Oggi | Con Higgsfield |
+| --- | --- | --- |
+| «Dal nome al QR», 3 scene (`SiteVisualSteps`) | nome che si scrive, telefono con icone, QR su un tavolo (foto `bistrot-giardino`) | clip brevi: chi scrive il nome, chi sceglie le icone, QR sul tavolo inquadrato |
+| «Per chi è», 5 schede (`SitePhotoCards`, sul telefono si sfogliano di lato) | foto della raccolta e telefono con le icone tipiche e i loghi ufficiali | foto o clip per tipo: ristorante, casa vacanza, municipio, professionista, negozio |
+| «Perché DonkeyTap», 3 scene (`SiteWhyVisual`) | niente download, stesso QR su tre stampati, Chiuso → Aperto | persone che inquadrano, titolare che aggiorna dal telefono |
+| Filmato sotto i passi e accanto al telefono dell'esempio | riquadro «Filmato in arrivo» | reel verticali dell'elenco sopra |
+
+- Loghi nei telefonini: solo i file di `public/brand` con fondo e misura di `link_services`.
+- QR nel Wallet (scelta di Eros: per il titolare, account da creare): piano da proporre prima di scrivere codice; Apple Developer Program a pagamento, Google Wallet gratuito.

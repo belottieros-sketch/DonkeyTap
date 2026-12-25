@@ -23,6 +23,17 @@ const QR = [
   "1111111011011011",
 ];
 
+/** QR finto per le illustrazioni del sito. */
+export function QrArt({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} shapeRendering="crispEdges">
+      {QR.flatMap((row, y) =>
+        [...row].map((cell, x) => (cell === "1" ? <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" /> : null)),
+      )}
+    </svg>
+  );
+}
+
 function Scene({ name, labels }: { name: Item["key"]; labels: Labels }) {
   if (name === "wifi")
     return (

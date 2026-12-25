@@ -2287,6 +2287,11 @@
         "save": "Speichern",
         "saved": "Gespeichert"
       }
+    },
+    "visual": {
+      "name": "cafe",
+      "open": "Geöffnet",
+      "closed": "Geschlossen"
     }
   }
 }

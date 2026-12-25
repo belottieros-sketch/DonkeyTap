@@ -1,13 +1,11 @@
 
 import {
-  SiteCards,
   SiteFaq,
   SiteFinal,
   SiteHero,
   SiteMarquee,
   SiteSection,
   SiteShell,
-  SiteSteps,
   SiteVideo,
 } from "@/components/site/shell";
 import {
@@ -17,6 +15,7 @@ import {
   SitePlanSwitch,
 } from "@/components/site/widgets";
 import { SiteLive } from "@/components/site/live-scenes";
+import { SitePhotoCards, SiteVisualSteps, SiteWhyVisual } from "@/components/site/visuals";
 import type { SiteLang } from "@/lib/site/routes";
 import { getTranslator, loadMessages } from "@/lib/i18n/translator";
 
@@ -28,17 +27,13 @@ import { getTranslator, loadMessages } from "@/lib/i18n/translator";
  */
 const STEPS = ["one", "two", "three"] as const;
 const AUDIENCES = [
-  ["restaurant", "utensils"],
-  ["rental", "house"],
-  ["town", "landmark"],
-  ["person", "contact"],
-  ["business", "briefcase"],
+  { key: "restaurant", page: "restaurants", photo: "pasta-marmo", icons: ["utensils", "phone", "whatsapp.svg", "clock", "google-maps.png", "instagram.webp"] },
+  { key: "rental", page: "rentals", photo: "mare-scogli", icons: ["wifi", "house", "compass", "whatsapp.svg", "airbnb.svg", "google-maps.png"] },
+  { key: "town", page: "towns", photo: "citta-viale", icons: ["landmark", "clock", "megaphone", "siren", "recycle", "pharmacy"] },
+  { key: "person", page: "people", photo: "montagne-alba", icons: ["contact", "whatsapp.svg", "mail", "linkedin.png", "instagram.webp", "globe"] },
+  { key: "business", page: "businesses", photo: "citta-acqua", icons: ["phone", "whatsapp.svg", "clock", "google-maps.png", "linkedin.png", "star"] },
 ] as const;
-const WHY = [
-  ["noApp", "globe"],
-  ["sameQr", "link"],
-  ["update", "clock"],
-] as const;
+const WHY = ["noApp", "sameQr", "update"] as const;
 const FAQ = ["app", "qr", "cost", "languages", "more", "privacy"] as const;
 
 export async function HomePage({ lang }: { lang: SiteLang }) {
@@ -77,7 +72,8 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
         title={t("site.sections.how.title")}
         titleEnd={t("site.sections.how.titleEnd")}
       >
-        <SiteSteps
+        <SiteVisualSteps
+          name={t("site.visual.name")}
           items={STEPS.map((key) => ({
             key,
             title: t(`site.how.steps.${key}.title`),
@@ -121,13 +117,13 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
         titleEnd={t("site.sections.for.titleEnd")}
         soft
       >
-        <SiteCards
-          five
-          items={AUDIENCES.map(([key, icon]) => ({
-            key,
-            icon,
-            title: t(`site.for.items.${key}.title`),
-            text: t(`site.for.items.${key}.text`),
+        <SitePhotoCards
+          lang={lang}
+          items={AUDIENCES.map((a) => ({
+            ...a,
+            icons: [...a.icons],
+            title: t(`site.for.items.${a.key}.title`),
+            text: t(`site.for.items.${a.key}.text`),
           }))}
         />
       </SiteSection>
@@ -138,11 +134,10 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
         title={t("site.sections.why.title")}
         titleEnd={t("site.sections.why.titleEnd")}
       >
-        <SiteCards
-          three
-          items={WHY.map(([key, icon]) => ({
+        <SiteWhyVisual
+          labels={{ open: t("site.visual.open"), closed: t("site.visual.closed") }}
+          items={WHY.map((key) => ({
             key,
-            icon,
             title: t(`site.why.items.${key}.title`),
             text: t(`site.why.items.${key}.text`),
           }))}

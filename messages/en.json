@@ -2287,6 +2287,11 @@
         "save": "Save",
         "saved": "Saved"
       }
+    },
+    "visual": {
+      "name": "cafe",
+      "open": "Open",
+      "closed": "Closed"
     }
   }
 }
