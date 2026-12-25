@@ -1,5 +1,7 @@
 # T7 — Passaggio da Linktree
 
+**Chiusa il 2026-12-25:** in `main`, provata da Eros dal telefono.
+
 Decisioni di Eros del 2026-12-25: si prende spunto dalle funzioni di Linktree, così chi lo usa trova tutto anche in DonkeyTap. Non si usa Linktree e non si rifà una pagina Linktree reale.
 
 ## Cosa c'è
