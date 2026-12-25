@@ -10,10 +10,13 @@ import { DEMO_KEYS, type DemoKey } from "@/lib/site/demo-keys";
 // La schermata (componenti, dati d'esempio, traduttore) si scarica a parte,
 // dopo il resto della pagina: il telefono non rallenta la prima apparizione
 // del sito (fase 6, velocità). Disegnata solo nel browser, come prima.
-const DemoScreen = dynamic(() => import("@/components/site/demo-screen").then((m) => m.DemoScreen), {
-  ssr: false,
-  loading: () => <div className="site-phone-wait" />,
-});
+const DemoScreen = dynamic(
+  () => import("@/components/site/demo-screen").then((m) => m.DemoScreen),
+  {
+    ssr: false,
+    loading: () => <div className="site-phone-wait" />,
+  },
+);
 
 /**
  * Telefono interattivo della home (fase 2, docs/PIANO-SITO.md): la stessa
@@ -49,6 +52,9 @@ export function DemoPhone({
   const [current, setCurrent] = useState<DemoKey>(only ?? "restaurant");
   const [panel, setPanel] = useState<string | null>(null);
   const [notice, setNotice] = useState(false);
+  // Da PC: il telefono o il filmato va grande dove sta il mouse (richiesta di
+  // Eros del 2026-12-25); quello piccolo resta fermo finché non lo si punta.
+  const [focus, setFocus] = useState<"phone" | "video">("phone");
   const scroller = useRef<HTMLDivElement>(null);
   const tabs = useRef<Record<string, HTMLButtonElement | null>>({});
   // Indirizzo finto con #: nessun motore di ricerca lo segue come pagina.
@@ -125,40 +131,62 @@ export function DemoPhone({
         </div>
       )}
 
-      <div className="site-demo-stage">
+      <div className="site-demo-stage" data-focus={focus}>
         <div
-          role={only ? "region" : "tabpanel"}
-          id="demo-panel"
-          aria-labelledby={only ? undefined : `demo-tab-${current}`}
-          aria-label={only ? labels.tabs[current] : undefined}
-          className="site-phone-frame"
-          data-phone-frame
-          onClickCapture={onClick}
+          className="site-demo-slot"
+          onPointerEnter={() => setFocus("phone")}
+          onFocus={() => setFocus("phone")}
         >
-          {poster ? (
-            // Sotto lo sfondo vero (z-index più basso): si vede finché la
-            // schermata non è pronta, poi resta coperto. Fase 6, velocità.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={poster} alt="" className="site-phone-poster" fetchPriority="high" decoding="async" />
-          ) : null}
-          <div ref={scroller} className="site-phone-scroll" data-panel={panel ? "" : undefined}>
-            <DemoScreen current={current} panel={panel} locale={locale} messages={messages} />
-          </div>
-          {notice ? (
-            <p
-              role="status"
-              className="site-demo-notice"
-              data-testid="demo-notice"
+          <div
+            role={only ? "region" : "tabpanel"}
+            id="demo-panel"
+            aria-labelledby={only ? undefined : `demo-tab-${current}`}
+            aria-label={only ? labels.tabs[current] : undefined}
+            className="site-phone-frame"
+            data-phone-frame
+            onClickCapture={onClick}
+          >
+            {poster ? (
+              // Sotto lo sfondo vero (z-index più basso): si vede finché la
+              // schermata non è pronta, poi resta coperto. Fase 6, velocità.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={poster}
+                alt=""
+                className="site-phone-poster"
+                fetchPriority="high"
+                decoding="async"
+              />
+            ) : null}
+            <div
+              ref={scroller}
+              className="site-phone-scroll"
+              data-panel={panel ? "" : undefined}
             >
-              {labels.fake}
-            </p>
-          ) : null}
+              <DemoScreen
+                current={current}
+                panel={panel}
+                locale={locale}
+                messages={messages}
+              />
+            </div>
+            {notice ? (
+              <p
+                role="status"
+                className="site-demo-notice"
+                data-testid="demo-notice"
+              >
+                {labels.fake}
+              </p>
+            ) : null}
+          </div>
         </div>
 
         {/* Spazio per il filmato di questo esempio (Higgsfield, a sito finito). */}
         <figure
           className="site-video site-video-tall"
           data-testid={`demo-video-${current}`}
+          onPointerEnter={() => setFocus("video")}
         >
           <span className="site-video-play" aria-hidden="true">
             ▶

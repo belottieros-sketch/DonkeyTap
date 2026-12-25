@@ -2386,3 +2386,55 @@ body:has(.site-lang-hint) {
     opacity: 0.15;
   }
 }
+
+/* Telefono e filmato da PC: grande quello sotto il mouse, piccolo e fermo
+   l'altro (le due misure restano quelle di prima). */
+.site-demo-slot {
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 64rem) and (hover: hover) {
+  .site-demo-stage {
+    grid-template-columns: 22rem 12rem;
+    transition: grid-template-columns 0.45s ease;
+  }
+
+  .site-demo-stage[data-focus="video"] {
+    grid-template-columns: 12rem 22rem;
+  }
+
+  .site-demo-slot .site-phone-frame {
+    flex: none;
+    width: 22rem;
+    transition: scale 0.45s ease, opacity 0.45s ease;
+  }
+
+  .site-demo-stage[data-focus="video"] .site-phone-frame {
+    scale: 0.545;
+    opacity: 0.85;
+    cursor: pointer;
+  }
+
+  .site-demo-stage[data-focus="video"] .site-phone-frame > * {
+    pointer-events: none;
+  }
+
+  .site-demo-stage .site-video-tall {
+    max-width: none;
+    transition: opacity 0.45s ease;
+  }
+
+  .site-demo-stage[data-focus="phone"] .site-video-tall {
+    opacity: 0.85;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-demo-stage,
+    .site-demo-slot .site-phone-frame,
+    .site-demo-stage .site-video-tall {
+      transition: none;
+    }
+  }
+}
