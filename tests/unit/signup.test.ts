@@ -13,6 +13,10 @@ describe("registrazione libera", () => {
     expect(readPendingSignup(JSON.stringify({ ...value, template: "casino" }))).toBeNull();
     expect(readPendingSignup(JSON.stringify({ ...value, slug: "Bar Sole" }))).toBeNull();
     expect(readPendingSignup(JSON.stringify({ ...value, lang: "fr" }))).toBeNull();
+    // T7 (L12): la pagina Linktree da importare, solo come indirizzo linktr.ee pulito.
+    const withLinktree = { ...value, linktree: "https://linktr.ee/bar_sole" };
+    expect(readPendingSignup(writePendingSignup(withLinktree))).toEqual(withLinktree);
+    expect(readPendingSignup(JSON.stringify({ ...value, linktree: "https://example.com/x" }))).toBeNull();
   });
 
   it("propone nome-2, nome-3… senza superare 40 caratteri", () => {

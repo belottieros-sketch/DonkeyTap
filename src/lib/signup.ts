@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { serverEnv } from "@/lib/env";
+import { linktreeUrl } from "@/lib/editor/linktree";
 import { isValidSlug } from "@/lib/editor/tiles";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 
@@ -22,6 +23,7 @@ const pendingSchema = z.object({
   lang: z.string().refine(isLocale),
   src: z.string().max(20).optional(),
   cmp: z.string().max(40).optional(),
+  linktree: z.string().refine((v) => linktreeUrl(v) === v).optional(),
 });
 
 export type PendingSignup = {
@@ -32,6 +34,8 @@ export type PendingSignup = {
   /** Provenienza della visita (fase 5, docs/PIANO-SITO.md): solo per le statistiche. */
   src?: string;
   cmp?: string;
+  /** Pagina Linktree da importare subito dopo la registrazione (T7, L12). */
+  linktree?: string;
 };
 
 export function readPendingSignup(raw: string | undefined): PendingSignup | null {

@@ -151,3 +151,25 @@ test("T7 editor: cartella con un'icona dentro, codice, video grande e avviso sul
   await field("tile-code-submit").click();
   await expect(page.getByTestId("panel-open")).toHaveAttribute("href", "https://example.com/solo-amici");
 });
+
+test("L12: il link Linktree scritto creando la pagina apre subito l'importazione", async ({ page }) => {
+  test.setTimeout(120_000);
+  const run = Date.now().toString(36);
+  await page.context().addCookies([{ name: "dt_ui", value: "it", url: "http://localhost" }]);
+  await login(page, `t7lt-${run}@example.com`, await newInviteCode());
+  await expect(page).toHaveURL(/\/app\/benvenuto/);
+  await page.getByTestId("welcome-name").fill(`Lt ${run}`);
+  await page.getByTestId("welcome-contract").check();
+  await page.getByTestId("welcome-form").locator("button[type=submit]").click();
+  await expect(page).toHaveURL(/\/app\/nuova/);
+  await page.getByTestId("template-person").check();
+  await page.getByTestId("page-name").fill(`Lt ${run}`);
+  await page.getByTestId("page-slug").fill(`t7lt-${run}`);
+  await page.getByTestId("page-linktree").fill("example.com/mara");
+  await page.getByTestId("new-page-form").locator("button[type=submit]").click();
+  await expect(page.getByTestId("form-error")).toContainText("linktr.ee");
+  await page.getByTestId("page-linktree").fill("linktr.ee/mara_viaggi");
+  await page.getByTestId("new-page-form").locator("button[type=submit]").click();
+  await expect(page).toHaveURL(/\/importa\?da=https%3A%2F%2Flinktr\.ee%2Fmara_viaggi$/);
+  await expect(page.getByTestId("import-url")).toHaveValue("https://linktr.ee/mara_viaggi");
+});

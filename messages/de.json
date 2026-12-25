@@ -137,7 +137,10 @@
     "emailTitle": "Ihre E-Mail",
     "emailFor": "Seite: {name}",
     "emailIntro": "Wir senden Ihnen einen 6-stelligen Code, um Ihr Konto zu erstellen. Kein Passwort.",
-    "back": "Name oder Adresse ändern"
+    "back": "Name oder Adresse ändern",
+    "linktree": "Haben Sie schon eine Linktree-Seite? (optional)",
+    "linktreeHint": "Fügen Sie den Link ein: Sobald die Seite bereit ist, übernehmen wir Ihre Links, und Sie wählen, welche bleiben.",
+    "errorLinktree": "Der Linktree-Link muss wie linktr.ee/ihrname aussehen. Oder lassen Sie das Feld leer."
   },
   "wifi": {
     "network": "Netzwerk",

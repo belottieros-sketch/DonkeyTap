@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import type { ActionState } from "@/components/editor/action-form";
 import { INVITE_COOKIE, REF_COOKIE } from "@/lib/editor/constants";
 import { editorTranslator, requireProfile, requireUser } from "@/lib/editor/context";
+import { linktreeUrl } from "@/lib/editor/linktree";
 import { tileEditorContext } from "@/lib/editor/tile-context";
 import { reorderSiblings, tileOptionsFromForm } from "@/lib/editor/tile-options";
 import {
@@ -99,7 +100,7 @@ export async function startOrganization(_prev: ActionState, form: FormData): Pro
       p_slug: slug,
       p_language: pending.lang,
     });
-    if (created.data) redirect(`/app/p/${created.data}`);
+    if (created.data) redirect(afterCreate(created.data, pending.linktree ?? null));
     if (created.error?.code !== "23505") break;
   }
   redirect("/app/nuova");
@@ -119,6 +120,9 @@ export async function createProfile(_prev: ActionState, form: FormData): Promise
   if (!isValidSlug(slug)) return { error: t("editor.newPageForm.slugInvalid") };
   const { data: free } = await supabase.rpc("slug_available", { p_slug: slug });
   if (free !== true) return { error: t("editor.newPageForm.slugTaken") };
+  const rawLinktree = text(form, "linktree");
+  const linktree = rawLinktree ? linktreeUrl(rawLinktree) : null;
+  if (rawLinktree && !linktree) return { error: t("create.errorLinktree") };
 
   const { data, error } = await supabase.rpc("create_profile", {
     p_org: text(form, "organization"),
@@ -132,7 +136,12 @@ export async function createProfile(_prev: ActionState, form: FormData): Promise
     if (error?.code === "DT003") return { error: t("editor.newPageForm.limit") };
     return failed(t("editor.errorGeneric"), error?.message);
   }
-  redirect(`/app/p/${data}`);
+  redirect(afterCreate(data, linktree));
+}
+
+/** Dopo la creazione: l'editor, oppure subito l'importazione da Linktree già compilata (T7, L12). */
+function afterCreate(profileId: string, linktree: string | null): string {
+  return linktree ? `/app/p/${profileId}/importa?da=${encodeURIComponent(linktree)}` : `/app/p/${profileId}`;
 }
 
 export async function saveDetails(profileId: string, _prev: ActionState, form: FormData): Promise<ActionState> {

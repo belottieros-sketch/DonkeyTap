@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import type { ActionState } from "@/components/editor/action-form";
+import { linktreeUrl } from "@/lib/editor/linktree";
 import { isValidSlug } from "@/lib/editor/tiles";
 import { guestTranslator } from "@/lib/guest";
 import { isLocale, LOCALE_COOKIE } from "@/lib/i18n/config";
@@ -27,6 +28,10 @@ export async function startOpenSignup(_prev: ActionState, form: FormData): Promi
   if (!(TEMPLATE_KEYS as readonly string[]).includes(template)) return { error: t("create.errorGeneric") };
   if (name.length < 1 || name.length > 80) return { error: t("create.errorName") };
   if (!isValidSlug(slug)) return { error: t("create.slugInvalid") };
+  // Facoltativa (T7, L12): la pagina Linktree si importa dopo il benvenuto.
+  const rawLinktree = String(form.get("linktree") ?? "").trim();
+  const linktree = rawLinktree ? linktreeUrl(rawLinktree) : null;
+  if (rawLinktree && !linktree) return { error: t("create.errorLinktree") };
 
   const supabase = createPublicClient();
   const [{ data: check }, { data: status }] = await Promise.all([
@@ -49,6 +54,7 @@ export async function startOpenSignup(_prev: ActionState, form: FormData): Promi
       lang: locale,
       src: origin.source,
       cmp: origin.campaign,
+      ...(linktree ? { linktree } : {}),
     }),
     { httpOnly: true, sameSite: "lax", secure: true, path: "/", maxAge: SIGNUP_MAX_AGE },
   );

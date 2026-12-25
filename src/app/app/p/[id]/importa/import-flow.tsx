@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState } from "react";
+import { startTransition, useActionState, useEffect, useRef } from "react";
 
 import type { ImportItem } from "@/lib/editor/linktree";
 
@@ -23,8 +23,17 @@ type Labels = {
 };
 
 /** Due passi (L12): si legge la pagina Linktree, poi si scelgono le icone da aggiungere. */
-export function ImportFlow({ profileId, labels }: { profileId: string; labels: Labels }) {
+export function ImportFlow({ profileId, initialUrl, labels }: { profileId: string; initialUrl: string | null; labels: Labels }) {
   const [preview, read, reading] = useActionState(previewImport.bind(null, profileId), null as ImportPreview);
+  // Link arrivato dalla registrazione: si legge una volta sola, senza toccare niente.
+  const started = useRef(false);
+  useEffect(() => {
+    if (!initialUrl || started.current) return;
+    started.current = true;
+    const data = new FormData();
+    data.set("url", initialUrl);
+    startTransition(() => read(data));
+  }, [initialUrl, read]);
   const [saved, save, saving] = useActionState(confirmImport.bind(null, profileId), null as ImportPreview);
   const items = preview?.items ?? [];
 
@@ -52,7 +61,7 @@ export function ImportFlow({ profileId, labels }: { profileId: string; labels: L
       >
         <label className="ed-field">
           {labels.url}
-          <input className="ed-input" name="url" required inputMode="url" autoCapitalize="none" spellCheck={false} placeholder={labels.placeholder} data-testid="import-url" />
+          <input className="ed-input" name="url" required inputMode="url" autoCapitalize="none" spellCheck={false} placeholder={labels.placeholder} defaultValue={initialUrl ?? ""} data-testid="import-url" />
         </label>
         {preview?.error ? (
           <p className="ed-message" data-kind="error" role="alert" data-testid="form-error">

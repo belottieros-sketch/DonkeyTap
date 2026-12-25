@@ -2,21 +2,24 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { editorTranslator, requireProfile, textIn } from "@/lib/editor/context";
+import { linktreeUrl } from "@/lib/editor/linktree";
 
 import { LoadingBlock } from "../../../loading-block";
 import { ImportFlow } from "./import-flow";
 
 /** Importa da Linktree (T7, L12). */
-export default function Page({ params }: PageProps<"/app/p/[id]/importa">) {
+export default function Page({ params, searchParams }: PageProps<"/app/p/[id]/importa">) {
   return (
     <Suspense fallback={<LoadingBlock />}>
-      <Import params={params} />
+      <Import params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Import({ params }: { params: PageProps<"/app/p/[id]/importa">["params"] }) {
-  const { id } = await params;
+async function Import({ params, searchParams }: Pick<PageProps<"/app/p/[id]/importa">, "params" | "searchParams">) {
+  const [{ id }, query] = await Promise.all([params, searchParams]);
+  // Dalla registrazione (?da=linktr.ee/…): la pagina Linktree si legge subito.
+  const initialUrl = typeof query.da === "string" ? linktreeUrl(query.da) : null;
   const [{ profile }, { t }] = await Promise.all([requireProfile(id, `/app/p/${id}/importa`), editorTranslator()]);
   const k = (key: string) => t(`editor.import.${key}` as "editor.import.title");
   return (
@@ -28,6 +31,7 @@ async function Import({ params }: { params: PageProps<"/app/p/[id]/importa">["pa
       <p className="text-muted">{k("intro")}</p>
       <ImportFlow
         profileId={profile.id}
+        initialUrl={initialUrl}
         labels={{
           url: k("url"),
           placeholder: k("placeholder"),

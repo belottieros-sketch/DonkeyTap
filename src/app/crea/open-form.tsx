@@ -11,7 +11,7 @@ import { createBrowserSessionClient } from "@/lib/supabase/browser-client";
 import { startOpenSignup } from "./actions";
 
 type Labels = Record<
-  "kind" | "name" | "slug" | "slugHint" | "free" | "taken" | "invalid" | "checking" | "next" | "pending",
+  "kind" | "name" | "slug" | "slugHint" | "free" | "taken" | "invalid" | "checking" | "next" | "pending" | "linktree" | "linktreeHint",
   string
 >;
 
@@ -117,6 +117,11 @@ export function OpenSignupForm({
         >
           {message}
         </span>
+      </label>
+      <label className="ed-field">
+        {labels.linktree}
+        <input className="ed-input" name="linktree" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="linktr.ee/…" data-testid="open-linktree" />
+        <span className="ed-hint">{labels.linktreeHint}</span>
       </label>
     </ActionForm>
   );

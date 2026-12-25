@@ -97,6 +97,8 @@ async function CreateText({ searchParams }: Pick<PageProps<"/crea">, "searchPara
               checking: t("create.slugChecking"),
               next: t("create.next"),
               pending: t("create.pending"),
+              linktree: t("create.linktree"),
+              linktreeHint: t("create.linktreeHint"),
             }}
           />
           <p className="mt-3 text-center text-sm text-muted">

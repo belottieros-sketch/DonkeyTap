@@ -11,7 +11,7 @@ Decisioni di Eros del 2026-12-25: si prende spunto dalle funzioni di Linktree, c
 | L3 | Video e musica: YouTube (senza cookie), Vimeo, Spotify, SoundCloud, TikTok, Calendly; il lettore si carica solo aprendo l'icona | Gratis | tipo `embed`, `src/lib/tiles/embed.ts`, `public.is_valid_embed` |
 | L4 | Avvisi (18+ o contenuto sensibile) sulla pagina o su un'icona; codice su una sola icona (link, file, video) | Gratis | `profiles.content_warning`, `tiles.content_warning`; `tile_pins`, `set_tile_pin`, `reveal_tile`, `POST /api/tile-pin` |
 | L5 | Icone programmate: date di inizio e fine nel fuso dell'organizzazione | Pro (modulo `scheduled_tiles`) | `tiles.show_from/show_until`, filtro in `screen_payload` |
-| L12 | Importa da Linktree: si incolla `linktr.ee/nome`, si scelgono le icone, si conferma | Gratis | `/app/p/{id}/importa`, `src/lib/editor/linktree.ts`, `src/app/app/import-actions.ts` |
+| L12 | Importa da Linktree: si incolla `linktr.ee/nome`, si scelgono le icone, si conferma. Il link si può scrivere già nella registrazione (`/crea`) e in «Nuova pagina» (decisione di Eros del 2026-12-25): appena creata la pagina si apre `/importa?da=…` e la lettura parte da sola | Gratis | `/app/p/{id}/importa`, `src/lib/editor/linktree.ts`, `src/app/app/import-actions.ts`, campo `linktree` nel cookie `dt_signup` |
 
 Rimandati: L6 (dominio personale) e L7 (pixel con consenso). Il modulo contatti dei titolari (icona Modulo) non esiste ancora: tappa successiva.
 

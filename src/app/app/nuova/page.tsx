@@ -104,6 +104,12 @@ async function NewPage() {
               ))}
             </select>
           </label>
+          {/* T7 (L12): chi arriva da Linktree porta dentro i suoi link appena creata la pagina. */}
+          <label className="ed-field">
+            {t("create.linktree")}
+            <input className="ed-input" name="linktree" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="linktr.ee/…" data-testid="page-linktree" />
+            <span className="ed-hint">{t("create.linktreeHint")}</span>
+          </label>
         </ActionForm>
       </div>
     </div>

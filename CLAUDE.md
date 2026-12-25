@@ -254,6 +254,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Esempio | `creator-esempio` nel seed (codice dell'icona riservata: `esempio2027`) |
 
 - Il server legge solo `https://linktr.ee/{nome}`: l'importazione non è un lettore di pagine qualsiasi.
+- Il link Linktree si può dare già in `/crea` (passa nel cookie `dt_signup`) e in «Nuova pagina»: dopo la creazione si va a `/app/p/{id}/importa?da=…`, che legge da sola (`afterCreate` in `src/app/app/actions.ts`).
 - Il modulo contatti dei titolari (icona Modulo) non esiste ancora: tappa successiva.
 
 ### Statistiche, partner, bozze regalo, admin e privacy (T6, R5, `docs/PIANO-T6.md`, chiusa)

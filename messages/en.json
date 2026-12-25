@@ -137,7 +137,10 @@
     "emailTitle": "Your email",
     "emailFor": "Page: {name}",
     "emailIntro": "We'll send you a 6-digit code to create your account. No password.",
-    "back": "Change name or address"
+    "back": "Change name or address",
+    "linktree": "Already have a Linktree page? (optional)",
+    "linktreeHint": "Paste the link: as soon as the page is ready we bring in your links, and you choose which to keep.",
+    "errorLinktree": "The Linktree link must look like linktr.ee/yourname. Or leave it empty."
   },
   "wifi": {
     "network": "Network",
