@@ -1091,7 +1091,7 @@
     },
     "requests": {
       "title": "Requests",
-      "count": "{total} requests, {fresh} new",
+      "count": "Requests: {total} · new: {fresh}",
       "empty": "No requests yet. Add a Form icon in Icons.",
       "notifyTitle": "Email alert",
       "notifyLabel": "Get each request at",

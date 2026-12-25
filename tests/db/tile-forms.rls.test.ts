@@ -30,6 +30,7 @@ describe("RLS icona Modulo", () => {
     ],
     thanks: { it: "Grazie, ti confermiamo presto" },
   };
+  const visitor = `ana-${randomUUID().slice(0, 8)}@example.com`;
   const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
   const submit = (answers: Record<string, string>, extra: Partial<{ p_copy: boolean; p_client: string; p_tile: string }> = {}) =>
     anonClient().rpc("submit_form", {
@@ -94,13 +95,13 @@ describe("RLS icona Modulo", () => {
     expect((await submit({ name: "Ana", date: tomorrow, area: "7" })).error).not.toBeNull();
     expect((await submit({ name: "x".repeat(201), date: tomorrow })).error).not.toBeNull();
 
-    const ok = await submit({ name: " Ana ", date: tomorrow, email: "Ana@Example.com", people: "4", area: "1", kids: "on", extra: "ignorato" }, { p_copy: true });
+    const ok = await submit({ name: " Ana ", date: tomorrow, email: visitor.toUpperCase(), people: "4", area: "1", kids: "on", extra: "ignorato" }, { p_copy: true });
     expect(ok.error).toBeNull();
     const data = ok.data as { id: string; copy_to: string | null; notify: string | null; answers: { id: string; label: string; value: string }[] };
     // Al visitatore torna solo l'email cifrata del titolare, mai quella in chiaro.
     expect(data.notify).toBe("sigillo");
     expect(JSON.stringify(data)).not.toContain("titolare@example.com");
-    expect(data.copy_to).toBe("ana@example.com");
+    expect(data.copy_to).toBe(visitor);
     // Le domande in copia nella lingua della pagina; la scelta come testo.
     expect(data.answers.find((x) => x.id === "name")).toMatchObject({ label: "Nome", value: "Ana" });
     expect(data.answers.find((x) => x.id === "area")?.value).toBe("Fuori");
@@ -108,7 +109,7 @@ describe("RLS icona Modulo", () => {
     expect(data.answers.some((x) => x.id === "extra")).toBe(false);
 
     // Una sola copia al giorno per lo stesso indirizzo.
-    const again = await submit({ name: "Ana", date: tomorrow, email: "ana@example.com" }, { p_copy: true });
+    const again = await submit({ name: "Ana", date: tomorrow, email: visitor }, { p_copy: true });
     expect((again.data as { copy_to: string | null }).copy_to).toBeNull();
   });
 

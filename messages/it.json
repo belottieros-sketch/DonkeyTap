@@ -1091,7 +1091,7 @@
     },
     "requests": {
       "title": "Richieste",
-      "count": "{total} richieste, {fresh} nuove",
+      "count": "Richieste: {total} · nuove: {fresh}",
       "empty": "Ancora nessuna richiesta. Aggiungi un'icona Modulo in Icone.",
       "notifyTitle": "Avviso per email",
       "notifyLabel": "Ricevi ogni richiesta a",

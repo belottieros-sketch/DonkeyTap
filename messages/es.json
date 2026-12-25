@@ -1091,7 +1091,7 @@
     },
     "requests": {
       "title": "Solicitudes",
-      "count": "{total} solicitudes, {fresh} nuevas",
+      "count": "Solicitudes: {total} · nuevas: {fresh}",
       "empty": "Todavía no hay solicitudes. Añade un icono Formulario en Iconos.",
       "notifyTitle": "Aviso por email",
       "notifyLabel": "Recibe cada solicitud en",

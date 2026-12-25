@@ -34,6 +34,9 @@ async function Requests({ params }: { params: PageProps<"/app/p/[id]/richieste">
   const order = { new: 0, read: 1, closed: 2 } as const;
   rows.sort((a, b) => order[a.status] - order[b.status]);
   const when = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: (org?.timezone as string | undefined) ?? "Atlantic/Canary" });
+  const day = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const show = (a: SavedAnswer) =>
+    a.type === "checkbox" ? t("editor.requests.yes") : a.type === "date" && /^\d{4}-\d{2}-\d{2}$/.test(a.value) ? day.format(new Date(`${a.value}T00:00:00Z`)) : a.value;
   const mailReady = canSeal() && Boolean(serverEnv().RESEND_API_KEY);
   const fresh = rows.filter((r) => r.status === "new").length;
 
@@ -81,7 +84,7 @@ async function Requests({ params }: { params: PageProps<"/app/p/[id]/richieste">
                 {r.answers.map((a) => (
                   <div key={a.id} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2">
                     <dt className="text-muted">{a.label}</dt>
-                    <dd className="dt-break whitespace-pre-line">{a.type === "checkbox" ? t("editor.requests.yes") : a.value}</dd>
+                    <dd className="dt-break whitespace-pre-line">{show(a)}</dd>
                   </div>
                 ))}
               </dl>

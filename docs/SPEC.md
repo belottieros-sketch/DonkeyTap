@@ -67,7 +67,7 @@ L'idea grafica centrale: chi scansiona ha l'impressione di aprire il telefono de
 | Contenuto interno (menù, guida, calendario, orari) | Si apre un pannello dentro la schermata, con tasto indietro |
 | File (PDF, brochure) | Visualizzatore o scaricamento |
 | Wi-Fi | Nome rete, password con tasto copia e QR di connessione |
-| Modulo (richiesta, partecipazione) | Modulo breve, solo se il modulo è attivo |
+| Modulo (richiesta, prenotazione, iscrizione, domande del titolare) | Modulo breve nella scheda; le richieste arrivano al titolare (editor, email, pallino). Gratis per tutti (Eros, 2026-12-25) |
 
 **Comportamento richiesto**
 
@@ -202,7 +202,7 @@ Decisione di Eros del 2026-12-22: chi apre la propria schermata pubblica da coll
 
 Decisione di Eros del 2026-12-21: chi usa Linktree (per esempio un influencer che scopre DonkeyTap in un ristorante) deve trovare le stesse funzioni e poter cambiare senza perdere niente. Le funzioni base sono gratuite, quelle avanzate nel Pro; quali siano gratuite resta un dato modificabile dall'admin (`modules`). Prima di iniziare T7 si ricontrolla l'elenco delle funzioni di Linktree sul suo sito.
 
-Già coperte: link e icone dei servizi, temi e sfondi, togliere il marchio (`no_branding`), QR (T3), collaboratori (T2), statistiche (R5), pagina protetta (PIN). **Da fare:** il modulo contatti e iscrizione per i titolari (icona Modulo) non esiste ancora nel codice: resta fuori dal T7 e va in una tappa successiva (segnalato a Eros il 2026-12-25).
+Già coperte: link e icone dei servizi, temi e sfondi, togliere il marchio (`no_branding`), QR (T3), collaboratori (T2), statistiche (R5), pagina protetta (PIN). L'icona Modulo (richiesta, prenotazione, iscrizione, domande del titolare) è fatta dopo il T7, gratis per tutti (`docs/PIANO-MODULO.md`, decisioni di Eros del 2026-12-25).
 
 | Codice | Fase | Piano | Requisito |
 | --- | --- | --- | --- |

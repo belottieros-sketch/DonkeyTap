@@ -1091,7 +1091,7 @@
     },
     "requests": {
       "title": "Anfragen",
-      "count": "{total} Anfragen, {fresh} neu",
+      "count": "Anfragen: {total} · neu: {fresh}",
       "empty": "Noch keine Anfragen. Fügen Sie unter Symbole ein Formular-Symbol hinzu.",
       "notifyTitle": "E-Mail-Benachrichtigung",
       "notifyLabel": "Jede Anfrage erhalten an",
