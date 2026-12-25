@@ -196,3 +196,45 @@ test.describe("Per chi è e Soluzioni su misura", () => {
     await expect(page).toHaveURL(/\/de\/kontakt$/);
   });
 });
+
+// Fase 6 (accessibilità, WCAG 2.2 AA): oltre alle pagine ferme, anche i menu
+// aperti, il modulo Contatti con gli errori e l'inizio della registrazione.
+test.describe("Accessibilità degli stati aperti", () => {
+  const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+  const problems = async (page: import("@playwright/test").Page) => {
+    const results = await new AxeBuilder({ page })
+      .withTags(tags)
+      .exclude("[data-testid=demo-phone] .dt-screen")
+      .exclude(".site-marquee")
+      .analyze();
+    return results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
+  };
+
+  test("menu aperto, sul telefono e sul PC", async ({ page }) => {
+    await page.goto("/it");
+    const desktop = page.getByTestId("site-mega-for");
+    if (await desktop.isVisible()) {
+      await desktop.click();
+      await expect(desktop).toHaveAttribute("aria-expanded", "true");
+    } else {
+      await page.getByTestId("site-menu").click();
+      for (const group of await page.locator("[data-testid^=site-drawer-]").all()) await group.click();
+    }
+    expect(await problems(page)).toEqual([]);
+  });
+
+  test("modulo Contatti con gli errori in vista", async ({ page }) => {
+    await page.goto(sitePath("it", "contact"));
+    await page.getByTestId("contact-submit").click();
+    await expect(page.locator("[data-testid$=-error]").first()).toBeVisible();
+    expect(await problems(page)).toEqual([]);
+  });
+
+  test("inizio della registrazione e accesso", async ({ page }) => {
+    for (const path of ["/crea", "/accedi", "/entra"]) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 }), path).toBeVisible();
+      expect(await problems(page), path).toEqual([]);
+    }
+  });
+});

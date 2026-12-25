@@ -222,8 +222,10 @@ export async function SiteShell({
           <MegaNav groups={menu} links={[{ key: "prices", href: href("prices"), label: t("site.nav.prices") }]} />
           <div className="site-nav-actions">
             <details className="site-lang" data-testid="site-lang">
-              <summary aria-label={t("site.nav.language")}>
+              {/* Il nome letto contiene la sigla visibile (WCAG 2.5.3): «Lingua EN». */}
+              <summary>
                 <TileIcon name="globe" className="size-4" />
+                <span className="sr-only">{t("site.nav.language")} </span>
                 <span>{lang.toUpperCase()}</span>
               </summary>
               <ul className="site-lang-menu">

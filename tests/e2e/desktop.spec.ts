@@ -1,6 +1,9 @@
 import { randomUUID } from "node:crypto";
 
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+
+import { SITE_PAGES, sitePath } from "../../src/lib/site/routes";
 
 import { login, newInviteCode, noHorizontalScroll } from "./editor-helpers";
 
@@ -131,4 +134,29 @@ test.describe("sito da PC", () => {
     await expect(grid).toHaveAttribute("data-page", "1");
     await expect(phone.getByTestId("demo-notice")).toHaveCount(0);
   });
+});
+
+// Fase 6 (accessibilità): le pagine del sito anche a 1280 px, con la tendina
+// del menu aperta sulla home (in inglese e in russo, il testo più lungo).
+test.describe("sito da PC: accessibilità", () => {
+  for (const lang of ["en", "ru"] as const) {
+    test(`${lang}: nessun errore WCAG 2.2 AA a 1280 px`, async ({ page }) => {
+      test.setTimeout(120_000);
+      for (const name of SITE_PAGES) {
+        const path = sitePath(lang, name);
+        await page.goto(path);
+        await expect(page.getByRole("heading", { level: 1 }), path).toHaveCount(1);
+        if (name === "home") {
+          await page.getByTestId("site-mega-for").click();
+          await expect(page.getByTestId("site-mega-for")).toHaveAttribute("aria-expanded", "true");
+        }
+        const results = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+          .exclude("[data-testid=demo-phone] .dt-screen")
+          .exclude(".site-marquee")
+          .analyze();
+        expect(results.violations.map((v) => `${path} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+      }
+    });
+  }
 });
