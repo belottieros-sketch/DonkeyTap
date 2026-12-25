@@ -2292,6 +2292,46 @@
       "name": "trattoria",
       "open": "Aperto",
       "closed": "Chiuso"
+    },
+    "spin": {
+      "items": {
+        "links": {
+          "eyebrow": "Al posto di Linktree",
+          "title": "Tutti i tuoi link, in una schermata da app.",
+          "text": "Instagram, TikTok, YouTube, WhatsApp e il tuo sito: icone vere invece di una lista di pulsanti. La importi da Linktree in un attimo.",
+          "cta": "Per professionisti"
+        },
+        "menu": {
+          "eyebrow": "Menù con allergeni",
+          "title": "Il menù nella lingua di chi lo legge.",
+          "text": "Piatti, prezzi e i 14 allergeni in cinque lingue. Un piatto è finito? Lo spegni dal telefono, senza ristampare nulla.",
+          "cta": "Per ristoranti e bar"
+        },
+        "rental": {
+          "eyebrow": "Casa vacanza",
+          "title": "L'ospite trova tutto, senza scriverti.",
+          "text": "Wi-Fi con un tocco, codici d'accesso protetti dal PIN e la guida della casa. Lo stesso QR per ogni ospite.",
+          "cta": "Per case vacanza"
+        },
+        "stats": {
+          "eyebrow": "Salva e statistiche",
+          "title": "Ti salvano nel telefono. Tu vedi i numeri.",
+          "text": "Con Salva il cliente ti ritrova quando vuole. Tu vedi quante scansioni arrivano e quali icone vengono toccate.",
+          "cta": "Per aziende"
+        }
+      },
+      "more": "Anche per",
+      "labels": {
+        "dish": "Spaghetti alle vongole",
+        "fish": "Pesce",
+        "noGluten": "Senza glutine",
+        "copy": "Copia la password",
+        "keybox": "Cassetta chiavi",
+        "checkout": "Check-out 11:00",
+        "saved": "Salvato nei contatti",
+        "scans": "Scansioni",
+        "top": "Più toccato: Menù"
+      }
     }
   }
 }

@@ -2292,6 +2292,46 @@
       "name": "cafe",
       "open": "Geöffnet",
       "closed": "Geschlossen"
+    },
+    "spin": {
+      "items": {
+        "links": {
+          "eyebrow": "Statt Linktree",
+          "title": "Alle Ihre Links auf einem Bildschirm wie eine App.",
+          "text": "Instagram, TikTok, YouTube, WhatsApp und Ihre Website: echte Icons statt einer Liste von Schaltflächen. Aus Linktree im Handumdrehen übernommen.",
+          "cta": "Für Freiberufler"
+        },
+        "menu": {
+          "eyebrow": "Speisekarte mit Allergenen",
+          "title": "Die Speisekarte in der Sprache der Gäste.",
+          "text": "Gerichte, Preise und die 14 Allergene in fünf Sprachen. Ein Gericht ist aus? Am Handy ausschalten, nichts neu drucken.",
+          "cta": "Für Restaurants und Bars"
+        },
+        "rental": {
+          "eyebrow": "Ferienwohnung",
+          "title": "Ihre Gäste finden alles, ohne Ihnen zu schreiben.",
+          "text": "WLAN mit einem Tipp, Zugangscodes mit PIN und der Hausführer. Derselbe QR für jeden Gast.",
+          "cta": "Für Ferienwohnungen"
+        },
+        "stats": {
+          "eyebrow": "Speichern und Statistiken",
+          "title": "Man speichert Sie im Handy. Sie sehen die Zahlen.",
+          "text": "Mit Speichern finden Kunden Sie jederzeit wieder. Sie sehen, wie viele Scans kommen und welche Icons angetippt werden.",
+          "cta": "Für Unternehmen"
+        }
+      },
+      "more": "Auch für",
+      "labels": {
+        "dish": "Spaghetti mit Venusmuscheln",
+        "fish": "Fisch",
+        "noGluten": "Glutenfrei",
+        "copy": "Passwort kopieren",
+        "keybox": "Schlüsselbox",
+        "checkout": "Check-out 11:00",
+        "saved": "In Kontakten gespeichert",
+        "scans": "Scans",
+        "top": "Am meisten: Speisekarte"
+      }
     }
   }
 }

@@ -129,3 +129,13 @@ test("prezzi in home: l'interruttore mostra le funzioni del piano scelto", async
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test("per chi è: 4 righe sfalsate col telefono che gira e i link alle pagine", async ({ page }) => {
+  await page.goto("/it");
+  const spin = page.getByTestId("site-spin");
+  await expect(spin.locator("article")).toHaveCount(4);
+  await expect(spin.getByRole("heading", { name: "Il menù nella lingua di chi lo legge." })).toBeVisible();
+  await expect(spin.getByRole("link", { name: /Per ristoranti e bar/ })).toHaveAttribute("href", "/it/ristoranti");
+  await expect(spin.getByRole("navigation").getByRole("link")).toHaveCount(5);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});

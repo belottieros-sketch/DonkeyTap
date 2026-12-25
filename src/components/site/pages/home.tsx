@@ -15,7 +15,8 @@ import {
   SitePlanSwitch,
 } from "@/components/site/widgets";
 import { SiteLive } from "@/components/site/live-scenes";
-import { SitePhotoCards, SiteVisualSteps, SiteWhyVisual } from "@/components/site/visuals";
+import { SiteSpinRows, type SpinLabels } from "@/components/site/spin-rows";
+import { SiteVisualSteps, SiteWhyVisual } from "@/components/site/visuals";
 import type { SiteLang } from "@/lib/site/routes";
 import { getTranslator, loadMessages } from "@/lib/i18n/translator";
 
@@ -27,11 +28,18 @@ import { getTranslator, loadMessages } from "@/lib/i18n/translator";
  */
 const STEPS = ["one", "two", "three"] as const;
 const AUDIENCES = [
-  { key: "restaurant", page: "restaurants", photo: "pasta-marmo", icons: ["utensils", "phone", "whatsapp.svg", "clock", "google-maps.png", "instagram.webp"] },
-  { key: "rental", page: "rentals", photo: "mare-scogli", icons: ["wifi", "house", "compass", "whatsapp.svg", "airbnb.svg", "google-maps.png"] },
-  { key: "town", page: "towns", photo: "citta-viale", icons: ["landmark", "clock", "megaphone", "siren", "recycle", "pharmacy"] },
-  { key: "person", page: "people", photo: "montagne-alba", icons: ["contact", "whatsapp.svg", "mail", "linkedin.png", "instagram.webp", "globe"] },
-  { key: "business", page: "businesses", photo: "citta-acqua", icons: ["phone", "whatsapp.svg", "clock", "google-maps.png", "linkedin.png", "star"] },
+  { key: "restaurant", page: "restaurants" },
+  { key: "rental", page: "rentals" },
+  { key: "town", page: "towns" },
+  { key: "person", page: "people" },
+  { key: "business", page: "businesses" },
+] as const;
+// «Per chi è» a righe sfalsate col telefono che gira (Eros, 2026-12-25).
+const SPIN = [
+  { key: "links", page: "people" },
+  { key: "menu", page: "restaurants" },
+  { key: "rental", page: "rentals" },
+  { key: "stats", page: "businesses" },
 ] as const;
 const WHY = ["noApp", "sameQr", "update"] as const;
 const FAQ = ["app", "qr", "cost", "languages", "more", "privacy"] as const;
@@ -117,14 +125,27 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
         titleEnd={t("site.sections.for.titleEnd")}
         soft
       >
-        <SitePhotoCards
+        <SiteSpinRows
           lang={lang}
-          items={AUDIENCES.map((a) => ({
-            ...a,
-            icons: [...a.icons],
-            title: t(`site.for.items.${a.key}.title`),
-            text: t(`site.for.items.${a.key}.text`),
+          rows={SPIN.map(({ key, page }) => ({
+            key,
+            page,
+            eyebrow: t(`site.spin.items.${key}.eyebrow`),
+            title: t(`site.spin.items.${key}.title`),
+            text: t(`site.spin.items.${key}.text`),
+            cta: t(`site.spin.items.${key}.cta`),
           }))}
+          labels={{
+            name: t("site.visual.name"),
+            gluten: t("site.live.labels.gluten"),
+            ...Object.fromEntries(
+              (["dish", "fish", "noGluten", "copy", "keybox", "checkout", "saved", "scans", "top"] as const).map((k) => [k, t(`site.spin.labels.${k}`)]),
+            ),
+          } as SpinLabels}
+          more={{
+            label: t("site.spin.more"),
+            links: AUDIENCES.map((a) => ({ page: a.page, title: t(`site.for.items.${a.key}.title`) })),
+          }}
         />
       </SiteSection>
 

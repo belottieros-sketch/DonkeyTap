@@ -223,3 +223,10 @@ Immagini: prima foto vere (raccolta DonkeyTap da Freepik) e telefoni con le icon
 
 - Loghi nei telefonini: solo i file di `public/brand` con fondo e misura di `link_services`.
 - QR nel Wallet (scelta di Eros: per il titolare, account da creare): piano da proporre prima di scrivere codice; Apple Developer Program a pagamento, Google Wallet gratuito.
+
+### «Per chi è» a righe sfalsate (2026-12-25)
+
+- Richiesta di Eros: al posto delle schede una accanto all'altra, righe una sotto l'altra, sfalsate: testo (perché e come usarla) da un lato, telefono disegnato che gira da solo a ciclo, con i riquadri delle funzioni che escono in 3D; la riga dopo al contrario.
+- Righe: Al posto di Linktree (→ Professionisti), Menù con allergeni (→ Ristoranti), Casa vacanza (→ Case vacanza), Salva e statistiche (→ Aziende); sotto, «Anche per» con le 5 pagine di «Per chi è».
+- Codice: `src/components/site/spin-rows.tsx` (`SiteSpinRows`), stili `.site-spin*` in `src/app/site.css`, testi `site.spin.*` nelle 5 lingue. Solo CSS (nessuna libreria); con «meno movimento» il telefono resta fermo e girato. Test in `tests/e2e/home.spec.ts`.
+- Con Higgsfield (lunedì) si potrà sostituire il telefono disegnato con un filmato vero, nello stesso spazio.

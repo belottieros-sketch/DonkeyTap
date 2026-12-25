@@ -3001,3 +3001,514 @@ body:has(.site-lang-hint) {
     height: 13rem;
   }
 }
+
+/* ===== «Per chi è» a righe sfalsate, telefono che gira (2026-12-25) ===== */
+
+.site-spin {
+  display: grid;
+  gap: clamp(3rem, 7vw, 6rem);
+}
+
+.site-spin-row {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.site-spin-text {
+  display: grid;
+  gap: 0.875rem;
+  max-width: 34rem;
+  justify-items: start;
+  text-align: start;
+}
+
+.site-spin-text p:not(.site-eyebrow) {
+  margin: 0;
+  color: var(--site-muted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.site-spin-text .site-eyebrow {
+  margin: 0;
+}
+
+.site-spin-title {
+  margin: 0;
+  color: var(--site-ink);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.site-spin-cta {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid rgb(0 133 127 / 0.35);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--site-accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.site-spin-cta:hover,
+.site-spin-cta:focus-visible {
+  background: var(--site-accent-strong);
+  color: #fff;
+}
+
+@media (min-width: 56rem) {
+  .site-spin-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .site-spin-row:nth-of-type(even) .site-spin-visual {
+    order: -1;
+  }
+
+  .site-spin-row:nth-of-type(even) .site-spin-text {
+    justify-self: end;
+  }
+}
+
+/* Il palco: prospettiva, il telefono gira avanti e indietro, i riquadri sporgono. */
+.site-spin-visual {
+  min-width: 0;
+}
+
+.site-spin-stage {
+  position: relative;
+  display: grid;
+  height: clamp(26rem, 60vw, 34rem);
+  overflow-x: clip;
+  place-items: center;
+  perspective: 1400px;
+}
+
+.site-spin-stage::before {
+  position: absolute;
+  inset: 12% 14%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(31 161 152 / 0.22), transparent);
+  content: "";
+}
+
+.site-spin-rig {
+  position: relative;
+  transform: rotateY(-16deg) rotateX(6deg);
+  transform-style: preserve-3d;
+}
+
+.site-spin-phone {
+  position: relative;
+  display: flex;
+  width: clamp(11.5rem, 26vw, 14.5rem);
+  aspect-ratio: 9 / 19;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 0.55rem 0.55rem;
+  overflow: hidden;
+  border: 0.5rem solid #161616;
+  border-radius: 2.25rem;
+  background-color: #161616;
+  background-position: center;
+  background-size: cover;
+  box-shadow:
+    0 0 0 1px #3a3a3a,
+    0 40px 60px -24px rgb(0 0 0 / 0.55);
+}
+
+.site-spin-card {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem;
+  border-radius: 0.8rem;
+  background: rgb(255 255 255 / 0.7);
+}
+
+.site-spin-logo {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--site-accent);
+}
+
+.site-spin-bars-text {
+  display: grid;
+  flex: 1;
+  gap: 0.25rem;
+}
+
+.site-spin-bars-text i {
+  height: 0.3rem;
+  border-radius: 1rem;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.site-spin-bars-text i + i {
+  width: 60%;
+  background: rgb(0 0 0 / 0.18);
+}
+
+.site-spin-grid,
+.site-spin-dock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.site-spin-dock {
+  margin-top: auto;
+  padding: 0.35rem;
+  border-radius: 0.9rem;
+  background: rgb(255 255 255 / 0.55);
+}
+
+.site-spin-grid > span,
+.site-spin-dock > span,
+.site-spin-brand > span {
+  display: grid;
+  aspect-ratio: 1;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 0.55rem;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+}
+
+.site-spin-grid img,
+.site-spin-dock img,
+.site-spin-brand img {
+  object-fit: contain;
+}
+
+/* Riquadri che escono: posizione fissa nel 3D, dentro galleggiano. */
+.site-spin-pop {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.site-spin-at-tl {
+  top: 14%;
+  left: -38%;
+}
+
+.site-spin-at-r {
+  top: 40%;
+  right: -42%;
+}
+
+.site-spin-at-bl {
+  bottom: 22%;
+  left: -34%;
+}
+
+.site-spin-at-b {
+  bottom: 4%;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.site-spin-w {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgb(0 133 127 / 0.18);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 5px rgb(230 245 243 / 0.8),
+    0 18px 30px -12px rgb(0 60 56 / 0.35);
+  color: var(--site-ink);
+  white-space: nowrap;
+}
+
+.site-spin-brand {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.site-spin-brand > span {
+  width: 2.1rem;
+}
+
+.site-spin-lines {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+
+.site-spin-lines small {
+  display: flex;
+  gap: 0.3rem;
+  color: var(--site-muted);
+  font-size: 0.75rem;
+}
+
+.site-spin-url {
+  font-size: 0.8125rem;
+}
+
+.site-spin-url b {
+  color: var(--site-accent-ink);
+}
+
+.site-spin-video {
+  position: relative;
+  display: grid;
+  width: 4.25rem;
+  aspect-ratio: 16 / 10;
+  place-items: center;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, #2b2b2b, #5a5a5a);
+}
+
+.site-spin-video i {
+  width: 1.4rem;
+  height: 1rem;
+  border-radius: 0.3rem;
+  background: #e62117;
+}
+
+.site-spin-thumb {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.6rem;
+  object-fit: cover;
+}
+
+.site-spin-price {
+  margin-left: 0.25rem;
+  color: var(--site-accent-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.site-spin-chip {
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-style: normal;
+}
+
+.site-spin-chip-amber {
+  background: #fdf0d5;
+  color: #8a5300;
+}
+
+.site-spin-chip-blue {
+  background: #dcecfb;
+  color: #1d4f86;
+}
+
+.site-spin-langs {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.site-spin-langs em {
+  display: grid;
+  min-width: 2rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 0.5rem;
+  background: #f1f5f4;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.site-spin-toggle {
+  position: relative;
+  width: 2.25rem;
+  height: 1.3rem;
+  flex: none;
+  border-radius: 999px;
+  background: var(--site-accent-strong);
+}
+
+.site-spin-toggle i {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.15rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.site-spin-btn {
+  justify-self: start;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--site-accent-strong);
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.site-spin-dots {
+  letter-spacing: 0.08em;
+}
+
+.site-spin-avatar {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--site-accent-strong);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.site-spin-ok {
+  color: #15803d !important;
+  font-weight: 600;
+}
+
+.site-spin-chart {
+  gap: 0.4rem;
+}
+
+.site-spin-bars {
+  display: flex;
+  height: 2.5rem;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.site-spin-bars i {
+  width: 0.55rem;
+  border-radius: 0.2rem 0.2rem 0 0;
+  background: linear-gradient(#1fa198, #00857f);
+  transform-origin: bottom;
+}
+
+/* «Anche per»: tutte le attività con la loro pagina. */
+.site-spin-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.site-spin-more span {
+  margin-right: 0.25rem;
+  color: var(--site-muted);
+}
+
+.site-spin-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--site-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--site-ink);
+  text-decoration: none;
+}
+
+.site-spin-more a:hover,
+.site-spin-more a:focus-visible {
+  border-color: var(--site-accent);
+  color: var(--site-accent-ink);
+}
+
+/* Sul telefono riquadri un po' più piccoli e meno fuori dal telefono. */
+@media (max-width: 40rem) {
+  .site-spin-w {
+    padding: 0.4rem 0.55rem;
+    scale: 0.86;
+  }
+
+  .site-spin-at-tl,
+  .site-spin-at-bl {
+    left: -24%;
+  }
+
+  .site-spin-at-r {
+    right: -26%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-spin-rig {
+    animation: spin-rig 9s ease-in-out infinite alternate;
+  }
+
+  .site-spin-row:nth-of-type(even) .site-spin-rig {
+    animation-delay: -4.5s;
+  }
+
+  .site-spin-w {
+    animation: spin-float 3.2s ease-in-out infinite alternate;
+  }
+
+  .site-spin-langs em {
+    animation: spin-lang 6s step-end infinite;
+  }
+
+  .site-spin-bars i {
+    animation: spin-bar 3s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes spin-rig {
+  from {
+    transform: rotateY(-24deg) rotateX(7deg);
+  }
+
+  to {
+    transform: rotateY(22deg) rotateX(3deg);
+  }
+}
+
+@keyframes spin-float {
+  from {
+    transform: translateY(-6px);
+  }
+
+  to {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes spin-lang {
+  0%,
+  20% {
+    background: var(--site-accent-strong);
+    color: #fff;
+  }
+
+  20.01%,
+  100% {
+    background: #f1f5f4;
+    color: var(--site-ink);
+  }
+}
+
+@keyframes spin-bar {
+  from {
+    transform: scaleY(0.55);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}

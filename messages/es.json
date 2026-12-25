@@ -2292,6 +2292,46 @@
       "name": "bar-playa",
       "open": "Abierto",
       "closed": "Cerrado"
+    },
+    "spin": {
+      "items": {
+        "links": {
+          "eyebrow": "En lugar de Linktree",
+          "title": "Todos tus enlaces, en una pantalla de app.",
+          "text": "Instagram, TikTok, YouTube, WhatsApp y tu web: iconos de verdad en lugar de una lista de botones. La importas desde Linktree en un momento.",
+          "cta": "Para profesionales"
+        },
+        "menu": {
+          "eyebrow": "Carta con alérgenos",
+          "title": "La carta en el idioma de quien la lee.",
+          "text": "Platos, precios y los 14 alérgenos en cinco idiomas. ¿Se acabó un plato? Lo apagas desde el móvil, sin reimprimir nada.",
+          "cta": "Para restaurantes y bares"
+        },
+        "rental": {
+          "eyebrow": "Alquiler vacacional",
+          "title": "El huésped lo encuentra todo sin escribirte.",
+          "text": "Wi-Fi con un toque, códigos de acceso protegidos con PIN y la guía de la casa. El mismo QR para cada huésped.",
+          "cta": "Para alquiler vacacional"
+        },
+        "stats": {
+          "eyebrow": "Guardar y estadísticas",
+          "title": "Te guardan en el móvil. Tú ves los números.",
+          "text": "Con Guardar, el cliente te encuentra cuando quiere. Tú ves cuántos escaneos llegan y qué iconos se tocan.",
+          "cta": "Para empresas"
+        }
+      },
+      "more": "También para",
+      "labels": {
+        "dish": "Espaguetis con almejas",
+        "fish": "Pescado",
+        "noGluten": "Sin gluten",
+        "copy": "Copiar contraseña",
+        "keybox": "Caja de llaves",
+        "checkout": "Salida 11:00",
+        "saved": "Guardado en contactos",
+        "scans": "Escaneos",
+        "top": "Más tocado: Carta"
+      }
     }
   }
 }

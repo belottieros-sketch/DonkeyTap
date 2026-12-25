@@ -2292,6 +2292,46 @@
       "name": "cafe",
       "open": "Open",
       "closed": "Closed"
+    },
+    "spin": {
+      "items": {
+        "links": {
+          "eyebrow": "Instead of Linktree",
+          "title": "All your links, on one app-style screen.",
+          "text": "Instagram, TikTok, YouTube, WhatsApp and your website: real icons instead of a list of buttons. Import it from Linktree in moments.",
+          "cta": "For professionals"
+        },
+        "menu": {
+          "eyebrow": "Menu with allergens",
+          "title": "The menu in the reader’s language.",
+          "text": "Dishes, prices and the 14 allergens in five languages. Sold out? Switch it off from your phone, nothing to reprint.",
+          "cta": "For restaurants and bars"
+        },
+        "rental": {
+          "eyebrow": "Holiday rental",
+          "title": "Guests find everything without messaging you.",
+          "text": "One-tap Wi-Fi, PIN-protected access codes and the house guide. The same QR for every guest.",
+          "cta": "For holiday rentals"
+        },
+        "stats": {
+          "eyebrow": "Save and statistics",
+          "title": "They save you on their phone. You see the numbers.",
+          "text": "With Save, customers find you again whenever they want. You see how many scans come in and which icons get tapped.",
+          "cta": "For companies"
+        }
+      },
+      "more": "Also for",
+      "labels": {
+        "dish": "Spaghetti with clams",
+        "fish": "Fish",
+        "noGluten": "Gluten-free",
+        "copy": "Copy password",
+        "keybox": "Key box",
+        "checkout": "Check-out 11:00",
+        "saved": "Saved to contacts",
+        "scans": "Scans",
+        "top": "Most tapped: Menu"
+      }
     }
   }
 }

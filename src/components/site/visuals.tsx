@@ -22,37 +22,40 @@ const BRANDS: Record<string, { bg: string; scale: number }> = {
   "tripadvisor.svg": { bg: "#34e0a1", scale: 0.7 },
   "airbnb.svg": { bg: "rgb(255 255 255 / 0.92)", scale: 0.6 },
   "linkedin.png": { bg: "#0a66c2", scale: 0.58 },
+  "tiktok.svg": { bg: "#000000", scale: 0.58 },
+  "youtube.svg": { bg: "rgb(255 255 255 / 0.92)", scale: 0.66 },
+  "spotify.svg": { bg: "#000000", scale: 0.66 },
+  "thefork.png": { bg: "rgb(255 255 255 / 0.92)", scale: 0.66 },
 };
+
+/** Un'icona come nella schermata vera: logo ufficiale del servizio (nome con
+ * il punto, public/brand) o icona nostra colorata su riquadro chiaro. */
+export function TileOrBrand({ name, delay, iconClass = "size-4" }: { name: string; delay?: number; iconClass?: string }) {
+  const style = delay === undefined ? undefined : { animationDelay: `${delay}ms` };
+  if (!name.includes(".")) {
+    return (
+      <span style={style}>
+        <TileIcon name={name} colored className={iconClass} />
+      </span>
+    );
+  }
+  const scale = (BRANDS[name]?.scale ?? 0.66) * 100;
+  return (
+    <span className="site-vphone-brand" style={{ ...style, background: BRANDS[name]?.bg }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/brand/${name}`} alt="" loading="lazy" decoding="async" style={{ width: `${scale}%`, height: `${scale}%` }} />
+    </span>
+  );
+}
 
 function MiniPhone({ icons, photo }: { icons: string[]; photo: string }) {
   return (
     <span className="site-vphone" style={{ backgroundImage: `url(/sfondi/${photo}.webp)` }}>
       <span className="site-vphone-card" />
       <span className="site-vphone-grid">
-        {icons.map((name, i) =>
-          // Come la schermata vera: loghi ufficiali dei servizi (public/brand)
-          // o icone nostre colorate su un riquadro chiaro.
-          name.includes(".") ? (
-            <span
-              key={`${name}-${i}`}
-              className="site-vphone-brand"
-              style={{ animationDelay: `${i * 70}ms`, background: BRANDS[name]?.bg }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`/brand/${name}`}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                style={{ width: `${(BRANDS[name]?.scale ?? 0.66) * 100}%`, height: `${(BRANDS[name]?.scale ?? 0.66) * 100}%` }}
-              />
-            </span>
-          ) : (
-            <span key={`${name}-${i}`} style={{ animationDelay: `${i * 70}ms` }}>
-              <TileIcon name={name} colored className="size-4" />
-            </span>
-          ),
-        )}
+        {icons.map((name, i) => (
+          <TileOrBrand key={`${name}-${i}`} name={name} delay={i * 70} />
+        ))}
       </span>
       <span className="site-vphone-bar" />
     </span>
