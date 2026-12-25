@@ -159,6 +159,16 @@ Decisioni: statistiche nostre senza cookie (niente banner), nessun pixel pubblic
 - Modulo «Scrivici» nella pagina Contatti, Admin → Messaggi e Admin → Sito; migrazione `…_site_stats.sql`; test `tests/db/site-stats.rls.test.ts`, `tests/unit/site-origin.test.ts`, `tests/e2e/site-stats.spec.ts`.
 - Testi nuovi in en, es, de, ru (modulo di contatto) da far rileggere con gli altri.
 
+## Fase 6 — controlli (2026-12-25, sul ramo di lavoro)
+
+| Controllo | Risultato |
+| --- | --- |
+| Velocità (Lighthouse, telefono simulato in locale) | Home da 61 a 80, Ristoranti da 65 a 83, Note legali 91; spostamenti della pagina (CLS) a 0. Fatto: caratteri precaricati solo in latino (gli altri alfabeti si scaricano quando servono), campo del nome senza Supabase nel browser (`/api/slug`), telefono d'esempio scaricato a parte (`demo-screen.tsx`) con lo sfondo subito dal server, riga della lingua fissa in basso, spazio tenuto per le note legali. Resta il tempo di avvio di React: si misura di nuovo online, su un telefono vero |
+| Accessibilità (axe, WCAG 2.2 AA) | Prove fisse su tutte le pagine in 5 lingue a 360 px, in inglese e russo a 1280 px, menu aperti, modulo Contatti con errori, `/crea`, `/accedi`, `/entra`. Corretto il nome del tasto lingua (WCAG 2.5.3) |
+| Link e indirizzi | Prova fissa: ogni pagina della sitemap risponde e nessun link interno è rotto. Vecchi indirizzi (`/prezzi`, `/p/nome`) a posto; aggiunto `/en` e `/en/…` → radice inglese |
+| Verde unico | Editor e pagine dell'ospite `#00706b` (scuro `#2cc2b6`), email del codice, colore della web app. Le pagine dei titolari restano con i loro colori |
+| Traduzioni | `docs/REVISIONE-TRADUZIONI.md`, sezione «Controllo della fase 6» |
+
 ## Fase E — richieste di Eros per la home (2026-12-25)
 
 Esempi mandati da Eros: fila di reel di Tapni («Real people, real taps»), riquadro scuro «Tapni for Business», illustrazioni animate di Linktree («Personalize your link in bio»). Si prende l'idea, mai testi, immagini o impaginazione copiati.

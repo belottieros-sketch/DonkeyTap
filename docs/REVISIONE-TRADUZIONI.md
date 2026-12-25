@@ -30,3 +30,10 @@ Le traduzioni del sito le ha scritte Claude, adattate e non parola per parola, e
 
 - Account, accesso, editor, privacy, cookie e contratto erano già in 5 lingue prima della fase 4: non sono stati toccati.
 - I testi legali sono segnaposto: li scrive un professionista.
+
+## Controllo della fase 6 (2026-12-25)
+
+- Controllo automatico su tutte le chiavi: nessuna traduzione mancante, segnaposto (`{count}`…) uguali in 5 lingue, nessun testo del sito rimasto in italiano, russo sempre in cirillico, tedesco del sito sempre con «Sie», spagnolo sempre con «tú».
+- Corretta la frase sotto il titolo della home in inglese («Anyone who scans your QR code…») e in russo («Отсканировав ваш QR-код, клиент видит…»): erano comprensibili ma poco naturali.
+- **Da decidere con Eros:** il sito tedesco usa «Sie», ma accesso, editor e schermata pubblica (testi di prima della fase 4) usano ancora «du» (84 testi, per esempio «Erstelle deine Seite»). Chi passa dal sito a «Crea» cambia tono. Proposta: passare tutto a «Sie».
+- L'email del codice d'accesso (`supabase/templates/codice-accesso.html`) ora ha il verde DonkeyTap e il tedesco con «Ihr». Su Supabase online il modello si cambia solo dal pannello (Authentication → Emails → Magic Link): va incollato a mano nei progetti `donkeytap` e `donkeytap-prova`.
