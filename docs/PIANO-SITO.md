@@ -180,3 +180,26 @@ Esempi mandati da Eros: fila di reel di Tapni («Real people, real taps»), riqu
 | Strisce a X che ogni tanto si spostano e rimbalzano tipo glitch | In codice (CSS), mai con «meno movimento» |
 | Home più viva, con più immagini e animazioni | Illustrazioni animate semplici e dirette, stile Linktree, in codice (SVG/CSS) |
 | Foto realistiche, se servono | Higgsfield |
+
+### Fatto in codice (2026-12-25, sul ramo di lavoro)
+
+- Strisce a X con un piccolo «salto» glitch ogni 7–9 secondi (`site-glitch` in `site.css`), ferme con «meno movimento».
+- Interruttore dei piani in home (`plan-switch.tsx`, scelta di Eros: «Interruttore piano»): Free, Pro e Business cambiano il telefono disegnato (marchio che sparisce, sfondo personalizzato, altre due sedi) e la lista delle funzioni; testi presi dai piani, chiave nuova `site.prices.compare`.
+- Sezione «In movimento» (`live-scenes.tsx`, chiavi `site.sections.live` e `site.live`): Wi-Fi a un tocco, QR che cambia destinazione, filtro allergeni, Salva contatto. Solo CSS.
+
+### Reel da generare con Higgsfield (proposta, da confermare con Eros)
+
+Fila tra «Per chi è» e «Perché scegliere DonkeyTap». Video verticali 9:16, 6–8 secondi, senza voce, senza marchi di terzi, persone generate (non reali), una scritta breve tradotta dal sito sopra il video. Caricati solo quando entrano nello schermo, fermi con «meno movimento», con un'immagine ferma prima del caricamento.
+
+| # | Tipo | Scena |
+| --- | --- | --- |
+| 1 | Ristorante | Cliente al tavolo inquadra il QR sul cartoncino, sul telefono si apre il menù |
+| 2 | Casa vacanza | Ospite con la valigia inquadra il QR all'ingresso, si collega al Wi-Fi |
+| 3 | Hotel | Ospite alla reception inquadra il QR, apre orari della colazione e servizi |
+| 4 | Comune | Cittadino davanti alla bacheca del municipio inquadra il QR, apre uffici e orari |
+| 5 | Professionista | Stretta di mano, l'altro inquadra il QR sul biglietto e salva il contatto |
+| 6 | Azienda / negozio | Cliente in negozio inquadra il QR sulla vetrina, apre WhatsApp e recensioni |
+| 7 | Titolare al lavoro | Il titolare cambia l'offerta del giorno dal telefono in pochi secondi |
+| 8 | Funzione | Primo piano di uno schermo: tocco sull'icona Wi-Fi, «Password copiata» |
+
+Serve l'account Higgsfield di Eros; la chiave si inserisce solo nel modulo sicuro, mai in chat. In alternativa Eros genera i video seguendo questa tabella e li manda.

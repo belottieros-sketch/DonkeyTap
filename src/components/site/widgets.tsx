@@ -8,6 +8,7 @@ import { KNOWN_PLANS, type KnownPlan } from "@/lib/site/plans";
 import { getPublicPlans } from "@/lib/site/public-plans";
 import { sitePath, type SiteLang } from "@/lib/site/routes";
 import { PlanCards, type PlanText } from "@/components/site/plans";
+import { PlanSwitch, type PlanSwitchText } from "@/components/site/plan-switch";
 
 /** Campo «donkeytap.com/nome» con i testi e le chiavi pubbliche già pronti. */
 export function SiteNameField({
@@ -130,4 +131,19 @@ export async function SitePlans({ t, lang }: { t: Translator; lang: SiteLang }) 
       }}
     />
   );
+}
+
+/** Interruttore Free/Pro/Business con il telefono disegnato (home, fase Estetica). */
+export function SitePlanSwitch({ t }: { t: Translator }) {
+  const texts = Object.fromEntries(
+    (["free", "pro", "business"] as const).map((key) => [
+      key,
+      {
+        name: t(`site.prices.${key}.name`),
+        note: t(`site.prices.${key}.note`),
+        items: ITEM_KEYS.slice(0, PLAN_ITEMS[key]).map((item) => t(`site.prices.${key}.items.${item}` as "site.prices.free.items.one")),
+      },
+    ]),
+  ) as PlanSwitchText;
+  return <PlanSwitch label={t("site.prices.compare")} texts={texts} />;
 }

@@ -116,3 +116,16 @@ test.describe("Home", () => {
     expect(await response.json()).toMatchObject({ status: "ok", database: "ok" });
   });
 });
+
+// Fase Estetica: interruttore dei piani con il telefono disegnato.
+test("prezzi in home: l'interruttore mostra le funzioni del piano scelto", async ({ page }) => {
+  await page.goto("/it");
+  const sw = page.getByTestId("plan-switch");
+  await expect(sw).toHaveAttribute("data-plan", "free");
+  await page.getByTestId("plan-switch-business").click();
+  await expect(sw).toHaveAttribute("data-plan", "business");
+  await expect(page.getByTestId("plan-switch-business")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("plan-switch-items")).toContainText("Fino a 3 pagine");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});

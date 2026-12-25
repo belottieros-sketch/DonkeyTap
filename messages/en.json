@@ -1532,7 +1532,8 @@
       "cta": "Start free",
       "ask": "Write to us to activate it",
       "contact": "Contact us",
-      "noPrice": "Price on request"
+      "noPrice": "Price on request",
+      "compare": "Pick a plan and see what changes"
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -1866,6 +1867,11 @@
       },
       "demo": {
         "eyebrow": "Try it here"
+      },
+      "live": {
+        "eyebrow": "In motion",
+        "title": "The features",
+        "titleEnd": "in a few seconds."
       }
     },
     "marquee": "Menu · Wi-Fi · Bookings · Reviews · Opening hours · WhatsApp · House guide · Maps · Permanent QR",
@@ -2253,6 +2259,34 @@
       "errRobot": "Robot check failed: please try again.",
       "errWait": "You have already written several times today: try again tomorrow or write to info@donkeytap.com.",
       "errGeneric": "Something went wrong: try again or write to info@donkeytap.com."
+    },
+    "live": {
+      "items": {
+        "wifi": {
+          "title": "One-tap Wi-Fi",
+          "text": "Guests tap the icon, copy the password and they are online. No more little cards."
+        },
+        "qr": {
+          "title": "The QR code never changes",
+          "text": "Print it once. Today it opens the menu, tomorrow the special of the day: you decide."
+        },
+        "menu": {
+          "title": "Clear allergens",
+          "text": "Anyone with an allergy picks it and instantly sees the dishes that suit them."
+        },
+        "save": {
+          "title": "Save in one tap",
+          "text": "Customers save your contact on their phone and find you again whenever they like."
+        }
+      },
+      "labels": {
+        "copied": "Password copied",
+        "menu": "Menu",
+        "offer": "Special of the day",
+        "gluten": "Gluten",
+        "save": "Save",
+        "saved": "Saved"
+      }
     }
   }
 }

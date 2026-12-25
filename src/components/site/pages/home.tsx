@@ -14,7 +14,9 @@ import {
   SiteDemoPhone,
   SiteNameField,
   SitePlans,
+  SitePlanSwitch,
 } from "@/components/site/widgets";
+import { SiteLive } from "@/components/site/live-scenes";
 import type { SiteLang } from "@/lib/site/routes";
 import { getTranslator, loadMessages } from "@/lib/i18n/translator";
 
@@ -90,6 +92,29 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
       </SiteSection>
 
       <SiteSection
+        id="live"
+        eyebrow={t("site.sections.live.eyebrow")}
+        title={t("site.sections.live.title")}
+        titleEnd={t("site.sections.live.titleEnd")}
+      >
+        <SiteLive
+          items={(["wifi", "qr", "menu", "save"] as const).map((key) => ({
+            key,
+            title: t(`site.live.items.${key}.title`),
+            text: t(`site.live.items.${key}.text`),
+          }))}
+          labels={{
+            copied: t("site.live.labels.copied"),
+            menu: t("site.live.labels.menu"),
+            offer: t("site.live.labels.offer"),
+            gluten: t("site.live.labels.gluten"),
+            save: t("site.live.labels.save"),
+            saved: t("site.live.labels.saved"),
+          }}
+        />
+      </SiteSection>
+
+      <SiteSection
         id="for"
         eyebrow={t("site.sections.for.eyebrow")}
         title={t("site.sections.for.title")}
@@ -132,6 +157,7 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
         soft
         right
       >
+        <SitePlanSwitch t={t} />
         <SitePlans t={t} lang={lang} />
       </SiteSection>
 

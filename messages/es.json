@@ -1532,7 +1532,8 @@
       "cta": "Empieza gratis",
       "ask": "Escríbenos para activarlo",
       "contact": "Contáctanos",
-      "noPrice": "Precio a consultar"
+      "noPrice": "Precio a consultar",
+      "compare": "Elige un plan y mira qué cambia"
     },
     "faq": {
       "title": "Preguntas frecuentes",
@@ -1866,6 +1867,11 @@
       },
       "demo": {
         "eyebrow": "Pruébalo aquí"
+      },
+      "live": {
+        "eyebrow": "En movimiento",
+        "title": "Las funciones",
+        "titleEnd": "en pocos segundos."
       }
     },
     "marquee": "Carta · Wifi · Reservas · Reseñas · Horarios · WhatsApp · Guía de la casa · Mapas · QR permanente",
@@ -2253,6 +2259,34 @@
       "errRobot": "La verificación anti-robot ha fallado: inténtalo de nuevo.",
       "errWait": "Ya has escrito varias veces hoy: inténtalo mañana o escribe a info@donkeytap.com.",
       "errGeneric": "Algo ha fallado: inténtalo de nuevo o escribe a info@donkeytap.com."
+    },
+    "live": {
+      "items": {
+        "wifi": {
+          "title": "Wifi con un toque",
+          "text": "El huésped toca el icono, copia la contraseña y ya está conectado. Adiós a los cartelitos."
+        },
+        "qr": {
+          "title": "El QR no cambia",
+          "text": "Lo imprimes una vez. Hoy abre la carta, mañana la oferta del día: tú decides."
+        },
+        "menu": {
+          "title": "Alérgenos claros",
+          "text": "Quien tiene una alergia la elige y ve al momento los platos adecuados."
+        },
+        "save": {
+          "title": "Guardar con un toque",
+          "text": "El cliente guarda tu contacto en el móvil y te encuentra cuando quiera."
+        }
+      },
+      "labels": {
+        "copied": "Contraseña copiada",
+        "menu": "Carta",
+        "offer": "Oferta del día",
+        "gluten": "Gluten",
+        "save": "Guardar",
+        "saved": "Guardado"
+      }
     }
   }
 }

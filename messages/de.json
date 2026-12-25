@@ -1532,7 +1532,8 @@
       "cta": "Kostenlos starten",
       "ask": "Schreiben Sie uns zur Aktivierung",
       "contact": "Kontakt aufnehmen",
-      "noPrice": "Preis auf Anfrage"
+      "noPrice": "Preis auf Anfrage",
+      "compare": "Wählen Sie einen Tarif und sehen Sie, was sich ändert"
     },
     "faq": {
       "title": "Häufige Fragen",
@@ -1866,6 +1867,11 @@
       },
       "demo": {
         "eyebrow": "Hier ausprobieren"
+      },
+      "live": {
+        "eyebrow": "In Bewegung",
+        "title": "Die Funktionen",
+        "titleEnd": "in wenigen Sekunden."
       }
     },
     "marquee": "Speisekarte · WLAN · Buchungen · Bewertungen · Öffnungszeiten · WhatsApp · Hausanleitung · Karten · Dauerhafter QR-Code",
@@ -2253,6 +2259,34 @@
       "errRobot": "Roboter-Prüfung fehlgeschlagen: Bitte versuchen Sie es erneut.",
       "errWait": "Sie haben heute schon mehrmals geschrieben: Versuchen Sie es morgen oder schreiben Sie an info@donkeytap.com.",
       "errGeneric": "Etwas hat nicht geklappt: Versuchen Sie es erneut oder schreiben Sie an info@donkeytap.com."
+    },
+    "live": {
+      "items": {
+        "wifi": {
+          "title": "WLAN mit einem Tipp",
+          "text": "Gäste tippen auf das Symbol, kopieren das Passwort und sind online. Schluss mit Zettelchen."
+        },
+        "qr": {
+          "title": "Der QR-Code bleibt gleich",
+          "text": "Einmal drucken. Heute öffnet er die Speisekarte, morgen das Tagesangebot: Sie entscheiden."
+        },
+        "menu": {
+          "title": "Klare Allergene",
+          "text": "Wer eine Allergie hat, wählt sie aus und sieht sofort die passenden Gerichte."
+        },
+        "save": {
+          "title": "Mit einem Tipp speichern",
+          "text": "Kunden speichern Ihren Kontakt im Handy und finden Sie jederzeit wieder."
+        }
+      },
+      "labels": {
+        "copied": "Passwort kopiert",
+        "menu": "Speisekarte",
+        "offer": "Tagesangebot",
+        "gluten": "Gluten",
+        "save": "Speichern",
+        "saved": "Gespeichert"
+      }
     }
   }
 }

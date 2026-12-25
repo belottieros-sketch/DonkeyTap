@@ -862,23 +862,61 @@ main .site-legal .site-wrap {
 .site-marquee-a {
   background: var(--site-accent-strong);
   color: #fff;
-  transform: rotate(-3deg) scale(1.08);
+  rotate: -3deg;
+  scale: 1.08;
 }
 
 .site-marquee-b {
   margin-top: -0.75rem;
   background: var(--site-soft);
   color: var(--site-ink);
-  transform: rotate(2deg) scale(1.08);
+  rotate: 2deg;
+  scale: 1.08;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Scorrimento continuo e, ogni tanto, un piccolo «salto» glitch
+     (richiesta di Eros del 2026-12-25): solo transform e ombre, niente
+     ricalcolo della pagina; spento con «meno movimento». */
   .site-marquee-a {
-    animation: site-marquee 40s linear infinite;
+    animation:
+      site-marquee 40s linear infinite,
+      site-glitch 7s steps(1, end) infinite;
   }
 
   .site-marquee-b {
-    animation: site-marquee 46s linear infinite reverse;
+    animation:
+      site-marquee 46s linear infinite reverse,
+      site-glitch 9s steps(1, end) 2.5s infinite;
+  }
+}
+
+@keyframes site-glitch {
+  0%,
+  90%,
+  100% {
+    transform: none;
+    text-shadow: none;
+  }
+  91% {
+    transform: translate(-10px, 3px) skewX(-8deg);
+    text-shadow: 3px 0 #ff3d7f, -3px 0 #29e6d9;
+  }
+  92.5% {
+    transform: translate(8px, -4px) skewX(6deg);
+    text-shadow: -3px 0 #ff3d7f, 3px 0 #29e6d9;
+  }
+  94% {
+    transform: translate(-4px, 2px);
+    text-shadow: 2px 0 #ff3d7f;
+  }
+  95.5% {
+    transform: translate(14px, 0) skewX(-4deg);
+    text-shadow: none;
+  }
+  97% {
+    transform: none;
+    text-shadow: none;
   }
 }
 
@@ -1797,4 +1835,554 @@ main .site-band:not(:has(.site-hero-grid)) .site-actions {
    raggiungibile: spazio in più solo in fondo, nessuno spostamento visibile. */
 body:has(.site-lang-hint) {
   padding-bottom: 6.5rem;
+}
+
+/* Interruttore dei piani (fase Estetica): telefono disegnato che cambia. */
+.site-switch {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 2rem;
+  background: var(--site-ink);
+  color: #fff;
+}
+
+.site-switch .site-small {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.site-switch-tabs {
+  display: flex;
+  align-self: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.site-switch-tabs button {
+  min-width: 5.5rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.site-switch-tabs button[aria-pressed="true"] {
+  background: var(--site-accent);
+  color: var(--site-ink);
+}
+
+.site-switch-tabs button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.site-switch-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 720px) {
+  .site-switch-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.site-switch-stage {
+  position: relative;
+  height: 20rem;
+}
+
+.site-mini {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 10rem;
+  margin-left: -5rem;
+  overflow: hidden;
+  border: 0.375rem solid #0b0b0c;
+  border-radius: 1.75rem;
+  background: url("/sfondi/mare-onde.webp") center / cover;
+  box-shadow: 0 24px 48px rgb(0 0 0 / 0.35);
+  transition:
+    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.4s,
+    background-image 0.4s;
+}
+
+/* Pro: sfondo personalizzato. */
+.site-switch[data-plan="pro"] .site-mini-front,
+.site-switch[data-plan="business"] .site-mini-front {
+  background-image: url("/sfondi/bistrot-giardino.webp");
+}
+
+.site-mini-back {
+  opacity: 0;
+  scale: 0.86;
+  background-image: url("/sfondi/citta-tramonto.webp");
+}
+
+.site-mini-right {
+  background-image: url("/sfondi/montagne-alba.webp");
+}
+
+/* Business: altre due sedi che escono da dietro. */
+.site-switch[data-plan="business"] .site-mini-left {
+  opacity: 0.9;
+  translate: -5.5rem 0.5rem;
+  rotate: -9deg;
+}
+
+.site-switch[data-plan="business"] .site-mini-right {
+  opacity: 0.9;
+  translate: 5.5rem 0.5rem;
+  rotate: 9deg;
+}
+
+.site-mini-front {
+  z-index: 1;
+}
+
+.site-mini-card {
+  height: 2.5rem;
+  margin: 1.25rem 0.625rem 0.75rem;
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.55);
+}
+
+.site-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0 0.625rem;
+}
+
+.site-mini-grid span {
+  aspect-ratio: 1;
+  border-radius: 0.5rem;
+}
+
+/* Marchio DonkeyTap nel piano Free: con Pro sparisce. */
+.site-mini-brand {
+  position: absolute;
+  inset-inline: 0.625rem;
+  bottom: 2.75rem;
+  width: calc(100% - 1.25rem);
+  height: 1.375rem;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.55);
+  object-fit: contain;
+  transition:
+    opacity 0.35s,
+    translate 0.35s;
+}
+
+.site-switch:not([data-plan="free"]) .site-mini-brand {
+  opacity: 0;
+  translate: 0 0.75rem;
+}
+
+.site-mini-bar {
+  position: absolute;
+  inset-inline: 0.625rem;
+  bottom: 0.625rem;
+  height: 1.75rem;
+  border-radius: 0.875rem;
+  background: rgb(255 255 255 / 0.6);
+}
+
+.site-switch-name {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: var(--site-accent);
+}
+
+.site-switch-list {
+  display: grid;
+  gap: 0.625rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-switch-list li {
+  display: flex;
+  gap: 0.625rem;
+  align-items: baseline;
+}
+
+.site-switch-list li::before {
+  content: "✓";
+  font-weight: 800;
+  color: var(--site-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-switch-list li {
+    animation: site-switch-in 0.45s both cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .site-switch[data-plan] .site-mini-grid span {
+    animation: site-switch-pop 0.4s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-mini,
+  .site-mini-brand {
+    transition: none;
+  }
+}
+
+@keyframes site-switch-in {
+  from {
+    opacity: 0;
+    translate: -0.75rem 0;
+  }
+}
+
+@keyframes site-switch-pop {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+}
+
+.site-switch {
+  overflow: clip;
+}
+
+.site-switch-info {
+  text-align: start;
+}
+
+@media (max-width: 479px) {
+  .site-switch[data-plan="business"] .site-mini-left {
+    translate: -3.75rem 0.5rem;
+  }
+
+  .site-switch[data-plan="business"] .site-mini-right {
+    translate: 3.75rem 0.5rem;
+  }
+}
+
+/* Funzioni in movimento (fase Estetica): quattro scene in CSS, a ciclo. */
+.site-live {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-live-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.site-scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 9rem;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--site-soft);
+  color: var(--site-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* Wi-Fi: il dito tocca l'icona, compare «Password copiata». */
+.site-scene-tile {
+  display: grid;
+  width: 4rem;
+  height: 4rem;
+  place-items: center;
+  border-radius: 1.125rem;
+  background: linear-gradient(140deg, #0891b2, #3b82f6);
+  color: #fff;
+}
+
+.site-scene-finger {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0.25rem 0 0 0.25rem;
+  border: 3px solid var(--site-ink);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.6);
+  opacity: 0;
+}
+
+.site-scene-toast {
+  position: absolute;
+  bottom: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  background: var(--site-ink);
+  color: #fff;
+  opacity: 0;
+}
+
+/* QR: la destinazione cambia, il codice no. */
+.site-scene-code {
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: 0.375rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  fill: var(--site-ink);
+}
+
+.site-scene-arrow {
+  font-size: 1.5rem;
+  color: var(--site-accent-ink);
+}
+
+.site-scene-dest {
+  display: grid;
+  min-width: 7rem;
+}
+
+.site-scene-dest span {
+  grid-area: 1 / 1;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  text-align: center;
+}
+
+.site-scene-dest span + span {
+  opacity: 0;
+  background: var(--site-accent-strong);
+  color: #fff;
+}
+
+/* Allergeni: si accende «Glutine» e i piatti con glutine si spengono. */
+.site-scene-menu {
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.site-scene-chip {
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--site-ink);
+  border-radius: 999px;
+}
+
+.site-scene-dishes {
+  display: grid;
+  gap: 0.375rem;
+  width: 10rem;
+}
+
+.site-scene-dishes i {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--site-ink);
+}
+
+/* Salva: il pulsante diventa «Salvato». */
+.site-scene-save {
+  flex-direction: column;
+}
+
+.site-scene-contact {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.875rem;
+  background: #fff;
+}
+
+.site-scene-contact i {
+  width: 5rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--site-ink);
+  opacity: 0.25;
+}
+
+.site-scene-button {
+  display: grid;
+}
+
+.site-scene-button span {
+  grid-area: 1 / 1;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  background: var(--site-accent-strong);
+  color: #fff;
+  text-align: center;
+}
+
+.site-scene-button span + span {
+  opacity: 0;
+  background: var(--site-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-scene-finger {
+    animation: scene-finger 4s infinite;
+  }
+
+  .site-scene-wifi .site-scene-tile {
+    animation: scene-press 4s infinite;
+  }
+
+  .site-scene-toast {
+    animation: scene-toast 4s infinite;
+  }
+
+  .site-scene-dest span:first-child {
+    animation: scene-out 5s infinite;
+  }
+
+  .site-scene-dest span + span {
+    animation: scene-in 5s infinite;
+  }
+
+  .site-scene-chip {
+    animation: scene-chip 4s infinite;
+  }
+
+  .site-scene-off {
+    animation: scene-dim 4s infinite;
+  }
+
+  .site-scene-button span:first-child {
+    animation: scene-out 4s infinite;
+  }
+
+  .site-scene-button span + span {
+    animation: scene-in 4s infinite;
+  }
+}
+
+@keyframes scene-finger {
+  0%,
+  10% {
+    opacity: 0;
+    translate: 2rem 2rem;
+  }
+  30% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  38% {
+    scale: 0.8;
+  }
+  46% {
+    opacity: 1;
+    scale: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scene-press {
+  0%,
+  33%,
+  45%,
+  100% {
+    scale: 1;
+  }
+  38% {
+    scale: 0.9;
+  }
+}
+
+@keyframes scene-toast {
+  0%,
+  40% {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+  50%,
+  85% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scene-out {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  50%,
+  90% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes scene-in {
+  0%,
+  40% {
+    opacity: 0;
+    scale: 0.9;
+  }
+  50%,
+  90% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scene-chip {
+  0%,
+  35%,
+  95%,
+  100% {
+    background: transparent;
+    color: var(--site-ink);
+  }
+  45%,
+  85% {
+    background: var(--site-ink);
+    color: #fff;
+  }
+}
+
+@keyframes scene-dim {
+  0%,
+  35%,
+  95%,
+  100% {
+    opacity: 1;
+  }
+  45%,
+  85% {
+    opacity: 0.15;
+  }
 }
