@@ -24,7 +24,7 @@ Piano approvato da Eros il 2026-12-21 ("Approvo il piano T4"). Ramo `t4-menu`.
 
 ## Stili, menù pronti e menù già online (decisioni di Eros del 2026-12-25)
 
-Il menù non deve essere «tutto scritto a testo». Piano e schema approvati il 2026-12-25 dopo le bozze dei 4 stili.
+Il menù non deve essere «tutto scritto a testo». Piano e schema approvati il 2026-12-25 dopo le bozze dei 4 stili. In `main` il 2026-12-25 e provato da Eros dal telefono (menù pronto, 4 stili, link al menù online).
 
 | Parte | Dove |
 | --- | --- |
