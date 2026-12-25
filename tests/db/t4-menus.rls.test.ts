@@ -70,12 +70,14 @@ describe("RLS T4: menù, sezioni, piatti e allergeni", () => {
     for (const row of data!) expect(Object.keys(row.names).sort()).toEqual(["de", "en", "es", "it", "ru"]);
   });
 
-  it("l'icona menù crea il suo menù e accetta solo una configurazione vuota", async () => {
+  it("l'icona menù crea il suo menù e accetta solo una configurazione vuota o un link https", async () => {
     const own = await a.client.from("menus").select("tile_id").eq("tile_id", menuA);
     expect(own.data).toHaveLength(1);
     const screen = ((await a.client.from("screens").select("id").eq("profile_id", profileA).single()).data as { id: string }).id;
-    const bad = await a.client.from("tiles").insert({ screen_id: screen, type: "menu", icon: "utensils", label: { it: "X" }, config: { url: "https://x.it" } });
+    const bad = await a.client.from("tiles").insert({ screen_id: screen, type: "menu", icon: "utensils", label: { it: "X" }, config: { url: "http://x.it" } });
     expect(bad.error).not.toBeNull();
+    const extra = await a.client.from("tiles").insert({ screen_id: screen, type: "menu", icon: "utensils", label: { it: "X" }, config: { url: "https://x.it", pdf: "a" } });
+    expect(extra.error).not.toBeNull();
   });
 
   it("il titolare importa il menù dal foglio (replace_menu); reimportando sostituisce tutto", async () => {
