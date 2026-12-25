@@ -332,6 +332,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Pubblico | `/p/{slug}/i/{icona}` con `MenuView`; dati da `get_public_menu` (cache `profile:{slug}`), anteprima da `get_preview_menu` |
 
 - I nomi degli allergeni stanno nel database e non si traducono in automatico.
+- Stili e menù pronti (2026-12-25, `docs/PIANO-T4.md`): `menus.style` (`elegant`, `icons`, `cards`, `grid`), `menu_categories` (disegni in `src/components/phone-screen/menu-art.tsx`, categoria indovinata dal nome con `guess_menu_category`), `menu_presets` con `apply_menu_preset` (senza prezzi), colonna «Categoria» e foglio «Istruzioni» nel modello. Menù già online: icona `menu` con `config.url` (https), che apre quella pagina e conta come menù.
 - Nuove colonne del foglio: aggiungere il titolo in `HEADERS` (5 lingue) e rigenerare i modelli.
 
 ### Schede a blocchi (T5, C1, `docs/PIANO-T5.md`, in `main`, provata da Eros il 2026-12-21 su Pontoglio)

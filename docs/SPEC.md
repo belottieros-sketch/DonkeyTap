@@ -117,7 +117,7 @@ Ogni requisito ha un codice e la fase, così Claude Code può citarlo nel lavoro
 
 | Codice | Fase | Requisito |
 | --- | --- | --- |
-| R1 | 1 | Menù a sezioni: nome, descrizione, prezzo, foto, disponibile sì/no, per lingua |
+| R1 | 1 | Menù a sezioni: nome, descrizione, prezzo, foto, disponibile sì/no, per lingua; 4 stili a scelta del titolare (classico elegante, icone per categoria, schede con foto, griglia di foto), disegno della categoria al posto della foto mancante, menù pronti per tipo di locale e link a un menù già online (decisioni di Eros del 2026-12-25) |
 | R2 | 1 | Per ogni piatto, i 14 allergeni del Reg. UE 1169/2011; in alternativa caricamento del menù in PDF |
 | R3 | 1 | Prenota e Asporto aprono la telefonata o WhatsApp; nessun pagamento, nessun rider |
 | R4 | 1 | Instagram accanto al menù, come link |

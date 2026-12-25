@@ -179,7 +179,33 @@ describe("modelli da scaricare (public/modelli)", () => {
       const fromCsv = parseMenuSheet(parseCsv(readFileSync(`public/modelli/menu-${lang}.csv`, "utf8")), lang, catalog, { [lang]: "M" });
       expect(fromXlsx.ok, `${lang}.xlsx`).toBe(true);
       expect(fromCsv, `${lang}.csv`).toEqual(fromXlsx);
-      if (fromXlsx.ok) expect(fromXlsx.items).toBe(3);
+      if (fromXlsx.ok) {
+        expect(fromXlsx.items).toBe(3);
+        // Categoria facoltativa: scritta solo sulla sezione dei dolci (R1).
+        expect(fromXlsx.menu.sections.map((s) => s.category ?? null)).toEqual([null, expect.any(String)]);
+      }
     }
+  });
+});
+
+describe("colonna Categoria", () => {
+  it("la prima categoria di una sezione vale per tutta la sezione; non è più un sinonimo di Sezione", () => {
+    const result = parseMenuSheet(
+      [
+        ["Sezione", "Categoria", "Piatto"],
+        ["Della casa", "Dolci", "Tiramisù"],
+        ["", "Vini", "Panna cotta"],
+        ["Birre", "", "Bionda"],
+      ],
+      "it",
+      catalog,
+      { it: "M" },
+    );
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.menu.sections.map((s) => [s.name.it, s.category ?? null])).toEqual([["Della casa", "Dolci"], ["Birre", null]]);
+      expect(isValidMenuInput(result.menu)).toBe(true);
+    }
+    expect(isValidMenuInput({ sections: [{ name: { it: "A" }, category: "x".repeat(61), items: [] }] })).toBe(false);
   });
 });

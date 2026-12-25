@@ -1,4 +1,4 @@
-﻿Section;Dish;Description;Price;Allergens;Available;Section (ES);Dish (ES);Description (ES);Section (IT);Dish (IT);Description (IT);Section (DE);Dish (DE);Description (DE);Section (RU);Dish (RU);Description (RU)
-Starters;Garlic prawns;Sizzling in olive oil;9,5;2;yes;Entrantes;Gambas al ajillo;En aceite de oliva;;;;;;;;;
-;Green salad;;6;;no;;;;;;;;;;;;
-Desserts;Cheesecake;Homemade;5,5;1, 3, 7;yes;;;;;;;;;;;;
+﻿Section;Category;Dish;Description;Price;Allergens;Available;Section (ES);Dish (ES);Description (ES);Section (IT);Dish (IT);Description (IT);Section (DE);Dish (DE);Description (DE);Section (RU);Dish (RU);Description (RU)
+Starters;;Garlic prawns;Sizzling in olive oil;9,5;2;yes;Entrantes;Gambas al ajillo;En aceite de oliva;;;;;;;;;
+;;Green salad;;6;;no;;;;;;;;;;;;
+Desserts;Desserts;Cheesecake;Homemade;5,5;1, 3, 7;yes;;;;;;;;;;;;

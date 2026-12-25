@@ -6,7 +6,9 @@ import { notFound, redirect } from "next/navigation";
 import type { ActionState } from "@/components/editor/action-form";
 import { editorTranslator, requireProfile } from "@/lib/editor/context";
 import { mergeLocalized, reorder } from "@/lib/editor/tiles";
+import { MENU_STYLES, type MenuStyle } from "@/lib/menu/menu-data";
 import { isValidMenuInput, LIMITS, parsePrice, type MenuInput } from "@/lib/menu/sheet";
+import { isAllowedHttpsUrl } from "@/lib/tiles/links";
 
 /*
  * Azioni del menù (T4, R1–R4). Come in actions.ts, ogni scrittura usa il
@@ -57,6 +59,58 @@ export async function importMenu(profileId: string, tileId: string, menu: MenuIn
 }
 
 // ---------------------------------------------------------------------------
+// Aspetto, menù pronto, menù già online
+// ---------------------------------------------------------------------------
+
+export async function saveMenuStyle(profileId: string, tileId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase, done } = await requireMenu(profileId, tileId);
+  const style = text(form, "style");
+  if (!(MENU_STYLES as readonly string[]).includes(style)) return { error: t("editor.errorGeneric") };
+  const { error } = await supabase.from("menus").update({ style: style as MenuStyle }).eq("tile_id", tileId);
+  if (error) return failed(t("editor.errorGeneric"), error.message);
+  done();
+  return { ok: t("editor.saved") };
+}
+
+/** Riempie il menù da un modello (apply_menu_preset): sostituisce sezioni e piatti. */
+export async function applyMenuPreset(profileId: string, tileId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase, done } = await requireMenu(profileId, tileId);
+  const preset = text(form, "preset");
+  if (!/^[a-z_]{2,30}$/.test(preset)) return { error: t("editor.menu.presetPick") };
+  const { count } = await supabase
+    .from("menu_items")
+    .select("id, menu_sections!inner(tile_id)", { count: "exact", head: true })
+    .eq("menu_sections.tile_id", tileId);
+  if ((count ?? 0) > 0 && form.get("replace") !== "on") return { error: t("editor.menu.presetConfirm") };
+  const { data, error } = await supabase.rpc("apply_menu_preset", { p_tile: tileId, p_preset: preset });
+  if (error) return failed(t("editor.errorGeneric"), error.message);
+  done();
+  return { ok: t("editor.menu.presetApplied", { count: data ?? 0 }) };
+}
+
+/** Link al menù che il locale ha già online: l'icona apre quello. */
+export async function saveMenuLink(profileId: string, tileId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await editorTranslator();
+  const { supabase, done } = await requireMenu(profileId, tileId);
+  let url = text(form, "url");
+  if (url && !/^[a-z]+:/i.test(url)) url = `https://${url}`;
+  if (url.length > 500 || !isAllowedHttpsUrl(url)) return { error: t("editor.menu.linkError") };
+  const { error } = await supabase.from("tiles").update({ config: { url } }).eq("id", tileId);
+  if (error) return failed(t("editor.errorGeneric"), error.message);
+  done();
+  return { ok: t("editor.saved") };
+}
+
+export async function removeMenuLink(profileId: string, tileId: string) {
+  const { supabase, done } = await requireMenu(profileId, tileId);
+  const { error } = await supabase.from("tiles").update({ config: {} }).eq("id", tileId);
+  if (error) console.error("Menù:", error.message);
+  done();
+}
+
+// ---------------------------------------------------------------------------
 // Sezioni
 // ---------------------------------------------------------------------------
 
@@ -83,6 +137,9 @@ export async function saveSection(
   if (name.length < 1 || Array.from(name).length > LIMITS.section) return { error: t("editor.menu.errSection") };
   const lang = profile.defaultLanguage;
   const sections = await orderedSections(supabase, tileId);
+  // Categoria: vuota = indovinata dal nome; altrimenti una chiave di menu_categories (lo controlla il database).
+  const rawCategory = text(form, "category");
+  const category = rawCategory === "" ? null : /^[a-z_]{2,20}$/.test(rawCategory) ? rawCategory : undefined;
 
   let error;
   if (sectionId) {
@@ -90,7 +147,7 @@ export async function saveSection(
     if (!current) return { error: t("editor.errorGeneric") };
     ({ error } = await supabase
       .from("menu_sections")
-      .update({ name: mergeLocalized(current.name, lang, name) })
+      .update({ name: mergeLocalized(current.name, lang, name), ...(category !== undefined && form.has("category") ? { category } : {}) })
       .eq("id", sectionId));
   } else {
     const last = sections.at(-1)?.position ?? 0;

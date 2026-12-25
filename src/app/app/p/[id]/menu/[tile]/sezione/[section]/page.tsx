@@ -19,7 +19,7 @@ export default function Page({ params }: PageProps<"/app/p/[id]/menu/[tile]/sezi
 
 async function EditSection({ params }: { params: PageProps<"/app/p/[id]/menu/[tile]/sezione/[section]">["params"] }) {
   const { id, tile: tileId, section: sectionId } = await params;
-  const [{ profile, tile, sections, items }, { t }] = await Promise.all([loadMenuEditor(id, tileId), editorTranslator()]);
+  const [{ profile, tile, sections, items, categories }, { t, locale }] = await Promise.all([loadMenuEditor(id, tileId), editorTranslator()]);
   const section = sections.find((s) => s.id === sectionId);
   if (!section) notFound();
   const lang = profile.defaultLanguage;
@@ -37,6 +37,18 @@ async function EditSection({ params }: { params: PageProps<"/app/p/[id]/menu/[ti
           <label className="ed-field">
             {t("editor.menu.sectionName")}
             <input className="ed-input" name="name" required maxLength={80} lang={lang} defaultValue={textIn(section.name, lang)} data-testid="section-name" />
+          </label>
+          <label className="ed-field">
+            {t("editor.menu.category")}
+            <span className="ed-hint">{t("editor.menu.categoryHint")}</span>
+            <select className="ed-input" name="category" defaultValue={section.category ?? ""} data-testid="section-category">
+              <option value="">{t("editor.menu.categoryAuto")}</option>
+              {categories.map((c) => (
+                <option key={c.key} value={c.key}>
+                  {textIn(c.names, locale)}
+                </option>
+              ))}
+            </select>
           </label>
         </ActionForm>
       </section>

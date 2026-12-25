@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /*
  * Modelli del menù da compilare (T4): public/modelli/menu-{lingua}.xlsx e
- * .csv. Primo foglio "Menù" con titoli, esempi e colonne per le traduzioni;
- * secondo foglio con i 14 allergeni numerati. I titoli sono gli stessi che
+ * .csv. Primo foglio "Menù" con titoli, esempi (da sostituire) e colonne
+ * per le traduzioni; secondo foglio "Istruzioni" in 5 passaggi; terzo con i
+ * 14 allergeni numerati. La colonna Categoria è facoltativa: vuota, il
+ * database la indovina dal nome della sezione (menu_categories). I titoli sono gli stessi che
  * src/lib/menu/sheet.ts riconosce (HEADERS); i nomi degli allergeni sono
  * quelli della migrazione …_t4_menus.sql.
  *
@@ -19,6 +21,7 @@ const LANGS = ["es", "en", "it", "de", "ru"];
 
 const HEADERS = {
   section: { es: "Sección", en: "Section", it: "Sezione", de: "Abschnitt", ru: "Раздел" },
+  category: { es: "Categoría", en: "Category", it: "Categoria", de: "Kategorie", ru: "Категория" },
   dish: { es: "Plato", en: "Dish", it: "Piatto", de: "Gericht", ru: "Блюдо" },
   description: { es: "Descripción", en: "Description", it: "Descrizione", de: "Beschreibung", ru: "Описание" },
   price: { es: "Precio", en: "Price", it: "Prezzo", de: "Preis", ru: "Цена" },
@@ -29,6 +32,7 @@ const HEADERS = {
 const SHEET_NAMES = {
   menu: { es: "Carta", en: "Menu", it: "Menù", de: "Speisekarte", ru: "Меню" },
   allergens: { es: "Alérgenos", en: "Allergens", it: "Allergeni", de: "Allergene", ru: "Аллергены" },
+  help: { es: "Instrucciones", en: "Instructions", it: "Istruzioni", de: "Anleitung", ru: "Инструкция" },
   number: { es: "Número", en: "Number", it: "Numero", de: "Nummer", ru: "Номер" },
   name: { es: "Alérgeno", en: "Allergen", it: "Allergene", de: "Allergen", ru: "Аллерген" },
   hint: {
@@ -38,6 +42,15 @@ const SHEET_NAMES = {
     de: "Schreibe die Nummern in die Spalte Allergene, durch Kommas getrennt (z. B. 1, 7).",
     ru: "Укажите номера в столбце «Аллергены» через запятую (например, 1, 7).",
   },
+};
+
+// Foglio "Istruzioni": un titolo e 5 passaggi semplici.
+const HELP = {
+  es: ["Cómo rellenar la carta", "1. Una fila por plato. Escribe la sección solo en la primera fila de cada sección.", "2. Precio con coma o punto (12,50). Vacío = sin precio.", "3. Alérgenos: los números de la hoja Alérgenos, separados por comas (1, 7).", "4. Categoría (opcional): Pizzas, Postres, Vinos… Decide el dibujo de la sección. Si la dejas vacía, la deducimos del nombre de la sección.", "5. Las columnas (EN), (DE)… son traducciones: rellena solo las que necesites. Guarda el archivo y súbelo en la página de la carta.", "", "Las filas de ejemplo de la hoja Carta se borran o se sustituyen."],
+  en: ["How to fill in the menu", "1. One row per dish. Write the section only on the first row of each section.", "2. Price with a comma or a dot (12.50). Empty = no price.", "3. Allergens: the numbers from the Allergens sheet, separated by commas (1, 7).", "4. Category (optional): Pizzas, Desserts, Wines… It sets the section drawing. Leave it empty and we work it out from the section name.", "5. The (ES), (DE)… columns are translations: fill in only the ones you need. Save the file and upload it on the menu page.", "", "Delete or replace the sample rows in the Menu sheet."],
+  it: ["Come compilare il menù", "1. Una riga per piatto. Scrivi la sezione solo sulla prima riga di ogni sezione.", "2. Prezzo con la virgola o il punto (12,50). Vuoto = senza prezzo.", "3. Allergeni: i numeri del foglio Allergeni, separati da virgole (1, 7).", "4. Categoria (facoltativa): Pizze, Dolci, Vini… Decide il disegno della sezione. Se la lasci vuota, la ricaviamo dal nome della sezione.", "5. Le colonne (EN), (DE)… sono le traduzioni: compila solo quelle che ti servono. Salva il file e caricalo nella pagina del menù.", "", "Le righe d'esempio del foglio Menù vanno cancellate o sostituite."],
+  de: ["So füllen Sie die Speisekarte aus", "1. Eine Zeile pro Gericht. Den Abschnitt nur in die erste Zeile jedes Abschnitts schreiben.", "2. Preis mit Komma oder Punkt (12,50). Leer = ohne Preis.", "3. Allergene: die Nummern aus dem Blatt Allergene, durch Kommas getrennt (1, 7).", "4. Kategorie (optional): Pizzen, Desserts, Weine … Sie bestimmt die Zeichnung des Abschnitts. Bleibt sie leer, leiten wir sie aus dem Abschnittsnamen ab.", "5. Die Spalten (EN), (ES) … sind Übersetzungen: Füllen Sie nur die aus, die Sie brauchen. Datei speichern und auf der Seite der Speisekarte hochladen.", "", "Die Beispielzeilen im Blatt Speisekarte löschen oder ersetzen."],
+  ru: ["Как заполнить меню", "1. Одна строка — одно блюдо. Раздел пишите только в первой строке каждого раздела.", "2. Цена с запятой или точкой (12,50). Пусто — без цены.", "3. Аллергены: номера из листа «Аллергены» через запятую (1, 7).", "4. Категория (необязательно): Пицца, Десерты, Вина… Она задаёт рисунок раздела. Если оставить пустой, мы определим её по названию раздела.", "5. Столбцы (EN), (ES)… — переводы: заполняйте только нужные. Сохраните файл и загрузите его на странице меню.", "", "Примеры в листе «Меню» удалите или замените."],
 };
 
 const ALLERGENS = [
@@ -58,6 +71,8 @@ const ALLERGENS = [
 ];
 
 // Esempi (da sostituire): sezione, piatto, descrizione, prezzo, allergeni, disponibile.
+// La categoria d'esempio è scritta solo sui dolci: per gli antipasti la si ricava dal nome.
+const EXAMPLE_CATEGORY = { es: "Postres", en: "Desserts", it: "Dolci", de: "Desserts", ru: "Десерты" };
 const YES = { es: "sí", en: "yes", it: "sì", de: "ja", ru: "да" };
 const NO = { es: "no", en: "no", it: "no", de: "nein", ru: "нет" };
 const EXAMPLES = {
@@ -79,14 +94,15 @@ const EXAMPLE_TRANSLATION = {
 function rowsFor(lang) {
   const others = LANGS.filter((l) => l !== lang);
   const header = [
-    HEADERS.section[lang], HEADERS.dish[lang], HEADERS.description[lang], HEADERS.price[lang], HEADERS.allergens[lang], HEADERS.available[lang],
+    HEADERS.section[lang], HEADERS.category[lang], HEADERS.dish[lang], HEADERS.description[lang], HEADERS.price[lang], HEADERS.allergens[lang], HEADERS.available[lang],
     ...others.flatMap((l) => [`${HEADERS.section[lang]} (${l.toUpperCase()})`, `${HEADERS.dish[lang]} (${l.toUpperCase()})`, `${HEADERS.description[lang]} (${l.toUpperCase()})`]),
   ];
   const [tLang, tSection, tDish, tDesc] = EXAMPLE_TRANSLATION[lang];
   const rows = EXAMPLES[lang].map((ex, i) => {
-    const row = [...ex, i === 1 ? NO[lang] : YES[lang], ...others.flatMap(() => ["", "", ""])];
+    const [section, ...rest] = ex;
+    const row = [section, i === 2 ? EXAMPLE_CATEGORY[lang] : "", ...rest, i === 1 ? NO[lang] : YES[lang], ...others.flatMap(() => ["", "", ""])];
     if (i === 0) {
-      const at = 6 + others.indexOf(tLang) * 3;
+      const at = 7 + others.indexOf(tLang) * 3;
       row[at] = tSection;
       row[at + 1] = tDish;
       row[at + 2] = tDesc;
@@ -134,13 +150,14 @@ function xlsx(lang, file) {
     [],
     [SHEET_NAMES.hint[lang]],
   ];
-  put("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`);
+  put("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`);
   put("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`);
-  put("xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${esc(SHEET_NAMES.menu[lang])}" sheetId="1" r:id="rId1"/><sheet name="${esc(SHEET_NAMES.allergens[lang])}" sheetId="2" r:id="rId2"/></sheets></workbook>`);
-  put("xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`);
+  put("xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${esc(SHEET_NAMES.menu[lang])}" sheetId="1" r:id="rId1"/><sheet name="${esc(SHEET_NAMES.help[lang])}" sheetId="2" r:id="rId2"/><sheet name="${esc(SHEET_NAMES.allergens[lang])}" sheetId="3" r:id="rId4"/></sheets></workbook>`);
+  put("xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/></Relationships>`);
   put("xl/styles.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF2CC"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>`);
-  put("xl/worksheets/sheet1.xml", sheetXml(rows, [18, 28, 36, 10, 14, 12, ...Array(12).fill(22)], true));
-  put("xl/worksheets/sheet2.xml", sheetXml(legend, [10, 28], true));
+  put("xl/worksheets/sheet1.xml", sheetXml(rows, [18, 16, 28, 36, 10, 14, 12, ...Array(12).fill(22)], true));
+  put("xl/worksheets/sheet2.xml", sheetXml(HELP[lang].map((line) => [line]), [110], true));
+  put("xl/worksheets/sheet3.xml", sheetXml(legend, [10, 28], true));
   rmSync(file, { force: true });
   execFileSync("zip", ["-q", "-X", "-r", file, "[Content_Types].xml", "_rels", "xl"], { cwd: dir });
   rmSync(dir, { recursive: true, force: true });

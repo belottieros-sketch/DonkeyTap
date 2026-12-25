@@ -13,6 +13,7 @@ import { LoadingBlock } from "../../../../loading-block";
 import { loadMenuEditor } from "./context";
 import { MenuFileUploader } from "./menu-file-uploader";
 import { MenuImport } from "./menu-import";
+import { MenuOnline, MenuPresetPicker, MenuStylePicker } from "./menu-setup";
 
 export default function Page({ params }: PageProps<"/app/p/[id]/menu/[tile]">) {
   return (
@@ -25,7 +26,7 @@ export default function Page({ params }: PageProps<"/app/p/[id]/menu/[tile]">) {
 async function MenuEditor({ params }: { params: PageProps<"/app/p/[id]/menu/[tile]">["params"] }) {
   const { id, tile: tileId } = await params;
   const [data, { t, locale }] = await Promise.all([loadMenuEditor(id, tileId), editorTranslator()]);
-  const { profile, tile, menu, sections, items, allergens, currency } = data;
+  const { profile, tile, menu, sections, items, allergens, currency, onlineUrl, presets } = data;
   const lang = profile.defaultLanguage as Locale;
   const env = publicEnv();
   const base = `/app/p/${profile.id}/menu/${tile.id}`;
@@ -53,6 +54,15 @@ async function MenuEditor({ params }: { params: PageProps<"/app/p/[id]/menu/[til
         </Link>
       </div>
       <p className="ed-hint">{t("editor.menu.languageNote", { language: LOCALE_NAMES[lang] })}</p>
+
+      {onlineUrl ? (
+        <p className="ed-card text-sm font-semibold" role="status" data-testid="menu-online-notice">
+          {t("editor.menu.linkNotice")}
+        </p>
+      ) : null}
+
+      <MenuStylePicker profileId={profile.id} tileId={tile.id} style={menu.style} t={t} />
+      <MenuPresetPicker profileId={profile.id} tileId={tile.id} presets={presets} hasItems={items.length > 0} locale={locale} t={t} />
 
       <section className="ed-card" aria-labelledby="menu-sheet">
         <h2 id="menu-sheet" className="font-semibold">{t("editor.menu.sheetTitle")}</h2>
@@ -190,6 +200,8 @@ async function MenuEditor({ params }: { params: PageProps<"/app/p/[id]/menu/[til
           labels={uploaderLabels("pdf")}
         />
       </section>
+
+      <MenuOnline profileId={profile.id} tileId={tile.id} url={onlineUrl} t={t} />
 
       <section className="ed-card" aria-labelledby="menu-note">
         <h2 id="menu-note" className="font-semibold">{t("editor.menu.noteTitle")}</h2>

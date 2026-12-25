@@ -126,3 +126,84 @@ test("T4: un secondo account non apre il menù del primo", async ({ page }) => {
   expect(html).not.toContain("Bruschetta");
   expect(html).not.toContain("Trattoria");
 });
+
+test("R1: menù pronto, 4 stili, categoria della sezione e link al menù online", async ({ page }) => {
+  test.setTimeout(150_000);
+  const own = `e2e-mstyle-${run}`;
+  await page.context().addCookies([
+    { name: "dt_lang", value: "it", url: "http://localhost" },
+    { name: "dt_ui", value: "it", url: "http://localhost" },
+  ]);
+  await login(page, `mstyle-${run}@test.donkeytap.local`, await newInviteCode());
+  await page.getByTestId("welcome-name").fill(`Pizzeria ${run}`);
+  await page.getByTestId("welcome-contract").check();
+  await page.getByTestId("welcome-form").locator("button[type=submit]").click();
+  await page.getByTestId("template-restaurant").check();
+  await page.getByTestId("page-name").fill(`Pizzeria ${run}`);
+  await page.getByTestId("page-slug").fill(own);
+  await page.getByTestId("new-page-form").locator("button[type=submit]").click();
+  await expect(page).toHaveURL(/\/app\/p\/[0-9a-f-]{36}$/);
+  const profileUrl = new URL(page.url()).pathname;
+  await page.goto(`${profileUrl}/icone/nuova`);
+  await page.getByTestId("kind-menu").click();
+  await page.getByTestId("tile-label").filter({ visible: true }).fill("Menù");
+  await page.getByRole("button", { name: "Salva" }).click();
+  await expect(page).toHaveURL(/\/menu\/[0-9a-f-]{36}$/);
+  const editorUrl = new URL(page.url()).pathname;
+  const tileId = editorUrl.split("/").pop()!;
+
+  // Menù pronto della pizzeria: piatti senza prezzo, da completare.
+  await page.getByTestId("menu-preset").selectOption("pizzeria");
+  await page.getByTestId("menu-preset-form").locator("button[type=submit]").click();
+  await expect(page.getByTestId("menu-preset-form")).toContainText("Piatti aggiunti");
+  await expect(page.getByTestId("editor-item").first()).toBeVisible();
+  expect(await page.getByTestId("editor-item").count()).toBeGreaterThan(5);
+  await expect(page.getByTestId("editor-section").nth(1)).toContainText("Pizze");
+
+  // Con piatti già presenti, il menù pronto chiede la conferma.
+  await page.getByTestId("menu-preset").selectOption("cafe");
+  await page.getByTestId("menu-preset-form").locator("button[type=submit]").click();
+  await expect(page.getByTestId("menu-preset-form")).toContainText("Sostituisci");
+  await expect(page.getByTestId("editor-section").nth(1)).toContainText("Pizze");
+
+  // Stile griglia di foto.
+  await page.getByTestId("menu-style-grid").check();
+  await page.getByTestId("menu-style-form").locator("button[type=submit]").click();
+  await expect(page.getByTestId("menu-style-form")).toContainText("Salvato");
+
+  // La prima sezione diventa «Birre» per categoria, anche se si chiama Antipasti.
+  await page.getByTestId("editor-section").first().getByRole("link", { name: /modifica/i }).click();
+  await page.getByTestId("section-category").selectOption("beer");
+  await page.getByRole("button", { name: "Salva" }).click();
+  await expect(page).toHaveURL(new RegExp(`${editorUrl}$`));
+
+  await page.goto(profileUrl);
+  await page.getByTestId("hub-publish").click();
+  await expect(page.getByTestId("hub-status")).toHaveAttribute("data-status", "published");
+
+  // Visitatore: griglia, il tocco apre il piatto in una finestra.
+  await page.goto(`/${own}/i/${tileId}?lang=it`);
+  const menu = page.getByTestId("menu");
+  await expect(menu).toHaveAttribute("data-menu-style", "grid");
+  await menu.locator(".dt-menu-cell").first().click();
+  await expect(menu.locator(".dt-menu-pop").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menu.locator(".dt-menu-pop").first()).toBeHidden();
+  await noHorizontalScroll(page);
+
+  // Menù già online: l'icona della schermata apre quel link.
+  await page.goto(editorUrl);
+  await page.getByTestId("menu-link").fill("example.com/carta");
+  await page.getByTestId("menu-link-form").locator("button[type=submit]").click();
+  await expect(page.getByTestId("menu-link-active")).toContainText("https://example.com/carta");
+  await expect(page.getByTestId("menu-online-notice")).toBeVisible();
+  await page.goto(`/${own}?lang=it`);
+  await expect(page.locator(`[data-tile-type="menu"]`).first()).toHaveAttribute("href", "https://example.com/carta");
+
+  // Tolto il link, l'icona torna ad aprire i piatti.
+  await page.goto(editorUrl);
+  await page.getByTestId("menu-link-remove").click();
+  await expect(page.getByTestId("menu-link")).toBeVisible();
+  await page.goto(`/${own}?lang=it`);
+  await expect(page.locator(`[data-tile-type="menu"]`).first()).toHaveAttribute("href", new RegExp(`/i/${tileId}`));
+});

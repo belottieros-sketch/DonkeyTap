@@ -22,6 +22,21 @@ Piano approvato da Eros il 2026-12-21 ("Approvo il piano T4"). Ramo `t4-menu`.
 | QR | un QR di campagna può aprire direttamente il menù |
 | Test | `tests/db/t4-menus.rls.test.ts` (due account), `tests/unit/menu-sheet.test.ts`, `tests/e2e/menu.spec.ts` (360 px, italiano e russo, filtro, esaurito, secondo account) |
 
+## Stili, menù pronti e menù già online (decisioni di Eros del 2026-12-25)
+
+Il menù non deve essere «tutto scritto a testo». Piano e schema approvati il 2026-12-25 dopo le bozze dei 4 stili.
+
+| Parte | Dove |
+| --- | --- |
+| 4 stili (`menus.style`) | `elegant` classico elegante (niente immagini, puntini fino al prezzo), `icons` icone per categoria (righe con miniatura o disegno, predefinito), `cards` schede con foto grande, `grid` griglia di foto (il piatto si apre in una finestra con il `popover` del browser, senza JavaScript). Scelta nell'editor in «Aspetto del menù» |
+| Categorie | `menu_categories` (migrazione `…_menu_styles.sql`): chiave, disegno, nomi in 5 lingue, parole per riconoscerle. `menu_sections.category` scelta nella pagina della sezione; vuota = indovinata dal nome in qualsiasi lingua (`guess_menu_category`: «Pizze», «Pizzas», «Пицца» → pizza). Dati, si ampliano senza codice |
+| Disegni | `src/components/phone-screen/menu-art.tsx` (icone lucide piatte con gradiente, come le icone della schermata): accanto alle sezioni e al posto della foto mancante |
+| Menù pronti | `menu_presets` (italiano, pizzeria, pesce e tapas, bar e caffetteria, cocktail bar), in 5 lingue, allergeni segnati, **senza prezzi**; `apply_menu_preset` tiene solo le lingue della pagina e sostituisce sezioni e piatti (con piatti già presenti chiede la conferma) |
+| Foglio più facile | colonna facoltativa «Categoria» (chiave o nome; non è più un sinonimo di «Sezione»), foglio «Istruzioni» in 5 passaggi, righe d'esempio da sostituire |
+| Menù già online | l'icona `menu` con `config = {"url": "https://…"}` apre quella pagina e conta come menù; un QR che punta al menù porta lì. Nel piano era `menus.external_url`: sta nella configurazione dell'icona perché la schermata la riceve con le altre icone. «Mostra i piatti caricati qui» toglie il link |
+| Esempio | la Trattoria del seed ha un menù vero (4 sezioni con categoria, prezzi, allergeni, un piatto esaurito) |
+| Test | `tests/db/menu-styles.rls.test.ts` (due account), `tests/unit/menu-sheet.test.ts` (Categoria), `tests/e2e/menu.spec.ts` (menù pronto, griglia, categoria, link) |
+
 ## Prova dal telefono
 
 1. Accedi a `/app`, apri la pagina di un ristorante → **Icone** → **Aggiungi un'icona** → **Menù**, nome «Carta», **Salva**.
@@ -29,6 +44,7 @@ Piano approvato da Eros il 2026-12-21 ("Approvo il piano T4"). Ramo `t4-menu`.
 3. **Carica il foglio**: controlla il riassunto («2 sezioni, 5 piatti»). Prova anche un prezzo sbagliato: compare l'errore con il numero di riga.
 4. **Conferma e sostituisci**. Segna un piatto **Esaurito**, apri un piatto e aggiungi una foto.
 5. **Vedi il menù**, poi la pagina pubblica: `/p/{slug}` → icona Carta; cambia lingua con `?lang=en` e `?lang=ru`; apri **Allergeni** e nascondi un allergene.
+6. Nella pagina del menù prova i 4 stili in **Aspetto del menù** (Salva, poi **Vedi il menù**); in un menù vuoto prova **Parti da un menù pronto**; in **Hai già un menù online?** incolla un link e controlla che l'icona apra quella pagina, poi **Mostra i piatti caricati qui**.
 
 ## Chiusura
 

@@ -22,7 +22,8 @@ export type MenuItemInput = {
   allergens: number[];
   available: boolean;
 };
-export type MenuSectionInput = { name: LocalizedText; items: MenuItemInput[] };
+/** `category`: testo della colonna Categoria (chiave o nome); il database la riconosce. */
+export type MenuSectionInput = { name: LocalizedText; category?: string; items: MenuItemInput[] };
 export type MenuInput = { sections: MenuSectionInput[] };
 
 export type SheetIssueCode = "price" | "allergen" | "available" | "name" | "tooLong" | "noDish";
@@ -37,13 +38,14 @@ export type AllergenName = { number: number; key: string; names: LocalizedText }
 
 export const MAX_SECTIONS = 40;
 export const MAX_ITEMS = 400;
-export const LIMITS = { name: 80, description: 300, section: 80 } as const;
+export const LIMITS = { name: 80, description: 300, section: 80, category: 60 } as const;
 
-type Field = "section" | "dish" | "description" | "price" | "allergens" | "available";
+type Field = "section" | "category" | "dish" | "description" | "price" | "allergens" | "available";
 
 /** Titoli delle colonne nelle 5 lingue (anche quelli del modello scaricabile). */
 export const HEADERS: Record<Field, Record<Locale, string>> = {
   section: { es: "Sección", en: "Section", it: "Sezione", de: "Abschnitt", ru: "Раздел" },
+  category: { es: "Categoría", en: "Category", it: "Categoria", de: "Kategorie", ru: "Категория" },
   dish: { es: "Plato", en: "Dish", it: "Piatto", de: "Gericht", ru: "Блюдо" },
   description: { es: "Descripción", en: "Description", it: "Descrizione", de: "Beschreibung", ru: "Описание" },
   price: { es: "Precio", en: "Price", it: "Prezzo", de: "Preis", ru: "Цена" },
@@ -53,7 +55,7 @@ export const HEADERS: Record<Field, Record<Locale, string>> = {
 
 /** Altri nomi che i titolari scrivono spesso. */
 const ALIASES: Partial<Record<Field, string[]>> = {
-  section: ["categoria", "category", "kategorie", "seccion", "категория"],
+  section: ["seccion", "sezioni", "gruppo"],
   dish: ["nome", "name", "nombre", "plato", "voce", "item", "название"],
   price: ["€", "eur", "euro", "chf", "importe"],
   allergens: ["allergene", "alergenos", "allergen", "аллерген"],
@@ -230,6 +232,11 @@ export function parseMenuSheet(
       }
     }
 
+    // Categoria (facoltativa): la prima scritta in una sezione vale per tutta la sezione.
+    const categoryCell = col("category", null);
+    const category = categoryCell ? Array.from(text(row[categoryCell.index])).slice(0, LIMITS.category).join("") : "";
+    if (category && current && !current.category) current.category = category;
+
     const name = localizedFrom(row, "dish", LIMITS.name, rowNumber);
     const description = localizedFrom(row, "description", LIMITS.description, rowNumber);
     const priceCell = col("price", null);
@@ -258,7 +265,7 @@ export function parseMenuSheet(
     if (available === null) issues.push({ row: rowNumber, code: "available", value: text(row[availableCell!.index]) });
 
     if (!current) {
-      current = { name: fallbackSection, items: [] };
+      current = { name: fallbackSection, ...(category ? { category } : {}), items: [] };
       sections.push(current);
     }
     current.items.push({
@@ -333,6 +340,7 @@ export function isValidMenuInput(value: unknown): value is MenuInput {
     (!required || Object.keys(t).length > 0);
   for (const s of sections) {
     if (!okText(s?.name, LIMITS.section, true) || !Array.isArray(s.items)) return false;
+    if (s.category !== undefined && (typeof s.category !== "string" || Array.from(s.category).length > LIMITS.category)) return false;
     for (const i of s.items) {
       items++;
       if (!okText(i?.name, LIMITS.name, true) || !okText(i.description ?? {}, LIMITS.description, false)) return false;
