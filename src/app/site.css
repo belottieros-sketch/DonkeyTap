@@ -3001,18 +3001,3 @@ body:has(.site-lang-hint) {
     height: 13rem;
   }
 }
-
-/* Da computer il sito si vede all'85% (prova di Eros del 2026-12-25 sul
-   portatile: al 100% era troppo grande). `zoom` rimpicciolisce tutto, anche
-   le misure in px, come lo zoom del browser; le altezze legate allo schermo
-   si correggono dividendo per 0,85. */
-@media (min-width: 64rem) {
-  .site {
-    zoom: 0.85;
-    min-height: calc(100dvh / 0.85);
-  }
-
-  .site .site-phone-frame {
-    height: min(47.5rem, calc(100dvh / 0.85 - 4.5rem));
-  }
-}
