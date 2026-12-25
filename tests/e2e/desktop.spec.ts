@@ -126,7 +126,10 @@ test.describe("sito da PC", () => {
     await expect(phone.getByTestId("page-dots")).toBeVisible();
     const box = await grid.boundingBox();
     if (!box) throw new Error("griglia non visibile");
-    const y = box.y + box.height - 60;
+    // A metà della griglia: in basso può esserci la striscia della lingua
+    // suggerita (il browser dei test è in inglese), che col sito all'85% copre
+    // la parte bassa del telefono.
+    const y = box.y + box.height / 2;
     await page.mouse.move(box.x + box.width - 30, y);
     await page.mouse.down();
     await page.mouse.move(box.x + 30, y, { steps: 6 });
