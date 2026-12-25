@@ -75,7 +75,7 @@ export function eventKindOf(tile: PublicTile): EventKind {
   const kind = tile.action.kind;
   // Un menù conta sempre come menù, anche quando apre quello già online del locale.
   if (tile.type === "menu") return "panel";
-  if (kind === "panel" || kind === "wifi" || kind === "menu" || kind === "folder" || kind === "embed" || kind === "coded") return "panel";
+  if (kind === "panel" || kind === "wifi" || kind === "menu" || kind === "folder" || kind === "embed" || kind === "form" || kind === "coded") return "panel";
   switch (tile.contactKind) {
     case "phone":
       return "call";

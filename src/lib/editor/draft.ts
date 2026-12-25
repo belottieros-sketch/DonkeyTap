@@ -103,7 +103,7 @@ export function applyLook(base: OkScreen, form: FormData, look: LookOptions): Ok
  */
 /** Icone che si aprono in una scheda: nell'anteprima dal vivo si mostrano aperte. */
 function isOpenable(tile: PublicTile): boolean {
-  return ["panel", "wifi", "menu", "embed"].includes(tile.action.kind);
+  return ["panel", "wifi", "menu", "embed", "form"].includes(tile.action.kind);
 }
 
 export function applyTile(

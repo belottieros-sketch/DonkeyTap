@@ -51,6 +51,12 @@ const serverSchema = publicSchema.extend({
    */
   RESEND_API_KEY: z.string().min(10).optional(),
   LICENCE_NOTIFY_TO: z.string().email().optional(),
+  /**
+   * Icona Modulo: chiave per cifrare l'email di avviso del titolare (almeno 32
+   * caratteri a caso). Facoltativa: senza, il titolare non riceve l'email ma
+   * trova comunque le richieste nell'editor.
+   */
+  FORM_NOTIFY_SECRET: z.string().min(32).optional(),
   /** "production" su Vercel Production: lì le chiavi di prova di Turnstile non valgono. */
   VERCEL_ENV: z.string().optional(),
 });
@@ -107,6 +113,7 @@ export function serverEnv(): ServerEnv {
     TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY || undefined,
     RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
     LICENCE_NOTIFY_TO: process.env.LICENCE_NOTIFY_TO || undefined,
+    FORM_NOTIFY_SECRET: process.env.FORM_NOTIFY_SECRET || undefined,
     VERCEL_ENV: process.env.VERCEL_ENV,
   });
   return serverCache;

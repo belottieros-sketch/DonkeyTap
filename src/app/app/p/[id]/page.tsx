@@ -21,7 +21,13 @@ export default function Page({ params }: PageProps<"/app/p/[id]">) {
 
 async function Hub({ params }: { params: PageProps<"/app/p/[id]">["params"] }) {
   const { id } = await params;
-  const [{ profile }, { t }] = await Promise.all([requireProfile(id, `/app/p/${id}`), editorTranslator()]);
+  const [{ profile, supabase }, { t }] = await Promise.all([requireProfile(id, `/app/p/${id}`), editorTranslator()]);
+  // Icona Modulo: richieste nuove (il numero accanto a «Richieste»).
+  const { count: freshRequests } = await supabase
+    .from("form_submissions")
+    .select("id", { count: "exact", head: true })
+    .eq("profile_id", profile.id)
+    .eq("status", "new");
   const status = {
     draft: t("editor.statusDraft"),
     published: t("editor.statusPublished"),
@@ -132,6 +138,19 @@ async function Hub({ params }: { params: PageProps<"/app/p/[id]">["params"] }) {
               </Link>
             </li>
           ))}
+          <li>
+            <Link href={`${base}/richieste`} className="ed-link font-medium" data-testid="hub-requests">
+              {t("editor.hub.requests")}
+              <span className="flex items-center gap-2">
+                {freshRequests ? (
+                  <span className="rounded-full px-2 text-sm font-semibold text-white" style={{ background: "var(--ed-accent)" }} data-testid="hub-requests-new">
+                    {freshRequests}
+                  </span>
+                ) : null}
+                <ChevronRight aria-hidden="true" className="size-4 text-muted" />
+              </span>
+            </Link>
+          </li>
           {profile.role === "owner" ? (
             <li>
               <Link href={`${base}/tipo`} className="ed-link font-medium" data-testid="hub-kind">

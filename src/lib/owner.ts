@@ -11,6 +11,8 @@ export type OwnerPanel = {
   status: string;
   checklist: { key: CheckKey; done: boolean }[];
   week: { scan: number; taps: number };
+  /** Icona Modulo: richieste nuove (pallino sul tasto). */
+  requests_new?: number;
 };
 
 export type OwnerLabels = {
@@ -22,6 +24,7 @@ export type OwnerLabels = {
   edit: string;
   tiles: string;
   stats: string;
+  requests: string;
   qr: string;
   pages: string;
   checks: Record<CheckKey, string>;

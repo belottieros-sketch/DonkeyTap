@@ -14,7 +14,8 @@ import type { PublicMenu } from "@/lib/menu/menu-data";
 import { getPublicMenu } from "@/lib/public-menu";
 
 import { MenuView } from "./menu-view";
-import { DesktopAside, PanelScreen, PhoneScreen, tileHasCodes, type PanelTile } from "./phone-screen";
+import { DesktopAside, FormPanel, PanelScreen, PhoneScreen, tileHasCodes, type PanelTile } from "./phone-screen";
+import { turnstileKeys } from "@/lib/signup";
 import { StatusScreen } from "./status-screens";
 import { isPublicScreenBase, screenPath } from "@/lib/paths";
 
@@ -101,6 +102,10 @@ export async function renderScreen(
     if (tile.action.kind === "menu") {
       const menu = loadMenu ? await loadMenu(tile.id) : null;
       return <PanelScreen {...ctx} tile={tile} body={<MenuView menu={menu} ctx={ctx} tileId={tile.id} />} />;
+    }
+    if (tile.action.kind === "form" && isPublicScreenBase(basePath)) {
+      const siteKey = turnstileKeys()?.siteKey ?? null;
+      return <PanelScreen {...ctx} tile={tile} body={<FormPanel tile={tile} ctx={ctx} siteKey={siteKey} preview={false} />} />;
     }
     return <PanelScreen {...ctx} tile={tile} />;
   }

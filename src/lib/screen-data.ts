@@ -8,6 +8,7 @@ import { publicEnv } from "@/lib/env";
 import type { TileShape } from "@/lib/theme/screen-theme";
 import { contactHref, isAllowedHref, isTileType, tileConfigSchemas, type TileConfig } from "@/lib/tiles/links";
 import { embedPlayer, type EmbedProvider, type EmbedShape } from "@/lib/tiles/embed";
+import type { FormConfig } from "@/lib/tiles/form";
 
 /**
  * Dati della schermata (risposta di get_public_screen / get_preview_screen):
@@ -133,7 +134,9 @@ export type TileAction =
   /** T7 (L3): video, musica o prenotazioni, caricati solo nella scheda. */
   | { kind: "embed"; provider: EmbedProvider; url: string; src: string; shape: EmbedShape }
   /** T7 (L4): icona con il codice; la configurazione arriva da reveal_tile(). */
-  | { kind: "coded" };
+  | { kind: "coded" }
+  /** Icona Modulo: domande da compilare nella scheda. */
+  | { kind: "form"; form: FormConfig };
 
 /** Pulsante sotto il testo di una scheda (Prenota, Come arrivare…). */
 export type PanelButton = { label: LocalizedText; href: string };
@@ -150,7 +153,7 @@ export type TileService = {
 
 export type PublicTile = {
   id: string;
-  type: "link" | "contact" | "panel" | "wifi" | "file" | "menu" | "folder" | "embed";
+  type: "link" | "contact" | "panel" | "wifi" | "file" | "menu" | "folder" | "embed" | "form";
   label: LocalizedText;
   icon: string;
   color: string | null;
@@ -300,6 +303,11 @@ export function toPublicTile(raw: z.infer<typeof rawTile>): PublicTile | null {
         action: { kind: "embed", provider: config.data.provider, url: config.data.url, ...player },
       };
     }
+    case "form": {
+      const config = tileConfigSchemas.form.safeParse(raw.config);
+      if (!config.success) return null;
+      return { ...base, type: "form", contactKind: null, inActionBar: false, action: { kind: "form", form: config.data } };
+    }
     case "file": {
       const config = tileConfigSchemas.file.safeParse(raw.config);
       if (!config.success) return null;
@@ -370,13 +378,13 @@ export function folderTiles(tiles: PublicTile[], folderId: string): PublicTile[]
 }
 
 /**
- * L'icona si apre nella sua scheda (/i/{id}): schede, Wi-Fi, menù, contenuti
+ * L'icona si apre nella sua scheda (/i/{id}): schede, Wi-Fi, menù, moduli, contenuti
  * incorporati, icone con il codice e icone con un avviso (L4).
  */
 export function opensPanel(tile: PublicTile): boolean {
   const kind = tile.action.kind;
   if (kind === "folder") return false;
-  return kind === "panel" || kind === "wifi" || kind === "menu" || kind === "embed" || kind === "coded" || tile.warning !== null || tile.coded;
+  return kind === "panel" || kind === "wifi" || kind === "menu" || kind === "embed" || kind === "form" || kind === "coded" || tile.warning !== null || tile.coded;
 }
 
 /** Indirizzo pubblico di un logo caricato dal titolare (bucket logos). */

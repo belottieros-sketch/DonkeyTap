@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, Check, ChevronDown, LayoutGrid, LayoutList, Pencil, QrCode } from "lucide-react";
+import { BarChart3, Check, ChevronDown, Inbox, LayoutGrid, LayoutList, Pencil, QrCode } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { checkHref, initials, type OwnerLabels, type OwnerPanel } from "@/lib/owner";
@@ -72,10 +72,12 @@ export function OwnerSlot({
   const done = panel.checklist.filter((c) => c.done).length;
   const total = panel.checklist.length;
   const base = `/app/p/${panel.id}`;
+  const fresh = panel.requests_new ?? 0;
   const options: { href: string; label: string; icon: ReactNode; testid: string }[] = [
     { href: base, label: labels.edit, icon: <Pencil aria-hidden="true" />, testid: "owner-edit" },
     { href: `${base}/icone`, label: labels.tiles, icon: <LayoutGrid aria-hidden="true" />, testid: "owner-tiles" },
     { href: `${base}/statistiche`, label: labels.stats, icon: <BarChart3 aria-hidden="true" />, testid: "owner-stats" },
+    { href: `${base}/richieste`, label: fresh ? `${labels.requests} (${fresh})` : labels.requests, icon: <Inbox aria-hidden="true" />, testid: "owner-requests" },
     { href: `${base}/qr`, label: labels.qr, icon: <QrCode aria-hidden="true" />, testid: "owner-qr" },
     { href: "/app", label: labels.pages, icon: <LayoutList aria-hidden="true" />, testid: "owner-pages" },
   ];
@@ -91,9 +93,14 @@ export function OwnerSlot({
         className="dt-owner"
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={labels.open}
+        aria-label={fresh ? `${labels.open} · ${labels.requests} (${fresh})` : labels.open}
         data-testid="owner-button"
       >
+        {fresh ? (
+          <span className="dt-owner-badge" aria-hidden="true" data-testid="owner-badge">
+            {fresh > 99 ? "99+" : fresh}
+          </span>
+        ) : null}
         {panel.logo ? (
           // eslint-disable-next-line @next/next/no-img-element -- logo del titolare dallo Storage
           <img src={panel.logo} alt="" className="dt-owner-logo" />

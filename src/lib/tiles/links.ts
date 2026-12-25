@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { blocksSchema } from "./blocks";
 import { embedConfigSchema } from "./embed";
+import { formConfigSchema } from "./form";
 
 /**
  * Link ammessi (CLAUDE.md): solo https, tel, mailto e gli indirizzi https di
@@ -78,6 +79,8 @@ export const tileConfigSchemas = {
   // T7: cartella (L1), le icone dentro hanno parent_id; contenuto incorporato (L3).
   folder: z.object({}).strict(),
   embed: embedConfigSchema,
+  // Icona Modulo: richiesta, prenotazione, iscrizione o domande del titolare.
+  form: formConfigSchema,
   file: z.object({
     url: z
       .string()

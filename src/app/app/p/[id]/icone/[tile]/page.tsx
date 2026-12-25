@@ -54,6 +54,11 @@ async function EditTile({ params }: { params: PageProps<"/app/p/[id]/icone/[tile
           {t("editor.blocks.openBlocks")}
         </Link>
       ) : null}
+      {kind === "form" ? (
+        <Link href={`/app/p/${profile.id}/modulo/${tile.id}`} className="ed-button" data-testid="open-form">
+          {t("editor.form.openForm")}
+        </Link>
+      ) : null}
       {kind === "folder" ? (
         <Link href={`/app/p/${profile.id}/icone/nuova?cartella=${tile.id}`} className="ed-button" data-variant="soft" data-testid="folder-add">
           {t("editor.tiles.add")}

@@ -95,6 +95,36 @@
       "label": "Codice",
       "submit": "Apri",
       "wrong": "Codice sbagliato. Riprova."
+    },
+    "form": {
+      "optional": "facoltativo",
+      "choose": "Scegli…",
+      "consent": "I miei dati vanno a {page}, che li usa per rispondermi.",
+      "privacy": "Privacy",
+      "copy": "Mandami una copia via email",
+      "submit": "Invia",
+      "sending": "Invio in corso…",
+      "doneTitle": "Richiesta inviata",
+      "doneText": "Grazie, ti risponderemo presto.",
+      "errRequired": "Campo obbligatorio",
+      "errInvalid": "Controlla questo dato",
+      "errConsent": "Spunta la casella per inviare",
+      "errRobot": "Non siamo riusciti a verificare che non sei un robot: riprova.",
+      "errWait": "Troppe richieste: riprova domani.",
+      "errGeneric": "Invio non riuscito: riprova.",
+      "preview": "Anteprima: il modulo si invia dalla pagina pubblicata.",
+      "unavailable": "Il modulo ora non è disponibile.",
+      "yes": "Sì",
+      "no": "No",
+      "mail": {
+        "ownerSubject": "Nuova richiesta: {form} ({page})",
+        "ownerIntro": "Hai ricevuto una richiesta da «{form}» sulla pagina {page}:",
+        "ownerReply": "Per rispondere, rispondi a questa email.",
+        "ownerLink": "Tutte le richieste:",
+        "copySubject": "La tua richiesta a {page}",
+        "copyIntro": "Questa è la copia della richiesta che hai mandato a {page} («{form}»). Ti risponderanno direttamente.",
+        "copyIgnore": "Non hai mandato tu questa richiesta? Ignora questa email."
+      }
     }
   },
   "status": {
@@ -252,7 +282,8 @@
       "kind": "Cambia modello",
       "shareTitle": "Condividi la pagina",
       "shareIntro": "Fai inquadrare il QR a chi hai davanti, oppure manda il link con WhatsApp o un altro messaggio.",
-      "shareDraft": "Pubblica la pagina per poterla condividere."
+      "shareDraft": "Pubblica la pagina per poterla condividere.",
+      "requests": "Richieste"
     },
     "details": {
       "name": "Nome",
@@ -295,7 +326,8 @@
         "wifi": "Wi-Fi",
         "menu": "Menù",
         "folder": "Cartella",
-        "embed": "Video o musica"
+        "embed": "Video o musica",
+        "form": "Modulo"
       },
       "kindHint": {
         "service": "Instagram, TripAdvisor, Booking… con il loro logo",
@@ -308,7 +340,8 @@
         "wifi": "Rete e password con il tasto Copia",
         "menu": "Piatti, prezzi e allergeni, anche da un foglio Excel",
         "folder": "Raccoglie più icone in una sola: si apre con un tocco",
-        "embed": "YouTube, Vimeo, Spotify, SoundCloud, TikTok o Calendly dentro la pagina"
+        "embed": "YouTube, Vimeo, Spotify, SoundCloud, TikTok o Calendly dentro la pagina",
+        "form": "Informazioni, prenotazioni, iscrizioni o domande tue"
       },
       "label": "Nome sotto l'icona",
       "icon": "Disegno",
@@ -1000,6 +1033,84 @@
       "errLimit": "Troppe letture in un'ora. Riprova più tardi.",
       "errNone": "Scegli almeno un'icona.",
       "open": "Importa da Linktree"
+    },
+    "form": {
+      "kindTitle": "Tipo di modulo",
+      "kind": {
+        "info": "Richiesta informazioni",
+        "booking": "Richiesta di prenotazione",
+        "signup": "Iscrizione",
+        "custom": "Domande a scelta"
+      },
+      "kindHint": {
+        "info": "Nome, contatto e messaggio",
+        "booking": "Data, ora, persone e note: confermi tu",
+        "signup": "Nome ed email per novità ed eventi",
+        "custom": "Parti da nome ed email e aggiungi le tue domande"
+      },
+      "tileHint": "Le domande e l'avviso per email si cambiano nella pagina del modulo.",
+      "openForm": "Domande del modulo",
+      "intro": "Modulo «{kind}». Le richieste arrivano nella pagina Richieste; il visitatore non ha bisogno di un account.",
+      "requestsLink": "Richieste ricevute e avviso per email",
+      "questions": "Domande",
+      "requiredShort": "obbligatoria",
+      "editQuestion": "Modifica la domanda",
+      "addQuestion": "Aggiungi una domanda",
+      "deleteQuestion": "Elimina la domanda",
+      "textsTitle": "Testi",
+      "introLabel": "Introduzione (facoltativa)",
+      "introHint": "Compare sopra le domande, es. «Rispondiamo entro 24 ore».",
+      "thanksLabel": "Messaggio dopo l'invio (facoltativo)",
+      "thanksHint": "Se lo lasci vuoto: «Grazie, ti risponderemo presto».",
+      "changeKind": "Ricomincia da un tipo",
+      "changeKindButton": "Usa queste domande",
+      "kindReplace": "Sostituisci le mie domande con quelle del tipo scelto",
+      "kindConfirm": "Spunta la casella per sostituire le domande.",
+      "questionLabel": "Domanda",
+      "questionType": "Tipo di risposta",
+      "type": {
+        "text": "Testo breve",
+        "textarea": "Testo lungo",
+        "email": "Email",
+        "phone": "Telefono",
+        "date": "Data",
+        "time": "Ora",
+        "number": "Numero",
+        "choice": "Scelta",
+        "checkbox": "Casella"
+      },
+      "options": "Scelte (solo per «Scelta»)",
+      "optionsHint": "Una per riga, da 2 a 10.",
+      "required": "Risposta obbligatoria",
+      "errLabel": "Scrivi la domanda (al massimo 80 caratteri).",
+      "errOptions": "Per «Scelta» scrivi da 2 a 10 scelte, una per riga (al massimo 60 caratteri ciascuna).",
+      "errIntro": "L'introduzione ammette al massimo 500 caratteri.",
+      "errThanks": "Il messaggio ammette al massimo 300 caratteri.",
+      "errFull": "Hai raggiunto 12 domande, il massimo.",
+      "errEmail": "Scrivi un indirizzo email valido, oppure lascialo vuoto."
+    },
+    "requests": {
+      "title": "Richieste",
+      "count": "{total} richieste, {fresh} nuove",
+      "empty": "Ancora nessuna richiesta. Aggiungi un'icona Modulo in Icone.",
+      "notifyTitle": "Avviso per email",
+      "notifyLabel": "Ricevi ogni richiesta a",
+      "notifyHint": "Vale per tutti i moduli di questa pagina. Vuoto: nessuna email, le richieste arrivano solo qui. Il visitatore non vede mai questo indirizzo.",
+      "notifyOff": "Gli avvisi per email non sono ancora attivi su DonkeyTap: salva l'indirizzo, le richieste arrivano comunque qui.",
+      "csv": "Scarica in CSV",
+      "status": {
+        "new": "nuova",
+        "read": "letta",
+        "closed": "chiusa"
+      },
+      "yes": "Sì",
+      "reply": "Rispondi",
+      "call": "Chiama",
+      "markRead": "Segna come letta",
+      "close": "Chiudi",
+      "reopen": "Riapri",
+      "delete": "Elimina",
+      "retention": "Le richieste chiuse si cancellano dopo 90 giorni; le altre dopo 12 mesi."
     }
   },
   "guest": {
@@ -1120,7 +1231,8 @@
       "qr": "Scarica il QR da stampare",
       "scan": "Ricevi la prima scansione"
     },
-    "myPages": "Le mie pagine"
+    "myPages": "Le mie pagine",
+    "requests": "Richieste"
   },
   "home": {
     "metaTitle": "DonkeyTap · Il telefono del tuo locale in un QR",

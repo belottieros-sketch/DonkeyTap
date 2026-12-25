@@ -95,6 +95,36 @@
       "label": "Código",
       "submit": "Abrir",
       "wrong": "Código incorrecto. Inténtalo de nuevo."
+    },
+    "form": {
+      "optional": "opcional",
+      "choose": "Elige…",
+      "consent": "Mis datos van a {page}, que los usa para responderme.",
+      "privacy": "Privacidad",
+      "copy": "Envíame una copia por email",
+      "submit": "Enviar",
+      "sending": "Enviando…",
+      "doneTitle": "Solicitud enviada",
+      "doneText": "Gracias, te responderemos pronto.",
+      "errRequired": "Campo obligatorio",
+      "errInvalid": "Revisa este dato",
+      "errConsent": "Marca la casilla para enviar",
+      "errRobot": "No hemos podido comprobar que no eres un robot: inténtalo de nuevo.",
+      "errWait": "Has enviado demasiadas solicitudes: inténtalo mañana.",
+      "errGeneric": "No se ha podido enviar: inténtalo de nuevo.",
+      "preview": "Vista previa: el formulario se envía desde la página publicada.",
+      "unavailable": "El formulario no está disponible ahora mismo.",
+      "yes": "Sí",
+      "no": "No",
+      "mail": {
+        "ownerSubject": "Nueva solicitud: {form} ({page})",
+        "ownerIntro": "Has recibido una solicitud desde «{form}» en la página {page}:",
+        "ownerReply": "Para responder, contesta a este email.",
+        "ownerLink": "Todas las solicitudes:",
+        "copySubject": "Tu solicitud a {page}",
+        "copyIntro": "Esta es la copia de la solicitud que has enviado a {page} («{form}»). Te responderán directamente.",
+        "copyIgnore": "¿No has enviado tú esta solicitud? Ignora este email."
+      }
     }
   },
   "status": {
@@ -252,7 +282,8 @@
       "kind": "Cambiar modelo",
       "shareTitle": "Compartir la página",
       "shareIntro": "Deja que escaneen el QR o envía el enlace por WhatsApp u otro mensaje.",
-      "shareDraft": "Publica la página para poder compartirla."
+      "shareDraft": "Publica la página para poder compartirla.",
+      "requests": "Solicitudes"
     },
     "details": {
       "name": "Nombre",
@@ -295,7 +326,8 @@
         "wifi": "Wi-Fi",
         "menu": "Carta",
         "folder": "Carpeta",
-        "embed": "Vídeo o música"
+        "embed": "Vídeo o música",
+        "form": "Formulario"
       },
       "kindHint": {
         "service": "Instagram, TripAdvisor, Booking… con su logo",
@@ -308,7 +340,8 @@
         "wifi": "Red y contraseña con el botón Copiar",
         "menu": "Platos, precios y alérgenos, también desde un Excel",
         "folder": "Agrupa varios iconos en uno: se abre con un toque",
-        "embed": "YouTube, Vimeo, Spotify, SoundCloud, TikTok o Calendly dentro de la página"
+        "embed": "YouTube, Vimeo, Spotify, SoundCloud, TikTok o Calendly dentro de la página",
+        "form": "Información, reservas, inscripciones o preguntas tuyas"
       },
       "label": "Nombre bajo el icono",
       "icon": "Dibujo",
@@ -1000,6 +1033,84 @@
       "errLimit": "Demasiadas lecturas en una hora. Inténtalo más tarde.",
       "errNone": "Elige al menos un icono.",
       "open": "Importar desde Linktree"
+    },
+    "form": {
+      "kindTitle": "Tipo de formulario",
+      "kind": {
+        "info": "Solicitud de información",
+        "booking": "Solicitud de reserva",
+        "signup": "Inscripción",
+        "custom": "Preguntas a tu gusto"
+      },
+      "kindHint": {
+        "info": "Nombre, contacto y mensaje",
+        "booking": "Fecha, hora, personas y notas: confirmas tú",
+        "signup": "Nombre y email para novedades y eventos",
+        "custom": "Empiezas con nombre y email y añades tus preguntas"
+      },
+      "tileHint": "Las preguntas y el aviso por email se cambian en la página del formulario.",
+      "openForm": "Preguntas del formulario",
+      "intro": "Formulario «{kind}». Las solicitudes llegan a la página Solicitudes; el visitante no necesita cuenta.",
+      "requestsLink": "Solicitudes recibidas y aviso por email",
+      "questions": "Preguntas",
+      "requiredShort": "obligatoria",
+      "editQuestion": "Editar la pregunta",
+      "addQuestion": "Añadir una pregunta",
+      "deleteQuestion": "Eliminar la pregunta",
+      "textsTitle": "Textos",
+      "introLabel": "Introducción (opcional)",
+      "introHint": "Aparece encima de las preguntas, p. ej. «Te respondemos en 24 horas».",
+      "thanksLabel": "Mensaje tras el envío (opcional)",
+      "thanksHint": "Si lo dejas vacío: «Gracias, te responderemos pronto».",
+      "changeKind": "Empezar de nuevo desde un tipo",
+      "changeKindButton": "Usar estas preguntas",
+      "kindReplace": "Sustituye mis preguntas por las del tipo elegido",
+      "kindConfirm": "Marca la casilla para sustituir las preguntas.",
+      "questionLabel": "Pregunta",
+      "questionType": "Tipo de respuesta",
+      "type": {
+        "text": "Texto corto",
+        "textarea": "Texto largo",
+        "email": "Email",
+        "phone": "Teléfono",
+        "date": "Fecha",
+        "time": "Hora",
+        "number": "Número",
+        "choice": "Elección",
+        "checkbox": "Casilla"
+      },
+      "options": "Opciones (solo para «Elección»)",
+      "optionsHint": "Una por línea, de 2 a 10.",
+      "required": "Respuesta obligatoria",
+      "errLabel": "Escribe la pregunta (máximo 80 caracteres).",
+      "errOptions": "Para «Elección» escribe de 2 a 10 opciones, una por línea (máximo 60 caracteres cada una).",
+      "errIntro": "La introducción admite 500 caracteres como máximo.",
+      "errThanks": "El mensaje admite 300 caracteres como máximo.",
+      "errFull": "Has llegado a 12 preguntas, el máximo.",
+      "errEmail": "Escribe una dirección de email válida, o déjala vacía."
+    },
+    "requests": {
+      "title": "Solicitudes",
+      "count": "{total} solicitudes, {fresh} nuevas",
+      "empty": "Todavía no hay solicitudes. Añade un icono Formulario en Iconos.",
+      "notifyTitle": "Aviso por email",
+      "notifyLabel": "Recibe cada solicitud en",
+      "notifyHint": "Vale para todos los formularios de esta página. Vacío: ningún email, las solicitudes llegan solo aquí. El visitante nunca ve esta dirección.",
+      "notifyOff": "Los avisos por email todavía no están activos en DonkeyTap: guarda la dirección, las solicitudes llegan igualmente aquí.",
+      "csv": "Descargar en CSV",
+      "status": {
+        "new": "nueva",
+        "read": "leída",
+        "closed": "cerrada"
+      },
+      "yes": "Sí",
+      "reply": "Responder",
+      "call": "Llamar",
+      "markRead": "Marcar como leída",
+      "close": "Cerrar",
+      "reopen": "Reabrir",
+      "delete": "Eliminar",
+      "retention": "Las solicitudes cerradas se eliminan tras 90 días; las demás tras 12 meses."
     }
   },
   "guest": {
@@ -1120,7 +1231,8 @@
       "qr": "Descarga el QR para imprimir",
       "scan": "Recibe el primer escaneo"
     },
-    "myPages": "Mis páginas"
+    "myPages": "Mis páginas",
+    "requests": "Solicitudes"
   },
   "home": {
     "metaTitle": "DonkeyTap · El teléfono de tu negocio en un QR",

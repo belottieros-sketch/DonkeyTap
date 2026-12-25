@@ -95,6 +95,36 @@
       "label": "Code",
       "submit": "Öffnen",
       "wrong": "Falscher Code. Bitte erneut versuchen."
+    },
+    "form": {
+      "optional": "optional",
+      "choose": "Bitte wählen…",
+      "consent": "Meine Angaben gehen an {page}, um mir zu antworten.",
+      "privacy": "Datenschutz",
+      "copy": "Kopie per E-Mail an mich",
+      "submit": "Senden",
+      "sending": "Wird gesendet…",
+      "doneTitle": "Anfrage gesendet",
+      "doneText": "Danke, wir melden uns bald bei Ihnen.",
+      "errRequired": "Pflichtfeld",
+      "errInvalid": "Bitte prüfen",
+      "errConsent": "Bitte das Kästchen ankreuzen",
+      "errRobot": "Die Prüfung, dass Sie kein Roboter sind, ist fehlgeschlagen: bitte erneut versuchen.",
+      "errWait": "Zu viele Anfragen: bitte morgen erneut versuchen.",
+      "errGeneric": "Senden fehlgeschlagen: bitte erneut versuchen.",
+      "preview": "Vorschau: Das Formular wird von der veröffentlichten Seite gesendet.",
+      "unavailable": "Das Formular ist gerade nicht verfügbar.",
+      "yes": "Ja",
+      "no": "Nein",
+      "mail": {
+        "ownerSubject": "Neue Anfrage: {form} ({page})",
+        "ownerIntro": "Sie haben eine Anfrage über „{form}“ auf Ihrer Seite {page} erhalten:",
+        "ownerReply": "Zum Antworten einfach auf diese E-Mail antworten.",
+        "ownerLink": "Alle Anfragen:",
+        "copySubject": "Ihre Anfrage an {page}",
+        "copyIntro": "Dies ist eine Kopie Ihrer Anfrage an {page} („{form}“). Sie erhalten die Antwort direkt.",
+        "copyIgnore": "Sie haben diese Anfrage nicht gesendet? Ignorieren Sie diese E-Mail."
+      }
     }
   },
   "status": {
@@ -252,7 +282,8 @@
       "kind": "Vorlage ändern",
       "shareTitle": "Seite teilen",
       "shareIntro": "Lassen Sie den QR-Code scannen oder senden Sie den Link per WhatsApp oder einer anderen Nachricht.",
-      "shareDraft": "Veröffentlichen Sie die Seite, um sie zu teilen."
+      "shareDraft": "Veröffentlichen Sie die Seite, um sie zu teilen.",
+      "requests": "Anfragen"
     },
     "details": {
       "name": "Name",
@@ -295,7 +326,8 @@
         "wifi": "WLAN",
         "menu": "Speisekarte",
         "folder": "Ordner",
-        "embed": "Video oder Musik"
+        "embed": "Video oder Musik",
+        "form": "Formular"
       },
       "kindHint": {
         "service": "Instagram, TripAdvisor, Booking… mit ihrem Logo",
@@ -308,7 +340,8 @@
         "wifi": "Netzwerk und Passwort mit Kopieren-Taste",
         "menu": "Gerichte, Preise und Allergene, auch aus einer Excel-Tabelle",
         "folder": "Fasst mehrere Symbole zusammen: öffnet sich mit einem Tippen",
-        "embed": "YouTube, Vimeo, Spotify, SoundCloud, TikTok oder Calendly direkt auf der Seite"
+        "embed": "YouTube, Vimeo, Spotify, SoundCloud, TikTok oder Calendly direkt auf der Seite",
+        "form": "Anfragen, Reservierungen, Anmeldungen oder eigene Fragen"
       },
       "label": "Name unter dem Symbol",
       "icon": "Bild",
@@ -1000,6 +1033,84 @@
       "errLimit": "Zu viele Abrufe in einer Stunde. Bitte später erneut versuchen.",
       "errNone": "Wählen Sie mindestens ein Symbol.",
       "open": "Aus Linktree importieren"
+    },
+    "form": {
+      "kindTitle": "Art des Formulars",
+      "kind": {
+        "info": "Anfrage",
+        "booking": "Reservierungsanfrage",
+        "signup": "Anmeldung",
+        "custom": "Eigene Fragen"
+      },
+      "kindHint": {
+        "info": "Name, Kontakt und Nachricht",
+        "booking": "Datum, Uhrzeit, Personen und Notizen: Sie bestätigen",
+        "signup": "Name und E-Mail für Neuigkeiten und Events",
+        "custom": "Start mit Name und E-Mail, dann eigene Fragen hinzufügen"
+      },
+      "tileHint": "Fragen und E-Mail-Benachrichtigung ändern Sie auf der Formularseite.",
+      "openForm": "Fragen des Formulars",
+      "intro": "Formular „{kind}“. Anfragen landen auf der Seite Anfragen; Besucher brauchen kein Konto.",
+      "requestsLink": "Erhaltene Anfragen und E-Mail-Benachrichtigung",
+      "questions": "Fragen",
+      "requiredShort": "Pflicht",
+      "editQuestion": "Frage bearbeiten",
+      "addQuestion": "Frage hinzufügen",
+      "deleteQuestion": "Frage löschen",
+      "textsTitle": "Texte",
+      "introLabel": "Einleitung (optional)",
+      "introHint": "Steht über den Fragen, z. B. „Wir antworten innerhalb von 24 Stunden“.",
+      "thanksLabel": "Nachricht nach dem Senden (optional)",
+      "thanksHint": "Wenn leer: „Danke, wir melden uns bald bei Ihnen“.",
+      "changeKind": "Neu mit einer Art beginnen",
+      "changeKindButton": "Diese Fragen verwenden",
+      "kindReplace": "Meine Fragen durch die der gewählten Art ersetzen",
+      "kindConfirm": "Kreuzen Sie das Kästchen an, um die Fragen zu ersetzen.",
+      "questionLabel": "Frage",
+      "questionType": "Antworttyp",
+      "type": {
+        "text": "Kurzer Text",
+        "textarea": "Langer Text",
+        "email": "E-Mail",
+        "phone": "Telefon",
+        "date": "Datum",
+        "time": "Uhrzeit",
+        "number": "Zahl",
+        "choice": "Auswahl",
+        "checkbox": "Kästchen"
+      },
+      "options": "Optionen (nur für „Auswahl“)",
+      "optionsHint": "Eine pro Zeile, 2 bis 10.",
+      "required": "Pflichtantwort",
+      "errLabel": "Schreiben Sie die Frage (höchstens 80 Zeichen).",
+      "errOptions": "Für „Auswahl“ 2 bis 10 Optionen, eine pro Zeile (je höchstens 60 Zeichen).",
+      "errIntro": "Die Einleitung darf höchstens 500 Zeichen haben.",
+      "errThanks": "Die Nachricht darf höchstens 300 Zeichen haben.",
+      "errFull": "Sie haben das Maximum von 12 Fragen erreicht.",
+      "errEmail": "Geben Sie eine gültige E-Mail-Adresse ein oder lassen Sie das Feld leer."
+    },
+    "requests": {
+      "title": "Anfragen",
+      "count": "{total} Anfragen, {fresh} neu",
+      "empty": "Noch keine Anfragen. Fügen Sie unter Symbole ein Formular-Symbol hinzu.",
+      "notifyTitle": "E-Mail-Benachrichtigung",
+      "notifyLabel": "Jede Anfrage erhalten an",
+      "notifyHint": "Gilt für alle Formulare dieser Seite. Leer: keine E-Mail, Anfragen nur hier. Besucher sehen diese Adresse nie.",
+      "notifyOff": "E-Mail-Benachrichtigungen sind bei DonkeyTap noch nicht aktiv: Adresse speichern, Anfragen kommen trotzdem hier an.",
+      "csv": "Als CSV herunterladen",
+      "status": {
+        "new": "neu",
+        "read": "gelesen",
+        "closed": "erledigt"
+      },
+      "yes": "Ja",
+      "reply": "Antworten",
+      "call": "Anrufen",
+      "markRead": "Als gelesen markieren",
+      "close": "Erledigt",
+      "reopen": "Wieder öffnen",
+      "delete": "Löschen",
+      "retention": "Erledigte Anfragen werden nach 90 Tagen gelöscht, die übrigen nach 12 Monaten."
     }
   },
   "guest": {
@@ -1120,7 +1231,8 @@
       "qr": "QR zum Drucken herunterladen",
       "scan": "Ersten Scan erhalten"
     },
-    "myPages": "Meine Seiten"
+    "myPages": "Meine Seiten",
+    "requests": "Anfragen"
   },
   "home": {
     "metaTitle": "DonkeyTap · Das Telefon deines Betriebs in einem QR-Code",

@@ -6,6 +6,7 @@ import type { TileKind } from "@/lib/editor/tiles";
 import { PIN_TYPES, utcToZoned } from "@/lib/editor/tile-options";
 import { DEFAULT_ICON } from "@/lib/editor/tiles";
 import type { Translator } from "@/lib/i18n/translator";
+import { FORM_KINDS } from "@/lib/tiles/form";
 import { MAX_PANEL_BUTTONS } from "@/lib/tiles/links";
 
 import { saveTile } from "../../../actions";
@@ -174,6 +175,22 @@ export function TileForm({
       ) : null}
 
       {kind === "folder" ? <p className="ed-hint">{t("editor.tiles.folderHint")}</p> : null}
+
+      {kind === "form" && !tileId ? (
+        <fieldset className="ed-field" data-testid="tile-form-kind">
+          <legend className="mb-1">{t("editor.form.kindTitle")}</legend>
+          {FORM_KINDS.map((k, i) => (
+            <label key={k} className="flex min-h-11 items-start gap-3 py-1">
+              <input type="radio" name="form_kind" value={k} defaultChecked={i === 0} className="mt-1 size-5" data-testid={`form-kind-${k}`} />
+              <span>
+                <span className="block font-medium">{t(`editor.form.kind.${k}`)}</span>
+                <span className="block text-sm text-muted">{t(`editor.form.kindHint.${k}`)}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      ) : null}
+      {kind === "form" && tileId ? <p className="ed-hint">{t("editor.form.tileHint")}</p> : null}
 
       {kind === "wifi" ? (
         <>

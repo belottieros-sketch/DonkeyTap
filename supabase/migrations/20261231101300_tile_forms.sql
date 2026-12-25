@@ -353,7 +353,8 @@ begin
 
   return jsonb_build_object(
     'id', new_id,
-    'profile', prof.name,
+    'profile_id', prof.id,
+    'language', dl,
     'tile', public.form_text(tile.label, coalesce(lang, dl), dl),
     'answers', answers,
     'copy_to', copy_to,

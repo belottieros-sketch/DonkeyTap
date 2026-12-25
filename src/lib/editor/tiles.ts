@@ -1,4 +1,6 @@
 import { detectEmbedProvider } from "@/lib/tiles/embed";
+import { FORM_KINDS, keepLanguages, presetFields, type FormKind } from "@/lib/tiles/form";
+import { isLocale } from "@/lib/i18n/config";
 import { isAllowedButtonHref, isAllowedHttpsUrl, MAX_PANEL_BUTTONS, tileConfigSchemas } from "@/lib/tiles/links";
 
 /**
@@ -7,7 +9,7 @@ import { isAllowedButtonHref, isAllowedHttpsUrl, MAX_PANEL_BUTTONS, tileConfigSc
  * public.is_valid_tile_config). Logica pura, provata in tests/unit.
  */
 
-export const TILE_KINDS = ["service", "link", "phone", "whatsapp", "email", "map", "panel", "wifi", "menu", "folder", "embed"] as const;
+export const TILE_KINDS = ["service", "link", "phone", "whatsapp", "email", "map", "panel", "wifi", "menu", "folder", "embed", "form"] as const;
 export type TileKind = (typeof TILE_KINDS)[number];
 
 export function isTileKind(value: unknown): value is TileKind {
@@ -27,6 +29,7 @@ export const DEFAULT_ICON: Record<TileKind, string> = {
   menu: "utensils",
   folder: "folder",
   embed: "camera",
+  form: "clipboard-list",
 };
 
 /** Servizio con il logo per i contatti che ne hanno uno. */
@@ -47,7 +50,7 @@ export type TileErrorCode =
   | "errEmbed";
 
 export type TileDraft = {
-  type: "link" | "contact" | "panel" | "wifi" | "menu" | "folder" | "embed";
+  type: "link" | "contact" | "panel" | "wifi" | "menu" | "folder" | "embed" | "form";
   service: string | null;
   icon: string;
   label: string;
@@ -63,6 +66,7 @@ export function kindOf(tile: { type: string; service: string | null; config: Rec
   if (tile.type === "menu") return "menu";
   if (tile.type === "folder") return "folder";
   if (tile.type === "embed") return "embed";
+  if (tile.type === "form") return "form";
   if (tile.type === "contact") {
     const kind = tile.config.kind;
     return isTileKind(kind) ? kind : null;
@@ -173,6 +177,13 @@ export function tileFromForm(
       if (!provider) return { ok: false, error: "errEmbed" };
       return { ok: true, tile: { ...base, type: "embed", service: provider, config: { provider, url } } };
     }
+    case "form": {
+      // Icona Modulo: si parte dalle domande del tipo scelto, poi si cambiano nella pagina del modulo.
+      const formKind = get(form, "form_kind");
+      const chosen: FormKind = (FORM_KINDS as readonly string[]).includes(formKind) ? (formKind as FormKind) : "info";
+      const fields = keepLanguages(presetFields(chosen), isLocale(lang) ? [lang] : ["es"]);
+      return { ok: true, tile: { ...base, type: "form", config: { kind: chosen, fields } } };
+    }
   }
 }
 
@@ -199,6 +210,8 @@ export function mergeTileConfig(
 ): Record<string, unknown> {
   // Il link al menù online si cambia dalla pagina del menù, non dal modulo dell'icona.
   if (draft.type === "menu") return previous && typeof previous.url === "string" ? { url: previous.url } : draft.config;
+  // Le domande del modulo si cambiano dalla sua pagina: qui restano quelle salvate.
+  if (draft.type === "form" && previous && Array.isArray(previous.fields)) return previous;
   if (draft.type !== "panel" || !previous) return draft.config;
   const oldBody = (previous.body ?? {}) as Record<string, string>;
   const newBody = (draft.config.body ?? {}) as Record<string, string>;

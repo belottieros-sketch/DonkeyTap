@@ -357,6 +357,8 @@ export async function saveTile(
   if (draft.type === "menu" && createdId) redirect(`/app/p/${profile.id}/menu/${createdId}`);
   // Una scheda nuova (T5) prosegue con i blocchi: contatti, orari, calendario…
   if (draft.type === "panel" && createdId) redirect(`/app/p/${profile.id}/scheda/${createdId}`);
+  // Un modulo nuovo prosegue con le sue domande e l'email di avviso.
+  if (draft.type === "form" && createdId) redirect(`/app/p/${profile.id}/modulo/${createdId}`);
   redirect(`/app/p/${profile.id}/icone`);
 }
 

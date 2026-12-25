@@ -17,6 +17,7 @@ import { CodesProvider, PinGate, SecretCopy, SecretText } from "./codes";
 import { BrandSplash, EventBeacon, OfflineBanner, PageScroller, SaveButton, ShareButton } from "./client-parts";
 import { OwnerSlot } from "./owner-slot";
 import { ContentGate, EmbedFrame, FolderTile, TileCodeGate, type WarningLabels } from "./t7-parts";
+import { FormView } from "./form-view";
 import { TileGradients, TileIcon } from "./tile-icon";
 import { isPublicScreenBase, isScreenHref, screenPath, shortPath } from "@/lib/paths";
 
@@ -519,6 +520,7 @@ function ownerLabels(ctx: Ctx): OwnerLabels {
     edit: ctx.t("owner.edit"),
     tiles: ctx.t("owner.tiles"),
     stats: ctx.t("owner.stats"),
+    requests: ctx.t("owner.requests"),
     qr: ctx.t("owner.qr"),
     pages: ctx.t("owner.pages"),
     checks,
@@ -727,6 +729,58 @@ function EmbedView({ tile, ctx }: { tile: PublicTile; ctx: Ctx }) {
   );
 }
 
+/**
+ * Icona Modulo: domande nella lingua del visitatore. `siteKey` (Turnstile) lo
+ * passa il server solo sulla pagina pubblica; senza, il modulo non si invia
+ * (anteprima dell'editor).
+ */
+export function FormPanel({ tile, ctx, siteKey, preview }: { tile: PublicTile; ctx: Ctx; siteKey: string | null; preview: boolean }) {
+  if (tile.action.kind !== "form") return null;
+  const form = tile.action.form;
+  const def = ctx.data.profile.defaultLanguage;
+  const pick = (value: LocalizedText | undefined) => (value ? localized(value, ctx.locale, def) : null);
+  return (
+    <FormView
+      slug={ctx.data.profile.slug}
+      tileId={tile.id}
+      lang={ctx.locale}
+      intro={pick(form.intro)?.text ?? null}
+      thanks={pick(form.thanks)?.text ?? null}
+      hasEmail={form.fields.some((f) => f.type === "email")}
+      fields={form.fields.map((f) => {
+        const label = pick(f.label);
+        return {
+          id: f.id,
+          type: f.type,
+          label: label?.text ?? f.id,
+          lang: label?.lang ?? ctx.locale,
+          required: f.required === true,
+          options: (f.options ?? []).map((o) => pick(o)?.text ?? ""),
+        };
+      })}
+      siteKey={siteKey}
+      preview={preview}
+      privacyHref="/privacy"
+      labels={{
+        optional: ctx.t("screen.form.optional"),
+        choose: ctx.t("screen.form.choose"),
+        consent: ctx.t("screen.form.consent", { page: plain(ctx.data.profile.name, ctx) }),
+        privacy: ctx.t("screen.form.privacy"),
+        copy: ctx.t("screen.form.copy"),
+        submit: ctx.t("screen.form.submit"),
+        sending: ctx.t("screen.form.sending"),
+        doneTitle: ctx.t("screen.form.doneTitle"),
+        doneText: ctx.t("screen.form.doneText"),
+        errRequired: ctx.t("screen.form.errRequired"),
+        errInvalid: ctx.t("screen.form.errInvalid"),
+        errConsent: ctx.t("screen.form.errConsent"),
+        preview: ctx.t("screen.form.preview"),
+        unavailable: ctx.t("screen.form.unavailable"),
+      }}
+    />
+  );
+}
+
 function PanelContent({ tile, ctx, locked, body }: { tile: PublicTile; ctx: Ctx; locked: boolean; body?: ReactNode }) {
   // L4: icona con il codice; la configurazione arriva solo con il codice giusto.
   if (tile.action.kind === "coded") {
@@ -761,6 +815,7 @@ function PanelContent({ tile, ctx, locked, body }: { tile: PublicTile; ctx: Ctx;
       <PanelButtons tile={tile} ctx={ctx} />
       <EmbedView tile={tile} ctx={ctx} />
       <OpenButton tile={tile} ctx={ctx} />
+      {tile.action.kind === "form" && !body ? <FormPanel tile={tile} ctx={ctx} siteKey={null} preview /> : null}
       {body}
     </>
   );
