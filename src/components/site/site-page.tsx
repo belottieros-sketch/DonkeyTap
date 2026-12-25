@@ -5,6 +5,7 @@ import { FaqPage } from "@/components/site/pages/faq";
 import { HomePage } from "@/components/site/pages/home";
 import { LegalPage } from "@/components/site/pages/legal";
 import { LicencePage } from "@/components/site/pages/licence";
+import { CustomPage } from "@/components/site/pages/custom";
 import { PricesPage } from "@/components/site/pages/prices";
 import { QrPage } from "@/components/site/pages/qr";
 import { SectorPage } from "@/components/site/sector-page";
@@ -33,6 +34,16 @@ export function sitePage(lang: SiteLang, page: SitePage) {
         return <SectorPage lang={lang} sector="restaurant" />;
       case "rentals":
         return <SectorPage lang={lang} sector="rental" />;
+      case "towns":
+        return <SectorPage lang={lang} sector="town" />;
+      case "businesses":
+        return <SectorPage lang={lang} sector="business" />;
+      case "people":
+        return <SectorPage lang={lang} sector="person" />;
+      case "hotels":
+        return <SectorPage lang={lang} sector="hotel" />;
+      case "custom":
+        return <CustomPage lang={lang} />;
       case "qr":
         return <QrPage lang={lang} />;
       case "faq":

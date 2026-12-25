@@ -100,7 +100,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | `donkeytap.ch/q/{code}` | Lo stesso, per i clienti svizzeri |
 | `{slug}.donkeytap.com` | Schermata pubblica del profilo |
 | `donkeytap.com/{slug}` | Schermata pubblica (indirizzo principale dalla fase A del sito, `docs/PIANO-SITO.md`) |
-| `donkeytap.com/`, `/prices`, `/restaurants`, `/holiday-rentals`, `/qr-code-generator`, `/faq`, `/contact`, `/legal-notice`, `/free-licence` | Sito in inglese; le altre lingue sotto `/es`, `/it`, `/de`, `/ru` con indirizzi tradotti (`src/lib/site/routes.ts`, fase 4 di `docs/PIANO-SITO.md`, stile in `src/app/site.css`). I vecchi `/prezzi`, `/ristoranti`… portano a `/it/…` |
+| `donkeytap.com/`, `/prices`, `/restaurants`, `/holiday-rentals`, `/qr-code-generator`, `/faq`, `/contact`, `/legal-notice`, `/free-licence`, `/hotels`, `/town-halls`, `/businesses`, `/professionals`, `/custom-software` | Sito in inglese; le altre lingue sotto `/es`, `/it`, `/de`, `/ru` con indirizzi tradotti (`src/lib/site/routes.ts`, fase 4 di `docs/PIANO-SITO.md`, stile in `src/app/site.css`). I vecchi `/prezzi`, `/ristoranti`… portano a `/it/…` |
 | `/p/{slug}` | Vecchio indirizzo: il `proxy` lo porta a `/{slug}` (308); resta valido nei link salvati |
 | `app.donkeytap.com` | Editor, admin, area partner |
 

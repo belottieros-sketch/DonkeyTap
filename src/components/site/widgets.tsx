@@ -68,6 +68,7 @@ export function SiteDemoPhone({
         tabs: {
           restaurant: t("site.demo.tabs.restaurant"),
           rental: t("site.demo.tabs.rental"),
+          hotel: t("site.demo.tabs.hotel"),
           town: t("site.demo.tabs.town"),
           person: t("site.demo.tabs.person"),
           business: t("site.demo.tabs.business"),

@@ -1045,6 +1045,26 @@
         "donkeylab": {
           "title": "Donkey Lab",
           "text": "Custom software and marketing"
+        },
+        "towns": {
+          "title": "Town halls and public bodies",
+          "text": "Offices, notices and useful numbers"
+        },
+        "businesses": {
+          "title": "Businesses and shops",
+          "text": "Contacts, quotes and reviews"
+        },
+        "people": {
+          "title": "People and professionals",
+          "text": "Your digital business card"
+        },
+        "hotels": {
+          "title": "Hotels and B&Bs",
+          "text": "Reception, breakfast and trips"
+        },
+        "custom": {
+          "title": "Custom solutions",
+          "text": "Bookings, CRM and dedicated apps"
         }
       }
     },
@@ -1078,7 +1098,8 @@
         "rental": "Holiday rental",
         "town": "Town hall",
         "person": "Person",
-        "business": "Company"
+        "business": "Company",
+        "hotel": "Hotel"
       },
       "hint": "Made-up examples: names, numbers and links are fake.",
       "fake": "This link is fake in the example: on your page it opens the call, WhatsApp, the map or the website.",
@@ -1601,6 +1622,308 @@
         "two": "We email you a founder invite code.",
         "three": "You create your page from your phone in a few minutes."
       }
+    },
+    "townsPage": {
+      "metaTitle": "DonkeyTap for town halls and public bodies",
+      "metaDescription": "Offices, opening hours, notices, waste collection and useful numbers in one QR code for residents and visitors. No app, in 5 languages.",
+      "title": "Your town hall",
+      "titleEnd": "in one QR code for everyone.",
+      "lead": "Residents and visitors scan the QR code and find offices, opening hours, notices and useful numbers in their phone's language.",
+      "featuresTitle": "What residents and visitors find",
+      "features": {
+        "offices": {
+          "title": "Offices and hours",
+          "text": "A button for each office, with opening hours and open or closed status."
+        },
+        "alerts": {
+          "title": "Notices",
+          "text": "Roadworks, closures or alerts at the top of the page, changed in a minute."
+        },
+        "trash": {
+          "title": "Waste collection",
+          "text": "The weekly calendar, with the colour of each type."
+        },
+        "events": {
+          "title": "Events",
+          "text": "Markets, festivals and this month's dates."
+        },
+        "emergency": {
+          "title": "Useful numbers",
+          "text": "Emergencies, local police and on-duty pharmacies in one tap."
+        },
+        "tourism": {
+          "title": "For visitors",
+          "text": "Beaches, trails and transport, in 5 languages."
+        }
+      },
+      "stepsTitle": "Ready in three steps",
+      "steps": {
+        "one": {
+          "title": "Start from the Town hall template",
+          "text": "Offices, waste and emergencies are ready: choose what to show."
+        },
+        "two": {
+          "title": "Add offices and notices",
+          "text": "Anyone can do it from a phone, no technician needed."
+        },
+        "three": {
+          "title": "Place QR codes where they help",
+          "text": "Town hall, bus stops, beaches, tourist offices. The QR code never changes."
+        }
+      },
+      "faqTitle": "Questions from town halls",
+      "faq": {
+        "update": {
+          "q": "Who updates the page?",
+          "a": "You can invite several co-workers: each one edits the pages from a phone, without deleting them."
+        },
+        "many": {
+          "q": "Can we have different QR codes for different places?",
+          "a": "Yes. Create a QR code for each place or campaign and see how many scans each one brings."
+        },
+        "privacy": {
+          "q": "Do you collect residents' data?",
+          "a": "No. We only count scans and taps, with no cookies and no personal data."
+        }
+      }
+    },
+    "businessesPage": {
+      "metaTitle": "DonkeyTap for businesses and shops",
+      "metaDescription": "Contacts, quotes, opening hours, reviews and social media in one QR code on your shop window, van or business card. No app.",
+      "title": "Your business",
+      "titleEnd": "in a QR code that works for you.",
+      "lead": "On your shop window, van or business card: whoever scans the QR code can call you, message you or ask for a quote in one tap.",
+      "featuresTitle": "What your customers find",
+      "features": {
+        "contacts": {
+          "title": "Call and WhatsApp",
+          "text": "Your contacts in the bottom bar, always within thumb's reach."
+        },
+        "quote": {
+          "title": "Quotes",
+          "text": "A card explaining what you need to know, with a button to message you."
+        },
+        "reviews": {
+          "title": "Reviews",
+          "text": "Send happy customers to Google and the other sites that matter."
+        },
+        "social": {
+          "title": "Social media and website",
+          "text": "Instagram, Facebook, LinkedIn and your website, with their real logos."
+        },
+        "hours": {
+          "title": "Opening hours",
+          "text": "Your weekly hours and open or closed status."
+        },
+        "places": {
+          "title": "Several locations",
+          "text": "One page for each location, all under the same organisation."
+        }
+      },
+      "stepsTitle": "Ready in three steps",
+      "steps": {
+        "one": {
+          "title": "Start from the Business template",
+          "text": "The right icons are already there: choose which to show."
+        },
+        "two": {
+          "title": "Add contacts and links",
+          "text": "Type them on your phone: the page is live in a few minutes."
+        },
+        "three": {
+          "title": "Print the QR code",
+          "text": "On your window, van, flyers or cards. The QR code stays the same."
+        }
+      },
+      "faqTitle": "Questions from businesses",
+      "faq": {
+        "card": {
+          "q": "Does it replace my business card?",
+          "a": "It completes it: print the QR code on your card and whoever scans it saves your contact on their phone."
+        },
+        "team": {
+          "q": "We have several locations or departments: what do we do?",
+          "a": "Create a page for each one. Your co-workers can edit them with you."
+        },
+        "numbers": {
+          "q": "Can I see how many customers come from the QR code?",
+          "a": "Yes: scans and taps on every icon, day by day, with no cookies."
+        }
+      }
+    },
+    "peoplePage": {
+      "metaTitle": "DonkeyTap for people and professionals",
+      "metaDescription": "Your digital business card: contacts, social media, portfolio and appointments in one QR code. Contact saved in one tap.",
+      "title": "Your business card,",
+      "titleEnd": "always up to date.",
+      "lead": "Whoever scans your QR code finds your contacts, social media, work and appointments, and saves your number in one tap.",
+      "featuresTitle": "What people looking for you find",
+      "features": {
+        "contact": {
+          "title": "Contacts",
+          "text": "Phone, WhatsApp and email in the bottom bar."
+        },
+        "social": {
+          "title": "All your links",
+          "text": "Instagram, LinkedIn, YouTube and more, with their real logos, like a link-in-bio page."
+        },
+        "booking": {
+          "title": "Appointments",
+          "text": "A link to your calendar to book a meeting."
+        },
+        "portfolio": {
+          "title": "Work and services",
+          "text": "What you do, your prices and your best work in one card."
+        },
+        "save": {
+          "title": "Save contact",
+          "text": "People you meet save your name and number on their phone, no app."
+        },
+        "share": {
+          "title": "Share",
+          "text": "Your page can be forwarded in one tap on WhatsApp or by email."
+        }
+      },
+      "stepsTitle": "Ready in three steps",
+      "steps": {
+        "one": {
+          "title": "Start from the Person template",
+          "text": "Contacts and social media are ready: choose what to show."
+        },
+        "two": {
+          "title": "Add your links",
+          "text": "From your phone, in a few minutes."
+        },
+        "three": {
+          "title": "Print or share the QR code",
+          "text": "On your card, badge, email signature or phone screen."
+        }
+      },
+      "faqTitle": "Questions from professionals",
+      "faq": {
+        "linktree": {
+          "q": "Is it like a link-in-bio page?",
+          "a": "Yes, and it's also a real phone screen: icons, cards, save contact and a QR code that never changes."
+        },
+        "card": {
+          "q": "If I change my number, do I reprint my cards?",
+          "a": "No. Change the number on your page and the printed QR code shows the new one."
+        },
+        "free": {
+          "q": "How much does it cost?",
+          "a": "The Free plan is free forever. Pro adds full customisation."
+        }
+      }
+    },
+    "hotelsPage": {
+      "metaTitle": "DonkeyTap for hotels and B&Bs",
+      "metaDescription": "Wi-Fi, reception, breakfast, trips and check-out in one QR code in the room. No app, in every guest's language.",
+      "title": "Your hotel",
+      "titleEnd": "in one QR code in the room.",
+      "lead": "Guests scan the QR code and find Wi-Fi, services, opening hours and trips in their own language, without calling reception.",
+      "featuresTitle": "What your guests find",
+      "features": {
+        "wifi": {
+          "title": "Wi-Fi in one tap",
+          "text": "Network and password, with a copy button and steps to connect."
+        },
+        "desk": {
+          "title": "Reception",
+          "text": "Call or WhatsApp reception, at any time."
+        },
+        "breakfast": {
+          "title": "Breakfast and services",
+          "text": "Breakfast, pool, spa and restaurant hours, always correct."
+        },
+        "trips": {
+          "title": "Trips",
+          "text": "The excursions you offer, with a button to book."
+        },
+        "checkout": {
+          "title": "Check-out",
+          "text": "Time and instructions, with late check-out on request."
+        },
+        "reviews": {
+          "title": "Reviews",
+          "text": "When they leave, send happy guests to write a review."
+        }
+      },
+      "stepsTitle": "Ready in three steps",
+      "steps": {
+        "one": {
+          "title": "Start from the Holiday rental template",
+          "text": "Wi-Fi, rules and local tips are ready: add your hotel's services."
+        },
+        "two": {
+          "title": "Write hours and services",
+          "text": "From your phone, in your language: guests see it in theirs."
+        },
+        "three": {
+          "title": "Put a QR code in every room",
+          "text": "The same QR code works for all rooms and never changes."
+        }
+      },
+      "faqTitle": "Questions from hoteliers",
+      "faq": {
+        "rooms": {
+          "q": "Do I need a different QR code for each room?",
+          "a": "No: one works for all of them. If you like, create separate QR codes for reception, pool or restaurant."
+        },
+        "languages": {
+          "q": "Will foreign guests understand the page?",
+          "a": "Yes: it opens in Spanish, English, Italian, German or Russian, like the guest's phone."
+        },
+        "direct": {
+          "q": "Can I push direct bookings?",
+          "a": "Yes: add the Book icon with the link you prefer, including your own website."
+        }
+      }
+    },
+    "customPage": {
+      "metaTitle": "Custom software for your business | Donkey Lab",
+      "metaDescription": "DonkeyTap is a Donkey Lab product. Donkey Lab is a software house and marketing agency: bookings, CRM, management tools and custom apps.",
+      "eyebrow": "Donkey Lab",
+      "title": "Need more?",
+      "titleEnd": "We build it for you.",
+      "lead": "DonkeyTap was created by Donkey Lab, a software house and marketing agency. If your business needs a tool of its own, we design it with you.",
+      "casesTitle": "What we can build",
+      "cases": {
+        "tables": {
+          "title": "Table bookings",
+          "text": "Your own booking system, with no commission to third-party portals, linked to your DonkeyTap page."
+        },
+        "rentals": {
+          "title": "Direct holiday rental bookings",
+          "text": "Calendar, availability and direct requests for your apartments, with no middlemen."
+        },
+        "crm": {
+          "title": "CRM and management tools",
+          "text": "Customers, orders, stock or shifts: a tool built around the way you work."
+        },
+        "saas": {
+          "title": "Micro SaaS and marketing",
+          "text": "Small dedicated web apps, websites, campaigns and automations to bring in more customers."
+        }
+      },
+      "stepsTitle": "How we work",
+      "steps": {
+        "one": {
+          "title": "We listen",
+          "text": "You tell us how you work and where you lose time."
+        },
+        "two": {
+          "title": "We propose",
+          "text": "A clear project, with timing and costs before we start."
+        },
+        "three": {
+          "title": "We build and support",
+          "text": "We deliver, train you and stay by your side."
+        }
+      },
+      "ctaTitle": "Let's talk",
+      "ctaText": "Tell us your idea: we'll get back to you, with no obligation.",
+      "lab": "Discover Donkey Lab",
+      "write": "Write to us"
     }
   }
 }

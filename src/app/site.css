@@ -1747,3 +1747,25 @@ main .site-legal .site-wrap {
 .site-licence-x:focus-visible {
   outline-offset: -3px;
 }
+
+/* Pulsanti affiancati (Soluzioni su misura). */
+.site-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.site-final .site-actions {
+  justify-content: center;
+}
+
+.site-final .site-button-ghost {
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+main .site-band:not(:has(.site-hero-grid)) .site-actions {
+  justify-content: center;
+}

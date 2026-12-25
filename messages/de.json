@@ -1045,6 +1045,26 @@
         "donkeylab": {
           "title": "Donkey Lab",
           "text": "Software und Marketing nach Maß"
+        },
+        "towns": {
+          "title": "Gemeinden und Behörden",
+          "text": "Ämter, Hinweise und wichtige Nummern"
+        },
+        "businesses": {
+          "title": "Unternehmen und Geschäfte",
+          "text": "Kontakt, Angebote und Bewertungen"
+        },
+        "people": {
+          "title": "Personen und Freiberufler",
+          "text": "Ihre digitale Visitenkarte"
+        },
+        "hotels": {
+          "title": "Hotels und B&Bs",
+          "text": "Rezeption, Frühstück und Ausflüge"
+        },
+        "custom": {
+          "title": "Individuelle Lösungen",
+          "text": "Buchungen, CRM und eigene Apps"
         }
       }
     },
@@ -1078,7 +1098,8 @@
         "rental": "Ferienwohnung",
         "town": "Gemeinde",
         "person": "Person",
-        "business": "Unternehmen"
+        "business": "Unternehmen",
+        "hotel": "Hotel"
       },
       "hint": "Erfundene Beispiele: Namen, Nummern und Links sind nicht echt.",
       "fake": "Im Beispiel ist dieser Link nicht echt: Auf Ihrer Seite öffnet er den Anruf, WhatsApp, die Karte oder die Website.",
@@ -1601,6 +1622,308 @@
         "two": "Wir senden Ihnen per E-Mail einen Einladungscode als Gründungskunde.",
         "three": "Sie erstellen Ihre Seite in wenigen Minuten vom Handy aus."
       }
+    },
+    "townsPage": {
+      "metaTitle": "DonkeyTap für Gemeinden und Behörden",
+      "metaDescription": "Ämter, Öffnungszeiten, Hinweise, Müllabfuhr und wichtige Nummern in einem QR-Code für Einwohner und Gäste. Ohne App, in 5 Sprachen.",
+      "title": "Ihre Gemeinde",
+      "titleEnd": "in einem QR-Code für alle.",
+      "lead": "Einwohner und Gäste scannen den QR-Code und finden Ämter, Öffnungszeiten, Hinweise und wichtige Nummern in der Sprache ihres Handys.",
+      "featuresTitle": "Was Einwohner und Gäste finden",
+      "features": {
+        "offices": {
+          "title": "Ämter und Zeiten",
+          "text": "Ein Button pro Amt, mit Öffnungszeiten und Status geöffnet oder geschlossen."
+        },
+        "alerts": {
+          "title": "Hinweise",
+          "text": "Baustellen, Sperrungen oder Warnungen oben auf der Seite, in einer Minute geändert."
+        },
+        "trash": {
+          "title": "Müllabfuhr",
+          "text": "Der Wochenkalender, mit der Farbe jeder Tonne."
+        },
+        "events": {
+          "title": "Veranstaltungen",
+          "text": "Märkte, Feste und Termine des Monats."
+        },
+        "emergency": {
+          "title": "Wichtige Nummern",
+          "text": "Notruf, Ortspolizei und Notdienst-Apotheken mit einem Tipp."
+        },
+        "tourism": {
+          "title": "Für Gäste",
+          "text": "Strände, Wege und Verkehr, in 5 Sprachen."
+        }
+      },
+      "stepsTitle": "In drei Schritten fertig",
+      "steps": {
+        "one": {
+          "title": "Mit der Vorlage Gemeinde starten",
+          "text": "Ämter, Müll und Notfälle sind schon da: Sie wählen, was angezeigt wird."
+        },
+        "two": {
+          "title": "Ämter und Hinweise ergänzen",
+          "text": "Das kann jeder vom Handy aus, ohne Techniker."
+        },
+        "three": {
+          "title": "QR-Codes dort anbringen, wo sie helfen",
+          "text": "Rathaus, Haltestellen, Strände, Touristeninformation. Der QR-Code ändert sich nie."
+        }
+      },
+      "faqTitle": "Fragen von Gemeinden",
+      "faq": {
+        "update": {
+          "q": "Wer aktualisiert die Seite?",
+          "a": "Sie können mehrere Mitarbeitende einladen: Alle bearbeiten die Seiten vom Handy aus, ohne sie löschen zu können."
+        },
+        "many": {
+          "q": "Können wir verschiedene QR-Codes für verschiedene Orte haben?",
+          "a": "Ja. Sie erstellen einen QR-Code pro Ort oder Kampagne und sehen, wie viele Scans jeder bringt."
+        },
+        "privacy": {
+          "q": "Sammeln Sie Daten der Einwohner?",
+          "a": "Nein. Wir zählen nur Scans und Tipps, ohne Cookies und ohne personenbezogene Daten."
+        }
+      }
+    },
+    "businessesPage": {
+      "metaTitle": "DonkeyTap für Unternehmen und Geschäfte",
+      "metaDescription": "Kontakt, Angebote, Öffnungszeiten, Bewertungen und Social Media in einem QR-Code auf Schaufenster, Lieferwagen oder Visitenkarte. Ohne App.",
+      "title": "Ihr Unternehmen",
+      "titleEnd": "in einem QR-Code, der für Sie arbeitet.",
+      "lead": "Auf Schaufenster, Lieferwagen oder Visitenkarte: Wer den QR-Code scannt, ruft Sie an, schreibt Ihnen oder fragt ein Angebot an, mit einem Tipp.",
+      "featuresTitle": "Was Ihre Kunden finden",
+      "features": {
+        "contacts": {
+          "title": "Anruf und WhatsApp",
+          "text": "Ihre Kontakte in der unteren Leiste, immer griffbereit."
+        },
+        "quote": {
+          "title": "Angebote",
+          "text": "Eine Karte, die erklärt, was Sie wissen müssen, mit dem Button zum Schreiben."
+        },
+        "reviews": {
+          "title": "Bewertungen",
+          "text": "Zufriedene Kunden landen bei Google und auf den Seiten, die zählen."
+        },
+        "social": {
+          "title": "Social Media und Website",
+          "text": "Instagram, Facebook, LinkedIn und Ihre Website, mit den echten Logos."
+        },
+        "hours": {
+          "title": "Öffnungszeiten",
+          "text": "Die Zeiten der Woche und der Status geöffnet oder geschlossen."
+        },
+        "places": {
+          "title": "Mehrere Standorte",
+          "text": "Eine Seite pro Standort, alle in derselben Organisation."
+        }
+      },
+      "stepsTitle": "In drei Schritten fertig",
+      "steps": {
+        "one": {
+          "title": "Mit der Vorlage Unternehmen starten",
+          "text": "Die passenden Icons sind schon da: Sie wählen, welche angezeigt werden."
+        },
+        "two": {
+          "title": "Kontakte und Links ergänzen",
+          "text": "Vom Handy aus: Die Seite ist in wenigen Minuten online."
+        },
+        "three": {
+          "title": "QR-Code drucken",
+          "text": "Auf Schaufenster, Lieferwagen, Flyer oder Karten. Der QR-Code bleibt derselbe."
+        }
+      },
+      "faqTitle": "Fragen von Unternehmen",
+      "faq": {
+        "card": {
+          "q": "Ersetzt das die Visitenkarte?",
+          "a": "Es ergänzt sie: Sie drucken den QR-Code auf die Karte, und wer ihn scannt, speichert Ihren Kontakt im Handy."
+        },
+        "team": {
+          "q": "Wir haben mehrere Standorte oder Abteilungen: Wie geht das?",
+          "a": "Sie erstellen eine Seite pro Standort. Ihre Mitarbeitenden können sie mit Ihnen bearbeiten."
+        },
+        "numbers": {
+          "q": "Sehe ich, wie viele Kunden über den QR-Code kommen?",
+          "a": "Ja: Scans und Tipps auf jedes Icon, Tag für Tag, ohne Cookies."
+        }
+      }
+    },
+    "peoplePage": {
+      "metaTitle": "DonkeyTap für Personen und Freiberufler",
+      "metaDescription": "Ihre digitale Visitenkarte: Kontakt, Social Media, Portfolio und Termine in einem QR-Code. Kontakt mit einem Tipp gespeichert.",
+      "title": "Ihre Visitenkarte,",
+      "titleEnd": "immer aktuell.",
+      "lead": "Wer Ihren QR-Code scannt, findet Kontakt, Social Media, Arbeiten und Termine und speichert Ihre Nummer mit einem Tipp im Handy.",
+      "featuresTitle": "Was Interessenten finden",
+      "features": {
+        "contact": {
+          "title": "Kontakt",
+          "text": "Telefon, WhatsApp und E-Mail in der unteren Leiste."
+        },
+        "social": {
+          "title": "Alle Ihre Links",
+          "text": "Instagram, LinkedIn, YouTube und mehr, mit den echten Logos, wie eine Link-in-Bio-Seite."
+        },
+        "booking": {
+          "title": "Termine",
+          "text": "Der Link zu Ihrem Kalender, um ein Treffen zu vereinbaren."
+        },
+        "portfolio": {
+          "title": "Arbeiten und Leistungen",
+          "text": "Was Sie tun, Ihre Preise und Ihre besten Arbeiten auf einer Karte."
+        },
+        "save": {
+          "title": "Kontakt speichern",
+          "text": "Wer Sie trifft, speichert Name und Nummer im Handy, ohne App."
+        },
+        "share": {
+          "title": "Teilen",
+          "text": "Ihre Seite wird mit einem Tipp per WhatsApp oder E-Mail weitergeleitet."
+        }
+      },
+      "stepsTitle": "In drei Schritten fertig",
+      "steps": {
+        "one": {
+          "title": "Mit der Vorlage Person starten",
+          "text": "Kontakt und Social Media sind schon da: Sie wählen, was angezeigt wird."
+        },
+        "two": {
+          "title": "Ihre Links ergänzen",
+          "text": "Vom Handy aus, in wenigen Minuten."
+        },
+        "three": {
+          "title": "QR-Code drucken oder teilen",
+          "text": "Auf Visitenkarte, Namensschild, E-Mail-Signatur oder Handybildschirm."
+        }
+      },
+      "faqTitle": "Fragen von Freiberuflern",
+      "faq": {
+        "linktree": {
+          "q": "Ist das wie eine Link-in-Bio-Seite?",
+          "a": "Ja, und zusätzlich ein echter Handybildschirm: Icons, Karten, Kontakt speichern und ein QR-Code, der sich nie ändert."
+        },
+        "card": {
+          "q": "Muss ich bei neuer Nummer die Karten neu drucken?",
+          "a": "Nein. Sie ändern die Nummer auf der Seite, und der gedruckte QR-Code zeigt die neue."
+        },
+        "free": {
+          "q": "Was kostet das?",
+          "a": "Der Free-Tarif ist für immer kostenlos. Pro bietet die volle Gestaltung."
+        }
+      }
+    },
+    "hotelsPage": {
+      "metaTitle": "DonkeyTap für Hotels und B&Bs",
+      "metaDescription": "WLAN, Rezeption, Frühstück, Ausflüge und Check-out in einem QR-Code im Zimmer. Ohne App, in der Sprache jedes Gastes.",
+      "title": "Ihr Hotel",
+      "titleEnd": "in einem QR-Code im Zimmer.",
+      "lead": "Der Gast scannt den QR-Code und findet WLAN, Leistungen, Zeiten und Ausflüge in seiner Sprache, ohne die Rezeption anzurufen.",
+      "featuresTitle": "Was Ihre Gäste finden",
+      "features": {
+        "wifi": {
+          "title": "WLAN mit einem Tipp",
+          "text": "Netz und Passwort, mit Kopier-Button und Anleitung zum Verbinden."
+        },
+        "desk": {
+          "title": "Rezeption",
+          "text": "Anruf oder WhatsApp an die Rezeption, zu jeder Zeit."
+        },
+        "breakfast": {
+          "title": "Frühstück und Leistungen",
+          "text": "Zeiten für Frühstück, Pool, Spa und Restaurant, immer aktuell."
+        },
+        "trips": {
+          "title": "Ausflüge",
+          "text": "Ihre Ausflüge, mit dem Button zum Buchen."
+        },
+        "checkout": {
+          "title": "Check-out",
+          "text": "Uhrzeit und Hinweise, später Check-out auf Anfrage."
+        },
+        "reviews": {
+          "title": "Bewertungen",
+          "text": "Bei der Abreise bitten Sie zufriedene Gäste um eine Bewertung."
+        }
+      },
+      "stepsTitle": "In drei Schritten fertig",
+      "steps": {
+        "one": {
+          "title": "Mit der Vorlage Ferienunterkunft starten",
+          "text": "WLAN, Regeln und Umgebung sind schon da: Ergänzen Sie die Leistungen des Hotels."
+        },
+        "two": {
+          "title": "Zeiten und Leistungen eintragen",
+          "text": "Vom Handy aus, in Ihrer Sprache: Der Gast sieht es in seiner."
+        },
+        "three": {
+          "title": "Einen QR-Code in jedes Zimmer",
+          "text": "Derselbe QR-Code passt für alle Zimmer und ändert sich nie."
+        }
+      },
+      "faqTitle": "Fragen von Hoteliers",
+      "faq": {
+        "rooms": {
+          "q": "Brauche ich für jedes Zimmer einen eigenen QR-Code?",
+          "a": "Nein: Einer reicht für alle. Wenn Sie möchten, erstellen Sie eigene QR-Codes für Rezeption, Pool oder Restaurant."
+        },
+        "languages": {
+          "q": "Verstehen ausländische Gäste die Seite?",
+          "a": "Ja: Sie öffnet sich auf Spanisch, Englisch, Italienisch, Deutsch oder Russisch, wie das Handy des Gastes."
+        },
+        "direct": {
+          "q": "Kann ich Direktbuchungen fördern?",
+          "a": "Ja: Fügen Sie das Icon Buchen mit dem Link Ihrer Wahl hinzu, auch Ihre eigene Website."
+        }
+      }
+    },
+    "customPage": {
+      "metaTitle": "Individuelle Software für Ihr Unternehmen | Donkey Lab",
+      "metaDescription": "DonkeyTap ist ein Produkt von Donkey Lab, Softwareentwickler und Marketingagentur: Buchungen, CRM, Verwaltungssoftware und eigene Apps.",
+      "eyebrow": "Donkey Lab",
+      "title": "Sie brauchen mehr?",
+      "titleEnd": "Wir bauen es für Sie.",
+      "lead": "DonkeyTap stammt von Donkey Lab, Softwareentwickler und Marketingagentur. Braucht Ihr Unternehmen ein eigenes Werkzeug, entwickeln wir es mit Ihnen.",
+      "casesTitle": "Was wir bauen können",
+      "cases": {
+        "tables": {
+          "title": "Tischreservierung",
+          "text": "Ihr eigenes Reservierungssystem, ohne Provision an fremde Portale, verbunden mit Ihrer DonkeyTap-Seite."
+        },
+        "rentals": {
+          "title": "Direktbuchung für Unterkünfte",
+          "text": "Kalender, Verfügbarkeit und direkte Anfragen für Ihre Wohnungen, ohne Vermittler."
+        },
+        "crm": {
+          "title": "CRM und Verwaltung",
+          "text": "Kunden, Bestellungen, Lager oder Schichten: ein Werkzeug, das zu Ihrer Arbeitsweise passt."
+        },
+        "saas": {
+          "title": "Micro-SaaS und Marketing",
+          "text": "Kleine eigene Web-Apps, Websites, Kampagnen und Automatisierungen für mehr Kunden."
+        }
+      },
+      "stepsTitle": "So arbeiten wir",
+      "steps": {
+        "one": {
+          "title": "Wir hören zu",
+          "text": "Sie erzählen, wie Sie arbeiten und wo Sie Zeit verlieren."
+        },
+        "two": {
+          "title": "Wir schlagen vor",
+          "text": "Ein klares Projekt, mit Zeitplan und Kosten vor dem Start."
+        },
+        "three": {
+          "title": "Wir bauen und begleiten",
+          "text": "Wir liefern, schulen Sie und bleiben an Ihrer Seite."
+        }
+      },
+      "ctaTitle": "Sprechen wir darüber",
+      "ctaText": "Erzählen Sie uns Ihre Idee: Wir melden uns, unverbindlich.",
+      "lab": "Donkey Lab entdecken",
+      "write": "Schreiben Sie uns"
     }
   }
 }

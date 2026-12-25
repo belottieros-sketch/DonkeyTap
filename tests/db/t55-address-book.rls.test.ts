@@ -90,8 +90,11 @@ describe("RLS T5.5: rubrica dell'ospite", () => {
     expect((await anonClient().rpc("record_app_event", { p_kind: "install" })).error).toBeNull();
     expect((await anonClient().rpc("record_app_event", { p_kind: "altro" })).error).toBeNull();
     expect((await a.client.from("app_stats").select("*")).data ?? []).toEqual([]);
-    const { data } = await adminClient().from("app_stats").select("kind").eq("kind", "install");
-    expect((data ?? []).length).toBe(1);
+    // Una riga al giorno per tipo: le giornate precedenti (database non ricreato) non contano.
+    const { data } = await adminClient().from("app_stats").select("kind, day").eq("kind", "install").order("day", { ascending: false }).limit(1);
+    expect(data ?? []).toHaveLength(1);
+    const { data: others } = await adminClient().from("app_stats").select("kind").eq("kind", "altro");
+    expect(others ?? []).toEqual([]);
   });
 
   it("privacy: l'ospite esporta i suoi dati e cancella l'account; il titolare non può ancora", async () => {

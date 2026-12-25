@@ -1045,6 +1045,26 @@
         "donkeylab": {
           "title": "Donkey Lab",
           "text": "Software e marketing su misura"
+        },
+        "towns": {
+          "title": "Comuni ed enti",
+          "text": "Uffici, avvisi e numeri utili"
+        },
+        "businesses": {
+          "title": "Aziende e negozi",
+          "text": "Contatti, preventivi e recensioni"
+        },
+        "people": {
+          "title": "Persone e professionisti",
+          "text": "Il tuo biglietto da visita digitale"
+        },
+        "hotels": {
+          "title": "Hotel e B&B",
+          "text": "Reception, colazione ed escursioni"
+        },
+        "custom": {
+          "title": "Soluzioni su misura",
+          "text": "Prenotazioni, CRM e app dedicate"
         }
       }
     },
@@ -1078,7 +1098,8 @@
         "rental": "Casa vacanza",
         "town": "Comune",
         "person": "Persona",
-        "business": "Azienda"
+        "business": "Azienda",
+        "hotel": "Hotel"
       },
       "hint": "Esempi inventati: nomi, numeri e link sono finti.",
       "fake": "Nell'esempio questo collegamento è finto: nella tua pagina apre la chiamata, WhatsApp, la mappa o il sito.",
@@ -1601,6 +1622,308 @@
         "two": "Ti mandiamo per email il codice d'invito da fondatore.",
         "three": "Crei la tua pagina dal telefono in pochi minuti."
       }
+    },
+    "townsPage": {
+      "metaTitle": "DonkeyTap per Comuni ed enti pubblici",
+      "metaDescription": "Uffici, orari, avvisi, raccolta rifiuti e numeri utili in un QR per cittadini e turisti. Senza app, in 5 lingue.",
+      "title": "Il tuo Comune",
+      "titleEnd": "in un QR per tutti.",
+      "lead": "Cittadini e turisti inquadrano il QR e trovano uffici, orari, avvisi e numeri utili, nella lingua del loro telefono.",
+      "featuresTitle": "Cosa trovano cittadini e turisti",
+      "features": {
+        "offices": {
+          "title": "Uffici e orari",
+          "text": "Un pulsante per ogni ufficio, con orari e stato aperto o chiuso."
+        },
+        "alerts": {
+          "title": "Avvisi",
+          "text": "Lavori, chiusure o allerte in cima alla pagina, cambiati in un minuto."
+        },
+        "trash": {
+          "title": "Raccolta rifiuti",
+          "text": "Il calendario della settimana, con i colori di ogni tipo."
+        },
+        "events": {
+          "title": "Eventi",
+          "text": "Mercati, feste e appuntamenti del mese."
+        },
+        "emergency": {
+          "title": "Numeri utili",
+          "text": "Emergenze, polizia locale e farmacie di turno a un tocco."
+        },
+        "tourism": {
+          "title": "Per i turisti",
+          "text": "Spiagge, percorsi e trasporti, in 5 lingue."
+        }
+      },
+      "stepsTitle": "Pronto in tre passi",
+      "steps": {
+        "one": {
+          "title": "Parti dal modello Comune",
+          "text": "Uffici, rifiuti ed emergenze sono già pronti: scegli cosa mostrare."
+        },
+        "two": {
+          "title": "Aggiungi uffici e avvisi",
+          "text": "Lo fa chiunque dal telefono, senza un tecnico."
+        },
+        "three": {
+          "title": "Metti i QR dove servono",
+          "text": "Municipio, fermate, spiagge, uffici turistici. Il QR non cambia mai."
+        }
+      },
+      "faqTitle": "Domande dei Comuni",
+      "faq": {
+        "update": {
+          "q": "Chi aggiorna la pagina?",
+          "a": "Puoi invitare più collaboratori: ognuno modifica le pagine dal telefono, senza eliminarle."
+        },
+        "many": {
+          "q": "Possiamo avere QR diversi per luoghi diversi?",
+          "a": "Sì. Crei QR per ogni luogo o campagna e vedi quante scansioni porta ciascuno."
+        },
+        "privacy": {
+          "q": "Raccogliete dati dei cittadini?",
+          "a": "No. Contiamo solo scansioni e tocchi, senza cookie e senza dati personali."
+        }
+      }
+    },
+    "businessesPage": {
+      "metaTitle": "DonkeyTap per aziende e negozi",
+      "metaDescription": "Contatti, preventivi, orari, recensioni e social in un QR su vetrina, furgone o biglietto da visita. Senza app.",
+      "title": "La tua azienda",
+      "titleEnd": "in un QR che lavora per te.",
+      "lead": "Su vetrina, furgone o biglietto da visita: chi inquadra il QR ti chiama, ti scrive o chiede un preventivo in un tocco.",
+      "featuresTitle": "Cosa trova il tuo cliente",
+      "features": {
+        "contacts": {
+          "title": "Chiamata e WhatsApp",
+          "text": "I contatti nella barra in basso, sempre a portata di pollice."
+        },
+        "quote": {
+          "title": "Preventivi",
+          "text": "Una scheda che spiega cosa ti serve sapere, con il pulsante per scriverti."
+        },
+        "reviews": {
+          "title": "Recensioni",
+          "text": "Porta i clienti contenti su Google e sugli altri siti che contano."
+        },
+        "social": {
+          "title": "Social e sito",
+          "text": "Instagram, Facebook, LinkedIn e il tuo sito, con i loghi veri."
+        },
+        "hours": {
+          "title": "Orari",
+          "text": "Gli orari della settimana e lo stato aperto o chiuso."
+        },
+        "places": {
+          "title": "Più sedi",
+          "text": "Una pagina per ogni sede, tutte sotto la stessa organizzazione."
+        }
+      },
+      "stepsTitle": "Pronto in tre passi",
+      "steps": {
+        "one": {
+          "title": "Parti dal modello Azienda",
+          "text": "Le icone giuste ci sono già: scegli quali mostrare."
+        },
+        "two": {
+          "title": "Aggiungi contatti e link",
+          "text": "Scrivi dal telefono: la pagina è pubblica in pochi minuti."
+        },
+        "three": {
+          "title": "Stampa il QR",
+          "text": "Su vetrina, furgone, volantini o biglietti. Il QR resta lo stesso."
+        }
+      },
+      "faqTitle": "Domande delle aziende",
+      "faq": {
+        "card": {
+          "q": "Sostituisce il biglietto da visita?",
+          "a": "Lo completa: stampi il QR sul biglietto e chi lo inquadra salva il tuo contatto nel telefono."
+        },
+        "team": {
+          "q": "Abbiamo più sedi o reparti: come facciamo?",
+          "a": "Crei una pagina per ognuno. I collaboratori possono modificarle insieme a te."
+        },
+        "numbers": {
+          "q": "Vedo quanti clienti arrivano dal QR?",
+          "a": "Sì: scansioni e tocchi su ogni icona, giorno per giorno, senza cookie."
+        }
+      }
+    },
+    "peoplePage": {
+      "metaTitle": "DonkeyTap per persone e professionisti",
+      "metaDescription": "Il tuo biglietto da visita digitale: contatti, social, portfolio e appuntamenti in un QR. Salvi il contatto in un tocco.",
+      "title": "Il tuo biglietto da visita",
+      "titleEnd": "sempre aggiornato.",
+      "lead": "Chi inquadra il tuo QR trova contatti, social, lavori e appuntamenti, e salva il tuo numero nel telefono in un tocco.",
+      "featuresTitle": "Cosa trova chi ti cerca",
+      "features": {
+        "contact": {
+          "title": "Contatti",
+          "text": "Telefono, WhatsApp ed email nella barra in basso."
+        },
+        "social": {
+          "title": "Tutti i tuoi link",
+          "text": "Instagram, LinkedIn, YouTube e gli altri, con i loghi veri, come in una pagina di link."
+        },
+        "booking": {
+          "title": "Appuntamenti",
+          "text": "Il link al tuo calendario per fissare un incontro."
+        },
+        "portfolio": {
+          "title": "Lavori e servizi",
+          "text": "Cosa fai, i prezzi e i lavori migliori in una scheda."
+        },
+        "save": {
+          "title": "Salva contatto",
+          "text": "Chi ti incontra salva nome e numero nel telefono, senza app."
+        },
+        "share": {
+          "title": "Condividi",
+          "text": "Si inoltra la tua pagina con un tocco su WhatsApp o per email."
+        }
+      },
+      "stepsTitle": "Pronto in tre passi",
+      "steps": {
+        "one": {
+          "title": "Parti dal modello Persona",
+          "text": "Contatti e social ci sono già: scegli cosa mostrare."
+        },
+        "two": {
+          "title": "Aggiungi i tuoi link",
+          "text": "Dal telefono, in pochi minuti."
+        },
+        "three": {
+          "title": "Stampa o condividi il QR",
+          "text": "Sul biglietto, sul badge, sulla firma email o sullo schermo del telefono."
+        }
+      },
+      "faqTitle": "Domande dei professionisti",
+      "faq": {
+        "linktree": {
+          "q": "È come una pagina di link nella bio?",
+          "a": "Sì, e in più è un telefono vero: icone, schede, salva contatto e un QR che non cambia."
+        },
+        "card": {
+          "q": "Se cambio numero devo ristampare i biglietti?",
+          "a": "No. Cambi il numero nella pagina e il QR già stampato mostra quello nuovo."
+        },
+        "free": {
+          "q": "Quanto costa?",
+          "a": "Il piano Free è gratis per sempre. Il Pro aggiunge la personalizzazione completa."
+        }
+      }
+    },
+    "hotelsPage": {
+      "metaTitle": "DonkeyTap per hotel e B&B",
+      "metaDescription": "Wi-Fi, reception, colazione, escursioni e check-out in un QR in camera. Senza app, nella lingua di ogni ospite.",
+      "title": "Il tuo hotel",
+      "titleEnd": "in un QR in camera.",
+      "lead": "L'ospite inquadra il QR e trova Wi-Fi, servizi, orari ed escursioni nella sua lingua, senza chiamare la reception.",
+      "featuresTitle": "Cosa trova il tuo ospite",
+      "features": {
+        "wifi": {
+          "title": "Wi-Fi a un tocco",
+          "text": "Rete e password con il tasto per copiarla e i passaggi per collegarsi."
+        },
+        "desk": {
+          "title": "Reception",
+          "text": "Chiamata o WhatsApp alla reception, a qualsiasi ora."
+        },
+        "breakfast": {
+          "title": "Colazione e servizi",
+          "text": "Orari di colazione, piscina, spa e ristorante, sempre giusti."
+        },
+        "trips": {
+          "title": "Escursioni",
+          "text": "Le gite che proponi, con il pulsante per prenotare."
+        },
+        "checkout": {
+          "title": "Check-out",
+          "text": "Orario e istruzioni, con il late check-out su richiesta."
+        },
+        "reviews": {
+          "title": "Recensioni",
+          "text": "Alla partenza porti gli ospiti contenti a lasciare una recensione."
+        }
+      },
+      "stepsTitle": "Pronto in tre passi",
+      "steps": {
+        "one": {
+          "title": "Parti dal modello Casa vacanza",
+          "text": "Wi-Fi, regole e dintorni ci sono già: aggiungi i servizi dell'hotel."
+        },
+        "two": {
+          "title": "Scrivi orari e servizi",
+          "text": "Dal telefono, nella tua lingua: il resto lo vede l'ospite nella sua."
+        },
+        "three": {
+          "title": "Metti un QR in ogni camera",
+          "text": "Lo stesso QR va bene per tutte le camere e non cambia mai."
+        }
+      },
+      "faqTitle": "Domande degli albergatori",
+      "faq": {
+        "rooms": {
+          "q": "Serve un QR diverso per ogni camera?",
+          "a": "No: uno solo va bene per tutte. Se vuoi, crei QR diversi per reception, piscina o ristorante."
+        },
+        "languages": {
+          "q": "Gli ospiti stranieri capiscono la pagina?",
+          "a": "Sì: si apre in spagnolo, inglese, italiano, tedesco o russo, come il telefono dell'ospite."
+        },
+        "direct": {
+          "q": "Posso spingere le prenotazioni dirette?",
+          "a": "Sì: aggiungi l'icona Prenota con il link che preferisci, anche il tuo sito."
+        }
+      }
+    },
+    "customPage": {
+      "metaTitle": "Software su misura per la tua attività | Donkey Lab",
+      "metaDescription": "DonkeyTap è un prodotto di Donkey Lab, software house e agenzia di marketing: prenotazioni, CRM, gestionali e app su misura.",
+      "eyebrow": "Donkey Lab",
+      "title": "Ti serve di più?",
+      "titleEnd": "Lo costruiamo su misura.",
+      "lead": "DonkeyTap nasce da Donkey Lab, software house e agenzia di marketing. Se la tua attività ha bisogno di uno strumento tutto suo, lo progettiamo con te.",
+      "casesTitle": "Cosa possiamo costruire",
+      "cases": {
+        "tables": {
+          "title": "Prenotazione dei tavoli",
+          "text": "Il tuo sistema per prenotare, senza commissioni a portali esterni, collegato alla tua pagina DonkeyTap."
+        },
+        "rentals": {
+          "title": "Prenotazioni dirette delle case",
+          "text": "Calendario, disponibilità e richieste dirette per i tuoi appartamenti, senza intermediari."
+        },
+        "crm": {
+          "title": "CRM e gestionali",
+          "text": "Clienti, ordini, magazzino o turni: un gestionale fatto sul tuo modo di lavorare."
+        },
+        "saas": {
+          "title": "Micro SaaS e marketing",
+          "text": "Piccole app web dedicate, siti, campagne e automazioni per portare più clienti."
+        }
+      },
+      "stepsTitle": "Come lavoriamo",
+      "steps": {
+        "one": {
+          "title": "Ascoltiamo",
+          "text": "Ci racconti come lavori e dove perdi tempo."
+        },
+        "two": {
+          "title": "Proponiamo",
+          "text": "Un progetto chiaro, con tempi e costi prima di iniziare."
+        },
+        "three": {
+          "title": "Costruiamo e seguiamo",
+          "text": "Consegniamo, ti formiamo e restiamo al tuo fianco."
+        }
+      },
+      "ctaTitle": "Parliamone",
+      "ctaText": "Raccontaci la tua idea: ti rispondiamo noi, senza impegno.",
+      "lab": "Scopri Donkey Lab",
+      "write": "Scrivici"
     }
   }
 }

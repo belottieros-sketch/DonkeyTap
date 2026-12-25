@@ -162,3 +162,35 @@ test.describe("Lingua suggerita", () => {
     await expect(page.getByTestId("site-lang-hint")).toHaveCount(0);
   });
 });
+
+// Menu «Per chi è» completo e Soluzioni su misura (decisioni di Eros del 2026-12-25).
+test.describe("Per chi è e Soluzioni su misura", () => {
+  test("il menu porta alle 6 pagine per tipo e a Soluzioni su misura", async ({ page }) => {
+    await page.goto("/it");
+    for (const [key, path] of [
+      ["restaurants", "/it/ristoranti"],
+      ["rentals", "/it/case-vacanza"],
+      ["hotels", "/it/hotel"],
+      ["towns", "/it/comuni"],
+      ["businesses", "/it/aziende"],
+      ["people", "/it/professionisti"],
+      ["custom", "/it/software-su-misura"],
+    ] as const) {
+      await expect(page.getByTestId(`site-nav-${key}`).first()).toHaveAttribute("href", path);
+    }
+  });
+
+  test("la pagina Hotel mostra l'esempio dell'hotel", async ({ page }) => {
+    await page.goto("/it/hotel");
+    await expect(page.getByTestId("demo-phone")).toContainText("Hotel Esempio");
+  });
+
+  test("Soluzioni su misura: Donkey Lab in una scheda nuova e Scrivici verso Contatti", async ({ page }) => {
+    await page.goto("/de/individuelle-software");
+    const lab = page.getByTestId("custom-lab").first();
+    await expect(lab).toHaveAttribute("href", "https://www.donkeylab.es");
+    await expect(lab).toHaveAttribute("target", "_blank");
+    await page.getByTestId("custom-write").first().click();
+    await expect(page).toHaveURL(/\/de\/kontakt$/);
+  });
+});

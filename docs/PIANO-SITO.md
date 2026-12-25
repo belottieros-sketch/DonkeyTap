@@ -138,3 +138,13 @@ Decisioni di Eros: contatore = pagine «fondatore» su un totale scelto in Admin
 - Pagina `licence` in 5 lingue con il modulo (ragione sociale, indirizzo, paese, P.IVA, tipo di attività, pagine, referente, email, telefono e messaggio facoltativi, consenso, Turnstile).
 - Admin → Licenze: approva con il numero di pagine (codice fondatore) o rifiuta; totale modificabile.
 - Da fare online: chiave Resend e destinatario nelle variabili di Vercel per ricevere l'email.
+
+## Menu «Per chi è» completo e Soluzioni su misura (2026-12-25)
+
+Decisioni di Eros: una pagina per ogni categoria; pagina «Soluzioni su misura» nel sito DonkeyTap con 4 esempi.
+
+- Pagine per tipo (`SectorPage`, testi `site.{tipo}Page`): Hotel e B&B (`/hotels`, esempio nuovo «Hotel Esempio» solo in quella pagina), Comuni ed enti (`/town-halls`), Aziende e negozi (`/businesses`), Persone e professionisti (`/professionals`); indirizzi tradotti in `routes.ts`.
+- Soluzioni su misura (`/custom-software`, `src/components/site/pages/custom.tsx`), in Risorse: Donkey Lab (software house e marketing), prenota tavoli, prenotazioni dirette, CRM e gestionali, micro SaaS e marketing; pulsanti verso donkeylab.es e Contatti. Nessun numero o cliente inventato.
+- Indirizzi inglesi riservati con la migrazione `…_sector_pages.sql`; il test `tests/db/site-slugs.test.ts` controlla che ogni pagina alla radice sia in `reserved_slugs`.
+- Non c'è un modello «Hotel» nell'editor: si parte da Casa vacanza. Un modello vero va deciso a parte.
+- Testi en, es, de, ru da far rileggere a un madrelingua, come le altre pagine.

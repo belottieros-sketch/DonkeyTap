@@ -108,7 +108,7 @@ export function NavLink({ item, className, onClick, children }: { item: NavItem;
       </a>
     );
   return (
-    <Link href={item.href} className={className} onClick={onClick}>
+    <Link href={item.href} className={className} onClick={onClick} data-testid={`site-nav-${item.key}`}>
       {children}
     </Link>
   );

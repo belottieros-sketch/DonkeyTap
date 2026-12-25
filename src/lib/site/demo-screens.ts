@@ -13,7 +13,8 @@ import { tr } from "./demo-i18n";
  * database: la home non dipende da Supabase.
  */
 export const DEMO_KEYS = ["restaurant", "rental", "town", "person", "business"] as const;
-export type DemoKey = (typeof DEMO_KEYS)[number];
+/** «hotel» compare solo nella pagina Hotel e B&B, non tra le schede della home. */
+export type DemoKey = (typeof DEMO_KEYS)[number] | "hotel";
 
 const SERVICES: Record<string, TileService> = {
   whatsapp: { key: "whatsapp", name: "WhatsApp", icon: "/brand/whatsapp.svg", iconDark: null, background: "#25d366", night: "keep", scale: 0.64 },
@@ -302,4 +303,50 @@ const business = screen(
   ],
 );
 
-export const DEMO_SCREENS: Record<DemoKey, OkScreen> = { restaurant, rental, town, person, business };
+const hotel = screen(
+  "hotel",
+  { name: "Hotel Esempio", tagline: "Hotel sul mare con piscina a Costa Adeje", accent: "#0369a1", background: "mare-onde", tone: "dark", type: "rental" },
+  "Stasera: cena a buffet canario dalle 19:30",
+  [
+    tile("wifi", { label: "Wi-Fi", icon: "wifi" }, { type: "wifi", contactKind: null, action: { kind: "wifi", ssid: "HotelEsempio", password: "ospiti2027", security: "WPA", locked: false } }),
+    panel("desk", { label: "Reception", icon: "contact", color: "#0369a1" }, [
+      { type: "contacts", title: tr("Aperta 24 ore su 24"), items: [{ label: tr("Reception"), kind: "phone", value: "+34600000106" }] },
+    ]),
+    panel("breakfast", { label: "Colazione", icon: "utensils", color: "#c2410c" }, [
+      { type: "hours", title: tr("Sala colazioni"), periods: [{ days: week("07:00", "10:30", ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]) }] },
+    ]),
+    panel("pool", { label: "Piscina", icon: "sun", color: "#0891b2" }, [
+      { type: "text", title: tr("Piscina"), body: tr("Teli in reception, lettini fino alle 19:00.") },
+    ]),
+    panel("trips", { label: "Escursioni", icon: "compass", color: "#16a34a" }, [
+      { type: "list", title: tr("Le nostre gite"), items: [tr("Avvistamento delfini · ogni mattina"), tr("Teide al tramonto · giovedì")] },
+    ]),
+    panel("checkout", { label: "Check-out", icon: "log-out", color: "#7c3aed" }, [
+      { type: "text", title: tr("Check-out"), body: tr("Check-out entro le 12:00. Late check-out su richiesta.") },
+    ]),
+    call("call", "Chiama", "0106"),
+    whatsapp("wa", "0106"),
+    map("map", "Dove siamo"),
+    link("bk", { label: "Prenota", icon: "calendar-check", service: "booking" }, "prenota"),
+    link("ta", { label: "Recensioni", icon: "star", service: "tripadvisor" }, "recensioni"),
+    panel("sos", { label: "Emergenze", icon: "siren", color: "#dc2626" }, [
+      { type: "contacts", title: tr("Numeri utili"), items: [{ label: tr("Emergenze"), kind: "phone", value: "112" }, { label: tr("Reception"), kind: "phone", value: "+34600000106" }] },
+    ]),
+    ...more("o", [
+      ["Servizio in camera", "bed", "#9f1239"],
+      ["Spa", "star", "#db2777"],
+      ["Palestra", "briefcase", "#334155"],
+      ["Bar", "utensils", "#b45309"],
+      ["Ristoranti", "utensils", "#c2410c"],
+      ["Navetta", "map-pin", "#1d4ed8"],
+      ["Bambini", "sun", "#ca8a04"],
+      ["Animazione", "calendar-check", "#7c3aed"],
+      ["Lavanderia", "washing-machine", "#0891b2"],
+      ["Parcheggio", "key-round", "#475569"],
+    ]),
+    link("ig", { label: "Instagram", icon: "camera", service: "instagram" }, "instagram"),
+    link("fb", { label: "Facebook", icon: "camera", service: "facebook" }, "facebook"),
+  ],
+);
+
+export const DEMO_SCREENS: Record<DemoKey, OkScreen> = { restaurant, rental, town, person, business, hotel };

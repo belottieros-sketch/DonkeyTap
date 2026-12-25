@@ -66,8 +66,13 @@ const MENU = [
   ["for", [
     ["restaurants", "restaurants", null, "utensils"],
     ["rentals", "rentals", null, "bed"],
+    ["hotels", "hotels", null, "key-round"],
+    ["towns", "towns", null, "landmark"],
+    ["businesses", "businesses", null, "briefcase"],
+    ["people", "people", null, "contact"],
   ]],
   ["resources", [
+    ["custom", "custom", null, "file-text"],
     ["qrFree", "qr", null, "link"],
     ["faq", "faq", null, "message-circle"],
     ["contact", "contact", null, "mail"],

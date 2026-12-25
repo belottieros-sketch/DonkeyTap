@@ -21,6 +21,16 @@ export function pageText(messages: Messages, page: SitePage): PageText {
       return pick(site.faqPage);
     case "contact":
       return pick(site.contactPage);
+    case "towns":
+      return pick(site.townsPage);
+    case "businesses":
+      return pick(site.businessesPage);
+    case "people":
+      return pick(site.peoplePage);
+    case "hotels":
+      return pick(site.hotelsPage);
+    case "custom":
+      return pick(site.customPage);
     case "legal":
       return { ...site.legalPage, title: site.footer.notice };
     case "licence":
