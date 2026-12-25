@@ -225,6 +225,7 @@ export function PageScroller({
   const drag = useRef<{ x: number; moved: boolean } | null>(null);
   function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
     if (event.pointerType !== "mouse" || event.button !== 0 || total < 2) return;
+    ref.current?.removeAttribute("data-dragged");
     drag.current = { x: event.clientX, moved: false };
   }
   function onPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
@@ -233,6 +234,8 @@ export function PageScroller({
     const dx = event.clientX - start.x;
     if (Math.abs(dx) > 40) {
       start.moved = true;
+      // Segno visibile anche a chi ascolta il clic più in alto (telefono del sito).
+      ref.current?.setAttribute("data-dragged", "");
       goTo(current + (dx < 0 ? 1 : -1));
     }
   }
@@ -246,6 +249,7 @@ export function PageScroller({
       event.stopPropagation();
     }
     drag.current = null;
+    ref.current?.removeAttribute("data-dragged");
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {

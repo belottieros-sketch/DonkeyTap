@@ -86,7 +86,9 @@ test.describe("Pagine del sito in 5 lingue", () => {
   test("menu del telefono: porta alle pagine", async ({ page }) => {
     await page.goto("/it");
     await page.getByTestId("site-menu").click();
-    await page.getByRole("link", { name: "Case vacanza" }).first().click();
+    // La voce sta nel gruppo «Per chi è» del menu (non quella del piè di pagina).
+    await page.getByTestId("site-drawer-for").click();
+    await page.getByTestId("site-drawer-for").locator("..").getByRole("link", { name: "Case vacanza" }).click();
     await expect(page).toHaveURL(/\/it\/case-vacanza$/);
     // Next tiene la pagina precedente nascosta (Activity): contano solo quelle visibili.
     await expect(page.locator("[data-testid=page-title]:visible")).toContainText("La tua casa vacanza");

@@ -28,7 +28,10 @@ export function DemoPhone({
   messages,
   labels,
   only,
+  poster,
 }: {
+  /** Sfondo del primo esempio, disegnato subito dal server sotto la schermata. */
+  poster?: string;
   /** Un solo esempio, senza le linguette (pagine Ristoranti e Case vacanza). */
   only?: DemoKey;
   /** Lingua della pagina del sito: anche gli esempi la seguono. */
@@ -71,7 +74,10 @@ export function DemoPhone({
 
   // I collegamenti della schermata: schede dentro il telefono, "Crea" vero, il resto finto.
   function onClick(event: MouseEvent<HTMLDivElement>) {
-    const anchor = (event.target as HTMLElement).closest("a");
+    const target = event.target as HTMLElement;
+    // Clic alla fine di uno sfoglio col mouse: lo ferma la griglia (PageScroller).
+    if (target.closest("[data-dragged]")) return;
+    const anchor = target.closest("a");
     if (!anchor) return;
     const href = anchor.getAttribute("href") ?? "";
     if (href.startsWith("/crea")) return;
@@ -129,6 +135,12 @@ export function DemoPhone({
           data-phone-frame
           onClickCapture={onClick}
         >
+          {poster ? (
+            // Sotto lo sfondo vero (z-index più basso): si vede finché la
+            // schermata non è pronta, poi resta coperto. Fase 6, velocità.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={poster} alt="" className="site-phone-poster" fetchPriority="high" decoding="async" />
+          ) : null}
           <div ref={scroller} className="site-phone-scroll" data-panel={panel ? "" : undefined}>
             <DemoScreen current={current} panel={panel} locale={locale} messages={messages} />
           </div>

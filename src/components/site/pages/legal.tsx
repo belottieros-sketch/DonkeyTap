@@ -15,7 +15,7 @@ export async function LegalPage({ lang }: { lang: SiteLang }) {
     <SiteShell lang={lang} page="legal" t={t}>
       <section className="site-band site-legal">
         <div className="site-wrap site-narrow">
-          <Suspense fallback={<div className="ed-page" />}>
+          <Suspense fallback={<div className="ed-page site-legal-wait" />}>
             <LegalDocument documentKey="legal_notice" lang={lang} />
           </Suspense>
         </div>

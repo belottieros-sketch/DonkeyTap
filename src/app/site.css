@@ -460,14 +460,21 @@ main .site-legal .site-wrap {
   flex-direction: column;
 }
 
-/* Riga che suggerisce la lingua del browser: mai un reindirizzamento. */
+/* Riga che suggerisce la lingua del browser: mai un reindirizzamento. Fissa in
+   basso, sopra la pagina: arriva dopo il caricamento e non deve spostare nulla. */
 .site-lang-hint {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  /* Sotto il menu in alto (30): la tendina aperta la copre. */
+  z-index: 20;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0.25rem 1rem;
-  padding: 0.375rem max(5vw, 16px);
+  padding: 0.375rem max(5vw, 16px) calc(0.375rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -8px 24px rgb(0 0 0 / 0.18);
   background: var(--site-ink);
   color: #fff;
   font-size: 0.875rem;
@@ -1768,4 +1775,26 @@ main .site-legal .site-wrap {
 
 main .site-band:not(:has(.site-hero-grid)) .site-actions {
   justify-content: center;
+}
+
+/* Note legali: lo spazio del testo è tenuto mentre arriva, così il piè di
+   pagina non salta (fase 6, CLS). */
+.site-legal-wait {
+  min-height: 70vh;
+}
+
+/* Sfondo del primo esempio, subito visibile (fase 6): sotto lo sfondo vero. */
+.site-phone-poster {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Con la riga della lingua fissa in basso, il fondo della pagina resta
+   raggiungibile: spazio in più solo in fondo, nessuno spostamento visibile. */
+body:has(.site-lang-hint) {
+  padding-bottom: 6.5rem;
 }

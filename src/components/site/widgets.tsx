@@ -3,7 +3,7 @@ import { DemoPhone } from "@/components/site/demo-phone";
 import { NameField } from "@/components/site/name-field";
 import { siteHost } from "@/components/site/shell";
 import type { Messages, Translator } from "@/lib/i18n/translator";
-import type { DemoKey } from "@/lib/site/demo-screens";
+import { DEMO_SCREENS, type DemoKey } from "@/lib/site/demo-screens";
 import { KNOWN_PLANS, type KnownPlan } from "@/lib/site/plans";
 import { getPublicPlans } from "@/lib/site/public-plans";
 import { sitePath, type SiteLang } from "@/lib/site/routes";
@@ -46,9 +46,13 @@ export function SiteDemoPhone({
   messages: Messages;
   only?: DemoKey;
 }) {
+  // Lo sfondo del primo esempio è spesso l'elemento più grande della pagina:
+  // il server lo mette subito nel telefono, senza aspettare la schermata.
+  const background = DEMO_SCREENS[only ?? "restaurant"].profile.background;
   return (
     <DemoPhone
       only={only}
+      poster={background?.image}
       locale={lang}
       messages={{
         screen: messages.screen,
