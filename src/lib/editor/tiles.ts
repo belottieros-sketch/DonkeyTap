@@ -234,18 +234,4 @@ export function reorder<T extends { id: string }>(items: T[], id: string, direct
 }
 
 /** Slug proposto dal nome: minuscole senza accenti, trattini, 3–40 caratteri. */
-export function slugify(name: string): string {
-  const base = name
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 40)
-    .replace(/-+$/g, "");
-  return base.length >= 3 ? base : "";
-}
-
-export function isValidSlug(slug: string): boolean {
-  return /^[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){2,39}$/.test(slug);
-}
+export { isValidSlug, slugify } from "@/lib/slug";

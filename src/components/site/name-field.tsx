@@ -1,41 +1,40 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { OriginFields } from "@/components/site/origin";
-import { isValidSlug, slugify } from "@/lib/editor/tiles";
-import { createBrowserSessionClient } from "@/lib/supabase/browser-client";
+import { isValidSlug, slugify } from "@/lib/slug";
 
 /**
  * Campo «donkeytap.com/tuo-nome» della home (fase 2, docs/PIANO-SITO.md):
- * controlla mentre si scrive se l'indirizzo è libero (slug_check, anche
- * anonimo) e porta alla registrazione con l'indirizzo già scritto
+ * controlla mentre si scrive se l'indirizzo è libero (/api/slug, che chiama
+ * slug_check) e porta alla registrazione con l'indirizzo già scritto
  * (/crea?nome=…). Senza JavaScript è un normale modulo GET verso /crea.
  */
 export function NameField({
   site,
-  supabase,
   labels,
   testId,
 }: {
   site: string;
-  supabase: { url: string; key: string };
   labels: { field: string; placeholder: string; submit: string; free: string; taken: string; invalid: string; checking: string };
   testId: string;
 }) {
   const [raw, setRaw] = useState("");
   const [state, setState] = useState<{ slug: string; result: string } | null>(null);
   const slug = slugify(raw);
-  const client = useMemo(() => createBrowserSessionClient(supabase.url, supabase.key), [supabase.url, supabase.key]);
 
   useEffect(() => {
     if (!isValidSlug(slug)) return;
     const timer = setTimeout(async () => {
-      const { data } = await client.rpc("slug_check", { p_slug: slug });
-      setState({ slug, result: typeof data === "string" ? data : "invalid" });
+      const result = await fetch(`/api/slug?n=${encodeURIComponent(slug)}`)
+        .then((r) => r.json() as Promise<{ result?: unknown }>)
+        .then((r) => (typeof r.result === "string" ? r.result : "invalid"))
+        .catch(() => "invalid");
+      setState({ slug, result });
     }, 350);
     return () => clearTimeout(timer);
-  }, [slug, client]);
+  }, [slug]);
 
   const status = !slug ? null : !isValidSlug(slug) ? "invalid" : state?.slug === slug ? state.result : "checking";
   const message =

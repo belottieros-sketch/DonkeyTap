@@ -12,9 +12,10 @@ import { tr } from "./demo-i18n";
  * italiano e tradotti in demo-i18n.ts (fase 4). Sono dati del sito, non del
  * database: la home non dipende da Supabase.
  */
-export const DEMO_KEYS = ["restaurant", "rental", "town", "person", "business"] as const;
 /** «hotel» compare solo nella pagina Hotel e B&B, non tra le schede della home. */
-export type DemoKey = (typeof DEMO_KEYS)[number] | "hotel";
+import type { DemoKey } from "./demo-keys";
+
+export { DEMO_KEYS, type DemoKey } from "./demo-keys";
 
 const SERVICES: Record<string, TileService> = {
   whatsapp: { key: "whatsapp", name: "WhatsApp", icon: "/brand/whatsapp.svg", iconDark: null, background: "#25d366", night: "keep", scale: 0.64 },

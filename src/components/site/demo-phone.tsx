@@ -1,53 +1,27 @@
 "use client";
 
-import { createTranslator } from "next-intl";
-import {
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type KeyboardEvent,
-  type MouseEvent,
-} from "react";
+import dynamic from "next/dynamic";
+import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 
-import {
-  PanelScreen,
-  PhoneScreen,
-  type Ctx,
-} from "@/components/phone-screen/phone-screen";
 import type { Locale } from "@/lib/i18n/config";
-import { CHECK_KEYS, type OwnerPanel } from "@/lib/owner";
-import type { Messages, Translator } from "@/lib/i18n/translator";
-import { DEMO_KEYS, DEMO_SCREENS, type DemoKey } from "@/lib/site/demo-screens";
+import type { Messages } from "@/lib/i18n/translator";
+import { DEMO_KEYS, type DemoKey } from "@/lib/site/demo-keys";
 
-type PanelTile = Parameters<typeof PanelScreen>[0]["tile"];
-
-const noop = () => () => {};
-
-/**
- * Tasto del titolare al centro della barra (T6.1), con un pannello d'esempio:
- * le voci portano all'avviso «esempio» come gli altri collegamenti finti.
- */
-function demoOwner(data: Ctx["data"], locale: Locale): OwnerPanel {
-  const done = new Set(["logo", "tagline", "tiles", "bar", "published", "qr"]);
-  return {
-    id: "esempio",
-    name: data.profile.name,
-    // Le iniziali come nel riquadro in alto, nella lingua di chi guarda.
-    default_language: data.profile.name[locale] ? locale : data.profile.defaultLanguage,
-    logo: null,
-    status: "published",
-    checklist: CHECK_KEYS.map((key) => ({ key, done: done.has(key) })),
-    week: { scan: 128, taps: 342 },
-  };
-}
+// La schermata (componenti, dati d'esempio, traduttore) si scarica a parte,
+// dopo il resto della pagina: il telefono non rallenta la prima apparizione
+// del sito (fase 6, velocità). Disegnata solo nel browser, come prima.
+const DemoScreen = dynamic(() => import("@/components/site/demo-screen").then((m) => m.DemoScreen), {
+  ssr: false,
+  loading: () => <div className="site-phone-wait" />,
+});
 
 /**
  * Telefono interattivo della home (fase 2, docs/PIANO-SITO.md): la stessa
  * schermata delle pagine vere, con esempi inventati. I tocchi restano nella
  * home: le schede si aprono dentro il telefono, i collegamenti esterni (finti)
  * mostrano un avviso. Disegnato solo nel browser: lo stato che dipende dall'ora
- * è quello di chi guarda e il server non spende nulla.
+ * è quello di chi guarda e il server non spende nulla (la schermata vera è in
+ * demo-screen.tsx).
  */
 export function DemoPhone({
   locale,
@@ -74,32 +48,8 @@ export function DemoPhone({
   const [notice, setNotice] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const tabs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const ready = useSyncExternalStore(
-    noop,
-    () => true,
-    () => false,
-  );
-  const t = useMemo(
-    () =>
-      createTranslator({
-        locale,
-        messages: messages as Messages,
-      }) as unknown as Translator,
-    [locale, messages],
-  );
-
-  const data = DEMO_SCREENS[current];
   // Indirizzo finto con #: nessun motore di ricerca lo segue come pagina.
   const base = `#esempio-${current}`;
-  const ctx: Ctx = { data, locale, t, basePath: base, query: "", heading: "h2", demoOwner: demoOwner(data, locale) };
-  const tile = panel
-    ? (data.tiles.find(
-        (candidate) =>
-          candidate.id === panel &&
-          candidate.action.kind !== "external" &&
-          candidate.action.kind !== "file",
-      ) as PanelTile | undefined)
-    : undefined;
 
   function choose(key: DemoKey) {
     setCurrent(key);
@@ -179,16 +129,8 @@ export function DemoPhone({
           data-phone-frame
           onClickCapture={onClick}
         >
-          <div ref={scroller} className="site-phone-scroll" data-panel={tile ? "" : undefined}>
-            {ready ? (
-              tile ? (
-                <PanelScreen {...ctx} tile={tile} />
-              ) : (
-                <PhoneScreen {...ctx} />
-              )
-            ) : (
-              <div className="site-phone-wait" />
-            )}
+          <div ref={scroller} className="site-phone-scroll" data-panel={panel ? "" : undefined}>
+            <DemoScreen current={current} panel={panel} locale={locale} messages={messages} />
           </div>
           {notice ? (
             <p

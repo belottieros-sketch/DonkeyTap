@@ -24,15 +24,16 @@ import {
 
 import "@/app/site.css";
 
-// Caratteri di donkeylab.es, ospitati da noi (next/font), anche in cirillico per il russo.
+// Caratteri di donkeylab.es, ospitati da noi (next/font). Si precarica solo il
+// latino; cirillico e latino esteso restano nel CSS e si scaricano solo se servono.
 const comfortaa = Comfortaa({
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin"],
   weight: ["500", "600", "700"],
   display: "swap",
   variable: "--font-comfortaa",
 });
 const montserrat = Montserrat({
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin"],
   display: "swap",
   variable: "--font-montserrat",
 });

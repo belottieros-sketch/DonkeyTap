@@ -158,3 +158,15 @@ Decisioni: statistiche nostre senza cookie (niente banner), nessun pixel pubblic
 - Risultati in `site_conversions`; registrazione da `set_organization_origin` nel benvenuto, prima pubblicazione dal trigger su `profiles`.
 - Modulo «Scrivici» nella pagina Contatti, Admin → Messaggi e Admin → Sito; migrazione `…_site_stats.sql`; test `tests/db/site-stats.rls.test.ts`, `tests/unit/site-origin.test.ts`, `tests/e2e/site-stats.spec.ts`.
 - Testi nuovi in en, es, de, ru (modulo di contatto) da far rileggere con gli altri.
+
+## Fase E — richieste di Eros per la home (2026-12-25)
+
+Esempi mandati da Eros: fila di reel di Tapni («Real people, real taps»), riquadro scuro «Tapni for Business», illustrazioni animate di Linktree («Personalize your link in bio»). Si prende l'idea, mai testi, immagini o impaginazione copiati.
+
+| Richiesta | Come |
+| --- | --- |
+| Fila di reel tra «One page for every business» e «Why choose DonkeyTap»: brevi filmati verticali su esempi di funzioni | **Higgsfield** (account di Eros, chiave solo nel modulo sicuro); filmati leggeri, caricati solo quando entrano nello schermo, fermi con «meno movimento» |
+| Prezzi: riquadro semplice con un'animazione che mostra le differenze tra i piani | In codice (CSS/SVG), niente Higgsfield |
+| Strisce a X che ogni tanto si spostano e rimbalzano tipo glitch | In codice (CSS), mai con «meno movimento» |
+| Home più viva, con più immagini e animazioni | Illustrazioni animate semplici e dirette, stile Linktree, in codice (SVG/CSS) |
+| Foto realistiche, se servono | Higgsfield |

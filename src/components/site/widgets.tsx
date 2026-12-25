@@ -2,7 +2,6 @@
 import { DemoPhone } from "@/components/site/demo-phone";
 import { NameField } from "@/components/site/name-field";
 import { siteHost } from "@/components/site/shell";
-import { publicEnv } from "@/lib/env";
 import type { Messages, Translator } from "@/lib/i18n/translator";
 import type { DemoKey } from "@/lib/site/demo-screens";
 import { KNOWN_PLANS, type KnownPlan } from "@/lib/site/plans";
@@ -18,14 +17,9 @@ export function SiteNameField({
   t: Translator;
   testId: string;
 }) {
-  const env = publicEnv();
   return (
     <NameField
       site={siteHost()}
-      supabase={{
-        url: env.NEXT_PUBLIC_SUPABASE_URL,
-        key: env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-      }}
       testId={testId}
       labels={{
         field: t("site.name.field"),

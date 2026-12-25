@@ -6,9 +6,11 @@ import { AppRuntime } from "@/components/guest/app-runtime";
 import "./globals.css";
 
 // Inter ospitato da noi: next/font scarica il font in fase di build e lo serve
-// dal nostro dominio. Il sottoinsieme cirillico serve al russo.
+// dal nostro dominio. Si precarica solo il latino: gli altri sottoinsiemi
+// (cirillico per il russo, latino esteso) sono comunque nel CSS e il browser
+// li scarica solo se la pagina li usa (fase 6 del sito, velocità).
 const inter = Inter({
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
 });
