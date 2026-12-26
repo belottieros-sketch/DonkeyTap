@@ -1,6 +1,13 @@
+import { CustomScreens } from "@/components/site/page-visuals";
 import Link from "next/link";
 
-import { SiteCards, SiteHero, SiteSection, SiteShell, SiteSteps } from "@/components/site/shell";
+import {
+  SiteCards,
+  SiteHero,
+  SiteSection,
+  SiteShell,
+  SiteSteps,
+} from "@/components/site/shell";
 import { getTranslator } from "@/lib/i18n/translator";
 import { sitePath, type SiteLang } from "@/lib/site/routes";
 
@@ -22,10 +29,20 @@ export async function CustomPage({ lang }: { lang: SiteLang }) {
   const t = await getTranslator(lang);
   const buttons = (
     <div className="site-actions">
-      <a href="https://www.donkeylab.es" target="_blank" rel="noopener" className="site-button" data-testid="custom-lab">
+      <a
+        href="https://www.donkeylab.es"
+        target="_blank"
+        rel="noopener"
+        className="site-button"
+        data-testid="custom-lab"
+      >
         {t("site.customPage.lab")}
       </a>
-      <Link href={sitePath(lang, "contact")} className="site-button site-button-ghost" data-testid="custom-write">
+      <Link
+        href={sitePath(lang, "contact")}
+        className="site-button site-button-ghost"
+        data-testid="custom-write"
+      >
         {t("site.customPage.write")}
       </Link>
     </div>
@@ -37,6 +54,7 @@ export async function CustomPage({ lang }: { lang: SiteLang }) {
         title={t("site.customPage.title")}
         titleEnd={t("site.customPage.titleEnd")}
         lead={t("site.customPage.lead")}
+        aside={<CustomScreens />}
       >
         {buttons}
       </SiteHero>
@@ -59,7 +77,10 @@ export async function CustomPage({ lang }: { lang: SiteLang }) {
           }))}
         />
       </SiteSection>
-      <section className="site-band site-final" aria-labelledby="custom-cta-title">
+      <section
+        className="site-band site-final"
+        aria-labelledby="custom-cta-title"
+      >
         <div className="site-wrap site-narrow">
           <h2 id="custom-cta-title" className="site-h2">
             {t("site.customPage.ctaTitle")}

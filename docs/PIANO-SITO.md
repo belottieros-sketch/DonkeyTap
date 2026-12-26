@@ -230,3 +230,16 @@ Immagini: prima foto vere (raccolta DonkeyTap da Freepik) e telefoni con le icon
 - Righe: Al posto di Linktree (→ Professionisti), Menù con allergeni (→ Ristoranti), Casa vacanza (→ Case vacanza), Salva e statistiche (→ Aziende); sotto, «Anche per» con le 5 pagine di «Per chi è».
 - Codice: `src/components/site/spin-rows.tsx` (`SiteSpinRows`), stili `.site-spin*` in `src/app/site.css`, testi `site.spin.*` nelle 5 lingue. Solo CSS (nessuna libreria); con «meno movimento» il telefono resta fermo e girato. Test in `tests/e2e/home.spec.ts`.
 - Con Higgsfield (lunedì) si potrà sostituire il telefono disegnato con un filmato vero, nello stesso spazio.
+
+## Immagini e animazioni su tutte le pagine (2026-12-26)
+
+Richiesta di Eros: le immagini non devono stare solo in home.
+
+- **Pagine per attività** (`sector-page.tsx`, `sector-visuals.tsx`): le prime 3 funzioni sono righe sfalsate col telefono che gira (`SiteZigzag`, `SpinStage` da `spin-rows.tsx`), con i riquadri propri di quella funzione. Le altre 3 sono in una fila di icone (`site-icon-strip`). I passi sono illustrati (`SiteVisualSteps`, solo titoli). Circa metà del testo in meno. Le domande restano complete.
+- **Prezzi**: telefono con Free, Pro (senza marchio, sfondo personalizzato) e Business (più pagine).
+- **Generatore QR**: la sezione «QR che puoi cambiare» è una riga col cartoncino QR e il telefono.
+- **Domande, Contatti**: telefono nell'intestazione.
+- **Su misura**: finestra di un software disegnata, con un telefono davanti.
+- **Licenza**: anello del contatore delle licenze (numeri veri, nessun anello senza numeri).
+- **Dove**: tutto in `page-visuals.tsx`, gli stili in fondo a `site.css`. Le animazioni si fermano con «riduci movimento».
+- **Foto**: per Hotel e Aziende si usano per ora foto di città dalla raccolta, da sostituire con Higgsfield.

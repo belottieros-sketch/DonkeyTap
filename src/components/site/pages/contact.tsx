@@ -1,3 +1,4 @@
+import { ContactSpin } from "@/components/site/page-visuals";
 
 import {
   SiteHero,
@@ -18,12 +19,20 @@ import type { SiteLang } from "@/lib/site/routes";
 export async function ContactPage({ lang }: { lang: SiteLang }) {
   const t = await getTranslator(lang);
   const keys = turnstileKeys();
-  const [privacyBefore, privacyAfter] = t("site.contactForm.privacy", { link: "\u0000" }).split("\u0000");
+  const [privacyBefore, privacyAfter] = t("site.contactForm.privacy", {
+    link: "\u0000",
+  }).split("\u0000");
   return (
     <SiteShell lang={lang} page="contact" t={t}>
       <SiteHero
         title={t("site.contactPage.title")}
         lead={t("site.contactPage.lead")}
+        aside={
+          <ContactSpin
+            email={t("site.contactPage.emailTitle")}
+            write={t("site.contactForm.title")}
+          />
+        }
       />
       {keys ? (
         <SiteSection id="write" title={t("site.contactForm.title")} narrow>
@@ -31,14 +40,18 @@ export async function ContactPage({ lang }: { lang: SiteLang }) {
             lang={lang}
             siteKey={keys.siteKey}
             labels={{
-              fields: Object.fromEntries(CONTACT_FIELDS.map((f) => [f, t(`site.contactForm.fields.${f}`)])) as Record<
-                (typeof CONTACT_FIELDS)[number],
-                string
-              >,
-              topics: Object.fromEntries(CONTACT_TOPICS.map((k) => [k, t(`site.contactForm.topics.${k}`)])) as Record<
-                (typeof CONTACT_TOPICS)[number],
-                string
-              >,
+              fields: Object.fromEntries(
+                CONTACT_FIELDS.map((f) => [
+                  f,
+                  t(`site.contactForm.fields.${f}`),
+                ]),
+              ) as Record<(typeof CONTACT_FIELDS)[number], string>,
+              topics: Object.fromEntries(
+                CONTACT_TOPICS.map((k) => [
+                  k,
+                  t(`site.contactForm.topics.${k}`),
+                ]),
+              ) as Record<(typeof CONTACT_TOPICS)[number], string>,
               privacyBefore: privacyBefore ?? "",
               privacyLink: t("site.contactForm.privacyLink"),
               privacyAfter: privacyAfter ?? "",

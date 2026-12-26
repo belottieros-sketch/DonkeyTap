@@ -1,4 +1,3 @@
-
 import {
   SiteFaq,
   SiteFinal,
@@ -6,6 +5,7 @@ import {
   SiteSection,
   SiteShell,
 } from "@/components/site/shell";
+import { PlansSpin } from "@/components/site/page-visuals";
 import { SiteNameField, SitePlans } from "@/components/site/widgets";
 import type { SiteLang } from "@/lib/site/routes";
 import { KNOWN_PLANS, type KnownPlan } from "@/lib/site/plans";
@@ -52,13 +52,28 @@ export async function PricesPage({ lang }: { lang: SiteLang }) {
         title={t("site.pricesPage.title")}
         titleEnd={t("site.pricesPage.titleEnd")}
         lead={t("site.pricesPage.lead")}
+        aside={
+          <PlansSpin
+            free={t("site.prices.free.name")}
+            pro={t("site.prices.pro.name")}
+            business={t("site.prices.business.name")}
+            noBrand={t("site.pricesPage.rows.noBrand")}
+            customBg={t("site.pricesPage.rows.customBg")}
+            showcase={t("site.pricesPage.rows.showcase")}
+          />
+        }
       />
       <SiteSection id="plans" title={t("site.prices.title")} soft>
         <SitePlans t={t} lang={lang} />
       </SiteSection>
       <SiteSection id="compare" title={t("site.pricesPage.compare")}>
         {/* Su telefono la tabella scorre di lato: raggiungibile anche da tastiera. */}
-        <div className="site-table-wrap" tabIndex={0} role="region" aria-label={t("site.pricesPage.compare")}>
+        <div
+          className="site-table-wrap"
+          tabIndex={0}
+          role="region"
+          aria-label={t("site.pricesPage.compare")}
+        >
           <table className="site-table" data-testid="price-table">
             <thead>
               <tr>
@@ -83,7 +98,12 @@ export async function PricesPage({ lang }: { lang: SiteLang }) {
                 <tr key={key}>
                   <th scope="row">{t(`site.pricesPage.rows.${key}`)}</th>
                   {plans.map((plan) => (
-                    <td key={plan.key}>{mark(marks[KNOWN_PLANS.indexOf(plan.key as KnownPlan)] ?? false)}</td>
+                    <td key={plan.key}>
+                      {mark(
+                        marks[KNOWN_PLANS.indexOf(plan.key as KnownPlan)] ??
+                          false,
+                      )}
+                    </td>
                   ))}
                 </tr>
               ))}

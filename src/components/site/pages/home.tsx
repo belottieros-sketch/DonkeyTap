@@ -1,4 +1,3 @@
-
 import {
   SiteFaq,
   SiteFinal,
@@ -135,16 +134,33 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
             text: t(`site.spin.items.${key}.text`),
             cta: t(`site.spin.items.${key}.cta`),
           }))}
-          labels={{
-            name: t("site.visual.name"),
-            gluten: t("site.live.labels.gluten"),
-            ...Object.fromEntries(
-              (["dish", "fish", "noGluten", "copy", "keybox", "checkout", "saved", "scans", "top"] as const).map((k) => [k, t(`site.spin.labels.${k}`)]),
-            ),
-          } as SpinLabels}
+          labels={
+            {
+              name: t("site.visual.name"),
+              gluten: t("site.live.labels.gluten"),
+              ...Object.fromEntries(
+                (
+                  [
+                    "dish",
+                    "fish",
+                    "noGluten",
+                    "copy",
+                    "keybox",
+                    "checkout",
+                    "saved",
+                    "scans",
+                    "top",
+                  ] as const
+                ).map((k) => [k, t(`site.spin.labels.${k}`)]),
+              ),
+            } as SpinLabels
+          }
           more={{
             label: t("site.spin.more"),
-            links: AUDIENCES.map((a) => ({ page: a.page, title: t(`site.for.items.${a.key}.title`) })),
+            links: AUDIENCES.map((a) => ({
+              page: a.page,
+              title: t(`site.for.items.${a.key}.title`),
+            })),
           }}
         />
       </SiteSection>
@@ -156,7 +172,10 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
         titleEnd={t("site.sections.why.titleEnd")}
       >
         <SiteWhyVisual
-          labels={{ open: t("site.visual.open"), closed: t("site.visual.closed") }}
+          labels={{
+            open: t("site.visual.open"),
+            closed: t("site.visual.closed"),
+          }}
           items={WHY.map((key) => ({
             key,
             title: t(`site.why.items.${key}.title`),

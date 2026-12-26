@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { QrSpin } from "@/components/site/page-visuals";
 import { QrGenerator } from "@/components/site/qr-generator";
 import {
   SiteFaq,
@@ -35,12 +36,34 @@ export async function QrPage({ lang }: { lang: SiteLang }) {
           }}
         />
       </SiteHero>
-      <SiteSection id="upsell" title={t("site.qrPage.upsellTitle")} soft narrow>
-        <p className="site-lead mt-0">{t("site.qrPage.upsellText")}</p>
-        <Link href="/crea" className="site-button mt-6" data-testid="qr-upsell">
-          {t("site.qrPage.upsellCta")}
-        </Link>
-      </SiteSection>
+      <section
+        id="upsell"
+        className="site-band site-band-soft"
+        aria-labelledby="upsell-title"
+      >
+        <div className="site-wrap">
+          <div className="site-spin">
+            <article className="site-spin-row">
+              <div className="site-spin-text">
+                <h2 id="upsell-title" className="site-spin-title">
+                  {t("site.qrPage.upsellTitle")}
+                </h2>
+                <p>{t("site.qrPage.upsellText")}</p>
+                <Link
+                  href="/crea"
+                  className="site-button mt-2"
+                  data-testid="qr-upsell"
+                >
+                  {t("site.qrPage.upsellCta")}
+                </Link>
+              </div>
+              <div className="site-spin-visual">
+                <QrSpin />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
       <SiteSection id="faq" title={t("site.qrPage.faqTitle")} narrow>
         <SiteFaq
           items={FAQ.map((key) => ({

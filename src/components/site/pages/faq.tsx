@@ -1,3 +1,4 @@
+import { FaqSpin } from "@/components/site/page-visuals";
 
 import {
   SiteFaq,
@@ -36,7 +37,15 @@ export async function FaqPage({ lang }: { lang: SiteLang }) {
   ] as const;
   return (
     <SiteShell lang={lang} page="faq" t={t}>
-      <SiteHero title={t("site.faqPage.title")} lead={t("site.faqPage.lead")} />
+      <SiteHero
+        title={t("site.faqPage.title")}
+        lead={t("site.faqPage.lead")}
+        aside={
+          <FaqSpin
+            groups={groups.map(([key]) => t(`site.faqPage.groups.${key}`))}
+          />
+        }
+      />
       {groups.map(([key, items], i) => (
         <SiteSection
           key={key}
