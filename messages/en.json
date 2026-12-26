@@ -1585,7 +1585,7 @@
       "metaDescription": "Free forever, Pro with full customisation, Business for up to 3 locations, Enterprise tailored to you. Prices exclude VAT.",
       "title": "Simple pricing,",
       "titleEnd": "start for free.",
-      "lead": "You start for free. When you need more, move to Pro or Business; from 4 locations up we'll give you a tailored price.",
+      "lead": "Start free, with your page, the permanent QR code, the menu and statistics. When you need more, move to Pro or Business without changing your QR code; from 4 locations up we'll give you a custom price.",
       "compare": "Compare plans",
       "feature": "Feature",
       "yes": "Included",
@@ -1640,15 +1640,30 @@
       "features": {
         "menu": {
           "title": "Menu with allergens",
-          "text": "All 14 allergens for every dish, with a filter. Upload it from a spreadsheet and change it whenever you like."
+          "text": "Guests scan the QR code on the table and find the menu in their language, with the 14 allergens marked on every dish. You upload it from an Excel sheet and change it from your phone whenever you like, without reprinting.",
+          "points": {
+            "a": "Allergen filter: everyone sees only the dishes that suit them",
+            "b": "Sold out? Switch the dish off with one tap",
+            "c": "Four styles: elegant, icons, cards or grid"
+          }
         },
         "book": {
           "title": "Bookings and WhatsApp",
-          "text": "A call, WhatsApp or your booking system, one tap away."
+          "text": "Anyone who wants a table shouldn't have to hunt for your number. Put Call and WhatsApp in the bottom bar, and your booking system among the icons.",
+          "points": {
+            "a": "Up to 4 fixed actions in the bar",
+            "b": "TheFork, Google or your own booking site",
+            "c": "See how many people tap Call and WhatsApp"
+          }
         },
         "reviews": {
           "title": "Reviews",
-          "text": "Google, Tripadvisor or TheFork: send happy guests where it counts."
+          "text": "The best moment to ask for a review is at the end of the meal, phone already in hand. One tap takes the guest to your page on Google, TripAdvisor or TheFork.",
+          "points": {
+            "a": "Official logos, recognisable at a glance",
+            "b": "You choose which sites to show",
+            "c": "Count how many taps reach each site"
+          }
         },
         "wifi": {
           "title": "Guest Wi-Fi",
@@ -1704,15 +1719,30 @@
       "features": {
         "wifi": {
           "title": "One-tap Wi-Fi",
-          "text": "The Wi-Fi QR code opens the card with the network, password and steps to connect."
+          "text": "Every guest's first question is the Wi-Fi password. The Wi-Fi QR code opens your home's card with network and password, ready to copy with one tap.",
+          "points": {
+            "a": "One Wi-Fi QR code per home",
+            "b": "A Copy password button and the steps to connect",
+            "c": "New password? The printed QR code stays the same"
+          }
         },
         "guide": {
           "title": "House guide",
-          "text": "Check-in, check-out, washing machine, recycling: everything on easy-to-read cards."
+          "text": "Check-in, check-out, washing machine, rubbish, nearest beach: everything you explain today in person or on WhatsApp, written once in cards that are easy to read.",
+          "points": {
+            "a": "Opening times, lists, notices and free text",
+            "b": "The Holiday rental template starts with examples",
+            "c": "Each guest reads it in their language, if you translate it"
+          }
         },
         "codes": {
           "title": "PIN-protected codes",
-          "text": "Door and key box codes are only visible with the PIN you give your guest."
+          "text": "Door and key box codes shouldn't end up with just anyone. They only show with the PIN you give your guest, and the phone remembers it.",
+          "points": {
+            "a": "You change the PIN for every stay",
+            "b": "Too many wrong attempts get blocked",
+            "c": "Codes never go into the contact file or onto Google"
+          }
         },
         "area": {
           "title": "Local tips",
@@ -1795,7 +1825,7 @@
       "metaTitle": "FAQ · DonkeyTap",
       "metaDescription": "How DonkeyTap works: app, QR codes, languages, pricing, privacy and managing your page from your phone.",
       "title": "Frequently asked questions",
-      "lead": "Can't find the answer? Write to info@donkeytap.com.",
+      "lead": "Answers to the questions owners, guests and customers ask us most: how the QR code works, what it costs, what you can change. Can't find yours? Write to info@donkeytap.com.",
       "groups": {
         "general": "General",
         "qr": "The QR code",
@@ -1825,7 +1855,7 @@
       "metaTitle": "Contact · DonkeyTap",
       "metaDescription": "Get in touch with DonkeyTap, a Donkey Lab product.",
       "title": "Contact",
-      "lead": "Questions, multiple locations, partnerships: drop us a line.",
+      "lead": "Got a question, several locations to manage or want to work with us? Write to us: a real person answers, not a robot.",
       "emailTitle": "Email",
       "emailText": "For business owners, partners and press.",
       "labTitle": "A Donkey Lab product",
@@ -1941,15 +1971,30 @@
       "features": {
         "offices": {
           "title": "Offices and hours",
-          "text": "A button for each office, with opening hours and open or closed status."
+          "text": "Registry, taxes, planning office: residents look for the right hours and numbers. Each office has its own card with hours, phone and email, and shows whether it's open right now.",
+          "points": {
+            "a": "Up to 12 buttons per card, one per office",
+            "b": "Hours with seasons and closing days",
+            "c": "Short numbers too, like 112"
+          }
         },
         "alerts": {
           "title": "Notices",
-          "text": "Roadworks, closures or alerts at the top of the page, changed in a minute."
+          "text": "A closed road, a weather warning, an event: write it at the top of the page and residents see it as soon as they scan the QR code. You change it in a minute, from your phone.",
+          "points": {
+            "a": "The notice appears above the icons",
+            "b": "Nothing to reprint: the QR code stays the same",
+            "c": "Events and news in separate cards"
+          }
         },
         "trash": {
           "title": "Waste collection",
-          "text": "The weekly calendar, with the colour of each type."
+          "text": "The collection calendar is the sheet everyone loses. On the town hall's page it's always at hand, day by day.",
+          "points": {
+            "a": "The week's calendar, clear at a glance",
+            "b": "Times and rules for each type of waste",
+            "c": "Recycling centre with hours and map"
+          }
         },
         "events": {
           "title": "Events",
@@ -2005,15 +2050,30 @@
       "features": {
         "contacts": {
           "title": "Call and WhatsApp",
-          "text": "Your contacts in the bottom bar, always within thumb's reach."
+          "text": "A customer who wants to call you shouldn't have to look for the number. Call, WhatsApp and email stay fixed in the bottom bar, on every page.",
+          "points": {
+            "a": "Up to 4 actions in the bar",
+            "b": "Save: your contact goes straight into the phone's address book",
+            "c": "See how many calls and messages start from your page"
+          }
         },
         "quote": {
           "title": "Quotes",
-          "text": "A card explaining what you need to know, with a button to message you."
+          "text": "A complete quote request saves you phone calls. With the Form icon you ask the right questions and get the answers by email.",
+          "points": {
+            "a": "Your own questions, multiple choice too",
+            "b": "All requests on one page, ready to download",
+            "c": "Free, with no time limit"
+          }
         },
         "reviews": {
           "title": "Reviews",
-          "text": "Send happy customers to Google and the other sites that matter."
+          "text": "Happy customers rarely write a review unless you ask. Give them a single tap to reach your page on Google or the other sites that matter.",
+          "points": {
+            "a": "Official logos of Google and the other services",
+            "b": "You decide the order of the icons",
+            "c": "Count how many customers tap your reviews"
+          }
         },
         "social": {
           "title": "Social media and website",
@@ -2069,15 +2129,30 @@
       "features": {
         "contact": {
           "title": "Contacts",
-          "text": "Phone, WhatsApp and email in the bottom bar."
+          "text": "A business card that never runs out. Phone, WhatsApp and email sit in the bottom bar, and anyone you meet saves you to their contacts with one tap.",
+          "points": {
+            "a": "Save the contact to the phone, no app needed",
+            "b": "A QR code for your card or your desk",
+            "c": "New number? The QR code stays the same"
+          }
         },
         "social": {
           "title": "All your links",
-          "text": "Instagram, LinkedIn, YouTube and more, with their real logos, like a link-in-bio page."
+          "text": "Instagram, LinkedIn, YouTube, TikTok and your website, with the real logos, like a phone's home screen. If you already have a Linktree, you import it in a moment.",
+          "points": {
+            "a": "Import from Linktree",
+            "b": "Folders to group your links",
+            "c": "A highlighted link that stands out"
+          }
         },
         "booking": {
           "title": "Appointments",
-          "text": "A link to your calendar to book a meeting."
+          "text": "People who want to meet you shouldn't have to swap messages back and forth. One icon opens your online calendar and they pick a time themselves.",
+          "points": {
+            "a": "Calendly, Google or your own booking system",
+            "b": "Or a request form instead",
+            "c": "See how many people open your calendar"
+          }
         },
         "portfolio": {
           "title": "Work and services",
@@ -2133,15 +2208,30 @@
       "features": {
         "wifi": {
           "title": "Wi-Fi in one tap",
-          "text": "Network and password, with a copy button and steps to connect."
+          "text": "No more password slips in the room. Guests scan the QR code, see network and password, and copy it with one tap.",
+          "points": {
+            "a": "A Copy password button",
+            "b": "Steps to connect, even for the less tech-savvy",
+            "c": "New password? The printed QR code stays the same"
+          }
         },
         "desk": {
           "title": "Reception",
-          "text": "Call or WhatsApp reception, at any time."
+          "text": "Guests who need reception shouldn't have to go downstairs or look for the number. They call or message on WhatsApp with one tap, at any hour.",
+          "points": {
+            "a": "Call and WhatsApp fixed in the bar",
+            "b": "The page opens in the guest's language",
+            "c": "The QR code in the room, always the same"
+          }
         },
         "breakfast": {
           "title": "Breakfast and services",
-          "text": "Breakfast, pool, spa and restaurant hours, always correct."
+          "text": "Breakfast, pool, spa and restaurant hours change with the seasons. On your page they're always right, and you update them from your phone.",
+          "points": {
+            "a": "Hours by season, with open or closed status",
+            "b": "Notices at the top for today's news",
+            "c": "Excursions and services in separate cards"
+          }
         },
         "trips": {
           "title": "Trips",
@@ -2298,26 +2388,46 @@
         "links": {
           "eyebrow": "Instead of Linktree",
           "title": "All your links, on one app-style screen.",
-          "text": "Instagram, TikTok, YouTube, WhatsApp and your website: real icons instead of a list of buttons. Import it from Linktree in moments.",
-          "cta": "For professionals"
+          "text": "Instagram, TikTok, YouTube, WhatsApp and your website, with real icons instead of a list of buttons. Whoever finds you sees an app-like screen with your name.",
+          "cta": "For professionals",
+          "points": {
+            "a": "Import from Linktree in a moment",
+            "b": "Folders and highlighted links",
+            "c": "One QR code for everywhere, always the same"
+          }
         },
         "menu": {
           "eyebrow": "Menu with allergens",
           "title": "The menu in the reader’s language.",
-          "text": "Dishes, prices and the 14 allergens in five languages. Sold out? Switch it off from your phone, nothing to reprint.",
-          "cta": "For restaurants and bars"
+          "text": "Dishes, prices and the 14 allergens, in five languages. Guests scan the QR code on the table and read the menu in their language, without asking the waiter.",
+          "cta": "For restaurants and bars",
+          "points": {
+            "a": "Upload it from an Excel sheet",
+            "b": "Sold out? Switch it off from your phone",
+            "c": "Nothing to reprint when prices change"
+          }
         },
         "rental": {
           "eyebrow": "Holiday rental",
           "title": "Guests find everything without messaging you.",
-          "text": "One-tap Wi-Fi, PIN-protected access codes and the house guide. The same QR for every guest.",
-          "cta": "For holiday rentals"
+          "text": "One-tap Wi-Fi, access codes protected by a PIN and the house guide. Guests find the answers themselves, at any hour, and you get fewer messages.",
+          "cta": "For holiday rentals",
+          "points": {
+            "a": "One Wi-Fi QR code per home",
+            "b": "Codes only show with the PIN",
+            "c": "The same QR code for every guest"
+          }
         },
         "stats": {
           "eyebrow": "Save and statistics",
           "title": "They save you on their phone. You see the numbers.",
-          "text": "With Save, customers find you again whenever they want. You see how many scans come in and which icons get tapped.",
-          "cta": "For companies"
+          "text": "With Save, customers put you in their phone's address book and find you whenever they like. You see how many scans come in and which icons get tapped most.",
+          "cta": "For companies",
+          "points": {
+            "a": "Statistics without cookies or personal data",
+            "b": "QR scans day by day",
+            "c": "The most tapped icon, to see what people care about"
+          }
         }
       },
       "more": "Also for",

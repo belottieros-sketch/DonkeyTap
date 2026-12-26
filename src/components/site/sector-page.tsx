@@ -115,7 +115,7 @@ export async function SectorPage({ lang, sector }: { lang: SiteLang; sector: key
     titleEnd: string;
     lead: string;
     featuresTitle: string;
-    features: Record<string, { title: string; text: string }>;
+    features: Record<string, { title: string; text: string; points?: Record<"a" | "b" | "c", string> }>;
     stepsTitle: string;
     steps: Record<string, { title: string; text: string }>;
     faqTitle: string;
@@ -151,6 +151,7 @@ export async function SectorPage({ lang, sector }: { lang: SiteLang; sector: key
             key,
             title: text.features[key].title,
             text: text.features[key].text,
+            points: text.features[key].points ? Object.values(text.features[key].points) : undefined,
             visual: <SectorSpin sector={sector} feature={key} f={titles} labels={labels} />,
           }))}
         >
@@ -167,7 +168,7 @@ export async function SectorPage({ lang, sector }: { lang: SiteLang; sector: key
         </SiteZigzag>
       </SiteSection>
       <SiteSection id="steps" title={text.stepsTitle}>
-        <SiteVisualSteps name={t("site.visual.name")} items={STEPS.map((key) => ({ key, title: text.steps[key].title }))} />
+        <SiteVisualSteps name={t("site.visual.name")} items={STEPS.map((key) => ({ key, ...text.steps[key] }))} />
       </SiteSection>
       <SiteSection id="faq" title={text.faqTitle} soft narrow>
         <SiteFaq items={conf.faq.map((key) => ({ key, ...text.faq[key] }))} />

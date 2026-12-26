@@ -3900,8 +3900,39 @@ body:has(.site-lang-hint) {
 }
 
 @media (max-width: 40rem) {
-  .site-hero-demo .site-spin-rig,
-  #upsell .site-spin-rig {
+  .site-spin-rig {
     scale: 0.86;
   }
+}
+
+/* Punti con ✓ sotto la descrizione delle righe col telefono (2026-12-26). */
+.site-spin-points {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-spin-points li {
+  position: relative;
+  padding-inline-start: 1.9rem;
+  color: var(--site-ink);
+  font-weight: 500;
+}
+
+.site-spin-points li::before {
+  content: "✓";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.05rem;
+  display: grid;
+  width: 1.3rem;
+  height: 1.3rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #e3f5f2;
+  color: var(--site-accent-ink);
+  font-size: 0.75rem;
+  font-weight: 800;
 }

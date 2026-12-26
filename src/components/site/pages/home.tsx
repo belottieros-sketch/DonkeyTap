@@ -132,6 +132,7 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
             eyebrow: t(`site.spin.items.${key}.eyebrow`),
             title: t(`site.spin.items.${key}.title`),
             text: t(`site.spin.items.${key}.text`),
+            points: (["a", "b", "c"] as const).map((p) => t(`site.spin.items.${key}.points.${p}`)),
             cta: t(`site.spin.items.${key}.cta`),
           }))}
           labels={

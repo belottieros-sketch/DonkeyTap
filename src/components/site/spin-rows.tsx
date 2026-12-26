@@ -28,7 +28,7 @@ export type SpinLabels = {
   top: string;
 };
 
-type Row = { key: SpinKey; page: SitePage; eyebrow: string; title: string; text: string; cta: string };
+type Row = { key: SpinKey; page: SitePage; eyebrow: string; title: string; text: string; points?: string[]; cta: string };
 
 const PHONES: Record<SpinKey, { photo: string; icons: string[] }> = {
   links: {
@@ -198,6 +198,7 @@ export type ZigzagRow = {
   eyebrow?: string;
   title: string;
   text: string;
+  points?: string[];
   cta?: { href: string; label: string };
   visual: ReactNode;
 };
@@ -212,6 +213,13 @@ export function SiteZigzag({ rows, testId = "site-spin", children }: { rows: Zig
             {row.eyebrow ? <p className="site-eyebrow">{row.eyebrow}</p> : null}
             <h3 className="site-spin-title">{row.title}</h3>
             <p>{row.text}</p>
+            {row.points?.length ? (
+              <ul className="site-spin-points">
+                {row.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            ) : null}
             {row.cta ? (
               <Link href={row.cta.href} className="site-spin-cta">
                 {row.cta.label}
@@ -245,6 +253,7 @@ export function SiteSpinRows({
         eyebrow: row.eyebrow,
         title: row.title,
         text: row.text,
+        points: row.points,
         cta: { href: sitePath(lang, row.page), label: row.cta },
         visual: (
           <SpinStage {...PHONES[row.key]}>

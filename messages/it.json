@@ -1585,7 +1585,7 @@
       "metaDescription": "Free gratis per sempre, Pro con la personalizzazione completa, Business fino a 3 sedi, Enterprise su misura. Prezzi IVA esclusa.",
       "title": "Prezzi semplici,",
       "titleEnd": "si parte gratis.",
-      "lead": "Si parte gratis. Quando ti serve di più passi a Pro o a Business; da 4 sedi in su ti facciamo un prezzo su misura.",
+      "lead": "Si parte gratis, con la pagina, il QR permanente, il menù e le statistiche. Quando ti serve di più passi a Pro o a Business, senza cambiare QR; da 4 sedi in su ti facciamo un prezzo su misura.",
       "compare": "Confronta i piani",
       "feature": "Funzione",
       "yes": "Incluso",
@@ -1640,15 +1640,30 @@
       "features": {
         "menu": {
           "title": "Menù con allergeni",
-          "text": "I 14 allergeni per ogni piatto, con il filtro. Lo carichi da un foglio Excel e lo cambi quando vuoi."
+          "text": "Il cliente inquadra il QR sul tavolo e trova il menù nella sua lingua, con i 14 allergeni segnati su ogni piatto. Lo carichi da un foglio Excel e lo cambi dal telefono quando vuoi, senza ristampare.",
+          "points": {
+            "a": "Filtro degli allergeni: ognuno vede solo i piatti adatti a lui",
+            "b": "Piatto finito? Lo spegni con un tocco",
+            "c": "Quattro stili: elegante, a icone, a schede o a griglia"
+          }
         },
         "book": {
           "title": "Prenotazioni e WhatsApp",
-          "text": "Chiamata, WhatsApp o il tuo sistema di prenotazione, in un tocco."
+          "text": "Chi vuole un tavolo non deve cercare il tuo numero. Nella barra in basso metti Chiama e WhatsApp, e tra le icone il tuo sistema di prenotazione.",
+          "points": {
+            "a": "Fino a 4 azioni fisse nella barra",
+            "b": "TheFork, Google o il tuo sito di prenotazione",
+            "c": "Vedi quante persone toccano Chiama e WhatsApp"
+          }
         },
         "reviews": {
           "title": "Recensioni",
-          "text": "Google, TripAdvisor o TheFork: porti i clienti contenti dove contano."
+          "text": "Il momento giusto per chiedere una recensione è a fine cena, con il telefono già in mano. Un tocco porta il cliente alla tua scheda su Google, TripAdvisor o TheFork.",
+          "points": {
+            "a": "Loghi ufficiali, riconoscibili al volo",
+            "b": "Decidi tu quali siti mostrare",
+            "c": "Conti quanti tocchi arrivano a ogni sito"
+          }
         },
         "wifi": {
           "title": "Wi-Fi per i clienti",
@@ -1704,15 +1719,30 @@
       "features": {
         "wifi": {
           "title": "Wi-Fi in un tocco",
-          "text": "Il QR del Wi-Fi apre subito la scheda con rete, password e i passaggi per collegarsi."
+          "text": "La prima domanda di ogni ospite è la password del Wi-Fi. Con il QR del Wi-Fi apre la scheda della tua casa con rete e password, e la copia con un tocco.",
+          "points": {
+            "a": "Un QR Wi-Fi per ogni casa",
+            "b": "Il tasto Copia la password e i passaggi per collegarsi",
+            "c": "Cambi password? Il QR stampato resta lo stesso"
+          }
         },
         "guide": {
           "title": "Guida della casa",
-          "text": "Check-in, check-out, lavatrice, raccolta differenziata: tutto in schede facili da leggere."
+          "text": "Check-in, check-out, lavatrice, spazzatura, spiaggia più vicina: tutto quello che oggi spieghi a voce o su WhatsApp, scritto una volta sola in schede facili da leggere.",
+          "points": {
+            "a": "Orari, elenchi, avvisi e testi liberi",
+            "b": "Il modello Casa vacanza parte già con gli esempi",
+            "c": "Ogni ospite la legge nella sua lingua, se la traduci"
+          }
         },
         "codes": {
           "title": "Codici protetti da PIN",
-          "text": "Codici di porte e cassette si vedono solo con il PIN che dai all'ospite."
+          "text": "I codici di porte e cassette delle chiavi non devono finire in mano a chiunque. Si vedono solo con il PIN che dai all'ospite, e il telefono lo ricorda.",
+          "points": {
+            "a": "Il PIN lo cambi tu a ogni soggiorno",
+            "b": "Troppi tentativi sbagliati vengono bloccati",
+            "c": "I codici non finiscono mai nel file contatto né su Google"
+          }
         },
         "area": {
           "title": "Consigli della zona",
@@ -1795,7 +1825,7 @@
       "metaTitle": "Domande frequenti · DonkeyTap",
       "metaDescription": "Come funziona DonkeyTap: app, QR, lingue, prezzi, privacy e gestione dal telefono.",
       "title": "Domande frequenti",
-      "lead": "Non trovi la risposta? Scrivici a info@donkeytap.com.",
+      "lead": "Le risposte alle domande che ci fanno più spesso titolari, ospiti e clienti: come funziona il QR, quanto costa, cosa puoi cambiare. Non trovi la tua? Scrivici a info@donkeytap.com.",
       "groups": {
         "general": "In generale",
         "qr": "Il QR",
@@ -1825,7 +1855,7 @@
       "metaTitle": "Contatti · DonkeyTap",
       "metaDescription": "Scrivi a DonkeyTap, un prodotto Donkey Lab.",
       "title": "Contatti",
-      "lead": "Domande, più sedi, collaborazioni: scrivici.",
+      "lead": "Hai una domanda, più sedi da gestire o vuoi collaborare con noi? Scrivici: ti risponde una persona, non un robot.",
       "emailTitle": "Email",
       "emailText": "Per titolari, partner e stampa.",
       "labTitle": "Un prodotto Donkey Lab",
@@ -1941,15 +1971,30 @@
       "features": {
         "offices": {
           "title": "Uffici e orari",
-          "text": "Un pulsante per ogni ufficio, con orari e stato aperto o chiuso."
+          "text": "Anagrafe, tributi, ufficio tecnico: i cittadini cercano orari e numeri giusti. Ogni ufficio ha la sua scheda con orari, telefono ed email, e mostra se adesso è aperto.",
+          "points": {
+            "a": "Fino a 12 pulsanti per scheda, uno per ufficio",
+            "b": "Orari con periodi e giorni di chiusura",
+            "c": "Anche i numeri brevi, come il 112"
+          }
         },
         "alerts": {
           "title": "Avvisi",
-          "text": "Lavori, chiusure o allerte in cima alla pagina, cambiati in un minuto."
+          "text": "Una strada chiusa, un'allerta meteo, un evento: lo scrivi in cima alla pagina e i cittadini lo vedono appena inquadrano il QR. Lo cambi in un minuto, dal telefono.",
+          "points": {
+            "a": "L'avviso compare sopra le icone",
+            "b": "Niente da ristampare: il QR resta lo stesso",
+            "c": "Eventi e notizie in schede a parte"
+          }
         },
         "trash": {
           "title": "Raccolta rifiuti",
-          "text": "Il calendario della settimana, con i colori di ogni tipo."
+          "text": "Il calendario della raccolta è il foglio che tutti perdono. Sulla pagina del Comune è sempre a portata di mano, giorno per giorno.",
+          "points": {
+            "a": "Calendario della settimana, chiaro a colpo d'occhio",
+            "b": "Orari e regole di ogni tipo di rifiuto",
+            "c": "Isola ecologica con orari e mappa"
+          }
         },
         "events": {
           "title": "Eventi",
@@ -2005,15 +2050,30 @@
       "features": {
         "contacts": {
           "title": "Chiamata e WhatsApp",
-          "text": "I contatti nella barra in basso, sempre a portata di pollice."
+          "text": "Il cliente che ti vuole chiamare non deve cercare il numero. Chiamata, WhatsApp ed email restano fissi nella barra in basso, su ogni pagina.",
+          "points": {
+            "a": "Fino a 4 azioni nella barra",
+            "b": "Salva: il tuo contatto finisce nella rubrica del telefono",
+            "c": "Vedi quante chiamate e messaggi partono dalla pagina"
+          }
         },
         "quote": {
           "title": "Preventivi",
-          "text": "Una scheda che spiega cosa ti serve sapere, con il pulsante per scriverti."
+          "text": "Una richiesta di preventivo completa ti fa risparmiare telefonate. Con l'icona Modulo fai tu le domande giuste e ricevi le risposte per email.",
+          "points": {
+            "a": "Domande scelte da te, anche a scelta multipla",
+            "b": "Tutte le richieste in una pagina, scaricabili",
+            "c": "Gratis, senza limiti di tempo"
+          }
         },
         "reviews": {
           "title": "Recensioni",
-          "text": "Porta i clienti contenti su Google e sugli altri siti che contano."
+          "text": "Un cliente contento raramente scrive una recensione, se non glielo chiedi. Dagli un tocco solo per arrivare alla tua scheda su Google o sugli altri siti che contano.",
+          "points": {
+            "a": "Loghi ufficiali di Google e degli altri servizi",
+            "b": "Decidi tu l'ordine delle icone",
+            "c": "Conti quanti clienti toccano le recensioni"
+          }
         },
         "social": {
           "title": "Social e sito",
@@ -2069,15 +2129,30 @@
       "features": {
         "contact": {
           "title": "Contatti",
-          "text": "Telefono, WhatsApp ed email nella barra in basso."
+          "text": "Il tuo biglietto da visita che non finisce mai. Telefono, WhatsApp ed email stanno nella barra in basso, e chi ti incontra ti salva in rubrica con un tocco.",
+          "points": {
+            "a": "Salva il contatto nel telefono, senza app",
+            "b": "Il QR da mettere sul biglietto o sulla scrivania",
+            "c": "Cambi numero? Il QR resta lo stesso"
+          }
         },
         "social": {
           "title": "Tutti i tuoi link",
-          "text": "Instagram, LinkedIn, YouTube e gli altri, con i loghi veri, come in una pagina di link."
+          "text": "Instagram, LinkedIn, YouTube, TikTok e il tuo sito, con i loghi veri come sulla schermata di un telefono. Se hai già un Linktree, lo importi in un attimo.",
+          "points": {
+            "a": "Importazione da Linktree",
+            "b": "Cartelle per raggruppare i link",
+            "c": "Un link in evidenza, che si fa notare"
+          }
         },
         "booking": {
           "title": "Appuntamenti",
-          "text": "Il link al tuo calendario per fissare un incontro."
+          "text": "Chi vuole incontrarti non deve fare avanti e indietro di messaggi. Un'icona apre il tuo calendario online e sceglie da solo l'orario.",
+          "points": {
+            "a": "Calendly, Google o il tuo sistema di appuntamenti",
+            "b": "In alternativa un modulo di richiesta",
+            "c": "Vedi quante persone aprono il calendario"
+          }
         },
         "portfolio": {
           "title": "Lavori e servizi",
@@ -2133,15 +2208,30 @@
       "features": {
         "wifi": {
           "title": "Wi-Fi a un tocco",
-          "text": "Rete e password con il tasto per copiarla e i passaggi per collegarsi."
+          "text": "Niente più bigliettini con la password in camera. L'ospite inquadra il QR, vede rete e password e la copia con un tocco.",
+          "points": {
+            "a": "Il tasto Copia la password",
+            "b": "I passaggi per collegarsi, anche per chi non è pratico",
+            "c": "Cambi password? Il QR stampato resta lo stesso"
+          }
         },
         "desk": {
           "title": "Reception",
-          "text": "Chiamata o WhatsApp alla reception, a qualsiasi ora."
+          "text": "L'ospite che ha bisogno della reception non deve scendere né cercare il numero. Chiama o scrive su WhatsApp con un tocco, a qualsiasi ora.",
+          "points": {
+            "a": "Chiamata e WhatsApp fissi nella barra",
+            "b": "La pagina si apre nella lingua dell'ospite",
+            "c": "Il QR in camera, sempre lo stesso"
+          }
         },
         "breakfast": {
           "title": "Colazione e servizi",
-          "text": "Orari di colazione, piscina, spa e ristorante, sempre giusti."
+          "text": "Orari di colazione, piscina, spa e ristorante cambiano con le stagioni. Sulla pagina sono sempre giusti, e li aggiorni dal telefono.",
+          "points": {
+            "a": "Orari per periodo, con lo stato aperto o chiuso",
+            "b": "Avvisi in cima per le novità del giorno",
+            "c": "Escursioni e servizi in schede a parte"
+          }
         },
         "trips": {
           "title": "Escursioni",
@@ -2298,26 +2388,46 @@
         "links": {
           "eyebrow": "Al posto di Linktree",
           "title": "Tutti i tuoi link, in una schermata da app.",
-          "text": "Instagram, TikTok, YouTube, WhatsApp e il tuo sito: icone vere invece di una lista di pulsanti. La importi da Linktree in un attimo.",
-          "cta": "Per professionisti"
+          "text": "Instagram, TikTok, YouTube, WhatsApp e il tuo sito, con icone vere al posto di una lista di pulsanti. Chi ti trova vede subito una schermata da app, con il tuo nome.",
+          "cta": "Per professionisti",
+          "points": {
+            "a": "Importazione da Linktree in un attimo",
+            "b": "Cartelle e link in evidenza",
+            "c": "Il QR da mettere ovunque, sempre lo stesso"
+          }
         },
         "menu": {
           "eyebrow": "Menù con allergeni",
           "title": "Il menù nella lingua di chi lo legge.",
-          "text": "Piatti, prezzi e i 14 allergeni in cinque lingue. Un piatto è finito? Lo spegni dal telefono, senza ristampare nulla.",
-          "cta": "Per ristoranti e bar"
+          "text": "Piatti, prezzi e i 14 allergeni, in cinque lingue. Il cliente inquadra il QR sul tavolo e legge il menù nella sua lingua, senza chiedere al cameriere.",
+          "cta": "Per ristoranti e bar",
+          "points": {
+            "a": "Lo carichi da un foglio Excel",
+            "b": "Piatto finito? Lo spegni dal telefono",
+            "c": "Niente da ristampare quando cambi i prezzi"
+          }
         },
         "rental": {
           "eyebrow": "Casa vacanza",
           "title": "L'ospite trova tutto, senza scriverti.",
-          "text": "Wi-Fi con un tocco, codici d'accesso protetti dal PIN e la guida della casa. Lo stesso QR per ogni ospite.",
-          "cta": "Per case vacanza"
+          "text": "Wi-Fi con un tocco, codici d'accesso protetti dal PIN e la guida della casa. L'ospite trova le risposte da solo, a qualsiasi ora, e tu ricevi meno messaggi.",
+          "cta": "Per case vacanza",
+          "points": {
+            "a": "Un QR Wi-Fi per ogni casa",
+            "b": "I codici si vedono solo con il PIN",
+            "c": "Lo stesso QR per tutti gli ospiti"
+          }
         },
         "stats": {
           "eyebrow": "Salva e statistiche",
           "title": "Ti salvano nel telefono. Tu vedi i numeri.",
-          "text": "Con Salva il cliente ti ritrova quando vuole. Tu vedi quante scansioni arrivano e quali icone vengono toccate.",
-          "cta": "Per aziende"
+          "text": "Con Salva il cliente ti mette nella rubrica del telefono e ti ritrova quando vuole. Tu vedi quante scansioni arrivano e quali icone vengono toccate di più.",
+          "cta": "Per aziende",
+          "points": {
+            "a": "Statistiche senza cookie e senza dati personali",
+            "b": "Scansioni del QR giorno per giorno",
+            "c": "L'icona più toccata, per capire cosa interessa"
+          }
         }
       },
       "more": "Anche per",

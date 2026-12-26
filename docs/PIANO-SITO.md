@@ -243,3 +243,4 @@ Richiesta di Eros: le immagini non devono stare solo in home.
 - **Licenza**: anello del contatore delle licenze (numeri veri, nessun anello senza numeri).
 - **Dove**: tutto in `page-visuals.tsx`, gli stili in fondo a `site.css`. Le animazioni si fermano con «riduci movimento».
 - **Foto**: per Hotel e Aziende si usano per ora foto di città dalla raccolta, da sostituire con Higgsfield.
+- **Testi più lunghi (2026-12-26, richiesta di Eros)**: ogni riga col telefono ha 2–3 frasi (`features.{chiave}.text`, `spin.items.{chiave}.text`) e 3 punti con ✓ (`.points.a/b/c`, classe `site-spin-points`). Tornano le frasi sotto i passi. Le intestazioni di Prezzi, Domande e Contatti sono più ricche. Tutto in 5 lingue, da far rileggere a un madrelingua insieme al resto.
