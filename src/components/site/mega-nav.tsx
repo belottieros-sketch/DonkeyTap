@@ -14,7 +14,7 @@ export type NavGroup = { key: string; label: string; items: NavItem[] };
  * spiegazione. Si apre al passaggio del mouse o al tocco; si chiude con Esc,
  * toccando fuori o scegliendo una voce. Su telefono c'è la tendina in shell.tsx.
  */
-export function MegaNav({ groups, links }: { groups: NavGroup[]; links: { key: string; href: string; label: string }[] }) {
+export function MegaNav({ groups, links }: { groups: NavGroup[]; links: { key: string; href: string; label: string; external?: boolean }[] }) {
   const [open, setOpen] = useState<string | null>(null);
   const root = useRef<HTMLUListElement>(null);
   // Col mouse la tendina è già aperta dal passaggio: il clic non deve chiuderla.
@@ -90,9 +90,16 @@ export function MegaNav({ groups, links }: { groups: NavGroup[]; links: { key: s
       })}
       {links.map((link) => (
         <li key={link.key}>
-          <Link href={link.href} className="site-nav-link">
-            {link.label}
-          </Link>
+          {link.external ? (
+            <a href={link.href} target="_blank" rel="noopener" className="site-nav-link" data-testid={`site-nav-${link.key}`}>
+              {link.label}
+              <span aria-hidden="true"> ↗</span>
+            </a>
+          ) : (
+            <Link href={link.href} className="site-nav-link">
+              {link.label}
+            </Link>
+          )}
         </li>
       ))}
     </ul>

@@ -184,15 +184,12 @@ export async function SiteShell({
       icon,
     })) as NavItem[],
   }));
-  // Software e marketing su misura: il sito di Donkey Lab, in una scheda nuova.
-  menu.find((group) => group.key === "resources")?.items.push({
-    key: "donkeylab",
-    href: "https://www.donkeylab.es",
-    title: t("site.nav.items.donkeylab.title"),
-    text: t("site.nav.items.donkeylab.text"),
-    icon: "globe",
-    external: true,
-  });
+  // Donkey Lab nel menu principale, fuori dalle tendine (Eros, 2026-12-26): il
+  // sito di Donkey Lab in una scheda nuova.
+  const topLinks = [
+    { key: "prices", href: href("prices"), label: t("site.nav.prices") },
+    { key: "donkeylab", href: "https://www.donkeylab.es", label: t("site.nav.items.donkeylab.title"), external: true },
+  ];
   // Testi del suggerimento nella lingua suggerita: servono tutte e cinque.
   const [all, licences] = await Promise.all([
     Promise.all(SITE_LANGS.map((other) => loadMessages(other))),
@@ -219,7 +216,7 @@ export async function SiteShell({
           >
             <Logo className="site-logo" />
           </Link>
-          <MegaNav groups={menu} links={[{ key: "prices", href: href("prices"), label: t("site.nav.prices") }]} />
+          <MegaNav groups={menu} links={topLinks} />
           <div className="site-nav-actions">
             <details className="site-lang" data-testid="site-lang">
               {/* Il nome letto contiene la sigla visibile (WCAG 2.5.3): «Lingua EN». */}
@@ -279,6 +276,12 @@ export async function SiteShell({
               ))}
               <li>
                 <Link href={href("prices")}>{t("site.nav.prices")}</Link>
+              </li>
+              <li>
+                <a href="https://www.donkeylab.es" target="_blank" rel="noopener" data-testid="site-drawer-donkeylab">
+                  {t("site.nav.items.donkeylab.title")}
+                  <span aria-hidden="true"> ↗</span>
+                </a>
               </li>
               <li>
                 <Link href="/app">{t("site.nav.signIn")}</Link>

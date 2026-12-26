@@ -111,10 +111,12 @@ test.describe("sito da PC", () => {
     await expect(page).toHaveURL(/\/it\/ristoranti$/);
   });
 
-  test("menu Risorse: Donkey Lab porta a donkeylab.es in una scheda nuova", async ({ page }) => {
+  // Donkey Lab nel menu principale, fuori dalle tendine (Eros, 2026-12-26).
+  test("menu principale: Donkey Lab porta a donkeylab.es in una scheda nuova", async ({ page }) => {
     await page.goto("/it");
-    await page.getByTestId("site-mega-resources").click();
-    const link = page.locator("#site-mega-resources").getByTestId("site-nav-donkeylab");
+    await expect(page.locator("#site-mega-resources").getByTestId("site-nav-donkeylab")).toHaveCount(0);
+    const link = page.locator(".site-nav").getByTestId("site-nav-donkeylab");
+    await expect(link).toBeVisible();
     await expect(link).toHaveAttribute("href", "https://www.donkeylab.es");
     await expect(link).toHaveAttribute("target", "_blank");
   });
