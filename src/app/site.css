@@ -846,17 +846,27 @@ main .site-legal .site-wrap {
 .site-marquee-row {
   display: flex;
   width: max-content;
-  gap: 2rem;
+  /* Niente gap: lo spazio sta dentro ogni parola, così le due metà sono
+     larghe uguali al pixel e -50% torna esattamente all'inizio. */
   padding: 0.875rem 0;
   font-size: clamp(1.125rem, 2.6vw, 1.75rem);
   font-weight: 700;
   white-space: nowrap;
 }
 
+.site-marquee-row span {
+  flex: none;
+  padding-inline-end: 2rem;
+}
+
 .site-marquee-row span::after {
   content: "✦";
   margin-inline-start: 2rem;
   opacity: 0.7;
+}
+
+.site-marquee-band {
+  overflow: hidden;
 }
 
 .site-marquee-a {
@@ -878,15 +888,15 @@ main .site-legal .site-wrap {
   /* Scorrimento continuo e, ogni tanto, un piccolo «salto» glitch
      (richiesta di Eros del 2026-12-25): solo transform e ombre, niente
      ricalcolo della pagina; spento con «meno movimento». */
-  .site-marquee-a {
+  .site-marquee-a .site-marquee-row {
     animation:
-      site-marquee 40s linear infinite,
+      site-marquee 60s linear infinite,
       site-glitch 7s steps(1, end) infinite;
   }
 
-  .site-marquee-b {
+  .site-marquee-b .site-marquee-row {
     animation:
-      site-marquee 46s linear infinite reverse,
+      site-marquee 70s linear infinite reverse,
       site-glitch 9s steps(1, end) 2.5s infinite;
   }
 }
@@ -922,10 +932,10 @@ main .site-legal .site-wrap {
 
 @keyframes site-marquee {
   from {
-    translate: 0 0;
+    translate: 0 0 0;
   }
   to {
-    translate: -50% 0;
+    translate: -50% 0 0;
   }
 }
 

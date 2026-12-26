@@ -506,18 +506,28 @@ export function SiteFaq({
 
 /** Fascia inclinata con le parole che scorrono (decorativa: le stesse parole sono nella pagina). */
 export function SiteMarquee({ words }: { words: string[] }) {
-  const row = [...words, ...words];
+  // Due metà identiche, ognuna più larga di qualsiasi schermo (anche 2560 px):
+  // lo scorrimento di -50% riparte senza salti e la striscia non resta mai
+  // vuota sul bordo (difetto segnalato da Eros il 2026-12-26).
+  const half = [...words, ...words, ...words];
+  const row = [...half, ...half];
   return (
     <div className="site-marquee" aria-hidden="true">
-      <div className="site-marquee-row site-marquee-a">
-        {row.map((word, i) => (
-          <span key={i}>{word}</span>
-        ))}
+      {/* La fascia inclinata sta ferma e larga quanto lo schermo; dentro
+          scorre solo la riga di parole. */}
+      <div className="site-marquee-band site-marquee-a">
+        <div className="site-marquee-row">
+          {row.map((word, i) => (
+            <span key={i}>{word}</span>
+          ))}
+        </div>
       </div>
-      <div className="site-marquee-row site-marquee-b">
-        {[...row].reverse().map((word, i) => (
-          <span key={i}>{word}</span>
-        ))}
+      <div className="site-marquee-band site-marquee-b">
+        <div className="site-marquee-row">
+          {[...row].reverse().map((word, i) => (
+            <span key={i}>{word}</span>
+          ))}
+        </div>
       </div>
     </div>
   );
