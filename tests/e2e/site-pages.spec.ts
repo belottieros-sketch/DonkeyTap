@@ -210,6 +210,16 @@ test.describe("Per chi è e Soluzioni su misura", () => {
     }
   });
 
+  // Richiesta di Eros del 2026-12-26: immagini e animazioni su tutte le pagine.
+  for (const path of ["/it/ristoranti", "/it/case-vacanza", "/it/hotel", "/it/comuni", "/it/aziende", "/ru/spetsialisty"]) {
+    test(`${path}: 3 righe col telefono che gira e le altre funzioni in fila`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByTestId("sector-spin").locator("article")).toHaveCount(3);
+      await expect(page.getByTestId("sector-more").locator("li")).toHaveCount(3);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    });
+  }
+
   test("la pagina Hotel mostra l'esempio dell'hotel", async ({ page }) => {
     await page.goto("/it/hotel");
     await expect(page.getByTestId("demo-phone")).toContainText("Hotel Esempio");

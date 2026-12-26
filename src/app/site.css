@@ -3488,3 +3488,108 @@ body:has(.site-lang-hint) {
     transform: scaleY(1);
   }
 }
+
+/* ===== Pagine dei tipi di attività: telefono che gira (2026-12-26) ===== */
+
+.site-icon-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-icon-strip li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.4rem 1.1rem 0.4rem 0.45rem;
+  border: 1px solid var(--site-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--site-ink);
+  font-weight: 600;
+}
+
+.site-icon-strip li > span {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #f1f5f4;
+}
+
+.site-spin-stars {
+  color: #f59e0b;
+  letter-spacing: 0.08em;
+}
+
+.site-spin-doc {
+  display: grid;
+  width: 5rem;
+  gap: 0.25rem;
+}
+
+.site-spin-doc i {
+  height: 0.3rem;
+  border-radius: 1rem;
+  background: #d9e2e0;
+}
+
+.site-spin-doc i:nth-child(2) {
+  width: 80%;
+}
+
+.site-spin-doc i:nth-child(3) {
+  width: 55%;
+}
+
+.site-spin-qr {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.site-spin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 0.9rem);
+  gap: 0.3rem;
+}
+
+.site-spin-keypad i {
+  height: 0.9rem;
+  border-radius: 50%;
+  background: #e3ebe9;
+}
+
+.site-spin-bins {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.site-spin-bins i {
+  width: 1.4rem;
+  height: 1.8rem;
+  border-radius: 0.25rem 0.25rem 0.4rem 0.4rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-spin-keypad i {
+    animation: spin-key 2s step-end infinite;
+  }
+}
+
+@keyframes spin-key {
+  0%,
+  25% {
+    background: var(--site-accent);
+  }
+
+  25.01%,
+  100% {
+    background: #e3ebe9;
+  }
+}

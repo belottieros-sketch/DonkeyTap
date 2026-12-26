@@ -89,7 +89,7 @@ export function SitePhotoCards({ lang, items }: { lang: SiteLang; items: Audienc
 }
 
 /** Dal nome al QR: tre scene (nome che si scrive, icone che compaiono, QR inquadrato). */
-export function SiteVisualSteps({ items, name }: { items: { key: string; title: string; text: string }[]; name: string }) {
+export function SiteVisualSteps({ items, name }: { items: { key: string; title: string; text?: string }[]; name: string }) {
   const scenes = [
     <span key="1" className="site-vstep-scene site-vstep-name">
       <span className="site-vstep-field">
@@ -116,7 +116,7 @@ export function SiteVisualSteps({ items, name }: { items: { key: string; title: 
             {i + 1}
           </span>
           <h3 className="site-h3">{item.title}</h3>
-          <p>{item.text}</p>
+          {item.text ? <p>{item.text}</p> : null}
         </li>
       ))}
     </ol>
@@ -171,7 +171,7 @@ export function SiteWhyVisual({
         <li key={item.key} className="site-card site-why-card">
           <span aria-hidden="true">{scene(item.key)}</span>
           <h3 className="site-h3">{item.title}</h3>
-          <p>{item.text}</p>
+          {item.text ? <p>{item.text}</p> : null}
         </li>
       ))}
     </ul>

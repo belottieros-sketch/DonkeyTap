@@ -50,7 +50,7 @@ const PHONES: Record<SpinKey, { photo: string; icons: string[] }> = {
 };
 
 /** Un riquadro che esce dal telefono: `at` è la posizione, `z` quanto sporge. */
-function Pop({ at, z, delay, children }: { at: string; z: number; delay: number; children: ReactNode }) {
+export function Pop({ at, z, delay, children }: { at: string; z: number; delay: number; children: ReactNode }) {
   return (
     <span className={`site-spin-pop site-spin-at-${at}`} style={{ transform: `translateZ(${z}px)` }}>
       <span className="site-spin-w" style={{ animationDelay: `${delay}ms` }}>
@@ -60,7 +60,7 @@ function Pop({ at, z, delay, children }: { at: string; z: number; delay: number;
   );
 }
 
-function Widgets({ kind, l }: { kind: SpinKey; l: SpinLabels }) {
+export function Widgets({ kind, l }: { kind: SpinKey; l: SpinLabels }) {
   if (kind === "links") {
     return (
       <>
@@ -165,18 +165,18 @@ function Widgets({ kind, l }: { kind: SpinKey; l: SpinLabels }) {
   );
 }
 
-function SpinPhone({ kind, labels }: { kind: SpinKey; labels: SpinLabels }) {
-  const phone = PHONES[kind];
+/** Telefono disegnato che gira, con la foto di sfondo, le icone e i riquadri `children`. */
+export function SpinStage({ photo, icons, children }: { photo: string; icons: string[]; children: ReactNode }) {
   return (
     <span className="site-spin-stage" aria-hidden="true">
       <span className="site-spin-rig">
-        <span className="site-spin-phone" style={{ backgroundImage: `url(/sfondi/${phone.photo}.webp)` }}>
+        <span className="site-spin-phone" style={{ backgroundImage: `url(/sfondi/${photo}.webp)` }}>
           <span className="site-spin-card">
             <span className="site-spin-logo" />
             <span className="site-spin-bars-text"><i /><i /></span>
           </span>
           <span className="site-spin-grid">
-            {phone.icons.map((name, i) => (
+            {icons.map((name, i) => (
               <TileOrBrand key={`${name}-${i}`} name={name} />
             ))}
           </span>
@@ -187,9 +187,43 @@ function SpinPhone({ kind, labels }: { kind: SpinKey; labels: SpinLabels }) {
             <TileOrBrand name="share-2" />
           </span>
         </span>
-        <Widgets kind={kind} l={labels} />
+        {children}
       </span>
     </span>
+  );
+}
+
+export type ZigzagRow = {
+  key: string;
+  eyebrow?: string;
+  title: string;
+  text: string;
+  cta?: { href: string; label: string };
+  visual: ReactNode;
+};
+
+/** Righe sfalsate: testo da un lato, `visual` dall'altro, la riga dopo al contrario. */
+export function SiteZigzag({ rows, testId = "site-spin", children }: { rows: ZigzagRow[]; testId?: string; children?: ReactNode }) {
+  return (
+    <div className="site-spin" data-testid={testId}>
+      {rows.map((row) => (
+        <article key={row.key} className="site-spin-row" data-spin={row.key}>
+          <div className="site-spin-text">
+            {row.eyebrow ? <p className="site-eyebrow">{row.eyebrow}</p> : null}
+            <h3 className="site-spin-title">{row.title}</h3>
+            <p>{row.text}</p>
+            {row.cta ? (
+              <Link href={row.cta.href} className="site-spin-cta">
+                {row.cta.label}
+                <span aria-hidden="true">↗</span>
+              </Link>
+            ) : null}
+          </div>
+          <div className="site-spin-visual">{row.visual}</div>
+        </article>
+      ))}
+      {children}
+    </div>
   );
 }
 
@@ -205,23 +239,20 @@ export function SiteSpinRows({
   more: { label: string; links: { page: SitePage; title: string }[] };
 }) {
   return (
-    <div className="site-spin" data-testid="site-spin">
-      {rows.map((row) => (
-        <article key={row.key} className="site-spin-row" data-spin={row.key}>
-          <div className="site-spin-text">
-            <p className="site-eyebrow">{row.eyebrow}</p>
-            <h3 className="site-spin-title">{row.title}</h3>
-            <p>{row.text}</p>
-            <Link href={sitePath(lang, row.page)} className="site-spin-cta">
-              {row.cta}
-              <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-          <div className="site-spin-visual">
-            <SpinPhone kind={row.key} labels={labels} />
-          </div>
-        </article>
-      ))}
+    <SiteZigzag
+      rows={rows.map((row) => ({
+        key: row.key,
+        eyebrow: row.eyebrow,
+        title: row.title,
+        text: row.text,
+        cta: { href: sitePath(lang, row.page), label: row.cta },
+        visual: (
+          <SpinStage {...PHONES[row.key]}>
+            <Widgets kind={row.key} l={labels} />
+          </SpinStage>
+        ),
+      }))}
+    >
       <nav className="site-spin-more" aria-label={more.label}>
         <span>{more.label}</span>
         {more.links.map((link) => (
@@ -230,6 +261,6 @@ export function SiteSpinRows({
           </Link>
         ))}
       </nav>
-    </div>
+    </SiteZigzag>
   );
 }

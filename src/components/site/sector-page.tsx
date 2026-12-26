@@ -1,12 +1,14 @@
+import { TileIcon } from "@/components/phone-screen/tile-icon";
+import { SectorSpin } from "@/components/site/sector-visuals";
 import {
-  SiteCards,
   SiteFaq,
   SiteFinal,
   SiteHero,
   SiteSection,
   SiteShell,
-  SiteSteps,
 } from "@/components/site/shell";
+import { SiteZigzag, type SpinLabels } from "@/components/site/spin-rows";
+import { SiteVisualSteps } from "@/components/site/visuals";
 import { SiteDemoPhone, SiteNameField } from "@/components/site/widgets";
 import type { DemoKey } from "@/lib/site/demo-screens";
 import type { SiteLang, SitePage } from "@/lib/site/routes";
@@ -120,6 +122,15 @@ export async function SectorPage({ lang, sector }: { lang: SiteLang; sector: key
     faq: Record<string, { q: string; a: string }>;
   };
 
+  const titles = Object.fromEntries(Object.entries(text.features).map(([k, v]) => [k, v.title]));
+  const labels = {
+    name: t("site.visual.name"),
+    gluten: t("site.live.labels.gluten"),
+    ...Object.fromEntries(
+      (["dish", "fish", "noGluten", "copy", "keybox", "checkout", "saved", "scans", "top"] as const).map((k) => [k, t(`site.spin.labels.${k}`)]),
+    ),
+  } as SpinLabels;
+
   return (
     <SiteShell lang={lang} page={conf.site} t={t}>
       <SiteHero
@@ -131,17 +142,32 @@ export async function SectorPage({ lang, sector }: { lang: SiteLang; sector: key
         <SiteNameField t={t} testId="hero-name" />
         <p className="site-small">{t("site.hero.note")}</p>
       </SiteHero>
+      {/* Le prime 3 funzioni: righe sfalsate col telefono che gira; le altre
+          3 in una fila di icone (Eros, 2026-12-26: metà testo, più immagini). */}
       <SiteSection id="features" title={text.featuresTitle} soft>
-        <SiteCards
-          items={conf.features.map(([key, icon]) => ({
+        <SiteZigzag
+          testId="sector-spin"
+          rows={conf.features.slice(0, 3).map(([key]) => ({
             key,
-            icon,
-            ...text.features[key],
+            title: text.features[key].title,
+            text: text.features[key].text,
+            visual: <SectorSpin sector={sector} feature={key} f={titles} labels={labels} />,
           }))}
-        />
+        >
+          <ul className="site-icon-strip" data-testid="sector-more">
+            {conf.features.slice(3).map(([key, icon]) => (
+              <li key={key}>
+                <span aria-hidden="true">
+                  <TileIcon name={icon} colored className="size-6" />
+                </span>
+                {text.features[key].title}
+              </li>
+            ))}
+          </ul>
+        </SiteZigzag>
       </SiteSection>
       <SiteSection id="steps" title={text.stepsTitle}>
-        <SiteSteps items={STEPS.map((key) => ({ key, ...text.steps[key] }))} />
+        <SiteVisualSteps name={t("site.visual.name")} items={STEPS.map((key) => ({ key, title: text.steps[key].title }))} />
       </SiteSection>
       <SiteSection id="faq" title={text.faqTitle} soft narrow>
         <SiteFaq items={conf.faq.map((key) => ({ key, ...text.faq[key] }))} />
