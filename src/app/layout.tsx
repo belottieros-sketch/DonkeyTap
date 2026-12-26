@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   // Web app sulla schermata Home (T5.5): icona e nome anche su iPhone.
   appleWebApp: { capable: true, title: "DonkeyTap", statusBarStyle: "default" },
-  // Favicon di Eros (DON / K∃Y / LAB, la E girata è voluta): src/app/favicon.ico e src/app/icon.svg.
+  // Favicon di Eros (muso d'asino ed E girata, voluta): src/app/favicon.ico e src/app/icon.svg.
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: "/icons/apple-touch-icon.png" },
 };
 

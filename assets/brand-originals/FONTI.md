@@ -42,5 +42,5 @@ Prima dell'uso nella schermata pubblica vanno rilette le linee guida del marchio
 
 ## Favicon (2026-12-26)
 
-- `favicon-donkeytap.svg`: file originale di Eros (DON / K∃Y / LAB su tre righe; la E girata in verde è il marchio, non va raddrizzata).
+- `favicon-donkeytap-e.svg`: file originale di Eros (muso d'asino e la E girata in verde, che è il marchio e non va raddrizzata). Sostituisce la versione DON / K∃Y / LAB, poco leggibile nelle schede.
 - Copiato tale e quale in `src/app/icon.svg`; `src/app/favicon.ico` (16, 32, 48 px) è lo stesso file convertito in immagine con `sharp`.
