@@ -40,8 +40,7 @@ Prima dell'uso nella schermata pubblica vanno rilette le linee guida del marchio
 - Nell'app il cerchio sta su un fondo dello stesso azzurro, così si vede come l'icona dell'app. Fonte da indicare (pagina del kit da cui è stato scaricato).
 - `instagram-glyph-gradient.png` (1000 × 1000): glifo di Instagram a gradiente, come nel kit ufficiale di Meta (https://about.meta.com/brand/resources/instagram/); fornito da Eros il 2026-12-21. `npm run brand:icons` toglie il bordo trasparente, ritaglia il 3% per lato e scrive `public/brand/instagram.webp` (180 px). Se arriva l'SVG dal kit, sostituirlo qui.
 
-## Favicon: cuscino con l'asino (2026-12-26)
+## Favicon (2026-12-26)
 
-- `cuscino-asino.jpg`: file originale di Eros (testa d'asino stampata su un cuscino).
-- `cuscino-asino-trasparente.png`: lo stesso cuscino con l'asino, senza lo sfondo bianco né l'ombra (scelta di Eros: il cuscino intero, non solo l'asino). Il bordo del cuscino è stato seguito sulla foto; nulla è ridisegnato.
-- Da qui `src/app/favicon.ico` (16, 32, 48 px) e `src/app/icon.png` (192 px), che Next.js mette in tutte le pagine.
+- `favicon-donkeytap.svg`: file originale di Eros (DON / K∃Y / LAB su tre righe; la E girata in verde è il marchio, non va raddrizzata).
+- Copiato tale e quale in `src/app/icon.svg`; `src/app/favicon.ico` (16, 32, 48 px) è lo stesso file convertito in immagine con `sharp`.
