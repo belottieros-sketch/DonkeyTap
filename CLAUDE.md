@@ -191,6 +191,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | DNS | Aruba: `A @` 216.198.79.1, `CNAME www` e `prova` verso Vercel; posta e record Resend invariati |
 
 - Admin in produzione: stessa riga SQL dell'admin, nell'editor SQL del progetto `donkeytap`.
+- Caselle email (dal 2026-12-28): `info@donkeytap.com` (indirizzo pubblico del sito) e `accesso@donkeytap.com` (mittente dei codici e degli avvisi, riceve le risposte) sono caselle su Aruba (IMAP `imaps.aruba.it:993`, SMTP `smtps.aruba.it:465`, SSL/TLS), lette da Eros in Outlook. Resend usa solo il sottodominio `send` per inviare: le due cose non si toccano.
 - "Porta in main" = pubblica per i clienti veri: sempre con l'ok esplicito di Eros.
 
 ### Ambiente di prova (T0)
@@ -227,7 +228,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Contatore | `get_free_licences()` → totale (`platform_settings.free_licences_total`, Admin → Licenze) e pagine con `founder`; cache `licences` (`src/lib/site/public-licences.ts`) |
 | Modulo | pagina del sito `licence` (`/free-licence`, `/it/licenza-gratuita`…), `LicenceForm` con Turnstile → `submitLicence` (`src/app/licence-actions.ts`) → `submit_license_request` (3 al giorno per rete, 20 all'ora in tutto); controlli in `src/lib/site/licence.ts`, uguali al database |
 | Admin | `/app/admin/licenze`: elenco, Approva (pagine consentite) → codice d'invito fondatore di 60 giorni da mandare al cliente; Rifiuta. `invite_codes.founder` e `profile_limit`: le pagine create con quel codice sono `founder` (trigger `profiles_mark_founder`) |
-| Avviso email | facoltativo: `RESEND_API_KEY` e `LICENCE_NOTIFY_TO` solo nelle variabili di Vercel (`src/lib/licence-mail.ts`); senza, le richieste restano solo in Admin |
+| Avviso email | `RESEND_API_KEY` e `LICENCE_NOTIFY_TO` solo nelle variabili di Vercel (`src/lib/licence-mail.ts`); senza, le richieste restano solo in Admin. Dal 2026-12-28 `LICENCE_NOTIFY_TO` = `info@donkeytap.com` in Production (tipo Config), provato da Eros col modulo Scrivici |
 | Conservazione | richieste chiuse cancellate dopo 90 giorni da `run_retention()` (migrazione `…_free_licences.sql`) |
 
 ### Statistiche del sito e contatti (fase 5 del sito, decisioni di Eros del 2026-12-25)
