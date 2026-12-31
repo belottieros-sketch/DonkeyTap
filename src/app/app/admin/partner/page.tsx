@@ -8,10 +8,20 @@ import { editorTranslator } from "@/lib/editor/context";
 import { LoadingBlock } from "../../loading-block";
 import { adminSetPartner } from "../admin-actions";
 import { AdminNav } from "../admin-nav";
+import { adminSetPartnerPercent } from "../territory-actions";
 
 /* Admin (T6): nomina segnalatori e agenti, elenco e attribuzioni (CSV). */
 
-type Partner = { id: string; email: string; kind: string; code: string; active: boolean; clients: number };
+type Partner = {
+  id: string;
+  email: string;
+  kind: string;
+  code: string;
+  active: boolean;
+  clients: number;
+  referral_percent: number | null;
+  kind_percent: number;
+};
 type Referral = { organization: string; partner_code: string; partner_email: string; partner_kind: string; source: string; created_at: string };
 
 export default function Page() {
@@ -69,6 +79,24 @@ async function AdminPartners() {
                 {kind(p.kind)} · {t("editor.adm.partners.clients", { count: p.clients })}
                 {p.active ? "" : ` · ${t("editor.adm.partners.inactive")}`}
               </span>
+              <details className="mt-1" data-testid={`partner-percent-${p.code}`}>
+                <summary className="min-h-11 cursor-pointer content-center font-semibold">
+                  {t("editor.adm.agree.summary", { percent: Number(p.referral_percent ?? p.kind_percent) })}
+                  {p.referral_percent === null ? ` · ${t("editor.adm.agree.proposed")}` : ""}
+                </summary>
+                <ActionForm action={adminSetPartnerPercent.bind(null, p.id)} submitLabel={t("editor.save")} pendingLabel={t("editor.saving")} variant="soft">
+                  <label className="ed-field">
+                    {t("editor.adm.agree.partnerPercent")}
+                    <input
+                      name="percent"
+                      inputMode="decimal"
+                      className="ed-input"
+                      defaultValue={String(Number(p.referral_percent ?? p.kind_percent))}
+                    />
+                  </label>
+                  <p className="ed-hint">{t("editor.adm.agree.partnerHint", { percent: Number(p.kind_percent) })}</p>
+                </ActionForm>
+              </details>
             </li>
           ))}
         </ul>

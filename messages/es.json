@@ -1233,7 +1233,8 @@
         "noPartners": "Primero crea los partners en Admin → Partners.",
         "errorAgent": "Elige un partner y un porcentaje entre 0,01 y 50.",
         "errorOverlap": "Esta zona ya tiene un agente en ese periodo.",
-        "missing": "falta la provincia"
+        "missing": "falta la provincia",
+        "errorPercent": "Escribe un porcentaje entre 0 y 50, o déjalo vacío."
       },
       "comm": {
         "title": "Comisiones",
@@ -1252,6 +1253,16 @@
         },
         "territory": "zona {zone}, {percent} % sobre {share} %",
         "referral": "cliente traído, {percent} %"
+      },
+      "agree": {
+        "broughtBy": "Traído por",
+        "special": "acuerdo especial",
+        "customerPercent": "Porcentaje solo para este cliente %",
+        "customerHint": "Déjalo vacío para usar el acuerdo del partner ({percent} %).",
+        "summary": "Clientes traídos: {percent} %",
+        "proposed": "propuesta",
+        "partnerPercent": "Porcentaje sobre los clientes que trae %",
+        "partnerHint": "Propuesta para su tipo: {percent} %. Escribe la de vuestro acuerdo; para un solo cliente, cámbiala en su ficha."
       }
     },
     "kind": {

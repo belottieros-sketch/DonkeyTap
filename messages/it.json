@@ -1233,7 +1233,8 @@
         "noPartners": "Prima crea i partner in Admin → Partner.",
         "errorAgent": "Scegli un partner e una percentuale tra 0,01 e 50.",
         "errorOverlap": "C'è già un agente in questa zona in quel periodo.",
-        "missing": "provincia da completare"
+        "missing": "provincia da completare",
+        "errorPercent": "Scrivi una percentuale tra 0 e 50, oppure lascia vuoto."
       },
       "comm": {
         "title": "Provvigioni",
@@ -1252,6 +1253,16 @@
         },
         "territory": "zona {zone}, {percent} % su {share} %",
         "referral": "cliente portato, {percent} %"
+      },
+      "agree": {
+        "broughtBy": "Portato da",
+        "special": "accordo particolare",
+        "customerPercent": "Percentuale solo per questo cliente %",
+        "customerHint": "Lascia vuoto per usare l'accordo del partner ({percent} %).",
+        "summary": "Clienti portati: {percent} %",
+        "proposed": "proposta",
+        "partnerPercent": "Percentuale sui clienti che porta %",
+        "partnerHint": "Proposta per il suo tipo: {percent} %. Scrivi quella del vostro accordo; per un singolo cliente la cambi nella sua scheda."
       }
     },
     "kind": {

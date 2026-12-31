@@ -10,7 +10,7 @@ import type { LeafKeys, Messages, Translator } from "@/lib/i18n/translator";
 
 import { LoadingBlock } from "../../../loading-block";
 import { AdminNav } from "../../admin-nav";
-import { adminSetProfileTerritory } from "../../territory-actions";
+import { adminSetProfileTerritory, adminSetReferralPercent } from "../../territory-actions";
 import { TerritorySelect } from "@/components/editor/territory-select";
 import { TERRITORY_COLUMNS, territoryPath, type Territory } from "@/lib/territories";
 import { adminEndSubscription, adminIssueInvoice, adminSaveBilling, adminSaveSubscription } from "../../billing-actions";
@@ -47,6 +47,15 @@ type Subscription = {
 };
 type Billing = { legal_name: string; tax_id: string; address: string; postal_code: string; city: string; country: string; email: string };
 type Issuer = { default_tax_name: string; default_tax_rate: number; default_currency: string };
+
+type CustomerReferral = {
+  partner_code: string | null;
+  partner_email: string | null;
+  kind_percent: number;
+  partner_percent: number | null;
+  percent: number | null;
+  effective: number;
+};
 
 const LINES = 4;
 const SIGNUPS = ["invite", "partner", "gift", "open"] as const;
@@ -123,7 +132,11 @@ async function CustomerPage({ params }: Pick<PageProps<"/app/admin/clienti/[org]
     supabase.from("billing_issuer").select("default_tax_name, default_tax_rate, default_currency").eq("id", true).maybeSingle(),
     supabase.rpc("admin_get_plans"),
   ]);
-  const { data: territoryRows } = await supabase.from("territories").select(TERRITORY_COLUMNS).eq("active", true);
+  const [{ data: territoryRows }, { data: referralRow }] = await Promise.all([
+    supabase.from("territories").select(TERRITORY_COLUMNS).eq("active", true),
+    supabase.rpc("admin_customer_referral", { p_organization: org }),
+  ]);
+  const referral = referralRow as CustomerReferral | null;
   const territories = (territoryRows ?? []) as Territory[];
   const c = customerRes.data as Customer | null;
   if (!c) notFound();
@@ -192,6 +205,29 @@ async function CustomerPage({ params }: Pick<PageProps<"/app/admin/clienti/[org]
             </li>
           ))}
         </ul>
+        {referral ? (
+          <div className="mt-2 flex flex-col gap-2" data-testid="customer-referral">
+            <h3 className="font-semibold">{t("editor.adm.agree.broughtBy")}</h3>
+            <p className="text-sm break-all">
+              {referral.partner_email ?? "—"} · {referral.partner_code ?? ""} ·{" "}
+              <strong>{Number(referral.effective)} %</strong>
+              {referral.percent !== null ? ` · ${t("editor.adm.agree.special")}` : ""}
+            </p>
+            <ActionForm action={adminSetReferralPercent.bind(null, c.id)} submitLabel={t("editor.save")} pendingLabel={t("editor.saving")} variant="soft" testId="referral-percent-form">
+              <label className="ed-field">
+                {t("editor.adm.agree.customerPercent")}
+                <input
+                  name="percent"
+                  inputMode="decimal"
+                  className="ed-input"
+                  defaultValue={referral.percent !== null ? String(Number(referral.percent)) : ""}
+                  placeholder={String(Number(referral.partner_percent ?? referral.kind_percent))}
+                />
+              </label>
+              <p className="ed-hint">{t("editor.adm.agree.customerHint", { percent: Number(referral.partner_percent ?? referral.kind_percent) })}</p>
+            </ActionForm>
+          </div>
+        ) : null}
         <Link href={`/app/statistiche/${c.id}`} className="ed-button self-start" data-variant="soft" data-testid="customer-stats">
           {t("editor.adm.cust.statsLink")}
         </Link>

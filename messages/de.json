@@ -1233,7 +1233,8 @@
         "noPartners": "Legen Sie zuerst Partner unter Admin → Partner an.",
         "errorAgent": "Wählen Sie einen Partner und einen Prozentsatz zwischen 0,01 und 50.",
         "errorOverlap": "Dieses Gebiet hat in diesem Zeitraum bereits einen Agenten.",
-        "missing": "Provinz fehlt"
+        "missing": "Provinz fehlt",
+        "errorPercent": "Geben Sie einen Prozentsatz zwischen 0 und 50 ein oder lassen Sie das Feld leer."
       },
       "comm": {
         "title": "Provisionen",
@@ -1252,6 +1253,16 @@
         },
         "territory": "Gebiet {zone}, {percent} % auf {share} %",
         "referral": "gebrachter Kunde, {percent} %"
+      },
+      "agree": {
+        "broughtBy": "Gebracht von",
+        "special": "Sondervereinbarung",
+        "customerPercent": "Prozentsatz nur für diesen Kunden %",
+        "customerHint": "Leer lassen, um die Vereinbarung des Partners zu verwenden ({percent} %).",
+        "summary": "Gebrachte Kunden: {percent} %",
+        "proposed": "Vorschlag",
+        "partnerPercent": "Prozentsatz auf die gebrachten Kunden %",
+        "partnerHint": "Vorschlag für seinen Typ: {percent} %. Tragen Sie den vereinbarten ein; für einen einzelnen Kunden ändern Sie ihn auf dessen Seite."
       }
     },
     "kind": {

@@ -1233,7 +1233,8 @@
         "noPartners": "First create partners in Admin → Partners.",
         "errorAgent": "Choose a partner and a percentage between 0.01 and 50.",
         "errorOverlap": "This area already has an agent in that period.",
-        "missing": "province missing"
+        "missing": "province missing",
+        "errorPercent": "Enter a percentage between 0 and 50, or leave it empty."
       },
       "comm": {
         "title": "Commissions",
@@ -1252,6 +1253,16 @@
         },
         "territory": "area {zone}, {percent} % on {share} %",
         "referral": "customer brought, {percent} %"
+      },
+      "agree": {
+        "broughtBy": "Brought by",
+        "special": "special agreement",
+        "customerPercent": "Percentage for this customer only %",
+        "customerHint": "Leave empty to use the partner's agreement ({percent} %).",
+        "summary": "Customers brought: {percent} %",
+        "proposed": "suggested",
+        "partnerPercent": "Percentage on the customers they bring %",
+        "partnerHint": "Suggested for their type: {percent} %. Enter the one you agreed; for a single customer, change it on their page."
       }
     },
     "kind": {

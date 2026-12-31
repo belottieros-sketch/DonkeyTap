@@ -61,3 +61,11 @@ Paesi caricati all'inizio: **Spagna** (17 comunità autonome e 2 città autonome
 - In `/crea` la provincia non si chiede (percorso già lungo): il titolare la mette in Dati, e la scheda del cliente segnala «provincia da completare».
 - Le province della Sardegna sono quelle del 2016 (CA, NU, OR, SS, SU): con la riforma regionale si correggono dalla tabella.
 - Test: `tests/db/territories.rls.test.ts`, `tests/unit/commissions.test.ts`, `tests/e2e/territories.spec.ts`.
+
+## Provvigioni libere (decisione di Eros del 2026-12-31)
+
+- Nessuna percentuale imposta: la quota di zona l'admin la scrive per ogni agente; la parte di chi porta il cliente parte dalla **proposta** del tipo (`partner_kinds.percent`, oggi 10 %) e si cambia per ogni partner (Admin → Partner, `partners.referral_percent`) e, per accordi particolari, per un solo cliente (scheda del cliente, `referrals.percent`).
+- Ordine: accordo del cliente → accordo del partner → proposta del tipo. Vuoto torna al livello sopra; 0 = nessuna provvigione.
+- La durata resta quella del tipo (`partner_kinds.months`: agente finché il cliente paga, segnalatore 12 mesi), come deciso da Eros.
+- La percentuale vale al momento in cui la fattura è segnata pagata: cambiarla non tocca le provvigioni già calcolate.
+- Migrazione `…_free_commissions.sql`: `admin_set_partner_percent`, `admin_set_referral_percent`, `admin_customer_referral`, `admin_list_partners` con la percentuale.

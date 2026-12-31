@@ -121,4 +121,33 @@ describe("RLS agenti territoriali e provvigioni", () => {
     expect(of(partner.reg)).toEqual(["void:200"]);
     expect(of(partner.ref)).toEqual(["void:1000"]);
   });
+
+  it("provvigioni libere: accordo del partner, poi accordo per un solo cliente (solo l'admin)", async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    expect((await owner.client.rpc("admin_set_partner_percent", { p_partner: partner.ref, p_percent: 30 })).error).not.toBeNull();
+    expect((await ref.client.rpc("admin_set_referral_percent", { p_organization: org, p_percent: 30 })).error).not.toBeNull();
+    const refAmount = async () => {
+      const res = await admin.client.rpc("admin_issue_invoice", {
+        p_org: org, p_issued_on: today, p_lines: [{ description: "Pro", quantity: 1, unit_cents: 10000 }],
+        p_tax_name: "IGIC", p_tax_rate: 7, p_currency: "EUR",
+      });
+      expect(res.error).toBeNull();
+      expect((await admin.client.rpc("admin_set_invoice_paid", { p_id: res.data, p_paid_on: today })).error).toBeNull();
+      const rows = (await adminClient().from("commissions").select("amount_cents, percent").eq("invoice_id", res.data).eq("role", "referral")).data ?? [];
+      return rows.map((r) => r.amount_cents);
+    };
+    expect((await admin.client.rpc("admin_set_partner_percent", { p_partner: partner.ref, p_percent: 15 })).error).toBeNull();
+    expect(await refAmount()).toEqual([1500]);
+    expect((await admin.client.rpc("admin_set_referral_percent", { p_organization: org, p_percent: 20 })).error).toBeNull();
+    const info = await admin.client.rpc("admin_customer_referral", { p_organization: org });
+    expect(info.data).toMatchObject({ effective: 20 });
+    expect(await refAmount()).toEqual([2000]);
+    // Vuoto: si torna all'accordo del partner, poi alla proposta del tipo.
+    await admin.client.rpc("admin_set_referral_percent", { p_organization: org, p_percent: null as unknown as number });
+    await admin.client.rpc("admin_set_partner_percent", { p_partner: partner.ref, p_percent: null as unknown as number });
+    expect(await refAmount()).toEqual([1000]);
+    // Zero: nessuna provvigione per quel cliente.
+    await admin.client.rpc("admin_set_referral_percent", { p_organization: org, p_percent: 0 });
+    expect(await refAmount()).toEqual([]);
+  });
 });

@@ -22,10 +22,12 @@ test("Territori: agente di provincia, fattura pagata, provvigione nell'area dell
   const agentUser = await make("terr-agent");
   await db.from("user_settings").update({ platform_role: "admin" }).eq("user_id", adminUser.id);
   const code = Array.from(randomBytes(8), (b) => ALPHABET[b % 32]).join("");
-  await db.from("partners").insert({ user_id: agentUser.id, kind: "agent", code });
+  const { data: partnerRow } = await db.from("partners").insert({ user_id: agentUser.id, kind: "agent", code }).select("id").single();
   const { data: tf } = await db.from("territories").select("id").eq("code", "ES-TF").single();
   const orgName = `E2E Zona ${run}`;
   const { data: org } = await db.from("organizations").insert({ name: orgName }).select("id").single();
+  // L'agente ha anche portato il cliente: la sua parte la decide l'admin (provvigioni libere).
+  await db.from("referrals").insert({ organization_id: org!.id, partner_id: partnerRow!.id, partner_kind: "agent", source: "link" });
   await db.from("profiles").insert({
     organization_id: org!.id, profile_type: "rental", slug: `e2e-zona-${run}`, name: { es: "Casa Zona" }, status: "published", territory_id: tf!.id,
   });
@@ -52,6 +54,15 @@ test("Territori: agente di provincia, fattura pagata, provvigione nell'area dell
     await expect(page.getByTestId("zone-ES-TF").locator("summary")).toContainText("5 %");
     await noHorizontalScroll(page);
 
+    // Accordo con l'agente: 15 % sui clienti che porta, invece del 10 % proposto.
+    await page.goto("/app/admin/partner");
+    const agree = page.getByTestId(`partner-percent-${code}`);
+    await agree.locator("summary").click();
+    await agree.locator("input[name=percent]").fill("15");
+    await agree.locator("button[type=submit]").click();
+    await expect(agree.getByTestId("form-ok")).toBeVisible();
+    await noHorizontalScroll(page);
+
     // Emittente, fattura e pagamento.
     await page.goto("/app/admin/fatture");
     await page.getByTestId("issuer-name").fill("DonkeyLab E2E");
@@ -61,6 +72,7 @@ test("Territori: agente di provincia, fattura pagata, provvigione nell'area dell
     await expect(page.getByTestId("issuer-form").getByTestId("form-ok")).toBeVisible();
     await page.goto(`/app/admin/clienti/${org!.id}`);
     await expect(page.getByTestId("customer-pages")).toContainText("Santa Cruz de Tenerife");
+    await expect(page.getByTestId("customer-referral")).toContainText("15 %");
     await page.getByTestId("invoice-d0").fill("Pro, un anno");
     await page.getByTestId("invoice-p0").fill("100");
     await page.getByTestId("invoice-form").locator("button[type=submit]").click();
@@ -72,7 +84,7 @@ test("Territori: agente di provincia, fattura pagata, provvigione nell'area dell
 
     await page.goto("/app/admin/provvigioni");
     const total = page.getByTestId("commission-totals").locator("li").filter({ hasText: agentUser.email! });
-    await expect(total).toContainText("5,00");
+    await expect(total).toContainText("20,00"); // 15 % cliente portato + 5 % zona
     await noHorizontalScroll(page);
 
     // L'agente vede zona, cliente e provvigione.
@@ -84,6 +96,7 @@ test("Territori: agente di provincia, fattura pagata, provvigione nell'area dell
     await agent.goto("/app/partner");
     await expect(agent.getByTestId("partner-zones")).toContainText("Santa Cruz de Tenerife");
     await expect(agent.getByTestId("partner-zones")).toContainText(orgName);
+    await expect(agent.getByTestId("partner-commissions")).toContainText("15,00");
     await expect(agent.getByTestId("partner-commissions")).toContainText("5,00");
     await noHorizontalScroll(agent);
     await agentContext.close();

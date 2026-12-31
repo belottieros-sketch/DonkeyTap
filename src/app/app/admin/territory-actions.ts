@@ -60,3 +60,35 @@ export async function adminPayCommissions(partnerId: string, currency: string): 
   const { error } = await supabase.rpc("admin_mark_commissions_paid", { p_partner: partnerId, p_currency: currency, p_paid_on: null });
   return done(error);
 }
+
+/** Percentuale vuota = torna alla proposta (null); altrimenti 0–50 con due decimali. */
+function percentOf(form: FormData): number | null | undefined {
+  const raw = text(form, "percent").replace(",", ".");
+  if (raw === "") return null;
+  const n = Number(raw);
+  return Number.isFinite(n) && n >= 0 && n <= 50 ? Math.round(n * 100) / 100 : undefined;
+}
+
+/** Accordo del partner sui clienti che porta (vuoto = proposta del tipo). */
+export async function adminSetPartnerPercent(partnerId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { supabase } = await requireAdmin("/app/admin/partner");
+  const percent = percentOf(form);
+  if (percent === undefined) {
+    const { t } = await editorTranslator();
+    return { error: t("editor.adm.terr.errorPercent") };
+  }
+  const { error } = await supabase.rpc("admin_set_partner_percent", { p_partner: partnerId, p_percent: percent as number });
+  return done(error);
+}
+
+/** Accordo particolare per un solo cliente (vuoto = percentuale del partner). */
+export async function adminSetReferralPercent(organizationId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { supabase } = await requireAdmin(`/app/admin/clienti/${organizationId}`);
+  const percent = percentOf(form);
+  if (percent === undefined) {
+    const { t } = await editorTranslator();
+    return { error: t("editor.adm.terr.errorPercent") };
+  }
+  const { error } = await supabase.rpc("admin_set_referral_percent", { p_organization: organizationId, p_percent: percent as number });
+  return done(error);
+}
