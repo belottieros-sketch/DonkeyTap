@@ -3,7 +3,11 @@ import Link from "next/link";
 import type { Translator } from "@/lib/i18n/translator";
 
 const ITEMS = [
-  ["/app/admin", "invites"],
+  ["/app/admin", "overview"],
+  ["/app/admin/clienti", "customers"],
+  ["/app/admin/fatture", "invoices"],
+  ["/app/admin/costi", "costs"],
+  ["/app/admin/codici", "invites"],
   ["/app/admin/pagine", "pages"],
   ["/app/admin/partner", "partners"],
   ["/app/admin/bozze", "gifts"],

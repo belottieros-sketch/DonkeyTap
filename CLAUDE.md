@@ -270,6 +270,18 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - Gratis per tutti; il collegamento a Mailchimp e simili (L10) resta Pro.
 - Il testo del consenso va fatto rivedere dal professionista insieme alla privacy.
 
+### Panoramica del proprietario (`docs/PIANO-PANORAMICA.md`, decisioni di Eros del 2026-12-31)
+
+| Cosa | Dove |
+| --- | --- |
+| Panoramica | `/app/admin` (i codici d'invito sono in `/app/admin/codici`): economia per valuta (fatturato, imposte, incassato, da incassare, costi, margine, abbonamenti al mese), titolari e pagine, ospiti e web app, uso, provenienza; periodo `?periodo=month/30/year/all`; una chiamata `admin_overview` |
+| Clienti | `/app/admin/clienti` (filtri, ricerca; `admin_list_customers`) e `/app/admin/clienti/{org}`: persone, pagine, abbonamento segnato a mano (`subscriptions`, finché non c'è Stripe), dati di fatturazione (`billing_profiles`), nuova fattura, statistiche (`/app/statistiche/{org}` si apre anche all'admin) |
+| Fatture | `/app/admin/fatture`: dati dell'emittente (`billing_issuer`, si cambiano se la società cambia paese), elenco, Pagata, Annulla con rettificativa (serie + `R`); PDF in 5 lingue da `/app/admin/fatture/{id}/pdf?lang=` (`src/lib/invoice-pdf.ts`). Numeri consecutivi per serie e anno; una fattura emessa non si modifica né si cancella (`DT010`), niente date prima dell'ultima (`DT011`), emittente da compilare (`DT012`); cliente ed emittente copiati nella fattura |
+| Costi | `/app/admin/costi` (`costs`: una tantum, al mese, all'anno, divisi per giorno nel periodo) |
+| Logica | `src/lib/billing.ts`, azioni `src/app/app/admin/billing-actions.ts`, migrazione `…_owner_dashboard.sql`; ogni modifica nel registro (`audit_log`) |
+
+- Fatture fatte a mano da noi finché la società è alle Canarie; se dal 2027 la società passa in UK o CH (o arriva l'obbligo elettronico, Verifactu), si cambia l'emittente o si passa a un servizio esterno. Serie, imposta e testo in fondo vanno confermati dal gestor.
+
 ### Statistiche, partner, bozze regalo, admin e privacy (T6, R5, `docs/PIANO-T6.md`, chiusa)
 
 | Cosa | Dove |
@@ -277,7 +289,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 | Statistiche (R5) | `/app/p/{id}/statistiche` e `/app/statistiche/{org}` (tutte le sedi), periodo `?giorni=7/30/90`; `get_profile_stats`, `get_organization_stats` (migrazione `…_t6_stats.sql`); lettura in `src/lib/stats.ts`, vista `src/components/editor/stats-view.tsx` (grafico SVG dal server, con tabella equivalente) |
 | Partner | `partner_kinds` (percentuali nel database), `partners` (codice di 8 caratteri immutabile), `referrals` (una per organizzazione, la prima vince, niente auto-attribuzione); `/app/partner` (codice, link, clienti). Link `/crea?ref=CODICE`: il `proxy` salva il cookie `dt_ref` per 30 giorni, `start_organization(p_ref)` attribuisce `link`; il codice del partner vale anche come invito (`code`) |
 | Bozze regalo | `gift_drafts` (codice salvato come hash, 60 giorni); le preparano agenti e admin (`create_gift_draft`), chi le prepara è `editor` dell'organizzazione; non si pubblicano prima del riscatto (trigger). `/riscatta/{codice}`: anteprima, accesso (il codice regalo vale come invito), contratto, `redeem_gift_draft` → titolare, attribuzione `gift`, gli altri membri escono |
-| Admin | `is_platform_admin()` vale solo con sessione `aal2` (TOTP di Supabase Auth, `supabase/config.jsonc`); `requireAdmin` in `src/lib/editor/admin.ts` manda a `/app/admin/sicurezza`. Sezioni: codici d'invito, pagine (verifica, fondatore, sospensione, moduli), partner e attribuzioni (`/app/admin/partner/csv`), bozze, segnalazioni, registro (`audit_log`) |
+| Admin | `is_platform_admin()` vale solo con sessione `aal2` (TOTP di Supabase Auth, `supabase/config.jsonc`); `requireAdmin` in `src/lib/editor/admin.ts` manda a `/app/admin/sicurezza`. Sezioni: Panoramica (sezione sopra), codici d'invito, pagine (verifica, fondatore, sospensione, moduli), partner e attribuzioni (`/app/admin/partner/csv`), bozze, segnalazioni, registro (`audit_log`) |
 | Segnalazioni | «Segnala questa pagina» in fondo al pannello Salva → `/p/{slug}/segnala` → `report_profile` (client = hash giornaliero, 3 al giorno) |
 | Privacy (P7) | `retired_qr_codes`: il codice di un QR eliminato non si riassegna mai e `/q/{codice}` risponde 410 «non più attivo»; `run_retention()` ogni notte con `pg_cron` (24 mesi statistiche, 90 giorni segnalazioni chiuse); elimina organizzazione in `/app/organizzazione` (solo titolare, prima i file con `src/lib/editor/files.ts`); `/privacy` e `/cookie` con testi segnaposto in `legal_documents` |
 

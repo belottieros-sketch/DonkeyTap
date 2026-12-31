@@ -70,7 +70,7 @@ con ogni modifica scritta in `audit_log`.
 | `invoices` | serie e numero (progressivo per serie e anno, assegnato dal database, immutabile), data, organizzazione (`set null` se cancellata), copia dei dati del cliente e dell'emittente al momento dell'emissione, righe (descrizione, quantità, prezzo), imposta (nome e aliquota, es. IGIC 7 %), imponibile, imposta, totale, valuta, stato (`issued`, `paid`, `cancelled`), pagata il, fattura rettificata |
 | `costs` | nome, categoria (`hosting`, `email`, `legal`, `marketing`, `commissions`, `other`), importo in centesimi, valuta, frequenza (`one_off`, `monthly`, `yearly`), inizio, fine, nota |
 | `org_deletions` | giorno, quante: contatore delle organizzazioni cancellate, senza dati identificativi (trigger su `organizations`) |
-| `platform_settings` | nuove chiavi: dati dell'emittente (nome, NIF, indirizzo, paese), serie delle fatture, imposta predefinita |
+| `billing_issuer` | una sola riga con i dati dell'emittente (nome, NIF, indirizzo, paese), serie delle fatture, imposta e valuta predefinite, nota in fondo (in fase di sviluppo preferita a `platform_settings`: campi con tipi e controlli propri) |
 
 Funzioni:
 - `admin_overview(periodo)`: tutti i numeri della Panoramica in una chiamata;
@@ -92,3 +92,11 @@ cancellata, perché la legge chiede di conservarle per anni.
 5. Costi e margine; testi in 5 lingue, e2e a 360 e 1280 px, documentazione.
 
 Nessuna libreria nuova.
+
+## Fatto (2026-12-31, ramo di lavoro)
+
+- Migrazione `…_owner_dashboard.sql`: `billing_issuer`, `billing_profiles`, `subscriptions`, `invoices` (numeri consecutivi per serie e anno, mai modificabili né cancellabili: errore `DT010`; data prima dell'ultima `DT011`; emittente vuoto `DT012`), `costs`, `org_deletions`; funzioni `admin_overview`, `admin_list_customers`, `admin_get_customer`, `admin_issue_invoice`, `admin_set_invoice_paid`, `admin_cancel_invoice`; ogni modifica nel registro.
+- Pagine: `/app/admin` (Panoramica), `/app/admin/clienti` (+ scheda), `/app/admin/fatture` (+ `/{id}/pdf?lang=`), `/app/admin/costi`; i codici d'invito sono passati a `/app/admin/codici`. Le statistiche `/app/statistiche/{org}` si aprono anche all'admin.
+- Logica in `src/lib/billing.ts`, PDF in `src/lib/invoice-pdf.ts` (A4, Inter dei cartoncini QR, anche in cirillico), azioni in `src/app/app/admin/billing-actions.ts`.
+- Test: `tests/db/owner-dashboard.rls.test.ts`, `tests/unit/billing.test.ts`, `tests/e2e/owner-dashboard.spec.ts` (telefono 360 px).
+- Prima di emettere fatture vere: compilare i dati dell'emittente in Admin → Fatture e far confermare al gestor serie, imposta (IGIC) e testo in fondo.
