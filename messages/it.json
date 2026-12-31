@@ -302,7 +302,10 @@
       "logoType": "Formato non ammesso: usa JPG, PNG o WebP.",
       "logoError": "Caricamento non riuscito. Riprova.",
       "logoSaved": "Logo aggiornato",
-      "errorTagline": "La descrizione ha al massimo 140 caratteri."
+      "errorTagline": "La descrizione ha al massimo 140 caratteri.",
+      "territory": "Provincia",
+      "territoryNone": "Non indicata",
+      "territoryHint": "Dove si trova l'attività. Serve a DonkeyTap per organizzare il servizio nella tua zona."
     },
     "tiles": {
       "add": "Aggiungi un'icona",
@@ -819,7 +822,11 @@
       "giftDelete": "Elimina la bozza",
       "giftDeleteConfirm": "Sì, elimina la bozza e le sue pagine",
       "giftErrorName": "Scrivi il nome del locale (massimo 120 caratteri).",
-      "giftErrorConfirm": "Spunta la conferma per eliminare."
+      "giftErrorConfirm": "Spunta la conferma per eliminare.",
+      "zones": "Le tue zone",
+      "zonesIntro": "Sui clienti delle tue zone ricevi la tua percentuale delle fatture pagate, divisa per pagine.",
+      "zoneEmpty": "Ancora nessun cliente con pagine pubblicate qui.",
+      "commissions": "Le tue provvigioni"
     },
     "gift": {
       "badge": "Bozza regalo",
@@ -841,7 +848,9 @@
         "overview": "Panoramica",
         "customers": "Clienti",
         "invoices": "Fatture",
-        "costs": "Costi"
+        "costs": "Costi",
+        "territories": "Territori",
+        "commissions": "Provvigioni"
       },
       "security": {
         "title": "Doppio fattore",
@@ -1052,7 +1061,9 @@
           "gift": "Bozza regalo",
           "open": "Registrazione libera"
         },
-        "unknown": "Non nota"
+        "unknown": "Non nota",
+        "commissions": "Provvigioni maturate",
+        "commissionsDue": "Provvigioni da pagare"
       },
       "cust": {
         "title": "Clienti",
@@ -1203,6 +1214,44 @@
         "list": "Voci di costo",
         "empty": "Nessun costo inserito.",
         "error": "Controlla nome, importo e date."
+      },
+      "terr": {
+        "title": "Territori",
+        "intro": "Assegna un agente a un paese, a una regione o a una provincia, con la sua percentuale. Ogni livello con un agente prende la sua quota sulle fatture pagate dei clienti della zona, divisa per pagine; dove non c'è agente la quota resta all'azienda.",
+        "country": "Tutto il paese",
+        "regions": "Regioni e province",
+        "pages": "{count, plural, one {# pagina} other {# pagine}}",
+        "noAgent": "nessun agente",
+        "agent": "Agente",
+        "choose": "Scegli un partner",
+        "percent": "Percentuale %",
+        "from": "Dal",
+        "assign": "Assegna",
+        "change": "Cambia agente o percentuale",
+        "remove": "Togli l'agente da oggi",
+        "since": "Agente dal {date}.",
+        "noPartners": "Prima crea i partner in Admin → Partner.",
+        "errorAgent": "Scegli un partner e una percentuale tra 0,01 e 50.",
+        "errorOverlap": "C'è già un agente in questa zona in quel periodo.",
+        "missing": "provincia da completare"
+      },
+      "comm": {
+        "title": "Provvigioni",
+        "intro": "Si calcolano da sole quando segni pagata una fattura: chi ha portato il cliente prende la sua parte, e ogni agente di zona la sua quota. Se la fattura viene annullata, quelle da pagare si annullano e quelle già pagate si compensano.",
+        "csv": "Scarica CSV per il commercialista",
+        "byAgent": "Per agente",
+        "due": "Da pagare",
+        "paid": "Pagate",
+        "markPaid": "Segna pagate oggi",
+        "rows": "Dettaglio",
+        "empty": "Nessuna provvigione.",
+        "status": {
+          "due": "Da pagare",
+          "paid": "Pagate",
+          "void": "Annullate"
+        },
+        "territory": "zona {zone}, {percent} % su {share} %",
+        "referral": "cliente portato, {percent} %"
       }
     },
     "kind": {

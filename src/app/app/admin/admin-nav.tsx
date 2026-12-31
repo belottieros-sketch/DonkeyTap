@@ -7,6 +7,8 @@ const ITEMS = [
   ["/app/admin/clienti", "customers"],
   ["/app/admin/fatture", "invoices"],
   ["/app/admin/costi", "costs"],
+  ["/app/admin/territori", "territories"],
+  ["/app/admin/provvigioni", "commissions"],
   ["/app/admin/codici", "invites"],
   ["/app/admin/pagine", "pages"],
   ["/app/admin/partner", "partners"],

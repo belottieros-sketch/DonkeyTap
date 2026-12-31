@@ -1,6 +1,6 @@
 # Agenti territoriali e provvigioni — proposta (2026-12-31)
 
-Stato: **proposta, da confermare da Eros** prima di scrivere la migrazione.
+Stato: **schema approvato da Eros il 2026-12-31, fatto sul ramo di lavoro** (sezione «Fatto» in fondo).
 
 ## Decisioni di Eros (2026-12-31)
 
@@ -53,3 +53,11 @@ Paesi caricati all'inizio: **Spagna** (17 comunità autonome e 2 città autonome
 
 - Il contratto con gli agenti (testo del professionista) deve dire come si calcolano le quote di zona e quando si pagano.
 - Le provvigioni pagate sono costi: chiedere al gestor come documentarle (fattura dell'agente o autofattura).
+
+## Fatto (2026-12-31, ramo di lavoro)
+
+- Migrazione `…_territories.sql`: `territories` (225 zone: Spagna 19 comunità e città autonome e 50 province, Italia 20 regioni e 107 province, Svizzera 26 cantoni), `profiles.territory_id`, `territory_agents` (un agente per zona nello stesso periodo, `DT022`), `commissions`; trigger `invoices_commissions` (calcolo alla fattura pagata, annullo o compensazione quando non lo è più); funzioni `admin_territories`, `admin_set_territory_agent`, `admin_end_territory_agent`, `admin_set_profile_territory`, `admin_list_commissions`, `admin_mark_commissions_paid`, `my_territories`, `my_commissions`; Panoramica e scheda del cliente aggiornate. Errori: `DT020` genitore non valido, `DT021` pagina in un paese intero, `DT022` zona già assegnata, `DT023` partner non attivo.
+- Pagine: Admin → Territori (`/app/admin/territori?paese=ES`), Admin → Provvigioni (`/app/admin/provvigioni`, CSV in `/csv`), provincia in Dati della pagina, «Nuova pagina» e scheda del cliente (l'admin la corregge), zone e provvigioni nell'area partner.
+- In `/crea` la provincia non si chiede (percorso già lungo): il titolare la mette in Dati, e la scheda del cliente segnala «provincia da completare».
+- Le province della Sardegna sono quelle del 2016 (CA, NU, OR, SS, SU): con la riforma regionale si correggono dalla tabella.
+- Test: `tests/db/territories.rls.test.ts`, `tests/unit/commissions.test.ts`, `tests/e2e/territories.spec.ts`.

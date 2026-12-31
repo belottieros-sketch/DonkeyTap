@@ -42,6 +42,9 @@ export type Economy = {
   collected: number;
   unpaid: number;
   costs: number;
+  /** Provvigioni maturate nel periodo (docs/PIANO-TERRITORI.md) e ancora da pagare in tutto. */
+  commissions: number;
+  commissions_due: number;
   mrr: number;
 };
 
@@ -80,6 +83,8 @@ export function parseOverview(raw: unknown): Overview {
         collected: num(r.collected),
         unpaid: num(r.unpaid),
         costs: num(r.costs),
+        commissions: num(r.commissions),
+        commissions_due: num(r.commissions_due),
         mrr: num(r.mrr),
       };
     }),

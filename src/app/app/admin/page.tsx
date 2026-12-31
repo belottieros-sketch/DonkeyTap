@@ -90,7 +90,7 @@ async function Overview({ searchParams }: Pick<PageProps<"/app/admin">, "searchP
           </p>
         ) : (
           o.economy.map((e) => {
-            const margin = e.invoiced - e.costs;
+            const margin = e.invoiced - e.costs - e.commissions;
             const m = (cents: number) => money(cents, e.currency, locale);
             return (
               <div key={e.currency} className="flex flex-col gap-2" data-testid={`dash-currency-${e.currency}`}>
@@ -100,6 +100,8 @@ async function Overview({ searchParams }: Pick<PageProps<"/app/admin">, "searchP
                   <Stat label={t(k("costs"))} value={m(e.costs)} testId={`dash-costs-${e.currency}`} />
                   <Stat label={t(k("margin"))} value={m(margin)} tone={margin < 0 ? "bad" : "good"} testId={`dash-margin-${e.currency}`} />
                   <Stat label={t(k("mrr"))} value={m(e.mrr)} testId={`dash-mrr-${e.currency}`} />
+                  <Stat label={t(k("commissions"))} value={m(e.commissions)} testId={`dash-commissions-${e.currency}`} />
+                  <Stat label={t(k("commissionsDue"))} value={m(e.commissions_due)} tone={e.commissions_due > 0 ? "bad" : undefined} />
                   <Stat label={t(k("tax"))} value={m(e.tax)} />
                   <Stat label={t(k("collected"))} value={m(e.collected)} />
                   <Stat label={t(k("unpaid"))} value={m(e.unpaid)} tone={e.unpaid > 0 ? "bad" : undefined} />

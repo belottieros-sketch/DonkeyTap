@@ -10,6 +10,9 @@ import type { LeafKeys, Messages, Translator } from "@/lib/i18n/translator";
 
 import { LoadingBlock } from "../../../loading-block";
 import { AdminNav } from "../../admin-nav";
+import { adminSetProfileTerritory } from "../../territory-actions";
+import { TerritorySelect } from "@/components/editor/territory-select";
+import { TERRITORY_COLUMNS, territoryPath, type Territory } from "@/lib/territories";
 import { adminEndSubscription, adminIssueInvoice, adminSaveBilling, adminSaveSubscription } from "../../billing-actions";
 import { day } from "../../dash-parts";
 import { InvoiceList } from "../../invoice-list";
@@ -28,7 +31,7 @@ type Customer = {
   signup_source: string;
   profile_limit: number | null;
   members: { email: string; role: "owner" | "editor" }[];
-  pages: { id: string; slug: string; name: Record<string, string>; status: string }[];
+  pages: { id: string; slug: string; name: Record<string, string>; status: string; territory_id: string | null }[];
 };
 type Subscription = {
   id: string;
@@ -120,6 +123,8 @@ async function CustomerPage({ params }: Pick<PageProps<"/app/admin/clienti/[org]
     supabase.from("billing_issuer").select("default_tax_name, default_tax_rate, default_currency").eq("id", true).maybeSingle(),
     supabase.rpc("admin_get_plans"),
   ]);
+  const { data: territoryRows } = await supabase.from("territories").select(TERRITORY_COLUMNS).eq("active", true);
+  const territories = (territoryRows ?? []) as Territory[];
   const c = customerRes.data as Customer | null;
   if (!c) notFound();
   const subs = (subsRes.data ?? []) as Subscription[];
@@ -161,10 +166,29 @@ async function CustomerPage({ params }: Pick<PageProps<"/app/admin/clienti/[org]
           ))}
         </ul>
         <h3 className="mt-2 font-semibold">{t("editor.adm.cust.pagesTitle")}</h3>
-        <ul className="text-sm">
+        <ul className="flex flex-col gap-2 text-sm" data-testid="customer-pages">
           {c.pages.map((p) => (
             <li key={p.id} className="break-words">
-              {textIn(p.name, "es")} · <span className="text-muted">/{p.slug}</span>
+              <details>
+                <summary className="cursor-pointer">
+                  {textIn(p.name, "es")} · <span className="text-muted">/{p.slug}</span> ·{" "}
+                  <span className={p.territory_id ? "text-muted" : "font-semibold text-[#b42318] dark:text-[#ff8a80]"}>
+                    {p.territory_id ? territoryPath(territories, p.territory_id, locale) : t("editor.adm.terr.missing")}
+                  </span>
+                </summary>
+                <div className="mt-2">
+                  <ActionForm action={adminSetProfileTerritory.bind(null, p.id)} submitLabel={t("editor.save")} pendingLabel={t("editor.saving")} variant="soft">
+                    <TerritorySelect
+                      territories={territories}
+                      value={p.territory_id}
+                      lang={locale}
+                      country={c.country}
+                      label={t("editor.details.territory")}
+                      none={t("editor.details.territoryNone")}
+                    />
+                  </ActionForm>
+                </div>
+              </details>
             </li>
           ))}
         </ul>

@@ -7,6 +7,8 @@ import { editorTranslator, requireProfile, textIn } from "@/lib/editor/context";
 import { publicEnv } from "@/lib/env";
 import { LOCALE_NAMES } from "@/lib/i18n/config";
 import { logoUrl } from "@/lib/public-screen";
+import { TERRITORY_COLUMNS, type Territory } from "@/lib/territories";
+import { TerritorySelect } from "@/components/editor/territory-select";
 
 import { saveDetails } from "../../../actions";
 import { LoadingBlock } from "../../../loading-block";
@@ -22,14 +24,14 @@ export default function Page({ params }: PageProps<"/app/p/[id]/dati">) {
 
 async function Details({ params }: { params: PageProps<"/app/p/[id]/dati">["params"] }) {
   const { id } = await params;
-  const [{ supabase, profile }, { t }] = await Promise.all([requireProfile(id, `/app/p/${id}/dati`), editorTranslator()]);
+  const [{ supabase, profile }, { t, locale }] = await Promise.all([requireProfile(id, `/app/p/${id}/dati`), editorTranslator()]);
   const lang = profile.defaultLanguage;
-  const { data: siblings } = await supabase
-    .from("profiles")
-    .select("id, name, default_language")
-    .eq("organization_id", profile.organizationId)
-    .neq("id", profile.id)
-    .order("created_at");
+  const [{ data: siblings }, { data: territories }, { data: place }] = await Promise.all([
+    supabase.from("profiles").select("id, name, default_language").eq("organization_id", profile.organizationId).neq("id", profile.id).order("created_at"),
+    supabase.from("territories").select(TERRITORY_COLUMNS).eq("active", true),
+    supabase.from("profiles").select("territory_id, organizations(country)").eq("id", profile.id).single(),
+  ]);
+  const placeRow = place as { territory_id: string | null; organizations: { country: string } | null } | null;
   const env = publicEnv();
 
   return (
@@ -83,6 +85,15 @@ async function Details({ params }: { params: PageProps<"/app/p/[id]/dati">["para
               data-testid="details-slug"
             />
           </label>
+          <TerritorySelect
+            territories={(territories ?? []) as Territory[]}
+            value={placeRow?.territory_id ?? null}
+            lang={locale}
+            country={placeRow?.organizations?.country}
+            label={t("editor.details.territory")}
+            none={t("editor.details.territoryNone")}
+            hint={t("editor.details.territoryHint")}
+          />
           {siblings && siblings.length > 0 ? (
             <label className="ed-field">
               {t("editor.details.showcase")}

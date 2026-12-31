@@ -302,7 +302,10 @@
       "logoType": "Formato no admitido: usa JPG, PNG o WebP.",
       "logoError": "No se ha podido subir. Inténtalo de nuevo.",
       "logoSaved": "Logo actualizado",
-      "errorTagline": "La descripción tiene como máximo 140 caracteres."
+      "errorTagline": "La descripción tiene como máximo 140 caracteres.",
+      "territory": "Provincia",
+      "territoryNone": "Sin indicar",
+      "territoryHint": "Dónde está el negocio. DonkeyTap lo usa para organizar el servicio en tu zona."
     },
     "tiles": {
       "add": "Añadir un icono",
@@ -819,7 +822,11 @@
       "giftDelete": "Eliminar el borrador",
       "giftDeleteConfirm": "Sí, eliminar el borrador y sus páginas",
       "giftErrorName": "Escribe el nombre del local (máximo 120 caracteres).",
-      "giftErrorConfirm": "Marca la confirmación para eliminar."
+      "giftErrorConfirm": "Marca la confirmación para eliminar.",
+      "zones": "Tus zonas",
+      "zonesIntro": "Por los clientes de tus zonas recibes tu porcentaje de las facturas pagadas, repartido por páginas.",
+      "zoneEmpty": "Aún no hay clientes con páginas publicadas aquí.",
+      "commissions": "Tus comisiones"
     },
     "gift": {
       "badge": "Borrador regalo",
@@ -841,7 +848,9 @@
         "overview": "Resumen",
         "customers": "Clientes",
         "invoices": "Facturas",
-        "costs": "Costes"
+        "costs": "Costes",
+        "territories": "Territorios",
+        "commissions": "Comisiones"
       },
       "security": {
         "title": "Doble factor",
@@ -1052,7 +1061,9 @@
           "gift": "Borrador regalo",
           "open": "Registro libre"
         },
-        "unknown": "Desconocida"
+        "unknown": "Desconocida",
+        "commissions": "Comisiones generadas",
+        "commissionsDue": "Comisiones por pagar"
       },
       "cust": {
         "title": "Clientes",
@@ -1203,6 +1214,44 @@
         "list": "Conceptos de coste",
         "empty": "Ningún coste añadido.",
         "error": "Revisa nombre, importe y fechas."
+      },
+      "terr": {
+        "title": "Territorios",
+        "intro": "Asigna un agente a un país, una comunidad o una provincia, con su porcentaje. Cada nivel con agente cobra su parte de las facturas pagadas de los clientes de la zona, repartida por páginas; donde no hay agente, la parte se queda en la empresa.",
+        "country": "Todo el país",
+        "regions": "Comunidades y provincias",
+        "pages": "{count, plural, one {# página} other {# páginas}}",
+        "noAgent": "sin agente",
+        "agent": "Agente",
+        "choose": "Elige un partner",
+        "percent": "Porcentaje %",
+        "from": "Desde",
+        "assign": "Asignar",
+        "change": "Cambiar agente o porcentaje",
+        "remove": "Quitar el agente desde hoy",
+        "since": "Agente desde {date}.",
+        "noPartners": "Primero crea los partners en Admin → Partners.",
+        "errorAgent": "Elige un partner y un porcentaje entre 0,01 y 50.",
+        "errorOverlap": "Esta zona ya tiene un agente en ese periodo.",
+        "missing": "falta la provincia"
+      },
+      "comm": {
+        "title": "Comisiones",
+        "intro": "Se calculan solas cuando marcas una factura como pagada: quien trajo al cliente cobra su parte y cada agente de zona la suya. Si la factura se anula, las pendientes se anulan y las ya pagadas se compensan.",
+        "csv": "Descargar CSV para la gestoría",
+        "byAgent": "Por agente",
+        "due": "Por pagar",
+        "paid": "Pagadas",
+        "markPaid": "Marcar pagadas hoy",
+        "rows": "Detalle",
+        "empty": "Ninguna comisión.",
+        "status": {
+          "due": "Por pagar",
+          "paid": "Pagadas",
+          "void": "Anuladas"
+        },
+        "territory": "zona {zone}, {percent} % sobre {share} %",
+        "referral": "cliente traído, {percent} %"
       }
     },
     "kind": {

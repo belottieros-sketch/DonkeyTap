@@ -7,6 +7,8 @@ import { TileIcon } from "@/components/phone-screen/tile-icon";
 import { editorTranslator, getMemberships, requireUser, textIn } from "@/lib/editor/context";
 import { TEMPLATE_ICON } from "@/lib/editor/templates";
 import { LOCALES, LOCALE_NAMES } from "@/lib/i18n/config";
+import { TERRITORY_COLUMNS, type Territory } from "@/lib/territories";
+import { TerritorySelect } from "@/components/editor/territory-select";
 
 import { createProfile } from "../actions";
 import { LoadingBlock } from "../loading-block";
@@ -56,7 +58,10 @@ async function NewPage() {
       </div>
     );
   }
-  const { data: templates } = await supabase.from("templates").select("key, names").eq("active", true).order("position");
+  const [{ data: templates }, { data: territories }] = await Promise.all([
+    supabase.from("templates").select("key, names").eq("active", true).order("position"),
+    supabase.from("territories").select(TERRITORY_COLUMNS).eq("active", true),
+  ]);
 
   return (
     <div className="ed-page">
@@ -104,6 +109,15 @@ async function NewPage() {
               ))}
             </select>
           </label>
+          <TerritorySelect
+            territories={(territories ?? []) as Territory[]}
+            value={null}
+            lang={locale}
+            country={open[0].organization.country}
+            label={t("editor.details.territory")}
+            none={t("editor.details.territoryNone")}
+            hint={t("editor.details.territoryHint")}
+          />
           {/* T7 (L12): chi arriva da Linktree porta dentro i suoi link appena creata la pagina. */}
           <label className="ed-field">
             {t("create.linktree")}

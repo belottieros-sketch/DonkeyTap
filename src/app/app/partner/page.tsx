@@ -1,17 +1,39 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { Gift, UsersRound } from "lucide-react";
+import { Coins, Gift, MapPinned, UsersRound } from "lucide-react";
 
 import { ActionForm } from "@/components/editor/action-form";
 import { CopyText } from "@/components/editor/copy-text";
 import { editorTranslator, requireUser } from "@/lib/editor/context";
 import { publicEnv } from "@/lib/env";
+import { money } from "@/lib/billing";
 import { parseMyPartner, parseGiftDrafts } from "@/lib/partners";
+import { territoryName } from "@/lib/territories";
 
 import { LoadingBlock } from "../loading-block";
 import { createGift, deleteGift, renewGift } from "../partner-actions";
 import { GiftCodeForm } from "./gift-code-form";
+
+type MyZone = {
+  id: string;
+  name: string;
+  names: Record<string, string>;
+  percent: number;
+  starts_on: string;
+  customers: { name: string; pages: number; plan: string | null }[];
+};
+type MyCommission = {
+  id: string;
+  created_at: string;
+  status: "due" | "paid";
+  role: "referral" | "territory";
+  percent: number;
+  amount_cents: number;
+  currency: string;
+  customer: string | null;
+  territory: string | null;
+};
 
 /*
  * Area partner (T6): codice, link da condividere, clienti portati; per gli
@@ -28,11 +50,22 @@ export default function Page() {
 
 async function PartnerArea() {
   const { supabase } = await requireUser("/app/partner");
-  const [{ t, locale }, mine, drafts] = await Promise.all([
+  const [{ t, locale }, mine, drafts, zonesRes, commRes] = await Promise.all([
     editorTranslator(),
     supabase.rpc("my_partner"),
     supabase.rpc("my_gift_drafts"),
+    supabase.rpc("my_territories"),
+    supabase.rpc("my_commissions"),
   ]);
+  const zones = (zonesRes.data ?? []) as MyZone[];
+  const commissions = (commRes.data ?? []) as MyCommission[];
+  const totals = new Map<string, { due: number; paid: number }>();
+  for (const c of commissions) {
+    const cur = totals.get(c.currency) ?? { due: 0, paid: 0 };
+    if (c.status === "paid") cur.paid += c.amount_cents;
+    else cur.due += c.amount_cents;
+    totals.set(c.currency, cur);
+  }
   const partner = parseMyPartner(mine.data);
   if (!partner) notFound();
   const gifts = parseGiftDrafts(drafts.data);
@@ -98,6 +131,71 @@ async function PartnerArea() {
           </ul>
         )}
       </section>
+
+      {zones.length > 0 ? (
+        <section className="ed-card" aria-labelledby="partner-zones">
+          <h2 id="partner-zones" className="flex items-center gap-2 font-semibold">
+            <MapPinned aria-hidden="true" className="size-5" />
+            {t("editor.partner.zones")}
+          </h2>
+          <p className="ed-hint">{t("editor.partner.zonesIntro")}</p>
+          <ul className="flex flex-col gap-3" data-testid="partner-zones">
+            {zones.map((z) => (
+              <li key={z.id} className="rounded-xl border border-line p-3">
+                <p className="flex flex-wrap justify-between gap-2">
+                  <span className="min-w-0 break-words font-semibold">{territoryName(z, locale)}</span>
+                  <span className="ed-badge">{Number(z.percent)} %</span>
+                </p>
+                {z.customers.length === 0 ? (
+                  <p className="text-sm text-muted">{t("editor.partner.zoneEmpty")}</p>
+                ) : (
+                  <ul className="mt-2 text-sm">
+                    {z.customers.map((c, i) => (
+                      <li key={i} className="flex justify-between gap-3">
+                        <span className="min-w-0 break-words">{c.name}</span>
+                        <span className="shrink-0 text-muted">
+                          {t("editor.partner.giftPages", { count: c.pages })} · {c.plan ? c.plan.toUpperCase() : t("editor.adm.cust.free")}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {commissions.length > 0 ? (
+        <section className="ed-card" aria-labelledby="partner-commissions">
+          <h2 id="partner-commissions" className="flex items-center gap-2 font-semibold">
+            <Coins aria-hidden="true" className="size-5" />
+            {t("editor.partner.commissions")}
+          </h2>
+          {[...totals.entries()].map(([cur, v]) => (
+            <p key={cur} className="text-sm tabular-nums" data-testid={`partner-commission-total-${cur}`}>
+              {t("editor.adm.comm.due")}: <strong>{money(v.due, cur, locale)}</strong> · {t("editor.adm.comm.paid")}: {money(v.paid, cur, locale)}
+            </p>
+          ))}
+          <ul className="divide-y divide-line text-sm" data-testid="partner-commissions">
+            {commissions.slice(0, 100).map((c) => (
+              <li key={c.id} className="flex justify-between gap-3 py-2">
+                <span className="min-w-0 break-words">
+                  {c.customer ?? "—"}
+                  <span className="block text-muted">
+                    {date.format(new Date(c.created_at))} ·{" "}
+                    {c.role === "territory" ? `${c.territory ?? ""} · ${Number(c.percent)} %` : t("editor.adm.comm.referral", { percent: Number(c.percent) })}
+                  </span>
+                </span>
+                <span className="shrink-0 text-right tabular-nums">
+                  {money(c.amount_cents, c.currency, locale)}
+                  <span className="block text-muted">{t(`editor.adm.comm.status.${c.status}`)}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {partner.canCreateGifts || gifts.length > 0 ? (
         <section className="ed-card" aria-labelledby="partner-gifts">

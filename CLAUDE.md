@@ -282,6 +282,15 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 
 - Fatture fatte a mano da noi finché la società è alle Canarie; se dal 2027 la società passa in UK o CH (o arriva l'obbligo elettronico, Verifactu), si cambia l'emittente o si passa a un servizio esterno. Serie, imposta e testo in fondo vanno confermati dal gestor.
 
+### Agenti territoriali e provvigioni (`docs/PIANO-TERRITORI.md`, decisioni di Eros del 2026-12-31)
+
+| Cosa | Dove |
+| --- | --- |
+| Zone | `territories` (paese → regione → provincia; Spagna, Italia, Svizzera caricate, altre dall'admin); `profiles.territory_id` (provincia o regione, mai un paese: `DT021`), scelta in Dati della pagina e «Nuova pagina» (`TerritorySelect`, `src/lib/territories.ts`), corretta dall'admin nella scheda del cliente |
+| Agenti | `territory_agents`: un agente per zona nello stesso periodo (`DT022`), con la sua %; Admin → Territori (`/app/admin/territori`, `admin_set_territory_agent`) |
+| Calcolo | trigger `invoices_commissions` alla fattura segnata pagata: chi ha portato il cliente (regole di `partner_kinds`) + per ogni provincia delle pagine pubblicate, in proporzione alle pagine, ogni livello (provincia, regione, paese) con un agente; sull'imponibile. Zona senza agente: nessuna riga, resta all'azienda. Fattura non più pagata: da pagare `void`, pagate compensate con una riga negativa |
+| Provvigioni | `commissions`; Admin → Provvigioni (`/app/admin/provvigioni`, «Segna pagate» per agente e valuta, CSV); nella Panoramica sottratte dal margine; l'agente vede zone, clienti della zona (nome e piano) e provvigioni in `/app/partner` (`my_territories`, `my_commissions`) |
+
 ### Statistiche, partner, bozze regalo, admin e privacy (T6, R5, `docs/PIANO-T6.md`, chiusa)
 
 | Cosa | Dove |
@@ -440,7 +449,7 @@ Tipi di icona: link esterno, contatto (telefono, WhatsApp, email, mappa), conten
 - **Prezzi (2026-12-24, sostituisce quella del 2026-12-18):** 4 piani nella tabella `plans` con i prezzi per valuta in `plan_prices` (migrazione `…_plans.sql`, nessuna conversione: il visitatore sceglie tra le valute presenti), IVA esclusa, modificabili in Admin → Impostazioni (`admin_set_plan`, `admin_set_plan_price`; sul sito `get_public_plans`, cache `plans`). Free (1 pagina); Pro 10 €/mese pagando l'anno, 12 € mese per mese (1 pagina, personalizzazione); Business 12 €/15 € (3 pagine); Enterprise da 4 pagine, senza limite, prezzo su richiesta e profilo preparato da noi come servizio professionale. Pro e Business si attivano scrivendoci (niente pagamenti fino alla Fase 2): l'admin cambia `profile_limit` e accende i moduli. I prezzi in `modules.monthly_price_cents` restano segnaposto e non si mostrano.
 - **Segnalatore:** 10% dei pagamenti dei primi 12 mesi, in un'unica volta.
 - **Agente:** 10% ricorrente finché il cliente paga e il contratto è attivo.
-- **Referral:** un solo livello. L'attribuzione si registra già dalla Fase 1, anche per i clienti gratuiti.
+- **Referral:** un solo livello per chi porta il cliente, più le quote di zona degli agenti territoriali (decisione di Eros del 2026-12-31, sezione sotto), che non creano catene. L'attribuzione si registra già dalla Fase 1, anche per i clienti gratuiti.
 - **Prima versione:** web app. Prima di un'app negli store si decide con i numeri della Fase 2.
 
 ## Fuori perimetro

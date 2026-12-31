@@ -302,7 +302,10 @@
       "logoType": "Format nicht erlaubt: Verwenden Sie JPG, PNG oder WebP.",
       "logoError": "Hochladen fehlgeschlagen. Bitte erneut versuchen.",
       "logoSaved": "Logo aktualisiert",
-      "errorTagline": "Die Beschreibung darf höchstens 140 Zeichen haben."
+      "errorTagline": "Die Beschreibung darf höchstens 140 Zeichen haben.",
+      "territory": "Provinz",
+      "territoryNone": "Nicht angegeben",
+      "territoryHint": "Wo sich das Geschäft befindet. DonkeyTap organisiert damit den Service in Ihrer Region."
     },
     "tiles": {
       "add": "Symbol hinzufügen",
@@ -819,7 +822,11 @@
       "giftDelete": "Entwurf löschen",
       "giftDeleteConfirm": "Ja, Entwurf und Seiten löschen",
       "giftErrorName": "Geben Sie den Namen des Betriebs ein (höchstens 120 Zeichen).",
-      "giftErrorConfirm": "Bestätigen Sie das Löschen mit dem Häkchen."
+      "giftErrorConfirm": "Bestätigen Sie das Löschen mit dem Häkchen.",
+      "zones": "Ihre Gebiete",
+      "zonesIntro": "Für Kunden in Ihren Gebieten erhalten Sie Ihren Prozentsatz der bezahlten Rechnungen, aufgeteilt nach Seiten.",
+      "zoneEmpty": "Hier noch keine Kunden mit veröffentlichten Seiten.",
+      "commissions": "Ihre Provisionen"
     },
     "gift": {
       "badge": "Geschenkentwurf",
@@ -841,7 +848,9 @@
         "overview": "Übersicht",
         "customers": "Kunden",
         "invoices": "Rechnungen",
-        "costs": "Kosten"
+        "costs": "Kosten",
+        "territories": "Gebiete",
+        "commissions": "Provisionen"
       },
       "security": {
         "title": "Zwei-Faktor",
@@ -1052,7 +1061,9 @@
           "gift": "Geschenkentwurf",
           "open": "Freie Registrierung"
         },
-        "unknown": "Unbekannt"
+        "unknown": "Unbekannt",
+        "commissions": "Verdiente Provisionen",
+        "commissionsDue": "Offene Provisionen"
       },
       "cust": {
         "title": "Kunden",
@@ -1203,6 +1214,44 @@
         "list": "Kostenposten",
         "empty": "Noch keine Kosten.",
         "error": "Prüfen Sie Name, Betrag und Daten."
+      },
+      "terr": {
+        "title": "Gebiete",
+        "intro": "Weisen Sie einem Land, einer Region oder einer Provinz einen Agenten mit seinem Prozentsatz zu. Jede Ebene mit Agent erhält ihren Anteil an den bezahlten Rechnungen der Kunden im Gebiet, aufgeteilt nach Seiten; ohne Agent bleibt der Anteil beim Unternehmen.",
+        "country": "Ganzes Land",
+        "regions": "Regionen und Provinzen",
+        "pages": "{count, plural, one {# Seite} other {# Seiten}}",
+        "noAgent": "kein Agent",
+        "agent": "Agent",
+        "choose": "Partner wählen",
+        "percent": "Prozentsatz %",
+        "from": "Ab",
+        "assign": "Zuweisen",
+        "change": "Agent oder Prozentsatz ändern",
+        "remove": "Agent ab heute entfernen",
+        "since": "Agent seit {date}.",
+        "noPartners": "Legen Sie zuerst Partner unter Admin → Partner an.",
+        "errorAgent": "Wählen Sie einen Partner und einen Prozentsatz zwischen 0,01 und 50.",
+        "errorOverlap": "Dieses Gebiet hat in diesem Zeitraum bereits einen Agenten.",
+        "missing": "Provinz fehlt"
+      },
+      "comm": {
+        "title": "Provisionen",
+        "intro": "Sie werden automatisch berechnet, wenn Sie eine Rechnung als bezahlt markieren: Wer den Kunden gebracht hat, erhält seinen Teil, jeder Gebietsagent seinen Anteil. Wird die Rechnung storniert, werden offene storniert und bereits bezahlte verrechnet.",
+        "csv": "CSV für die Buchhaltung herunterladen",
+        "byAgent": "Nach Agent",
+        "due": "Offen",
+        "paid": "Bezahlt",
+        "markPaid": "Heute als bezahlt markieren",
+        "rows": "Details",
+        "empty": "Keine Provisionen.",
+        "status": {
+          "due": "Offen",
+          "paid": "Bezahlt",
+          "void": "Storniert"
+        },
+        "territory": "Gebiet {zone}, {percent} % auf {share} %",
+        "referral": "gebrachter Kunde, {percent} %"
       }
     },
     "kind": {

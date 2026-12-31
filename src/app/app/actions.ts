@@ -136,8 +136,13 @@ export async function createProfile(_prev: ActionState, form: FormData): Promise
     if (error?.code === "DT003") return { error: t("editor.newPageForm.limit") };
     return failed(t("editor.errorGeneric"), error?.message);
   }
+  // Provincia per gli agenti territoriali (docs/PIANO-TERRITORI.md): facoltativa.
+  const territory = text(form, "territory");
+  if (UUID.test(territory)) await supabase.from("profiles").update({ territory_id: territory }).eq("id", data);
   redirect(afterCreate(data, linktree));
 }
+
+const UUID = /^[0-9a-f-]{36}$/;
 
 /** Dopo la creazione: l'editor, oppure subito l'importazione da Linktree già compilata (T7, L12). */
 function afterCreate(profileId: string, linktree: string | null): string {
@@ -167,6 +172,7 @@ export async function saveDetails(profileId: string, _prev: ActionState, form: F
       tagline: mergeLocalized(profile.tagline, lang, tagline),
       slug,
       showcase_profile_id: showcase && showcase !== profile.id ? showcase : null,
+      territory_id: UUID.test(text(form, "territory")) ? text(form, "territory") : null,
     })
     .eq("id", profile.id);
   if (error) {

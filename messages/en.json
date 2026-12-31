@@ -302,7 +302,10 @@
       "logoType": "Format not allowed: use JPG, PNG or WebP.",
       "logoError": "Upload failed. Please try again.",
       "logoSaved": "Logo updated",
-      "errorTagline": "The description can be up to 140 characters."
+      "errorTagline": "The description can be up to 140 characters.",
+      "territory": "Province",
+      "territoryNone": "Not set",
+      "territoryHint": "Where the business is. DonkeyTap uses it to organise the service in your area."
     },
     "tiles": {
       "add": "Add an icon",
@@ -819,7 +822,11 @@
       "giftDelete": "Delete the draft",
       "giftDeleteConfirm": "Yes, delete the draft and its pages",
       "giftErrorName": "Enter the business name (up to 120 characters).",
-      "giftErrorConfirm": "Tick the confirmation to delete."
+      "giftErrorConfirm": "Tick the confirmation to delete.",
+      "zones": "Your areas",
+      "zonesIntro": "For customers in your areas you get your percentage of paid invoices, split by pages.",
+      "zoneEmpty": "No customers with published pages here yet.",
+      "commissions": "Your commissions"
     },
     "gift": {
       "badge": "Gift draft",
@@ -841,7 +848,9 @@
         "overview": "Overview",
         "customers": "Customers",
         "invoices": "Invoices",
-        "costs": "Costs"
+        "costs": "Costs",
+        "territories": "Territories",
+        "commissions": "Commissions"
       },
       "security": {
         "title": "Two-factor",
@@ -1052,7 +1061,9 @@
           "gift": "Gift draft",
           "open": "Open sign-up"
         },
-        "unknown": "Unknown"
+        "unknown": "Unknown",
+        "commissions": "Commissions earned",
+        "commissionsDue": "Commissions to pay"
       },
       "cust": {
         "title": "Customers",
@@ -1203,6 +1214,44 @@
         "list": "Cost items",
         "empty": "No costs yet.",
         "error": "Check name, amount and dates."
+      },
+      "terr": {
+        "title": "Territories",
+        "intro": "Assign an agent to a country, region or province, with their percentage. Each level with an agent earns its share of paid invoices from customers in the area, split by pages; where there is no agent the share stays with the company.",
+        "country": "Whole country",
+        "regions": "Regions and provinces",
+        "pages": "{count, plural, one {# page} other {# pages}}",
+        "noAgent": "no agent",
+        "agent": "Agent",
+        "choose": "Choose a partner",
+        "percent": "Percentage %",
+        "from": "From",
+        "assign": "Assign",
+        "change": "Change agent or percentage",
+        "remove": "Remove the agent from today",
+        "since": "Agent since {date}.",
+        "noPartners": "First create partners in Admin → Partners.",
+        "errorAgent": "Choose a partner and a percentage between 0.01 and 50.",
+        "errorOverlap": "This area already has an agent in that period.",
+        "missing": "province missing"
+      },
+      "comm": {
+        "title": "Commissions",
+        "intro": "They are calculated automatically when you mark an invoice as paid: whoever brought the customer gets their part, and each area agent their share. If the invoice is cancelled, unpaid ones are voided and paid ones are offset.",
+        "csv": "Download CSV for the accountant",
+        "byAgent": "By agent",
+        "due": "To pay",
+        "paid": "Paid",
+        "markPaid": "Mark paid today",
+        "rows": "Details",
+        "empty": "No commissions.",
+        "status": {
+          "due": "To pay",
+          "paid": "Paid",
+          "void": "Voided"
+        },
+        "territory": "area {zone}, {percent} % on {share} %",
+        "referral": "customer brought, {percent} %"
       }
     },
     "kind": {
