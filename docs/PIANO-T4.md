@@ -49,3 +49,7 @@ Il menù non deve essere «tutto scritto a testo». Piano e schema approvati il 
 ## Chiusura
 
 Fatta quando un locale reale carica il suo menù e lo consulta in due lingue (prova di Eros).
+
+## Chiusura (2026-12-31)
+
+Prova con un locale reale fatta da Eros: T4 chiusa (R1–R4).
